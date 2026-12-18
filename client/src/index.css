@@ -1,1 +1,160 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+/*
+ * Design tokens, taken from docs/design (Style kitchen v2).
+ * Colours are semantic names so a dark theme can later override the same
+ * variables under a `.dark` or `[data-theme]` selector.
+ * Spacing uses Tailwind's default 4px scale, which matches the designs.
+ */
+@theme static {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+
+  /* Surfaces, lines and text */
+  --color-canvas: rgb(248 244 236);
+  --color-surface: rgb(255 255 255);
+  --color-linen: rgb(240 234 223);
+  --color-line: rgb(227 218 202);
+  --color-field: rgb(140 133 119);
+  --color-ink: rgb(38 34 29);
+  --color-ink-soft: rgb(76 70 62);
+  --color-ink-muted: rgb(106 99 88);
+
+  /* Brand (blue) */
+  --color-brand-50: rgb(238 241 251);
+  --color-brand-100: rgb(221 227 246);
+  --color-brand-200: rgb(195 203 232);
+  --color-brand-300: rgb(147 163 219);
+  --color-brand-400: rgb(95 120 203);
+  --color-brand-500: rgb(66 89 179);
+  --color-brand-600: rgb(44 63 143);
+  --color-brand-700: rgb(34 50 120);
+  --color-brand-800: rgb(26 39 96);
+  --color-brand-900: rgb(17 26 64);
+
+  /* Clay (accent) */
+  --color-clay-50: rgb(253 241 234);
+  --color-clay-100: rgb(249 223 210);
+  --color-clay-200: rgb(242 195 174);
+  --color-clay-300: rgb(234 163 134);
+  --color-clay-400: rgb(221 132 96);
+  --color-clay-500: rgb(200 106 68);
+  --color-clay-600: rgb(176 77 43);
+  --color-clay-700: rgb(143 62 34);
+  --color-clay-800: rgb(107 45 24);
+
+  /* Tag families: background, strip and ink */
+  --color-oat: rgb(239 229 208);
+  --color-oat-strip: rgb(205 184 143);
+  --color-oat-ink: rgb(92 74 39);
+  --color-butter: rgb(250 235 180);
+  --color-butter-strip: rgb(235 197 63);
+  --color-butter-ink: rgb(102 80 0);
+  --color-peach: rgb(251 218 196);
+  --color-peach-strip: rgb(240 153 106);
+  --color-peach-ink: rgb(122 58 23);
+  --color-rose: rgb(246 211 215);
+  --color-rose-strip: rgb(228 135 148);
+  --color-rose-ink: rgb(126 43 58);
+  --color-lilac: rgb(224 215 242);
+  --color-lilac-strip: rgb(166 146 218);
+  --color-lilac-ink: rgb(74 58 133);
+  --color-sky: rgb(210 228 245);
+  --color-sky-strip: rgb(107 164 217);
+  --color-sky-ink: rgb(31 77 122);
+  --color-aqua: rgb(205 234 228);
+  --color-aqua-strip: rgb(85 181 165);
+  --color-aqua-ink: rgb(27 91 80);
+  --color-eucalyptus: rgb(214 230 209);
+  --color-eucalyptus-strip: rgb(132 181 122);
+  --color-eucalyptus-ink: rgb(51 91 43);
+
+  /* Status */
+  --color-success: rgb(30 107 67);
+  --color-success-tint: rgb(225 242 231);
+  --color-warning: rgb(133 83 10);
+  --color-warning-tint: rgb(251 239 211);
+  --color-error: rgb(179 48 42);
+  --color-error-tint: rgb(251 229 226);
+  --color-info: rgb(42 90 158);
+  --color-info-tint: rgb(226 236 248);
+
+  /* Fonts */
+  --font-sans: 'Figtree', system-ui, sans-serif;
+  --font-display: 'Young Serif', Georgia, serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+
+  /* Type scale: size, line height, weight, letter spacing */
+  --text-h1: 48px;
+  --text-h1--line-height: 54px;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h2: 36px;
+  --text-h2--line-height: 42px;
+  --text-h2--letter-spacing: -0.005em;
+  --text-h3: 28px;
+  --text-h3--line-height: 34px;
+  --text-h4: 22px;
+  --text-h4--line-height: 30px;
+  --text-h4--font-weight: 700;
+  --text-h5: 18px;
+  --text-h5--line-height: 26px;
+  --text-h5--font-weight: 700;
+  --text-h6: 12px;
+  --text-h6--line-height: 16px;
+  --text-h6--font-weight: 700;
+  --text-h6--letter-spacing: 0.08em;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 500;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+  --radius-3xl: 20px;
+  --radius-4xl: 26px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgb(70 50 20 / 0.08);
+  --shadow-sm: 0 2px 6px rgb(70 50 20 / 0.09), 0 1px 2px rgb(70 50 20 / 0.06);
+  --shadow-md: 0 8px 20px -2px rgb(70 50 20 / 0.13), 0 2px 6px rgb(70 50 20 / 0.06);
+  --shadow-lg: 0 18px 40px -6px rgb(70 50 20 / 0.2), 0 4px 10px rgb(70 50 20 / 0.07);
+  --shadow-sheet: 0 -10px 30px rgb(70 50 20 / 0.18);
+  --shadow-ring: 0 0 0 2px var(--color-canvas), 0 0 0 4px var(--color-brand-400);
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-body text-ink antialiased;
+  }
+}
+
+/* Page content width and side padding: 20px mobile, 40px tablet, 64px desktop */
+@utility page-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: 20px;
+
+  @media (min-width: 768px) {
+    padding-inline: 40px;
+  }
+
+  @media (min-width: 1280px) {
+    padding-inline: 64px;
+  }
+}
+
+/* The organic "paint chip" corner used on hero images and big cards */
+@utility rounded-organic {
+  border-radius: 26px 26px 26px 8px;
+}
