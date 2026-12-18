@@ -1,0 +1,69 @@
+import type { ComponentType } from 'react'
+
+import type { IconProps } from '@/types/icon.type'
+import type { TagFamily } from '@/types/tag.type'
+
+export type ColourGroup = 'Greens' | 'Neutrals' | 'Warm' | 'Cool'
+
+export type ColourFilter = 'All' | ColourGroup
+
+export interface ColourSample {
+  id: number
+  name: string
+  code: string
+  hex: string
+  group: ColourGroup
+}
+
+export type FinishName = 'Matte' | 'Satin' | 'Gloss'
+
+export interface FinishOption {
+  name: FinishName
+  sheen: number
+  glareWidth: number
+  glareHeight: number
+  glareOpacity: number
+  glareBlurClassName: string
+}
+
+export type RoomType = 'living' | 'bedroom' | 'kitchen'
+
+export interface RoomSceneProps {
+  wallColour: string
+  sheen?: number
+}
+
+export interface RoomProps extends RoomSceneProps {
+  room: RoomType
+}
+
+export interface BulletItem {
+  text: string
+  family: TagFamily
+  icon: ComponentType<IconProps>
+}
+
+export interface IconItem {
+  title: string
+  description: string
+  family: TagFamily
+  icon: ComponentType<IconProps>
+}
+
+export interface StepItem extends IconItem {
+  number: string
+}
+
+export interface ExampleItem {
+  room: RoomType
+  title: string
+  family: TagFamily
+  colour: ColourSample
+  finish: FinishOption
+}
+
+export interface PaintCardItem {
+  name: string
+  family: TagFamily
+  rotateClassName: string
+}
