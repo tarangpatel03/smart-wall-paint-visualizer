@@ -23,3 +23,28 @@ A web app where users upload a room photo, select wall areas, and preview paint 
 - Reuse code where it stays simple. Do not force reuse that makes code complex.
 - Remove unused code and files in the same change that makes them unused.
 - Ask the owner when a decision is unclear. Prefer a short question over a guess.
+
+## Working process (strict)
+1. When asked to plan, only plan. Do not edit any file in plan mode.
+2. The plan must list every file to create or change with its FULL path, and one line on what changes in each.
+3. After the plan, STOP and wait for my explicit approval. Do not start on your own.
+4. After approval, work one file at a time. Show each change and wait for my approval before the next file.
+5. Never create many files in one go. Do not continue to the next step until I say so.
+6. Do not commit or push. Do not run or verify the app.
+
+## Reporting (keep output tiny)
+- After finishing a task, reply with ONE short line, e.g. `Landing hero done. Please review.`
+- No code blocks, diffs, file lists, recaps or explanations unless I ask ("explain", "details", "why").
+- Add ONE extra line only if you changed something outside the request, skipped a check, or found a risk.
+- Blocked or need a decision: ask ONE short question. Don't narrate between tool calls.
+
+## Multi-step goals (checkpoints)
+- Break the goal into numbered checkpoints (1.1, 1.2, ...) and show the list first. Wait for my OK. Progress is tracked in docs/PROGRESS.md.
+- After each checkpoint, stop and reply exactly: `Checkpoint 1.3 done. Proceed to 1.4 (<name>)?`
+- Do not start the next checkpoint until I say yes. Do not commit unless I ask.
+- Create or change only the files listed in the approved plan. If you need another file, stop and ask.
+
+## Checkpoint workflow
+- "Plan checkpoint X.Y": read docs/DOCUMENT.md, docs/PLAN.md, docs/RULES.md and the matching design in docs/design/. Plan only that checkpoint. List every file to create or change with its FULL path and one line on what changes. List manual steps I must do. Show the plan, then STOP and wait for my approval. Edit nothing.
+- "Proceed with checkpoint X.Y": follow the plan I approved in this conversation. If there is no approved plan, say so and stop. Do only that checkpoint, update docs/PROGRESS.md, then reply with the checkpoint line.
+- Never start building from a request that only says "plan".

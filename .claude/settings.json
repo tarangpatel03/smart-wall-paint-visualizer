@@ -1,4 +1,5 @@
 {
+  "outputStyle": "Terse",
   "permissions": {
     "deny": [
       "Read(**/.env)",

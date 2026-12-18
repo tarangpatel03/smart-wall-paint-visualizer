@@ -1,0 +1,56 @@
+# Progress
+
+Goal: build the Smart Wall Paint Visualizer (see DOCUMENT.md and PLAN.md), one small checkpoint at a time.
+
+## Working agreement
+- Plan first. "Plan checkpoint X.Y" means plan only: list every file to create or change (full path, one line each) and the manual steps, then wait for approval. Edit nothing.
+- "Proceed with checkpoint X.Y" follows the approved plan only. No approved plan, no work.
+- Only the files in the approved plan change. Need another file? Stop and ask.
+- After each checkpoint: update this file, then reply `Checkpoint X.Y done. Proceed to X.Z (<name>)?` and wait.
+- Do not start the next checkpoint without a yes. Do not commit or push unless asked. Do not run the app.
+- When a phase is done, mark it done. Create the next phase's table only after we agree on its checkpoints.
+- Reports are one short line. Details only when asked.
+
+## Phases
+
+Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 is the frontend shell and pages, built local-only and backendless.
+
+### Phase 0: Setup (done)
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 0.1 | Monorepo setup (client, server, Tailwind, Express, .gitignore) | done |
+
+### Phase 1: App shell and pages (in progress)
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 1.0 | App shell: layout, theme tokens, routing, 9 placeholder pages | done |
+| 1.1 | Landing page | done |
+| 1.2 | Auth page (login and register UI, mock only) | todo |
+| 1.3 | Dashboard page | todo |
+| 1.4 | Upload page | todo |
+| 1.5 | WallSelection page | todo |
+| 1.6 | ColourPreview page | todo |
+| 1.7 | ColourLibrary page | todo |
+| 1.8 | HowToUse page | todo |
+| 1.9 | Admin page | todo |
+
+### Phase 2: Auth and roles
+
+### Phase 3: Colours
+
+### Phase 4: Upload and wall selection
+
+### Phase 5: Painting engine
+
+### Phase 6: Projects
+
+### Phase 7: Admin
+
+### Phase 8: Polish and release
+
+## Progress log
+- Phase 0 setup done: client (Vite, React, TypeScript, Tailwind), server (Express, TypeScript), root .gitignore.
+- App shell done: theme tokens, layout, Tonal logo, routes and 9 placeholder pages.
+- Landing page done (checkpoint 1.1); slider edge fix applied. Not yet reviewed in the browser by the owner.
