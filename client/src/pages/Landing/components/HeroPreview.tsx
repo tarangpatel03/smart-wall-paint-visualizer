@@ -1,5 +1,5 @@
 import { ColourBlock } from '@/components/ui/ColourBlock'
-import { SunIcon } from '@/components/ui/icons/SunIcon'
+import { Sun } from 'lucide-react'
 import { FINISHES, SAMPLE_COLOURS } from '@/constants/landing.constant'
 import { BeforeAfterSlider } from '@/pages/Landing/components/BeforeAfterSlider'
 import { FinishButton } from '@/pages/Landing/components/FinishButton'
@@ -67,7 +67,7 @@ export const HeroPreview = ({ colour, finish, onSelectColour, onSelectFinish }: 
       </div>
     </div>
     <div className="flex items-center gap-2.5 rounded-xl bg-butter px-3.5 py-2.5 text-butter-ink">
-      <SunIcon className="size-[18px] flex-none" />
+      <Sun className="size-[18px] flex-none" />
       <span className="text-caption font-semibold">
         Example preview. Colours on screen vary with lighting and your display.
       </span>

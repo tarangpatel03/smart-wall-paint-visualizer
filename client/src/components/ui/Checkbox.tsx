@@ -1,7 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { AlertIcon } from "@/components/ui/icons/AlertIcon";
-import { CheckIcon } from "@/components/ui/icons/CheckIcon";
+import { Check, CircleAlert } from "lucide-react"
 
 export interface CheckboxProps extends Omit<ComponentProps<"input">, "type"> {
   children: ReactNode;
@@ -24,13 +23,13 @@ export const Checkbox = ({ children, error, ...inputProps }: CheckboxProps) => (
             : "shadow-[inset_0_0_0_1.5px_var(--color-field)]"
         }`}
       >
-        <CheckIcon className="invisible size-3.5" />
+        <Check className="invisible size-3.5 stroke-3" />
       </span>
       <span className="pt-0.5 text-body-sm text-ink-soft">{children}</span>
     </label>
     {error && (
       <span className="flex items-center gap-1.5 pl-9 text-[13px] leading-[18px] font-medium text-error">
-        <AlertIcon className="size-4 flex-none" />
+        <CircleAlert className="size-4 flex-none stroke-2" />
         {error}
       </span>
     )}

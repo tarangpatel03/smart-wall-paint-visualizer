@@ -3,8 +3,7 @@ import { Link } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { ChipCard } from '@/components/ui/ChipCard'
 import { ColourBlock } from '@/components/ui/ColourBlock'
-import { HeartIcon } from '@/components/ui/icons/HeartIcon'
-import { MoreIcon } from '@/components/ui/icons/MoreIcon'
+import { Ellipsis, Heart } from 'lucide-react'
 import { RoomScene } from '@/components/ui/room/RoomScene'
 import { ROUTE_PATHS } from '@/constants/navigation.constant'
 import { DesignCardMenu } from '@/pages/Dashboard/components/DesignCardMenu'
@@ -51,7 +50,7 @@ export const DesignCard = ({
           design.isFavourite ? 'text-clay-600' : 'text-ink-soft hover:text-clay-600'
         }`}
       >
-        <HeartIcon filled={design.isFavourite} className="size-[18px]" />
+        <Heart className={`size-[18px] ${design.isFavourite ? 'fill-current' : ''}`} />
       </button>
       <div className="flex flex-col gap-1 py-3.5 pr-4 pb-4 pl-6">
         <Link
@@ -76,7 +75,7 @@ export const DesignCard = ({
             aria-label={`More options for ${design.title}`}
             onClick={onToggleMenu}
           >
-            <MoreIcon />
+            <Ellipsis />
           </Button>
         </div>
       </div>

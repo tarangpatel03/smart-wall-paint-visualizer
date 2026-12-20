@@ -1,6 +1,6 @@
 import { Alert } from "@/components/ui/Alert";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { CheckIcon } from "@/components/ui/icons/CheckIcon";
+import { Check } from "lucide-react";
 import { ROUTE_PATHS } from "@/constants/navigation.constant";
 import { TAG_FAMILY_CLASSES } from "@/utils/tag.util";
 
@@ -16,7 +16,7 @@ export const RegisterSuccess = ({ firstName, email }: RegisterSuccessProps) => (
     <span
       className={`flex size-[72px] items-center justify-center rounded-[20px] ${AQUA.tile} ${AQUA.edgeWide}`}
     >
-      <CheckIcon className="size-9" />
+      <Check className="size-9 stroke-3" />
     </span>
     <div className="flex flex-col gap-2">
       <h1 className="font-display text-h3">You are all set, {firstName}</h1>

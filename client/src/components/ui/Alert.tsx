@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 
-import { AlertIcon } from "@/components/ui/icons/AlertIcon";
-import { CheckIcon } from "@/components/ui/icons/CheckIcon";
+import { Check, CircleAlert } from "lucide-react"
 
 export type AlertVariant = "error" | "success";
 
@@ -28,7 +27,7 @@ export const Alert = ({
     className={`relative flex items-start gap-3 overflow-hidden rounded-2xl py-3.5 pr-4 pl-[26px] before:absolute before:inset-y-0 before:left-0 before:w-2.5 ${VARIANT_CLASSES[variant]} ${className}`}
   >
     <span className="mt-px flex-none">
-      {variant === "error" ? <AlertIcon /> : <CheckIcon className="size-5" />}
+      {variant === "error" ? <CircleAlert className="stroke-2" /> : <Check className="size-5 stroke-3" />}
     </span>
     <div className="flex flex-1 flex-col gap-0.5 text-left">
       <b className="text-[15px] leading-5 font-bold text-ink">{title}</b>

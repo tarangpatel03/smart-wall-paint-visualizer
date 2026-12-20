@@ -1,5 +1,5 @@
 import { HighlightWord } from '@/components/ui/HighlightWord'
-import { InfoIcon } from '@/components/ui/icons/InfoIcon'
+import { Info } from 'lucide-react'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { EXAMPLES } from '@/constants/landing.constant'
 import { ExampleCard } from '@/pages/Landing/components/ExampleCard'
@@ -21,7 +21,7 @@ export const ExamplesSection = () => (
       ))}
     </div>
     <div className="relative mt-10 flex items-start gap-3 overflow-hidden rounded-2xl bg-info-tint py-3.5 pr-4 pl-[26px] before:absolute before:inset-y-0 before:left-0 before:w-2.5 before:bg-info">
-      <InfoIcon className="mt-px size-5 flex-none text-info" />
+      <Info className="mt-px size-5 flex-none text-info stroke-2" />
       <div className="flex flex-1 flex-col gap-1">
         <b className="text-[15px] leading-5">Results vary with lighting and screen</b>
         <span className="text-body-sm text-ink-soft">

@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/Button'
-import { TrashIcon } from '@/components/ui/icons/TrashIcon'
+import { Trash2 } from 'lucide-react'
 import { Modal } from '@/components/ui/Modal'
 
 export interface DeleteDesignModalProps {
@@ -11,7 +11,7 @@ export interface DeleteDesignModalProps {
 export const DeleteDesignModal = ({ title, onConfirm, onClose }: DeleteDesignModalProps) => (
   <Modal titleId="delete-design-title" isAlert onClose={onClose}>
     <span className="flex size-[52px] items-center justify-center rounded-[14px] bg-error-tint text-error shadow-[inset_5px_0_0_var(--color-error)]">
-      <TrashIcon className="size-6" />
+      <Trash2 className="size-6" />
     </span>
     <h2 id="delete-design-title" className="font-display text-[26px] leading-8">
       Delete “{title}”?

@@ -2,9 +2,7 @@ import { Logo } from '@/components/layout/Logo'
 import { NavItem } from '@/components/layout/NavItem'
 import { Button } from '@/components/ui/Button'
 import { DropdownPanel } from '@/components/ui/DropdownPanel'
-import { ChevronDownIcon } from '@/components/ui/icons/ChevronDownIcon'
-import { CloseIcon } from '@/components/ui/icons/CloseIcon'
-import { MenuIcon } from '@/components/ui/icons/MenuIcon'
+import { ChevronDown, Menu, X } from 'lucide-react'
 import { MenuLink } from '@/components/ui/MenuLink'
 import { MOCK_USER } from '@/constants/app.constant'
 import { APP_NAV_LINKS, ROUTE_PATHS } from '@/constants/navigation.constant'
@@ -39,7 +37,7 @@ export const AppHeader = () => {
               {MOCK_USER.initials}
             </span>
             <span className="hidden text-body-sm font-bold md:inline">{MOCK_USER.name}</span>
-            <ChevronDownIcon className="size-4 text-ink-muted" />
+            <ChevronDown className="size-4 text-ink-muted" />
           </button>
           <Button
             variant="outline"
@@ -49,7 +47,7 @@ export const AppHeader = () => {
             aria-expanded={isNavOpen}
             onClick={() => toggleMenu('nav')}
           >
-            {isNavOpen ? <CloseIcon /> : <MenuIcon />}
+            {isNavOpen ? <X className="stroke-2" /> : <Menu />}
           </Button>
           {isUserOpen && (
             <DropdownPanel onClose={closeMenu} widthClassName="w-[230px]">

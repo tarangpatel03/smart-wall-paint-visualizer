@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 
-import { CheckIcon } from '@/components/ui/icons/CheckIcon'
+import { Check } from "lucide-react"
 
 export interface StepProgressProps {
   steps: string[]
@@ -38,7 +38,7 @@ export const StepProgress = ({ steps, currentIndex }: StepProgressProps) => (
             <span
               className={`inline-flex size-9 items-center justify-center rounded-[10px] font-display text-lg leading-none font-normal ${getNumberClasses(index, currentIndex)}`}
             >
-              {index < currentIndex ? <CheckIcon className="size-4" /> : index + 1}
+              {index < currentIndex ? <Check className="size-4 stroke-3" /> : index + 1}
             </span>
             {step}
           </span>

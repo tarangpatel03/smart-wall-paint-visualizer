@@ -1,5 +1,4 @@
-import { CheckIcon } from '@/components/ui/icons/CheckIcon'
-import { CloseIcon } from '@/components/ui/icons/CloseIcon'
+import { Check, X } from "lucide-react"
 
 export interface ToastProps {
   message: string
@@ -10,7 +9,7 @@ export interface ToastProps {
 export const Toast = ({ message, onUndo, onDismiss }: ToastProps) => (
   <div role="status" className="fixed inset-x-4 bottom-6 z-50 flex justify-center">
     <div className="flex w-full max-w-[460px] items-center gap-3 rounded-2xl bg-ink px-4 py-3 text-body-sm font-medium text-white shadow-lg">
-      <CheckIcon className="size-4 flex-none text-butter" />
+      <Check className="size-4 flex-none text-butter stroke-3" />
       <span>{message}</span>
       {onUndo && (
         <button
@@ -27,7 +26,7 @@ export const Toast = ({ message, onUndo, onDismiss }: ToastProps) => (
         onClick={onDismiss}
         className="ml-auto flex cursor-pointer opacity-80 hover:opacity-100 focus-visible:outline-none"
       >
-        <CloseIcon className="size-4" />
+        <X className="size-4 stroke-2" />
       </button>
     </div>
   </div>

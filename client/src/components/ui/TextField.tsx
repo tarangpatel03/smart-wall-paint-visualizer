@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { AlertIcon } from "@/components/ui/icons/AlertIcon";
+import { CircleAlert } from "lucide-react"
 
 export interface TextFieldProps extends Omit<ComponentProps<"input">, "id"> {
   id: string;
@@ -59,7 +59,7 @@ export const TextField = ({
             error ? "text-error" : "text-ink-muted"
           }`}
         >
-          {error && <AlertIcon className="size-4 flex-none" />}
+          {error && <CircleAlert className="size-4 flex-none stroke-2" />}
           {message}
         </span>
       )}

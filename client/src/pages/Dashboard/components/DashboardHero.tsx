@@ -1,6 +1,6 @@
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { HighlightWord } from '@/components/ui/HighlightWord'
-import { PlusIcon } from '@/components/ui/icons/PlusIcon'
+import { Plus } from 'lucide-react'
 import { MOCK_USER } from '@/constants/app.constant'
 import { ROUTE_PATHS } from '@/constants/navigation.constant'
 
@@ -19,7 +19,7 @@ export const DashboardHero = ({ subline }: DashboardHeroProps) => (
       <p className="text-body-lg text-ink-soft">{subline}</p>
     </div>
     <ButtonLink to={ROUTE_PATHS.upload} size="lg" className="self-start sm:self-auto">
-      <PlusIcon />
+      <Plus className="stroke-[2.25]" />
       New project
     </ButtonLink>
   </section>

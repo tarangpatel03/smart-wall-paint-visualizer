@@ -1,10 +1,7 @@
 import { useState } from 'react'
 
 import { DropdownPanel } from '@/components/ui/DropdownPanel'
-import { CheckIcon } from '@/components/ui/icons/CheckIcon'
-import { ChevronDownIcon } from '@/components/ui/icons/ChevronDownIcon'
-import { HeartIcon } from '@/components/ui/icons/HeartIcon'
-import { SearchIcon } from '@/components/ui/icons/SearchIcon'
+import { Check, ChevronDown, Heart, Search } from 'lucide-react'
 import { SORT_OPTIONS } from '@/constants/dashboard.constant'
 import type { DesignSort } from '@/types/dashboard.type'
 
@@ -36,7 +33,7 @@ export const DesignToolbar = ({
   return (
     <div className={`flex flex-wrap items-center gap-3 ${disabled ? 'pointer-events-none opacity-60' : ''}`}>
       <label className={`${CONTROL_CLASSES} min-w-0 flex-1 gap-2.5 px-3.5 sm:max-w-[420px]`}>
-        <SearchIcon className="size-5 flex-none text-ink-muted" />
+        <Search className="size-5 flex-none text-ink-muted" />
         <input
           type="search"
           value={query}
@@ -56,7 +53,7 @@ export const DesignToolbar = ({
         >
           <span className="text-body-sm font-bold text-ink">Sort</span>
           <span className="text-[15px] font-normal">{sortLabel}</span>
-          <ChevronDownIcon className="ml-auto size-4 text-ink-muted" />
+          <ChevronDown className="ml-auto size-4 text-ink-muted" />
         </button>
         {isSortOpen && (
           <DropdownPanel onClose={() => setIsSortOpen(false)} widthClassName="w-[190px]">
@@ -75,7 +72,7 @@ export const DesignToolbar = ({
                 }`}
               >
                 {option.label}
-                {option.value === sort && <CheckIcon className="ml-auto size-4" />}
+                {option.value === sort && <Check className="ml-auto size-4 stroke-3" />}
               </button>
             ))}
           </DropdownPanel>
@@ -91,7 +88,7 @@ export const DesignToolbar = ({
             : 'bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field)] hover:bg-linen'
         }`}
       >
-        <HeartIcon filled={favouritesOnly} className="size-5" />
+        <Heart className={favouritesOnly ? 'fill-current' : ''} />
         Favourites
       </button>
     </div>

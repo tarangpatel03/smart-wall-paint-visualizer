@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 
 import { ColourBlock } from '@/components/ui/ColourBlock'
-import { ArrowRightIcon } from '@/components/ui/icons/ArrowRightIcon'
+import { ArrowRight } from 'lucide-react'
 import { MOCK_FAVOURITE_COLOURS } from '@/constants/dashboard.constant'
 import { ROUTE_PATHS } from '@/constants/navigation.constant'
 
@@ -14,7 +14,7 @@ export const FavouriteColours = () => (
         className="flex h-11 items-center gap-1.5 text-body-sm font-bold whitespace-nowrap text-brand-700 hover:underline focus-visible:shadow-ring focus-visible:outline-none"
       >
         Open Colour Library
-        <ArrowRightIcon className="size-4" />
+        <ArrowRight className="size-4" />
       </Link>
     </div>
     <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">

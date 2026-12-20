@@ -1,11 +1,9 @@
-import { BookmarkIcon } from '@/components/ui/icons/BookmarkIcon'
+import { Bookmark, Palette, Upload } from 'lucide-react'
 import { BrushIcon } from '@/components/ui/icons/BrushIcon'
 import { CompareIcon } from '@/components/ui/icons/CompareIcon'
 import { LayersIcon } from '@/components/ui/icons/LayersIcon'
-import { PaletteIcon } from '@/components/ui/icons/PaletteIcon'
 import { PolygonIcon } from '@/components/ui/icons/PolygonIcon'
 import { SlidersIcon } from '@/components/ui/icons/SlidersIcon'
-import { UploadIcon } from '@/components/ui/icons/UploadIcon'
 import type {
   BulletItem,
   ColourFilter,
@@ -44,7 +42,7 @@ export const FINISHES: FinishOption[] = [
 ]
 
 export const HERO_BULLETS: BulletItem[] = [
-  { text: 'Real paint colours, always with name and code', family: 'sky', icon: PaletteIcon },
+  { text: 'Real paint colours, always with name and code', family: 'sky', icon: Palette },
   { text: 'Brush or polygon tools to select each wall', family: 'peach', icon: PolygonIcon },
   { text: 'Drag to compare before and after', family: 'eucalyptus', icon: CompareIcon },
 ]
@@ -55,7 +53,7 @@ export const HOW_STEPS: StepItem[] = [
     title: 'Upload',
     description: 'Add a clear photo of your room. JPG, PNG or WebP.',
     family: 'sky',
-    icon: UploadIcon,
+    icon: Upload,
   },
   {
     number: '02',
@@ -69,14 +67,14 @@ export const HOW_STEPS: StepItem[] = [
     title: 'Pick colours',
     description: 'Browse real paint colours, then set opacity and finish.',
     family: 'butter',
-    icon: PaletteIcon,
+    icon: Palette,
   },
   {
     number: '04',
     title: 'Save',
     description: 'Compare before and after, then save or download.',
     family: 'aqua',
-    icon: BookmarkIcon,
+    icon: Bookmark,
   },
 ]
 
@@ -91,7 +89,7 @@ export const FEATURES: IconItem[] = [
     title: 'Real paint colours',
     description: 'Browse by colour family. Every swatch shows name and code.',
     family: 'eucalyptus',
-    icon: PaletteIcon,
+    icon: Palette,
   },
   {
     title: 'Opacity and finish',
@@ -115,7 +113,7 @@ export const FEATURES: IconItem[] = [
     title: 'Save and download',
     description: 'Keep your designs and download the result to share.',
     family: 'aqua',
-    icon: BookmarkIcon,
+    icon: Bookmark,
   },
 ]
 

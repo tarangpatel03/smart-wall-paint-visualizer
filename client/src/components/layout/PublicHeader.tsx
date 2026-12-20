@@ -3,8 +3,7 @@ import { NavItem } from '@/components/layout/NavItem'
 import { Button } from '@/components/ui/Button'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { DropdownPanel } from '@/components/ui/DropdownPanel'
-import { CloseIcon } from '@/components/ui/icons/CloseIcon'
-import { MenuIcon } from '@/components/ui/icons/MenuIcon'
+import { Menu, X } from 'lucide-react'
 import { MenuLink } from '@/components/ui/MenuLink'
 import { PUBLIC_NAV_LINKS, ROUTE_PATHS } from '@/constants/navigation.constant'
 import { useActiveMenu } from '@/hooks/useActiveMenu'
@@ -35,7 +34,7 @@ export const PublicHeader = () => {
             aria-expanded={isMenuOpen}
             onClick={() => toggleMenu('nav')}
           >
-            {isMenuOpen ? <CloseIcon /> : <MenuIcon />}
+            {isMenuOpen ? <X className="stroke-2" /> : <Menu />}
           </Button>
           {isMenuOpen && (
             <DropdownPanel onClose={closeMenu}>

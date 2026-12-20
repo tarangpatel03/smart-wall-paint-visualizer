@@ -1,5 +1,5 @@
 import { ColourBlock } from '@/components/ui/ColourBlock'
-import { CheckIcon } from '@/components/ui/icons/CheckIcon'
+import { Check } from 'lucide-react'
 import type { ColourSample } from '@/types/landing.type'
 
 export interface ColourCardProps {
@@ -19,7 +19,7 @@ export const ColourCard = ({ colour, isSelected, onSelect }: ColourCardProps) =>
   >
     {isSelected && (
       <span className="absolute top-2 right-2 z-[2] flex size-[22px] items-center justify-center rounded-full bg-brand-600 text-white shadow-[0_0_0_2px_#fff]">
-        <CheckIcon className="size-3.5" />
+        <Check className="size-3.5 stroke-3" />
       </span>
     )}
     <ColourBlock hex={colour.hex} className="h-[84px] w-full rounded-none" />

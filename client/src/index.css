@@ -136,6 +136,13 @@
   body {
     @apply bg-canvas font-sans text-body text-ink antialiased;
   }
+
+  /* Default look of lucide-react icons: 20px, thin stroke. Size and stroke utilities still override it. */
+  svg.lucide {
+    width: 1.25rem;
+    height: 1.25rem;
+    stroke-width: 1.75;
+  }
 }
 
 /* Page content width and side padding: 20px mobile, 40px tablet, 64px desktop */

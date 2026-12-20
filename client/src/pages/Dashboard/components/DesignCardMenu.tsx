@@ -1,11 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
-import { CopyIcon } from '@/components/ui/icons/CopyIcon'
-import { DownloadIcon } from '@/components/ui/icons/DownloadIcon'
-import { EditIcon } from '@/components/ui/icons/EditIcon'
-import { PaletteIcon } from '@/components/ui/icons/PaletteIcon'
-import { TrashIcon } from '@/components/ui/icons/TrashIcon'
+import { Copy, Download, Palette, Pencil, Trash2 } from 'lucide-react'
 import { ROUTE_PATHS } from '@/constants/navigation.constant'
 
 export interface DesignCardMenuProps {
@@ -40,23 +36,23 @@ export const DesignCardMenu = ({ onClose, onRename, onDuplicate, onDownload, onD
       className="absolute right-2 bottom-14 z-30 flex w-48 flex-col gap-0.5 rounded-2xl bg-surface p-1.5 shadow-md ring-1 ring-line"
     >
       <Link to={ROUTE_PATHS.colourPreview} role="menuitem" className={`${ITEM_CLASSES} text-ink`}>
-        <PaletteIcon className="size-[18px]" />
+        <Palette className="size-[18px]" />
         Open
       </Link>
       <MenuButton onClick={onRename}>
-        <EditIcon className="size-[18px]" />
+        <Pencil className="size-[18px]" />
         Rename
       </MenuButton>
       <MenuButton onClick={onDuplicate}>
-        <CopyIcon className="size-[18px]" />
+        <Copy className="size-[18px]" />
         Duplicate
       </MenuButton>
       <MenuButton onClick={onDownload}>
-        <DownloadIcon className="size-[18px]" />
+        <Download className="size-[18px]" />
         Download
       </MenuButton>
       <MenuButton onClick={onDelete} danger>
-        <TrashIcon className="size-[18px]" />
+        <Trash2 className="size-[18px]" />
         Delete
       </MenuButton>
     </div>
