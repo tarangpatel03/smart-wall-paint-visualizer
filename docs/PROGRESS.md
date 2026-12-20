@@ -27,10 +27,10 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 |---|------------|--------|
 | 1.0 | App shell: layout, theme tokens, routing, 9 placeholder pages | done |
 | 1.1 | Landing page | done |
-| 1.2 | Auth page (login and register UI, mock only) | todo |
-| 1.3 | Dashboard page | todo |
-| 1.4 | Upload page | todo |
-| 1.5 | WallSelection page | todo |
+| 1.2 | Auth page (login and register UI, mock only) | done |
+| 1.3 | Dashboard page | done |
+| 1.4 | Upload page | done |
+| 1.5 | WallSelection page | done |
 | 1.6 | ColourPreview page | todo |
 | 1.7 | ColourLibrary page | todo |
 | 1.8 | HowToUse page | todo |
@@ -54,3 +54,8 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 - Phase 0 setup done: client (Vite, React, TypeScript, Tailwind), server (Express, TypeScript), root .gitignore.
 - App shell done: theme tokens, layout, Tonal logo, routes and 9 placeholder pages.
 - Landing page done (checkpoint 1.1); slider edge fix applied. Not yet reviewed in the browser by the owner.
+- Auth page done (checkpoint 1.2): login and register UI with mock submit. Room scenes moved to components/ui/room. Not yet reviewed in the browser by the owner.
+- Dashboard page done (checkpoint 1.3): mock saved designs with search, sort, favourites, card menu, rename, delete with undo, empty/loading/no-results states, favourite colours. Added shared Modal, Toast and 9 icons. Not yet reviewed in the browser by the owner.
+- Upload page done (checkpoint 1.4): drop zone with drag-over, simulated progress, success preview, type and size errors, sample room, project name, photo tips. Added shared StepProgress. Mock only, photo is not kept for the next page. Not yet reviewed in the browser by the owner.
+- WallSelection page done (checkpoint 1.5): polygon, brush, eraser and pan tools, zoom, draggable corners, wall list with show/hide, rename, delete, clear all with undo, bottom sheet on small screens, Continue warning. Mock only, uses the sample room as backdrop, walls are not passed to the next page. Not yet reviewed in the browser by the owner.
+- Icons: matching custom icons replaced with lucide-react (needs `npm install lucide-react` in client). Kept custom: Polygon, Compare, Brush, Sliders, Layers, Spinner. New icons use Lucide first.

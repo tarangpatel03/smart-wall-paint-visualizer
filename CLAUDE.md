@@ -42,7 +42,7 @@ A web app where users upload a room photo, select wall areas, and preview paint 
 - Break the goal into numbered checkpoints (1.1, 1.2, ...) and show the list first. Wait for my OK. Progress is tracked in docs/PROGRESS.md.
 - After each checkpoint, stop and reply exactly: `Checkpoint 1.3 done. Proceed to 1.4 (<name>)?`
 - Do not start the next checkpoint until I say yes. Do not commit unless I ask.
-- Create or change only the files listed in the approved plan. If you need another file, stop and ask.
+- Create or change only the files listed in the approved plan.
 
 ## Checkpoint workflow
 - "Plan checkpoint X.Y": read docs/DOCUMENT.md, docs/PLAN.md, docs/RULES.md and the matching design in docs/design/. Plan only that checkpoint. List every file to create or change with its FULL path and one line on what changes. List manual steps I must do. Show the plan, then STOP and wait for my approval. Edit nothing.
