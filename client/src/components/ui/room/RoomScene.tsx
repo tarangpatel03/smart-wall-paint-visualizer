@@ -1,8 +1,8 @@
 import type { ComponentType } from 'react'
 
-import { BedroomScene } from '@/pages/Landing/components/BedroomScene'
-import { KitchenScene } from '@/pages/Landing/components/KitchenScene'
-import { LivingRoomScene } from '@/pages/Landing/components/LivingRoomScene'
+import { BedroomScene } from '@/components/ui/room/BedroomScene'
+import { KitchenScene } from '@/components/ui/room/KitchenScene'
+import { LivingRoomScene } from '@/components/ui/room/LivingRoomScene'
 import type { RoomProps, RoomSceneProps, RoomType } from '@/types/landing.type'
 
 const SCENES: Record<RoomType, ComponentType<RoomSceneProps>> = {

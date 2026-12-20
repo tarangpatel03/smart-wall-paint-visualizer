@@ -4,7 +4,7 @@ import { CompareIcon } from '@/components/ui/icons/CompareIcon'
 import { Tag } from '@/components/ui/Tag'
 import { ORIGINAL_WALL_COLOUR } from '@/constants/landing.constant'
 import { useCompareSlider } from '@/hooks/useCompareSlider'
-import { RoomScene } from '@/pages/Landing/components/RoomScene'
+import { RoomScene } from '@/components/ui/room/RoomScene'
 import type { RoomType } from '@/types/landing.type'
 
 export interface BeforeAfterSliderProps {
