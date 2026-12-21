@@ -33,7 +33,7 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 | 1.5 | WallSelection page | done |
 | 1.6 | ColourPreview page | done |
 | 1.7 | ColourLibrary page | done |
-| 1.8 | HowToUse page | todo |
+| 1.8 | HowToUse page | done |
 | 1.9 | Admin page | todo |
 
 ### Phase 2: Auth and roles
@@ -60,4 +60,5 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 - WallSelection page done (checkpoint 1.5): polygon, brush, eraser and pan tools, zoom, draggable corners, wall list with show/hide, rename, delete, clear all with undo, bottom sheet on small screens, Continue warning. Mock only, uses the sample room as backdrop, walls are not passed to the next page. Not yet reviewed in the browser by the owner.
 - ColourPreview page done (checkpoint 1.6): trial tabs (max 4), before/compare/after, zoom, colour picker with search, brand, favourites and recent, opacity, finish and brightness, dual-tone with wall rows, applied colours, mock save and download toasts, leave warning, bottom sheet with 3 tabs on small screens. Mock only. Walls drawn in WallSelection are passed by router state (visible walls, polygon and brush) and painted on the sample room; without walls the page redirects back. They are lost on reload, and WallSelection starts empty when you come back. No pan and no load-error state yet. Not yet reviewed in the browser by the owner.
 - ColourLibrary page done (checkpoint 1.7): 34 mock colours, tabs (all, favourites with count, patterns disabled), search by name, code or HEX, sort, filters (brand, category, finish, colour family) as sidebar on desktop and sheet on small screens, active filter tags, load more, colour detail dialog with HEX, RGB, code, finishes, rooms and Use in a project, favourite toast, loading, no-results and no-favourites states. Mock only, favourites are lost on reload and not shared with the Dashboard or preview. Not yet reviewed in the browser by the owner.
+- HowToUse page done (checkpoint 1.8): hero with jump tags, four steps with illustrations, tips, FAQ accordion (several can be open), disclaimer with photo ownership note, closing CTA. Mock and static only. Jump tags use plain anchors without smooth scroll. Not yet reviewed in the browser by the owner.
 - Icons: matching custom icons replaced with lucide-react (needs `npm install lucide-react` in client). Kept custom: Polygon, Compare, Brush, Sliders, Layers, Spinner. New icons use Lucide first.
