@@ -34,7 +34,11 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 | 1.6 | ColourPreview page | done |
 | 1.7 | ColourLibrary page | done |
 | 1.8 | HowToUse page | done |
-| 1.9 | Admin page | todo |
+| 1.9a | Admin shell and Overview | done |
+| 1.9b | Admin Colours | done |
+| 1.9c | Admin Users | todo |
+| 1.9d | Admin Saved designs | todo |
+| 1.9e | Admin Settings | todo |
 
 ### Phase 2: Auth and roles
 
@@ -61,4 +65,6 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 - ColourPreview page done (checkpoint 1.6): trial tabs (max 4), before/compare/after, zoom, colour picker with search, brand, favourites and recent, opacity, finish and brightness, dual-tone with wall rows, applied colours, mock save and download toasts, leave warning, bottom sheet with 3 tabs on small screens. Mock only. Walls drawn in WallSelection are passed by router state (visible walls, polygon and brush) and painted on the sample room; without walls the page redirects back. They are lost on reload, and WallSelection starts empty when you come back. No pan and no load-error state yet. Not yet reviewed in the browser by the owner.
 - ColourLibrary page done (checkpoint 1.7): 34 mock colours, tabs (all, favourites with count, patterns disabled), search by name, code or HEX, sort, filters (brand, category, finish, colour family) as sidebar on desktop and sheet on small screens, active filter tags, load more, colour detail dialog with HEX, RGB, code, finishes, rooms and Use in a project, favourite toast, loading, no-results and no-favourites states. Mock only, favourites are lost on reload and not shared with the Dashboard or preview. Not yet reviewed in the browser by the owner.
 - HowToUse page done (checkpoint 1.8): hero with jump tags, four steps with illustrations, tips, FAQ accordion (several can be open), disclaimer with photo ownership note, closing CTA. Mock and static only. Jump tags use plain anchors without smooth scroll. Not yet reviewed in the browser by the owner.
+- Admin shell and Overview done (checkpoint 1.9a): separate AdminLayout with 264px sidebar from 1280px and hamburger menu below, role badge, account menu; Overview with 4 stat cards, line and bar charts, recent activity, loading skeleton. Colours, Users, Saved designs and Settings routes show placeholders until 1.9b to 1.9e. No route guard (Phase 2), no error or empty states (need a backend), no Admin link in the main header yet (open /admin). Mock only. Not yet reviewed in the browser by the owner.
+- Admin Colours done (checkpoint 1.9b): 8 mock colours with search, brand and status filters, table that becomes cards on small screens, add and edit dialog (name, HEX with picker and presets, code, Active/Draft, brand, finishes, tags, live swatch preview, validation), remove confirm, toasts, loading, no-colours and no-match states. Added shared AdminSelect and Switch; Modal got a width option. Brands and finishes follow the library (Benjamin Moore, Gloss), not the design (Dulux, Glossy). No error state and no working paging (need a backend). Mock only, lost on reload. Not yet reviewed in the browser by the owner.
 - Icons: matching custom icons replaced with lucide-react (needs `npm install lucide-react` in client). Kept custom: Polygon, Compare, Brush, Sliders, Layers, Spinner. New icons use Lucide first.

@@ -6,11 +6,19 @@ export interface ModalProps {
   isAlert?: boolean
   onClose: () => void
   onSubmit?: FormEventHandler<HTMLFormElement>
+  widthClassName?: string
   children: ReactNode
 }
 
 // Centred dialog on a dimmed backdrop. Closes on backdrop click and Escape.
-export const Modal = ({ titleId, isAlert = false, onClose, onSubmit, children }: ModalProps) => {
+export const Modal = ({
+  titleId,
+  isAlert = false,
+  onClose,
+  onSubmit,
+  widthClassName = 'max-w-[440px]',
+  children,
+}: ModalProps) => {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
@@ -35,7 +43,7 @@ export const Modal = ({ titleId, isAlert = false, onClose, onSubmit, children }:
         aria-modal="true"
         aria-labelledby={titleId}
         onSubmit={onSubmit}
-        className="relative flex w-full max-w-[440px] flex-col gap-3.5 rounded-3xl bg-surface p-6 shadow-lg"
+        className={`relative flex max-h-full w-full flex-col gap-3.5 overflow-y-auto rounded-3xl bg-surface p-6 shadow-lg ${widthClassName}`}
       >
         {children}
       </Container>

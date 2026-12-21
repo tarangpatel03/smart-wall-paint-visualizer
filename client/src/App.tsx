@@ -1,9 +1,12 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 
+import { AdminLayout } from '@/components/layout/AdminLayout'
 import { Layout } from '@/components/layout/Layout'
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder'
 import { MOCK_IS_SIGNED_IN } from '@/constants/app.constant'
 import { ROUTE_PATHS } from '@/constants/navigation.constant'
 import Admin from '@/pages/Admin'
+import AdminColours from '@/pages/AdminColours'
 import Auth from '@/pages/Auth'
 import ColourLibrary from '@/pages/ColourLibrary'
 import ColourPreview from '@/pages/ColourPreview'
@@ -29,7 +32,13 @@ const App = () => (
         <Route path={ROUTE_PATHS.wallSelection} element={<WallSelection />} />
         <Route path={ROUTE_PATHS.colourPreview} element={<ColourPreview />} />
         <Route path={ROUTE_PATHS.colourLibrary} element={<ColourLibrary />} />
+      </Route>
+      <Route element={<AdminLayout />}>
         <Route path={ROUTE_PATHS.admin} element={<Admin />} />
+        <Route path={ROUTE_PATHS.adminColours} element={<AdminColours />} />
+        <Route path={ROUTE_PATHS.adminUsers} element={<PagePlaceholder title="Users" />} />
+        <Route path={ROUTE_PATHS.adminDesigns} element={<PagePlaceholder title="Saved designs" />} />
+        <Route path={ROUTE_PATHS.adminSettings} element={<PagePlaceholder title="Settings" />} />
       </Route>
       <Route path="*" element={<Navigate to={ROUTE_PATHS.landing} replace />} />
     </Routes>

@@ -11,6 +11,10 @@ export const ROUTE_PATHS = {
   colourLibrary: '/colour-library',
   howToUse: '/how-to-use',
   admin: '/admin',
+  adminColours: '/admin/colours',
+  adminUsers: '/admin/users',
+  adminDesigns: '/admin/designs',
+  adminSettings: '/admin/settings',
 } as const
 
 export const PUBLIC_NAV_LINKS: NavLinkItem[] = [
