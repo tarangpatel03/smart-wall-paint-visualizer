@@ -36,9 +36,9 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 | 1.8 | HowToUse page | done |
 | 1.9a | Admin shell and Overview | done |
 | 1.9b | Admin Colours | done |
-| 1.9c | Admin Users | todo |
-| 1.9d | Admin Saved designs | todo |
-| 1.9e | Admin Settings | todo |
+| 1.9c | Admin Users | done |
+| 1.9d | Admin Saved designs | done |
+| 1.9e | Admin Settings | done |
 
 ### Phase 2: Auth and roles
 
@@ -67,4 +67,7 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 - HowToUse page done (checkpoint 1.8): hero with jump tags, four steps with illustrations, tips, FAQ accordion (several can be open), disclaimer with photo ownership note, closing CTA. Mock and static only. Jump tags use plain anchors without smooth scroll. Not yet reviewed in the browser by the owner.
 - Admin shell and Overview done (checkpoint 1.9a): separate AdminLayout with 264px sidebar from 1280px and hamburger menu below, role badge, account menu; Overview with 4 stat cards, line and bar charts, recent activity, loading skeleton. Colours, Users, Saved designs and Settings routes show placeholders until 1.9b to 1.9e. No route guard (Phase 2), no error or empty states (need a backend), no Admin link in the main header yet (open /admin). Mock only. Not yet reviewed in the browser by the owner.
 - Admin Colours done (checkpoint 1.9b): 8 mock colours with search, brand and status filters, table that becomes cards on small screens, add and edit dialog (name, HEX with picker and presets, code, Active/Draft, brand, finishes, tags, live swatch preview, validation), remove confirm, toasts, loading, no-colours and no-match states. Added shared AdminSelect and Switch; Modal got a width option. Brands and finishes follow the library (Benjamin Moore, Gloss), not the design (Dulux, Glossy). No error state and no working paging (need a backend). Mock only, lost on reload. Not yet reviewed in the browser by the owner.
+- Admin Users done (checkpoint 1.9c): read-only list of 8 mock users with search by name or email, Role filter, table that becomes cards on small screens, role tags, loading and no-match states. Added shared AdminSearchField (Colours toolbar now uses it). No "no users yet" state (nothing removes users), no error state and no working paging (need a backend). Mock only. Not yet reviewed in the browser by the owner.
+- Admin Saved designs done (checkpoint 1.9d): read-only grid of 8 mock designs with search, Owner filter and sort (newest, owner A to Z), cards with room picture, owner, date and colour dots, view dialog (picture, owner, colours used, Open design link), loading and no-match states. Card strip uses the owner's avatar tint, not the wall colour. No "no designs yet" state, no error state and no working paging (need a backend). Mock only. Not yet reviewed in the browser by the owner.
+- Admin Settings done (checkpoint 1.9e): app name, upload size limit (1 to 25 MB) with validation, allowed file type chips, default finish, Reset, Save with "Settings saved" toast or error banner, loading skeleton. Values live in memory only and do not change the rest of the app yet. No error state (needs a backend). Removed the unused PagePlaceholder. Checkpoint 1.9 (Admin) complete. Not yet reviewed in the browser by the owner.
 - Icons: matching custom icons replaced with lucide-react (needs `npm install lucide-react` in client). Kept custom: Polygon, Compare, Brush, Sliders, Layers, Spinner. New icons use Lucide first.
