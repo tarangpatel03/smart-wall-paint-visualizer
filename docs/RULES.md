@@ -22,6 +22,7 @@ Rules for the Smart Wall Paint Visualizer (MERN, TypeScript). Everyone follows t
 - Components stay small and mostly render UI. Logic goes into hooks.
 - API calls happen only in services, never inside components.
 - Use the `@/` import alias.
+- Icons: use `lucide-react` first. Create a custom icon only when Lucide has no fitting one. Never replace a Lucide icon with a custom one.
 
 ### Naming
 - Components, pages and their files: `PascalCase` (`ColorPalette.tsx`).

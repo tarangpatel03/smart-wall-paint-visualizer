@@ -31,7 +31,7 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 | 1.3 | Dashboard page | done |
 | 1.4 | Upload page | done |
 | 1.5 | WallSelection page | done |
-| 1.6 | ColourPreview page | todo |
+| 1.6 | ColourPreview page | done |
 | 1.7 | ColourLibrary page | todo |
 | 1.8 | HowToUse page | todo |
 | 1.9 | Admin page | todo |
@@ -58,4 +58,5 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 - Dashboard page done (checkpoint 1.3): mock saved designs with search, sort, favourites, card menu, rename, delete with undo, empty/loading/no-results states, favourite colours. Added shared Modal, Toast and 9 icons. Not yet reviewed in the browser by the owner.
 - Upload page done (checkpoint 1.4): drop zone with drag-over, simulated progress, success preview, type and size errors, sample room, project name, photo tips. Added shared StepProgress. Mock only, photo is not kept for the next page. Not yet reviewed in the browser by the owner.
 - WallSelection page done (checkpoint 1.5): polygon, brush, eraser and pan tools, zoom, draggable corners, wall list with show/hide, rename, delete, clear all with undo, bottom sheet on small screens, Continue warning. Mock only, uses the sample room as backdrop, walls are not passed to the next page. Not yet reviewed in the browser by the owner.
+- ColourPreview page done (checkpoint 1.6): trial tabs (max 4), before/compare/after, zoom, colour picker with search, brand, favourites and recent, opacity, finish and brightness, dual-tone with wall rows, applied colours, mock save and download toasts, leave warning, bottom sheet with 3 tabs on small screens. Mock only. Walls drawn in WallSelection are passed by router state (visible walls, polygon and brush) and painted on the sample room; without walls the page redirects back. They are lost on reload, and WallSelection starts empty when you come back. No pan and no load-error state yet. Not yet reviewed in the browser by the owner.
 - Icons: matching custom icons replaced with lucide-react (needs `npm install lucide-react` in client). Kept custom: Polygon, Compare, Brush, Sliders, Layers, Spinner. New icons use Lucide first.

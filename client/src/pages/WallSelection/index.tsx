@@ -6,6 +6,7 @@ import { Toast } from '@/components/ui/Toast'
 import { ROUTE_PATHS } from '@/constants/navigation.constant'
 import { PROJECT_STEPS } from '@/constants/upload.constant'
 import { useWallSelection } from '@/hooks/useWallSelection'
+import type { ColourPreviewState } from '@/types/paint.type'
 import { BrushSizeControl } from '@/pages/WallSelection/components/BrushSizeControl'
 import { CanvasHint } from '@/pages/WallSelection/components/CanvasHint'
 import { ClearWallsModal } from '@/pages/WallSelection/components/ClearWallsModal'
@@ -21,7 +22,9 @@ const WallSelection = () => {
   const selection = useWallSelection()
 
   const handleContinue = () => {
-    if (selection.tryContinue()) navigate(ROUTE_PATHS.colourPreview)
+    if (!selection.tryContinue()) return
+    const state: ColourPreviewState = { walls: selection.walls.filter((wall) => !wall.isHidden) }
+    navigate(ROUTE_PATHS.colourPreview, { state })
   }
 
   const wallList = (
