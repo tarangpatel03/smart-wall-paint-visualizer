@@ -1,16 +1,16 @@
 import { ExternalLink, X } from 'lucide-react'
 
-import { Button } from '@/components/ui/Button'
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { ColourBlock } from '@/components/ui/ColourBlock'
-import { Modal } from '@/components/ui/Modal'
-import { RoomScene } from '@/components/ui/room/RoomScene'
-import { ADMIN_USER_TINTS } from '@/constants/adminUser.constant'
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
-import type { AdminDesign } from '@/types/adminDesign.type'
-import { getDesignColoursUsed, getDesignOwner, getOwnerIndex } from '@/utils/adminDesign.util'
-import { getInitials } from '@/utils/adminUser.util'
-import { TAG_FAMILY_CLASSES } from '@/utils/tag.util'
+import { Button, ButtonLink, ColourBlock, Modal } from '@/components/ui'
+import { RoomScene } from '@/components/ui/room'
+import { ADMIN_USER_TINTS, ROUTE_PATHS } from '@/constants'
+import type { AdminDesign } from '@/types'
+import {
+  getDesignColoursUsed,
+  getDesignOwner,
+  getInitials,
+  getOwnerIndex,
+  TAG_FAMILY_CLASSES,
+} from '@/utils'
 
 export interface DesignViewModalProps {
   design: AdminDesign

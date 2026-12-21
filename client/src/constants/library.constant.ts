@@ -1,14 +1,14 @@
-import type { FinishName } from '@/types/landing.type'
-import type { TagFamily } from '@/types/tag.type'
 import type {
   FilterGroup,
+  FinishName,
   LibraryBrand,
   LibraryCategory,
   LibraryColour,
   LibraryFamily,
   LibraryFilters,
-  SortOption,
-} from '@/types/library.type'
+  LibrarySortOption,
+  TagFamily,
+} from '@/types'
 
 export const LIBRARY_PAGE_SIZE = 12
 
@@ -47,7 +47,7 @@ export const FILTER_TAG_FAMILY: Record<FilterGroup, TagFamily> = {
 
 export const EMPTY_FILTERS: LibraryFilters = { brand: null, categories: [], finishes: [], families: [] }
 
-export const SORT_OPTIONS: SortOption[] = [
+export const LIBRARY_SORT_OPTIONS: LibrarySortOption[] = [
   { value: 'name', label: 'Name A to Z' },
   { value: 'name-desc', label: 'Name Z to A' },
   { value: 'brand', label: 'Brand' },

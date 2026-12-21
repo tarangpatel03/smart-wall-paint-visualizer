@@ -1,17 +1,21 @@
 import { useState } from 'react'
 import { Check, ChevronDown, X } from 'lucide-react'
 
-import { Button } from '@/components/ui/Button'
-import { DropdownPanel } from '@/components/ui/DropdownPanel'
+import { Button, DropdownPanel } from '@/components/ui'
 import {
   FAMILY_DOT_HEX,
   LIBRARY_BRANDS,
   LIBRARY_CATEGORIES,
   LIBRARY_FAMILIES,
   LIBRARY_FINISHES,
-} from '@/constants/library.constant'
-import type { FinishName } from '@/types/landing.type'
-import type { LibraryBrand, LibraryCategory, LibraryFamily, LibraryFilters } from '@/types/library.type'
+} from '@/constants'
+import type {
+  FinishName,
+  LibraryBrand,
+  LibraryCategory,
+  LibraryFamily,
+  LibraryFilters,
+} from '@/types'
 
 export interface FilterPanelProps {
   filters: LibraryFilters

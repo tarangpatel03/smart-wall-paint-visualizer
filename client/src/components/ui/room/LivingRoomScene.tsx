@@ -1,6 +1,6 @@
 import { useId } from 'react'
 
-import type { RoomSceneProps } from '@/types/landing.type'
+import type { RoomSceneProps } from '@/types'
 
 export const LivingRoomScene = ({ wallColour, sheen = 0 }: RoomSceneProps) => {
   const gradientId = useId().replace(/:/g, '')

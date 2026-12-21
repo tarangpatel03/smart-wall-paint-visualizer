@@ -1,7 +1,7 @@
 import { Search } from 'lucide-react'
 
-import { Button } from '@/components/ui/Button'
-import { TAG_FAMILY_CLASSES } from '@/utils/tag.util'
+import { Button } from '@/components/ui'
+import { TAG_FAMILY_CLASSES } from '@/utils'
 
 export interface UsersNoMatchProps {
   onClearFilters: () => void

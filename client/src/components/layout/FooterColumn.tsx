@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 
-import type { FooterColumnItem } from '@/types/navigation.type'
+import type { FooterColumnItem } from '@/types'
 
 export const FooterColumn = ({ title, links }: FooterColumnItem) => (
   <div className="flex flex-col gap-1">

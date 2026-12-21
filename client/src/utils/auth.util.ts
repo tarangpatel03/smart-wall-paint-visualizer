@@ -2,14 +2,14 @@ import {
   AUTH_ERRORS,
   MIN_PASSWORD_LENGTH,
   PASSWORD_STRENGTH_LABELS,
-} from "@/constants/auth.constant";
+} from "@/constants";
 import type {
   FieldErrors,
   LoginValues,
   PasswordStrength,
   PasswordStrengthLevel,
   RegisterValues,
-} from "@/types/auth.type";
+} from "@/types";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

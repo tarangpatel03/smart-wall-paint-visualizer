@@ -1,9 +1,9 @@
 import { Outlet } from 'react-router'
 
-import { AppHeader } from '@/components/layout/AppHeader'
-import { Footer } from '@/components/layout/Footer'
-import { PublicHeader } from '@/components/layout/PublicHeader'
-import type { LayoutVariant } from '@/types/navigation.type'
+import { AppHeader } from './AppHeader'
+import { Footer } from './Footer'
+import { PublicHeader } from './PublicHeader'
+import type { LayoutVariant } from '@/types'
 
 export interface LayoutProps {
   variant: LayoutVariant

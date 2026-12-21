@@ -1,8 +1,7 @@
 import { Eraser, Hand } from 'lucide-react'
 
-import { BrushIcon } from '@/components/ui/icons/BrushIcon'
-import { PolygonIcon } from '@/components/ui/icons/PolygonIcon'
-import type { ToolHint, WallTool, WallToolOption } from '@/types/wall.type'
+import { BrushIcon, PolygonIcon } from '@/components/ui/icons'
+import type { ToolHint, WallTool, WallToolOption } from '@/types'
 
 export const WALL_TOOLS: WallToolOption[] = [
   { tool: 'polygon', label: 'Polygon', icon: PolygonIcon },

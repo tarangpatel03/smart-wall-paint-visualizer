@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router";
 
-import type { AuthMode } from "@/types/auth.type";
+import type { AuthMode } from "@/types";
 
 export const useAuthMode = () => {
   const [searchParams, setSearchParams] = useSearchParams();

@@ -1,13 +1,11 @@
 import { Link } from 'react-router'
 
-import { Button } from '@/components/ui/Button'
-import { ChipCard } from '@/components/ui/ChipCard'
-import { ColourBlock } from '@/components/ui/ColourBlock'
+import { Button, ChipCard, ColourBlock } from '@/components/ui'
 import { Ellipsis, Heart } from 'lucide-react'
-import { RoomScene } from '@/components/ui/room/RoomScene'
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
-import { DesignCardMenu } from '@/pages/Dashboard/components/DesignCardMenu'
-import type { DesignItem } from '@/types/dashboard.type'
+import { RoomScene } from '@/components/ui/room'
+import { ROUTE_PATHS } from '@/constants'
+import { DesignCardMenu } from './DesignCardMenu'
+import type { DesignItem } from '@/types'
 
 export interface DesignCardProps {
   design: DesignItem

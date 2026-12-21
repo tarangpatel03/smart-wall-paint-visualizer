@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { ChevronDown, ChevronUp, Layers, Palette, SlidersHorizontal } from 'lucide-react'
 
-import type { PaintController } from '@/hooks/usePaintPreview'
-import { PaintPanel } from '@/pages/ColourPreview/components/PaintPanel'
-import type { PaintSheetTab } from '@/types/paint.type'
-import type { Wall } from '@/types/wall.type'
+import type { PaintController } from '@/hooks'
+import { PaintPanel } from './PaintPanel'
+import type { PaintSheetTab, Wall } from '@/types'
 
 export interface PaintSheetProps {
   walls: Wall[]

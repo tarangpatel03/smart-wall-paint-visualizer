@@ -1,6 +1,6 @@
-import { ColourBlock } from '@/components/ui/ColourBlock'
+import { ColourBlock } from '@/components/ui'
 import { Check } from 'lucide-react'
-import type { ColourSample } from '@/types/landing.type'
+import type { ColourSample } from '@/types'
 
 export interface ColourCardProps {
   colour: ColourSample

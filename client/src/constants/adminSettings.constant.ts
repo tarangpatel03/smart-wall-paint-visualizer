@@ -1,5 +1,5 @@
-import { APP_NAME } from '@/constants/app.constant'
-import type { AdminFileTypeOption, AdminSettings } from '@/types/adminSettings.type'
+import { APP_NAME } from './app.constant'
+import type { AdminFileTypeOption, AdminSettings } from '@/types'
 
 export const ADMIN_SETTINGS_LOAD_MS = 900
 export const ADMIN_SETTINGS_TOAST_MS = 2600

@@ -1,5 +1,5 @@
-import { ACCEPTED_IMAGE_TYPES, MAX_UPLOAD_BYTES } from '@/constants/upload.constant'
-import type { UploadErrorKind } from '@/types/upload.type'
+import { ACCEPTED_IMAGE_TYPES, MAX_UPLOAD_BYTES } from '@/constants'
+import type { UploadErrorKind } from '@/types'
 
 const BYTES_PER_MB = 1024 * 1024
 

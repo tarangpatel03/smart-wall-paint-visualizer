@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router'
 
-import { AdminHeader } from '@/components/layout/AdminHeader'
-import { AdminSidebar } from '@/components/layout/AdminSidebar'
+import { AdminHeader } from './AdminHeader'
+import { AdminSidebar } from './AdminSidebar'
 
 export const AdminLayout = () => (
   <div className="flex min-h-screen bg-canvas">

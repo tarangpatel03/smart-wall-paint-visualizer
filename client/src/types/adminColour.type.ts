@@ -1,5 +1,5 @@
-import type { FinishName } from '@/types/landing.type'
-import type { LibraryBrand } from '@/types/library.type'
+import type { FinishName } from './landing.type'
+import type { LibraryBrand } from './library.type'
 
 export type AdminColourStatus = 'Active' | 'Draft' | 'Hidden'
 

@@ -1,8 +1,6 @@
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { HighlightWord } from '@/components/ui/HighlightWord'
+import { ButtonLink, HighlightWord } from '@/components/ui'
 import { Plus } from 'lucide-react'
-import { MOCK_USER } from '@/constants/app.constant'
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
+import { MOCK_USER, ROUTE_PATHS } from '@/constants'
 
 export interface DashboardHeroProps {
   subline: string

@@ -1,5 +1,5 @@
-import { ALL_BRANDS, ALL_STATUSES } from '@/constants/adminColour.constant'
-import type { AdminColour, AdminColourFilters } from '@/types/adminColour.type'
+import { ALL_BRANDS, ALL_STATUSES } from '@/constants'
+import type { AdminColour, AdminColourFilters } from '@/types'
 
 export const isValidHex = (hex: string) => /^#[0-9a-fA-F]{6}$/.test(hex)
 

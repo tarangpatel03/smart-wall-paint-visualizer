@@ -1,12 +1,8 @@
-import { Button } from "@/components/ui/Button";
-import { Checkbox } from "@/components/ui/Checkbox";
-import { HighlightWord } from "@/components/ui/HighlightWord";
-import { SpinnerIcon } from "@/components/ui/icons/SpinnerIcon";
-import { PasswordField } from "@/components/ui/PasswordField";
-import { TextField } from "@/components/ui/TextField";
-import { useRegisterForm } from "@/hooks/useRegisterForm";
-import { PasswordStrength } from "@/pages/Auth/components/PasswordStrength";
-import { RegisterSuccess } from "@/pages/Auth/components/RegisterSuccess";
+import { Button, Checkbox, HighlightWord, PasswordField, TextField } from "@/components/ui";
+import { SpinnerIcon } from "@/components/ui/icons";
+import { useRegisterForm } from "@/hooks";
+import { PasswordStrength } from "./PasswordStrength";
+import { RegisterSuccess } from "./RegisterSuccess";
 
 export interface RegisterFormProps {
   onSwitchToLogin: () => void;

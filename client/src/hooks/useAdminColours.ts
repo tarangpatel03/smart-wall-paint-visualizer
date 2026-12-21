@@ -7,14 +7,14 @@ import {
   ADMIN_COLOURS_TOAST_MS,
   EMPTY_ADMIN_COLOUR_FILTERS,
   EMPTY_ADMIN_COLOUR_FORM,
-} from '@/constants/adminColour.constant'
+} from '@/constants'
 import type {
   AdminColour,
   AdminColourDialog,
   AdminColourFilters,
   AdminColourForm,
-} from '@/types/adminColour.type'
-import { filterAdminColours, getNextColourId, isValidHex } from '@/utils/adminColour.util'
+} from '@/types'
+import { filterAdminColours, getNextColourId, isValidHex } from '@/utils'
 
 export const useAdminColours = () => {
   const [isLoading, setIsLoading] = useState(true)

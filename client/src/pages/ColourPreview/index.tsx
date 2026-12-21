@@ -1,21 +1,19 @@
 import { Navigate, useLocation, useNavigate } from "react-router";
 
-import { HighlightWord } from "@/components/ui/HighlightWord";
-import { StepProgress } from "@/components/ui/StepProgress";
-import { Toast } from "@/components/ui/Toast";
-import { ROUTE_PATHS } from "@/constants/navigation.constant";
-import { PAINT_TOAST_MESSAGES } from "@/constants/paint.constant";
-import { PROJECT_STEPS } from "@/constants/upload.constant";
-import { usePaintPreview } from "@/hooks/usePaintPreview";
-import { CompareToggle } from "./components/CompareToggle";
-import { LeaveModal } from "./components/LeaveModal";
-import { LightingNote } from "./components/LightingNote";
-import { PaintActionBar } from "./components/PaintActionBar";
-import { PaintCanvas } from "./components/PaintCanvas";
-import { PaintPanel } from "./components/PaintPanel";
-import { PaintSheet } from "./components/PaintSheet";
-import { TrialTabs } from "./components/TrialTabs";
-import type { ColourPreviewState } from "@/types/paint.type";
+import { HighlightWord, StepProgress, Toast } from "@/components/ui";
+import { PAINT_TOAST_MESSAGES, PROJECT_STEPS, ROUTE_PATHS } from "@/constants";
+import { usePaintPreview } from "@/hooks";
+import {
+  CompareToggle,
+  LeaveModal,
+  LightingNote,
+  PaintActionBar,
+  PaintCanvas,
+  PaintPanel,
+  PaintSheet,
+  TrialTabs,
+} from "./components";
+import type { ColourPreviewState } from "@/types";
 
 const ColourPreview = () => {
   const navigate = useNavigate();

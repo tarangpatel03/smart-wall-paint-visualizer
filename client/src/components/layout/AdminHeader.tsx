@@ -1,13 +1,15 @@
 import { ChevronDown, Menu, X } from 'lucide-react'
 
-import { Logo } from '@/components/layout/Logo'
-import { Button } from '@/components/ui/Button'
-import { DropdownPanel } from '@/components/ui/DropdownPanel'
-import { MenuLink } from '@/components/ui/MenuLink'
-import { ADMIN_BACK_LINK, ADMIN_NAV_LINKS, ADMIN_ROLE_LABEL } from '@/constants/admin.constant'
-import { MOCK_USER } from '@/constants/app.constant'
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
-import { useActiveMenu } from '@/hooks/useActiveMenu'
+import { Logo } from './Logo'
+import { Button, DropdownPanel, MenuLink } from '@/components/ui'
+import {
+  ADMIN_BACK_LINK,
+  ADMIN_NAV_LINKS,
+  ADMIN_ROLE_LABEL,
+  MOCK_USER,
+  ROUTE_PATHS,
+} from '@/constants'
+import { useActiveMenu } from '@/hooks'
 
 export const AdminHeader = () => {
   const { activeMenu, toggleMenu, closeMenu } = useActiveMenu<'nav' | 'user'>()

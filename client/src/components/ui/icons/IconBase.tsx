@@ -1,4 +1,4 @@
-import type { IconProps } from '@/types/icon.type'
+import type { IconProps } from '@/types'
 
 export interface IconBaseProps extends IconProps {
   path: string

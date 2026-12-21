@@ -1,5 +1,5 @@
-import { SAMPLE_COLOURS } from '@/constants/landing.constant'
-import type { AuthMode, AuthPanelContent, PasswordStrengthLevel } from '@/types/auth.type'
+import { SAMPLE_COLOURS } from './landing.constant'
+import type { AuthMode, AuthPanelContent, PasswordStrengthLevel } from '@/types'
 
 // Mock only: this email always fails to log in, so the error state can be seen.
 export const MOCK_FAILING_EMAIL = 'wrong@example.com'

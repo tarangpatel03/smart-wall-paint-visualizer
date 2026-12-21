@@ -1,4 +1,4 @@
-import { COLOUR_GRID_CLASSES } from '@/pages/ColourLibrary/components/ColourGrid'
+import { COLOUR_GRID_CLASSES } from './ColourGrid'
 
 const SKELETON_COUNT = 8
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { FINISHES, SAMPLE_COLOURS } from '@/constants/landing.constant'
+import { FINISHES, SAMPLE_COLOURS } from '@/constants'
 
 // Colour and finish chosen for the live preview on the landing page.
 export const useLandingPreview = () => {

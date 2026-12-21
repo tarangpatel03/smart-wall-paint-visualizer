@@ -1,5 +1,5 @@
-import { Button } from '@/components/ui/Button'
-import { MIN_POLYGON_POINTS } from '@/constants/wall.constant'
+import { Button } from '@/components/ui'
+import { MIN_POLYGON_POINTS } from '@/constants'
 
 export interface DraftBarProps {
   pointCount: number

@@ -1,9 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 
-import { AdminLayout } from '@/components/layout/AdminLayout'
-import { Layout } from '@/components/layout/Layout'
-import { MOCK_IS_SIGNED_IN } from '@/constants/app.constant'
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
+import { AdminLayout, Layout } from '@/components/layout'
+import { MOCK_IS_SIGNED_IN, ROUTE_PATHS } from '@/constants'
 import Admin from '@/pages/Admin'
 import AdminColours from '@/pages/AdminColours'
 import AdminDesigns from '@/pages/AdminDesigns'

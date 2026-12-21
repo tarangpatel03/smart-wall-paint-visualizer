@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
-import { ADMIN_LOAD_DELAY_MS, ADMIN_OVERVIEW } from '@/constants/admin.constant'
-import type { AdminOverview } from '@/types/admin.type'
+import { ADMIN_LOAD_DELAY_MS, ADMIN_OVERVIEW } from '@/constants'
+import type { AdminOverview } from '@/types'
 
 // Simulates a first load of the overview data. Replace with an API call in Phase 7.
 export const useAdminOverview = () => {

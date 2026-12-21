@@ -22,7 +22,21 @@ Rules for the Smart Wall Paint Visualizer (MERN, TypeScript). Everyone follows t
 - Components stay small and mostly render UI. Logic goes into hooks.
 - API calls happen only in services, never inside components.
 - Use the `@/` import alias.
+- Use absolute(`@/`) import for all the imports except `./<Folder/File Name>` and `../<Folder/File Name>` imports.
 - Icons: use `lucide-react` first. Create a custom icon only when Lucide has no fitting one. Never replace a Lucide icon with a custom one.
+
+### Barrel exports
+- Every folder that holds code files has its own `index.ts` that re-exports everything public from it (components, hooks, functions, constants, types) using `export * from "./File";`.
+- Import from the folder, never the file: `import { Button } from "@/components/ui"`, not `@/components/ui/Button`.
+- A parent folder's `index.ts` may re-export child folders. Do not re-export the same name twice.
+- Inside the same folder, import siblings directly by file (`./Button`), not through the folder's own `index.ts`, to avoid circular imports.
+- Add the export to `index.ts` in the same change that adds a file; remove it when the file is deleted.
+- Exception: a page's `index.tsx` keeps its default export and pages are imported from `@/pages/<PageName>`.
+- A page's `components/` folder has its own barrel. The page's `index.tsx` imports from it with `./components`, not `@/pages/<PageName>/components`.
+
+### Shared components
+- A component used by more than one page lives in `src/components/` (`ui/` for shared UI, `layout/` for layout), not in a page's `components/` folder.
+- A page never imports from another page's `components/` folder. When a second page needs a page component, move it (and any part only it uses) to `src/components/` in the same change.
 
 ### Naming
 - Components, pages and their files: `PascalCase` (`ColorPalette.tsx`).

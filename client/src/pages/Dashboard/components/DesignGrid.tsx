@@ -1,5 +1,5 @@
-import { DesignCard } from '@/pages/Dashboard/components/DesignCard'
-import type { DesignItem } from '@/types/dashboard.type'
+import { DesignCard } from './DesignCard'
+import type { DesignItem } from '@/types'
 
 export interface DesignGridProps {
   designs: DesignItem[]

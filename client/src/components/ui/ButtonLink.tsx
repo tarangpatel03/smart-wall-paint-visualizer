@@ -1,8 +1,8 @@
 import type { ComponentProps } from 'react'
 import { Link } from 'react-router'
 
-import type { ButtonSize, ButtonVariant } from '@/types/button.type'
-import { getButtonClassName } from '@/utils/button.util'
+import type { ButtonSize, ButtonVariant } from '@/types'
+import { getButtonClassName } from '@/utils'
 
 export interface ButtonLinkProps extends ComponentProps<typeof Link> {
   variant?: ButtonVariant

@@ -1,12 +1,11 @@
-import { AdminPageHeader } from '@/components/ui/AdminPageHeader'
-import { Alert } from '@/components/ui/Alert'
-import { Button } from '@/components/ui/Button'
-import { Toast } from '@/components/ui/Toast'
-import { useAdminSettings } from '@/hooks/useAdminSettings'
-import { DefaultsSection } from '@/pages/AdminSettings/components/DefaultsSection'
-import { GeneralSection } from '@/pages/AdminSettings/components/GeneralSection'
-import { SettingsSkeleton } from '@/pages/AdminSettings/components/SettingsSkeleton'
-import { UploadsSection } from '@/pages/AdminSettings/components/UploadsSection'
+import { AdminPageHeader, Alert, Button, Toast } from '@/components/ui'
+import { useAdminSettings } from '@/hooks'
+import {
+  DefaultsSection,
+  GeneralSection,
+  SettingsSkeleton,
+  UploadsSection,
+} from './components'
 
 const AdminSettings = () => {
   const settingsState = useAdminSettings()

@@ -1,5 +1,10 @@
-import type { AdminUser, AdminUserFilters, AdminUserRole, AdminUserRoleFilter } from '@/types/adminUser.type'
-import type { TagFamily } from '@/types/tag.type'
+import type {
+  AdminUser,
+  AdminUserFilters,
+  AdminUserRole,
+  AdminUserRoleFilter,
+  TagFamily,
+} from '@/types'
 
 export const ADMIN_USERS_LOAD_MS = 900
 export const ADMIN_USERS_TOTAL = 341

@@ -1,4 +1,4 @@
-import type { HighlightTone, TagFamily } from '@/types/tag.type'
+import type { HighlightTone, TagFamily } from '@/types'
 
 // Full class names are written out so Tailwind can find them. Do not build them from strings.
 export interface TagFamilyClasses {

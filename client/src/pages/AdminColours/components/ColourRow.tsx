@@ -1,14 +1,12 @@
 import { Pencil, Trash2 } from 'lucide-react'
 
-import { Button } from '@/components/ui/Button'
-import { ColourBlock } from '@/components/ui/ColourBlock'
-import { Tag } from '@/components/ui/Tag'
+import { Button, ColourBlock, Tag } from '@/components/ui'
 import {
   ADMIN_COLOUR_GRID_CLASS,
   ADMIN_COLOUR_STATUS_FAMILY,
   ADMIN_COLOUR_TAG_FAMILY,
-} from '@/constants/adminColour.constant'
-import type { AdminColour } from '@/types/adminColour.type'
+} from '@/constants'
+import type { AdminColour } from '@/types'
 
 export interface ColourRowProps {
   colour: AdminColour

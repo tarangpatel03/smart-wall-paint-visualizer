@@ -1,12 +1,9 @@
-import { Button } from '@/components/ui/Button'
-import { ButtonLink } from '@/components/ui/ButtonLink'
+import { Button, ButtonLink, Tag } from '@/components/ui'
 import { ArrowRight, Check } from 'lucide-react'
-import { RoomScene } from '@/components/ui/room/RoomScene'
-import { Tag } from '@/components/ui/Tag'
-import { SAMPLE_ROOM_COLOUR } from '@/constants/upload.constant'
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
-import type { UploadFile } from '@/types/upload.type'
-import { formatFileSize } from '@/utils/upload.util'
+import { RoomScene } from '@/components/ui/room'
+import { ROUTE_PATHS, SAMPLE_ROOM_COLOUR } from '@/constants'
+import type { UploadFile } from '@/types'
+import { formatFileSize } from '@/utils'
 
 export interface UploadSuccessProps {
   file: UploadFile

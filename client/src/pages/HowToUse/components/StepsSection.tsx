@@ -1,13 +1,13 @@
 import type { ComponentType } from 'react'
 
-import { HighlightWord } from '@/components/ui/HighlightWord'
-import { HOW_TO_STEPS } from '@/constants/howToUse.constant'
-import { ColourIllustration } from '@/pages/HowToUse/components/ColourIllustration'
-import { SaveIllustration } from '@/pages/HowToUse/components/SaveIllustration'
-import { SelectIllustration } from '@/pages/HowToUse/components/SelectIllustration'
-import { StepCard } from '@/pages/HowToUse/components/StepCard'
-import { UploadIllustration } from '@/pages/HowToUse/components/UploadIllustration'
-import type { HowToStepId } from '@/types/howToUse.type'
+import { HighlightWord } from '@/components/ui'
+import { HOW_TO_STEPS } from '@/constants'
+import { ColourIllustration } from './ColourIllustration'
+import { SaveIllustration } from './SaveIllustration'
+import { SelectIllustration } from './SelectIllustration'
+import { StepCard } from './StepCard'
+import { UploadIllustration } from './UploadIllustration'
+import type { HowToStepId } from '@/types'
 
 const ILLUSTRATIONS: Record<HowToStepId, ComponentType> = {
   upload: UploadIllustration,

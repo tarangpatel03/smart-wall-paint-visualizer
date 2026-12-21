@@ -1,8 +1,7 @@
-import { ADMIN_COLOUR_HEX_PRESETS } from '@/constants/adminColour.constant'
-import { FINISHES } from '@/constants/landing.constant'
-import { FinishButton } from '@/pages/Landing/components/FinishButton'
-import { SettingsCard } from '@/pages/AdminSettings/components/SettingsCard'
-import type { FinishName } from '@/types/landing.type'
+import { ADMIN_COLOUR_HEX_PRESETS, FINISHES } from '@/constants'
+import { FinishButton } from '@/components/ui'
+import { SettingsCard } from './SettingsCard'
+import type { FinishName } from '@/types'
 
 export interface DefaultsSectionProps {
   defaultFinish: FinishName

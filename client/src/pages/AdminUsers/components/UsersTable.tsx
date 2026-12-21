@@ -1,6 +1,6 @@
-import { ADMIN_USER_GRID_CLASS } from '@/constants/adminUser.constant'
-import { UserRow } from '@/pages/AdminUsers/components/UserRow'
-import type { AdminUser } from '@/types/adminUser.type'
+import { ADMIN_USER_GRID_CLASS } from '@/constants'
+import { UserRow } from './UserRow'
+import type { AdminUser } from '@/types'
 
 export interface UsersTableProps {
   users: AdminUser[]

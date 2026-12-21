@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
-import { Tag } from '@/components/ui/Tag'
-import type { HowToStep } from '@/types/howToUse.type'
+import { Tag } from '@/components/ui'
+import type { HowToStep } from '@/types'
 
 export interface StepCardProps {
   step: HowToStep

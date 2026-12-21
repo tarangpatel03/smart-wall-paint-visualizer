@@ -1,6 +1,6 @@
-import { Tag } from '@/components/ui/Tag'
-import type { AdminActivity } from '@/types/admin.type'
-import { TAG_FAMILY_CLASSES } from '@/utils/tag.util'
+import { Tag } from '@/components/ui'
+import type { AdminActivity } from '@/types'
+import { TAG_FAMILY_CLASSES } from '@/utils'
 
 export interface ActivityRowProps {
   activity: AdminActivity

@@ -1,8 +1,8 @@
 import { Bookmark, Clock, House, Image, Layers, LayoutGrid, Palette, SlidersHorizontal, Users } from 'lucide-react'
 
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
-import type { AdminNavItem, AdminOverview } from '@/types/admin.type'
-import { buildDateLabels } from '@/utils/admin.util'
+import { ROUTE_PATHS } from './navigation.constant'
+import type { AdminNavItem, AdminOverview } from '@/types'
+import { buildDateLabels } from '@/utils'
 
 export const ADMIN_ROLE_LABEL = 'Admin'
 export const ADMIN_LOAD_DELAY_MS = 900

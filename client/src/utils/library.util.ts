@@ -1,11 +1,11 @@
-import { FILTER_TAG_FAMILY } from '@/constants/library.constant'
+import { FILTER_TAG_FAMILY } from '@/constants'
 import type {
   ActiveFilter,
   LibraryColour,
   LibraryFilters,
   LibrarySort,
   LibraryTab,
-} from '@/types/library.type'
+} from '@/types'
 
 export interface LibraryQuery {
   tab: LibraryTab

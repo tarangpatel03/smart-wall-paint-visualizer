@@ -1,8 +1,7 @@
-import { HighlightWord } from '@/components/ui/HighlightWord'
-import { SectionHeading } from '@/components/ui/SectionHeading'
-import { COLOUR_FILTERS } from '@/constants/landing.constant'
-import { useColourFilter } from '@/hooks/useColourFilter'
-import { ColourCard } from '@/pages/Landing/components/ColourCard'
+import { HighlightWord, SectionHeading } from '@/components/ui'
+import { COLOUR_FILTERS } from '@/constants'
+import { useColourFilter } from '@/hooks'
+import { ColourCard } from './ColourCard'
 
 export interface ColourLibrarySectionProps {
   selectedColourId: number

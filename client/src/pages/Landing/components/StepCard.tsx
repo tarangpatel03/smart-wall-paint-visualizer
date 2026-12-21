@@ -1,6 +1,6 @@
-import { ChipCard } from '@/components/ui/ChipCard'
-import type { StepItem } from '@/types/landing.type'
-import { TAG_FAMILY_CLASSES } from '@/utils/tag.util'
+import { ChipCard } from '@/components/ui'
+import type { StepItem } from '@/types'
+import { TAG_FAMILY_CLASSES } from '@/utils'
 
 export const StepCard = ({ number, title, description, family, icon: Icon }: StepItem) => {
   const classes = TAG_FAMILY_CLASSES[family]

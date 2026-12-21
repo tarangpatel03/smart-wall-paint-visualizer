@@ -1,6 +1,6 @@
-import { HighlightWord } from '@/components/ui/HighlightWord'
-import { HOW_TO_TIPS } from '@/constants/howToUse.constant'
-import { TAG_FAMILY_CLASSES } from '@/utils/tag.util'
+import { HighlightWord } from '@/components/ui'
+import { HOW_TO_TIPS } from '@/constants'
+import { TAG_FAMILY_CLASSES } from '@/utils'
 
 export const TipsSection = () => (
   <section id="tips" aria-labelledby="tips-title" className="flex scroll-mt-6 flex-col gap-6">

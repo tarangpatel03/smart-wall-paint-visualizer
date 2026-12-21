@@ -1,7 +1,5 @@
-import { useAuthMode } from "@/hooks/useAuthMode";
-import { AuthPanel } from "@/pages/Auth/components/AuthPanel";
-import { LoginForm } from "@/pages/Auth/components/LoginForm";
-import { RegisterForm } from "@/pages/Auth/components/RegisterForm";
+import { useAuthMode } from "@/hooks";
+import { AuthPanel, LoginForm, RegisterForm } from "./components";
 
 const Auth = () => {
   const { mode, setMode } = useAuthMode();

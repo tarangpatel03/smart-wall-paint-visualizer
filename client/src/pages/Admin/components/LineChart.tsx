@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import type { MouseEvent } from 'react'
 
-import type { AdminChartData } from '@/types/admin.type'
-import { buildLineChartPaths, CHART_VIEW_SIZE } from '@/utils/admin.util'
+import type { AdminChartData } from '@/types'
+import { buildLineChartPaths, CHART_VIEW_SIZE } from '@/utils'
 
 export interface LineChartProps {
   data: AdminChartData

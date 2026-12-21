@@ -1,8 +1,8 @@
 import { Maximize, ZoomIn, ZoomOut } from 'lucide-react'
 
-import { WALL_TOOLS, ZOOM_MAX, ZOOM_MIN } from '@/constants/wall.constant'
-import type { WallTool } from '@/types/wall.type'
-import { formatZoom } from '@/utils/wall.util'
+import { WALL_TOOLS, ZOOM_MAX, ZOOM_MIN } from '@/constants'
+import type { WallTool } from '@/types'
+import { formatZoom } from '@/utils'
 
 export interface WallToolbarProps {
   tool: WallTool

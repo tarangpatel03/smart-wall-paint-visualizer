@@ -1,7 +1,6 @@
-import { AdminSearchField } from '@/components/ui/AdminSearchField'
-import { AdminSelect } from '@/components/ui/AdminSelect'
-import { ADMIN_USER_ROLE_FILTERS } from '@/constants/adminUser.constant'
-import type { AdminUserFilters } from '@/types/adminUser.type'
+import { AdminSearchField, AdminSelect } from '@/components/ui'
+import { ADMIN_USER_ROLE_FILTERS } from '@/constants'
+import type { AdminUserFilters } from '@/types'
 
 export interface UsersToolbarProps {
   filters: AdminUserFilters

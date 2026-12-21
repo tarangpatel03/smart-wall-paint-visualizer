@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
 import { Copy, Download, Palette, Pencil, Trash2 } from 'lucide-react'
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
+import { ROUTE_PATHS } from '@/constants'
 
 export interface DesignCardMenuProps {
   onClose: () => void

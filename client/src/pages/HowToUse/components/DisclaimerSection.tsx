@@ -1,7 +1,7 @@
 import { CircleAlert, TriangleAlert } from 'lucide-react'
 
-import { DISCLAIMER_POINTS, PHOTO_OWNERSHIP_NOTE } from '@/constants/howToUse.constant'
-import { TAG_FAMILY_CLASSES } from '@/utils/tag.util'
+import { DISCLAIMER_POINTS, PHOTO_OWNERSHIP_NOTE } from '@/constants'
+import { TAG_FAMILY_CLASSES } from '@/utils'
 
 export const DisclaimerSection = () => (
   <section

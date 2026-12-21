@@ -1,7 +1,7 @@
 import { Info } from 'lucide-react'
 
-import { EMPTY_CANVAS_HINT, TOOL_HINTS } from '@/constants/wall.constant'
-import type { WallTool } from '@/types/wall.type'
+import { EMPTY_CANVAS_HINT, TOOL_HINTS } from '@/constants'
+import type { WallTool } from '@/types'
 
 export interface CanvasHintProps {
   tool: WallTool

@@ -1,14 +1,16 @@
 import { Eye } from 'lucide-react'
 
-import { Button } from '@/components/ui/Button'
-import { ChipCard } from '@/components/ui/ChipCard'
-import { ColourBlock } from '@/components/ui/ColourBlock'
-import { RoomScene } from '@/components/ui/room/RoomScene'
-import { ADMIN_USER_TINTS } from '@/constants/adminUser.constant'
-import type { AdminDesign } from '@/types/adminDesign.type'
-import { getDesignColours, getDesignOwner, getOwnerIndex } from '@/utils/adminDesign.util'
-import { getInitials } from '@/utils/adminUser.util'
-import { TAG_FAMILY_CLASSES } from '@/utils/tag.util'
+import { Button, ChipCard, ColourBlock } from '@/components/ui'
+import { RoomScene } from '@/components/ui/room'
+import { ADMIN_USER_TINTS } from '@/constants'
+import type { AdminDesign } from '@/types'
+import {
+  getDesignColours,
+  getDesignOwner,
+  getInitials,
+  getOwnerIndex,
+  TAG_FAMILY_CLASSES,
+} from '@/utils'
 
 export interface AdminDesignCardProps {
   design: AdminDesign

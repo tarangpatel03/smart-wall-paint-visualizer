@@ -1,7 +1,6 @@
 import { Link } from 'react-router'
 
-import { APP_NAME } from '@/constants/app.constant'
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
+import { APP_NAME, ROUTE_PATHS } from '@/constants'
 
 export const Logo = () => (
   <Link

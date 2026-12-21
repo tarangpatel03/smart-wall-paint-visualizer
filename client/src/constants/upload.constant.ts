@@ -1,7 +1,6 @@
-import { LayersIcon } from '@/components/ui/icons/LayersIcon'
-import { PolygonIcon } from '@/components/ui/icons/PolygonIcon'
+import { LayersIcon, PolygonIcon } from '@/components/ui/icons'
 import { Sun } from 'lucide-react'
-import type { PhotoTip, UploadErrorCopy, UploadErrorKind } from '@/types/upload.type'
+import type { PhotoTip, UploadErrorCopy, UploadErrorKind } from '@/types'
 
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 

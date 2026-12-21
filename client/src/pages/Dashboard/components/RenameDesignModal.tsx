@@ -1,9 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 
-import { Button } from '@/components/ui/Button'
-import { Modal } from '@/components/ui/Modal'
-import { TextField } from '@/components/ui/TextField'
+import { Button, Modal, TextField } from '@/components/ui'
 
 export interface RenameDesignModalProps {
   title: string

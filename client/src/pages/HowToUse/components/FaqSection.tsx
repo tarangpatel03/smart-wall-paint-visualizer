@@ -1,7 +1,7 @@
-import { HighlightWord } from '@/components/ui/HighlightWord'
-import { HOW_TO_FAQS, HOW_TO_OPEN_FAQ_IDS } from '@/constants/howToUse.constant'
-import { useFaqAccordion } from '@/hooks/useFaqAccordion'
-import { FaqItem } from '@/pages/HowToUse/components/FaqItem'
+import { HighlightWord } from '@/components/ui'
+import { HOW_TO_FAQS, HOW_TO_OPEN_FAQ_IDS } from '@/constants'
+import { useFaqAccordion } from '@/hooks'
+import { FaqItem } from './FaqItem'
 
 export const FaqSection = () => {
   const { openIds, toggle } = useFaqAccordion(HOW_TO_OPEN_FAQ_IDS)

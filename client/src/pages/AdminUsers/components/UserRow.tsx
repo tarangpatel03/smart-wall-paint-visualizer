@@ -1,8 +1,7 @@
-import { Tag } from '@/components/ui/Tag'
-import { ADMIN_USER_GRID_CLASS, ADMIN_USER_ROLE_FAMILY, ADMIN_USER_TINTS } from '@/constants/adminUser.constant'
-import type { AdminUser } from '@/types/adminUser.type'
-import { getInitials } from '@/utils/adminUser.util'
-import { TAG_FAMILY_CLASSES } from '@/utils/tag.util'
+import { Tag } from '@/components/ui'
+import { ADMIN_USER_GRID_CLASS, ADMIN_USER_ROLE_FAMILY, ADMIN_USER_TINTS } from '@/constants'
+import type { AdminUser } from '@/types'
+import { getInitials, TAG_FAMILY_CLASSES } from '@/utils'
 
 export interface UserRowProps {
   user: AdminUser

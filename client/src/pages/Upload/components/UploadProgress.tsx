@@ -1,8 +1,8 @@
-import { Button } from '@/components/ui/Button'
-import { RoomScene } from '@/components/ui/room/RoomScene'
-import { SAMPLE_ROOM_COLOUR } from '@/constants/upload.constant'
-import type { UploadFile } from '@/types/upload.type'
-import { getUploadedLabel } from '@/utils/upload.util'
+import { Button } from '@/components/ui'
+import { RoomScene } from '@/components/ui/room'
+import { SAMPLE_ROOM_COLOUR } from '@/constants'
+import type { UploadFile } from '@/types'
+import { getUploadedLabel } from '@/utils'
 
 export interface UploadProgressProps {
   file: UploadFile

@@ -1,10 +1,6 @@
-import { Alert } from "@/components/ui/Alert";
-import { Button } from "@/components/ui/Button";
-import { HighlightWord } from "@/components/ui/HighlightWord";
-import { SpinnerIcon } from "@/components/ui/icons/SpinnerIcon";
-import { PasswordField } from "@/components/ui/PasswordField";
-import { TextField } from "@/components/ui/TextField";
-import { useLoginForm } from "@/hooks/useLoginForm";
+import { Alert, Button, HighlightWord, PasswordField, TextField } from "@/components/ui";
+import { SpinnerIcon } from "@/components/ui/icons";
+import { useLoginForm } from "@/hooks";
 
 export interface LoginFormProps {
   onSwitchToRegister: () => void;

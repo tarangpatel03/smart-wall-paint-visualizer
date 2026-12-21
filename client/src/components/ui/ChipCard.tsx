@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
-import type { TagFamily } from '@/types/tag.type'
-import { TAG_FAMILY_CLASSES } from '@/utils/tag.util'
+import type { TagFamily } from '@/types'
+import { TAG_FAMILY_CLASSES } from '@/utils'
 
 export interface ChipCardProps {
   family: TagFamily

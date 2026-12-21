@@ -1,7 +1,5 @@
-import { FINISHES } from '@/constants/landing.constant'
-import { BRAND_ALL, PAINT_COLOURS } from '@/constants/paint.constant'
-import type { ColourListFilter, PaintColour, PaintStatus, PaintTrial } from '@/types/paint.type'
-import type { Wall } from '@/types/wall.type'
+import { BRAND_ALL, FINISHES, PAINT_COLOURS } from '@/constants'
+import type { ColourListFilter, PaintColour, PaintStatus, PaintTrial, Wall } from '@/types'
 
 export interface ColourQuery {
   search: string

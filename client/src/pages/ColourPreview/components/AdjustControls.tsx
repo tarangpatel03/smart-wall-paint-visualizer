@@ -1,8 +1,6 @@
-import { FINISHES } from '@/constants/landing.constant'
-import { BRIGHTNESS_MAX, BRIGHTNESS_MIN, OPACITY_MAX, OPACITY_MIN } from '@/constants/paint.constant'
-import type { FinishName } from '@/types/landing.type'
-import type { PaintTrial } from '@/types/paint.type'
-import { formatBrightness } from '@/utils/paint.util'
+import { BRIGHTNESS_MAX, BRIGHTNESS_MIN, FINISHES, OPACITY_MAX, OPACITY_MIN } from '@/constants'
+import type { FinishName, PaintTrial } from '@/types'
+import { formatBrightness } from '@/utils'
 
 export interface AdjustControlsProps {
   trial: PaintTrial

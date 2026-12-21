@@ -1,4 +1,4 @@
-import type { PasswordStrength as PasswordStrengthValue, PasswordStrengthLevel } from "@/types/auth.type";
+import type { PasswordStrength as PasswordStrengthValue, PasswordStrengthLevel } from "@/types";
 
 export interface PasswordStrengthProps {
   strength: PasswordStrengthValue;

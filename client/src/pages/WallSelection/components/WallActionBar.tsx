@@ -1,10 +1,7 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 
-import { Alert } from '@/components/ui/Alert'
-import { Button } from '@/components/ui/Button'
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { CONTINUE_WARNING } from '@/constants/wall.constant'
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
+import { Alert, Button, ButtonLink } from '@/components/ui'
+import { CONTINUE_WARNING, ROUTE_PATHS } from '@/constants'
 
 export interface WallActionBarProps {
   wallCount: number

@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router'
 
-import type { NavLinkItem } from '@/types/navigation.type'
+import type { NavLinkItem } from '@/types'
 
 export const NavItem = ({ label, to, end }: NavLinkItem) => (
   <NavLink

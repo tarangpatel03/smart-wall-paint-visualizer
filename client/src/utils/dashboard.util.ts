@@ -1,4 +1,4 @@
-import type { DesignItem, DesignSort } from '@/types/dashboard.type'
+import type { DesignItem, DesignSort } from '@/types'
 
 interface DesignFilters {
   query: string

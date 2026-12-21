@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { ZOOM_MIN, ZOOM_STEP } from '@/constants/wall.constant'
 import {
   BRAND_ALL,
   createTrial,
@@ -9,12 +8,18 @@ import {
   PAINT_COLOURS,
   PREVIEW_LOAD_MS,
   SAVE_MS,
-} from '@/constants/paint.constant'
-import type { FinishName } from '@/types/landing.type'
-import type { Wall } from '@/types/wall.type'
-import type { ColourListFilter, CompareMode, PaintStatus, PaintTrial } from '@/types/paint.type'
-import { filterColours } from '@/utils/paint.util'
-import { clampZoom } from '@/utils/wall.util'
+  ZOOM_MIN,
+  ZOOM_STEP,
+} from '@/constants'
+import type {
+  ColourListFilter,
+  CompareMode,
+  FinishName,
+  PaintStatus,
+  PaintTrial,
+  Wall,
+} from '@/types'
+import { clampZoom, filterColours } from '@/utils'
 
 const FIRST_COLOUR_ID = PAINT_COLOURS[0].id
 

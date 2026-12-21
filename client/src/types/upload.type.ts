@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react'
 
-import type { IconProps } from '@/types/icon.type'
-import type { TagFamily } from '@/types/tag.type'
+import type { IconProps } from './icon.type'
+import type { TagFamily } from './tag.type'
 
 export type UploadPhase = 'idle' | 'over' | 'uploading' | 'success' | 'error'
 

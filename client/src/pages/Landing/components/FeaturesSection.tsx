@@ -1,8 +1,7 @@
-import { HighlightWord } from '@/components/ui/HighlightWord'
-import { SectionHeading } from '@/components/ui/SectionHeading'
-import { FEATURES } from '@/constants/landing.constant'
-import { FeatureCard } from '@/pages/Landing/components/FeatureCard'
-import { getButtonClassName } from '@/utils/button.util'
+import { HighlightWord, SectionHeading } from '@/components/ui'
+import { FEATURES } from '@/constants'
+import { FeatureCard } from './FeatureCard'
+import { getButtonClassName } from '@/utils'
 
 export const FeaturesSection = () => (
   <section className="bg-oat/55">

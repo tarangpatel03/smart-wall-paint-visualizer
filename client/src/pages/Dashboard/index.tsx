@@ -1,15 +1,17 @@
-import { Toast } from '@/components/ui/Toast'
-import { FOOTER_DISCLAIMER } from '@/constants/app.constant'
-import { useDashboard } from '@/hooks/useDashboard'
-import { DashboardEmpty } from '@/pages/Dashboard/components/DashboardEmpty'
-import { DashboardHero } from '@/pages/Dashboard/components/DashboardHero'
-import { DashboardNoResults } from '@/pages/Dashboard/components/DashboardNoResults'
-import { DeleteDesignModal } from '@/pages/Dashboard/components/DeleteDesignModal'
-import { DesignGrid } from '@/pages/Dashboard/components/DesignGrid'
-import { DesignSkeleton } from '@/pages/Dashboard/components/DesignSkeleton'
-import { DesignToolbar } from '@/pages/Dashboard/components/DesignToolbar'
-import { FavouriteColours } from '@/pages/Dashboard/components/FavouriteColours'
-import { RenameDesignModal } from '@/pages/Dashboard/components/RenameDesignModal'
+import { Toast } from '@/components/ui'
+import { FOOTER_DISCLAIMER } from '@/constants'
+import { useDashboard } from '@/hooks'
+import {
+  DashboardEmpty,
+  DashboardHero,
+  DashboardNoResults,
+  DeleteDesignModal,
+  DesignGrid,
+  DesignSkeleton,
+  DesignToolbar,
+  FavouriteColours,
+  RenameDesignModal,
+} from './components'
 
 const Dashboard = () => {
   const dashboard = useDashboard()

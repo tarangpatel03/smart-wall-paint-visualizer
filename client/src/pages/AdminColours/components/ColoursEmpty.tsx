@@ -1,7 +1,7 @@
 import { Palette, Plus, Search } from 'lucide-react'
 
-import { Button } from '@/components/ui/Button'
-import { TAG_FAMILY_CLASSES } from '@/utils/tag.util'
+import { Button } from '@/components/ui'
+import { TAG_FAMILY_CLASSES } from '@/utils'
 
 export interface ColoursEmptyProps {
   // No colours at all, or none that match the search and filters.

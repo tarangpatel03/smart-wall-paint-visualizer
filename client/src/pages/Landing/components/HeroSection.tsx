@@ -1,11 +1,9 @@
-import { HighlightWord } from '@/components/ui/HighlightWord'
-import { BrushIcon } from '@/components/ui/icons/BrushIcon'
-import { Tag } from '@/components/ui/Tag'
-import { HERO_BULLETS } from '@/constants/landing.constant'
-import { HeroPreview } from '@/pages/Landing/components/HeroPreview'
-import type { ColourSample, FinishOption } from '@/types/landing.type'
-import { getButtonClassName } from '@/utils/button.util'
-import { TAG_FAMILY_CLASSES } from '@/utils/tag.util'
+import { HighlightWord, Tag } from '@/components/ui'
+import { BrushIcon } from '@/components/ui/icons'
+import { HERO_BULLETS } from '@/constants'
+import { HeroPreview } from './HeroPreview'
+import type { ColourSample, FinishOption } from '@/types'
+import { getButtonClassName, TAG_FAMILY_CLASSES } from '@/utils'
 
 export interface HeroSectionProps {
   colour: ColourSample

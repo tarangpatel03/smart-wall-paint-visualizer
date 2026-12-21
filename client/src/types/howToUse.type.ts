@@ -1,4 +1,4 @@
-import type { TagFamily } from '@/types/tag.type'
+import type { TagFamily } from './tag.type'
 
 export type HowToStepId = 'upload' | 'select' | 'colour' | 'save'
 

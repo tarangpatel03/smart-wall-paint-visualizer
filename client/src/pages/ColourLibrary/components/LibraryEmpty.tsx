@@ -1,6 +1,6 @@
 import { Heart, Search } from 'lucide-react'
 
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui'
 
 export interface LibraryEmptyProps {
   kind: 'no-results' | 'no-favourites'

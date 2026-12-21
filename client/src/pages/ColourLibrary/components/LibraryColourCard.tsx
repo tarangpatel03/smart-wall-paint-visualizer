@@ -1,7 +1,7 @@
 import { Heart } from 'lucide-react'
 
-import { ColourBlock } from '@/components/ui/ColourBlock'
-import type { LibraryColour } from '@/types/library.type'
+import { ColourBlock } from '@/components/ui'
+import type { LibraryColour } from '@/types'
 
 export interface LibraryColourCardProps {
   colour: LibraryColour

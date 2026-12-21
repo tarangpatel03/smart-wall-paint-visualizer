@@ -1,4 +1,4 @@
-import { ADMIN_USERS_LOADING_ROWS } from '@/constants/adminUser.constant'
+import { ADMIN_USERS_LOADING_ROWS } from '@/constants'
 
 export const UsersSkeleton = () => (
   <div role="status" aria-label="Loading users" className="flex flex-col gap-3">

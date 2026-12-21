@@ -1,4 +1,4 @@
-import type { ButtonSize, ButtonVariant } from '@/types/button.type'
+import type { ButtonSize, ButtonVariant } from '@/types'
 
 const BASE_CLASSES =
   'inline-flex flex-none cursor-pointer items-center justify-center gap-2 whitespace-nowrap font-bold transition-colors focus-visible:shadow-ring focus-visible:outline-none'

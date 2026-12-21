@@ -1,6 +1,5 @@
-import { Button } from '@/components/ui/Button'
+import { Button, Modal } from '@/components/ui'
 import { Trash2 } from 'lucide-react'
-import { Modal } from '@/components/ui/Modal'
 
 export interface DeleteDesignModalProps {
   title: string

@@ -1,9 +1,9 @@
 import { Check } from 'lucide-react'
 
-import { TextField } from '@/components/ui/TextField'
-import { ADMIN_FILE_TYPES, MAX_UPLOAD_MB, MIN_UPLOAD_MB } from '@/constants/adminSettings.constant'
-import { SettingsCard } from '@/pages/AdminSettings/components/SettingsCard'
-import type { AdminFileType } from '@/types/adminSettings.type'
+import { TextField } from '@/components/ui'
+import { ADMIN_FILE_TYPES, MAX_UPLOAD_MB, MIN_UPLOAD_MB } from '@/constants'
+import { SettingsCard } from './SettingsCard'
+import type { AdminFileType } from '@/types'
 
 export interface UploadsSectionProps {
   maxSizeMb: string

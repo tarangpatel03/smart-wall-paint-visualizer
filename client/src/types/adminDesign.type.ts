@@ -1,4 +1,4 @@
-import type { RoomType } from '@/types/landing.type'
+import type { RoomType } from './landing.type'
 
 export type AdminDesignSort = 'Newest first' | 'Owner A to Z'
 

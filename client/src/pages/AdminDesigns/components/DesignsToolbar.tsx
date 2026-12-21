@@ -1,7 +1,6 @@
-import { AdminSearchField } from '@/components/ui/AdminSearchField'
-import { AdminSelect } from '@/components/ui/AdminSelect'
-import { ADMIN_DESIGN_OWNER_FILTERS, ADMIN_DESIGN_SORTS } from '@/constants/adminDesign.constant'
-import type { AdminDesignFilters } from '@/types/adminDesign.type'
+import { AdminSearchField, AdminSelect } from '@/components/ui'
+import { ADMIN_DESIGN_OWNER_FILTERS, ADMIN_DESIGN_SORTS } from '@/constants'
+import type { AdminDesignFilters } from '@/types'
 
 export interface DesignsToolbarProps {
   filters: AdminDesignFilters

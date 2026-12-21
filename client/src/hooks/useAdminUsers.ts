@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 
-import { ADMIN_USERS, ADMIN_USERS_LOAD_MS, EMPTY_ADMIN_USER_FILTERS } from '@/constants/adminUser.constant'
-import type { AdminUserFilters } from '@/types/adminUser.type'
-import { filterAdminUsers } from '@/utils/adminUser.util'
+import { ADMIN_USERS, ADMIN_USERS_LOAD_MS, EMPTY_ADMIN_USER_FILTERS } from '@/constants'
+import type { AdminUserFilters } from '@/types'
+import { filterAdminUsers } from '@/utils'
 
 // Simulates a first load of the user list. Replace with an API call in Phase 7.
 export const useAdminUsers = () => {

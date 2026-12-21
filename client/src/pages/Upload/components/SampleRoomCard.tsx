@@ -1,7 +1,7 @@
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui'
 import { Palette } from 'lucide-react'
-import { RoomScene } from '@/components/ui/room/RoomScene'
-import { SAMPLE_ROOM_COLOUR } from '@/constants/upload.constant'
+import { RoomScene } from '@/components/ui/room'
+import { SAMPLE_ROOM_COLOUR } from '@/constants'
 
 export interface SampleRoomCardProps {
   onUseSample: () => void

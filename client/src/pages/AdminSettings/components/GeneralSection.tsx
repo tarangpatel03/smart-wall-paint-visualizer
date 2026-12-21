@@ -1,5 +1,5 @@
-import { TextField } from '@/components/ui/TextField'
-import { SettingsCard } from '@/pages/AdminSettings/components/SettingsCard'
+import { TextField } from '@/components/ui'
+import { SettingsCard } from './SettingsCard'
 
 export interface GeneralSectionProps {
   appName: string

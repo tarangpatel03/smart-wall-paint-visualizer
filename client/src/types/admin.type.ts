@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 
-import type { TagFamily } from '@/types/tag.type'
+import type { TagFamily } from './tag.type'
 
 export interface AdminNavItem {
   label: string

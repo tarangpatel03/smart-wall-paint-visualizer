@@ -1,4 +1,4 @@
-import type { ColourSample } from "@/types/landing.type";
+import type { ColourSample } from "./landing.type";
 
 export type AuthMode = "login" | "register";
 

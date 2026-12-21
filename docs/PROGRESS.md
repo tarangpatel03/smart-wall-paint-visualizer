@@ -21,7 +21,7 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 |---|------------|--------|
 | 0.1 | Monorepo setup (client, server, Tailwind, Express, .gitignore) | done |
 
-### Phase 1: App shell and pages (in progress)
+### Phase 1: App shell and pages (done)
 
 | # | Checkpoint | Status |
 |---|------------|--------|
@@ -41,6 +41,16 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 | 1.9e | Admin Settings | done |
 
 ### Phase 2: Auth and roles
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 2.1 | Server base: env config, `.env.example`, central error middleware with one error shape, helmet, CORS for the client origin, rate limit | todo |
+| 2.2 | Database: MongoDB Atlas connection (mongoose), User model and repository, seed admin account | todo |
+| 2.3 | Auth API: zod DTOs, register and login with bcrypt and JWT in an httpOnly cookie, logout clears the cookie, `GET /api/auth/me`, CORS with credentials | todo |
+| 2.4 | Auth middleware: read and verify the JWT cookie, admin role guard | todo |
+| 2.5 | Client auth: auth service (requests send cookies), AuthContext loads the user from `/api/auth/me`, `useAuth` hook | todo |
+| 2.6 | Auth page wired to the API: real login and register, server errors shown, redirect after login | todo |
+| 2.7 | Route guards: protected user pages, admin-only `/admin/*`, logout, headers show the signed-in user, Admin link for admins | todo |
 
 ### Phase 3: Colours
 

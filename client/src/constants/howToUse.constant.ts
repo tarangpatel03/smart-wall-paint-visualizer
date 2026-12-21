@@ -1,7 +1,6 @@
 import { Image as ImageIcon, Layers, Palette, Sun } from 'lucide-react'
-import { PolygonIcon } from '@/components/ui/icons/PolygonIcon'
-import type { IconItem } from '@/types/landing.type'
-import type { FaqEntry, HowToStep, JumpLink } from '@/types/howToUse.type'
+import { PolygonIcon } from '@/components/ui/icons'
+import type { FaqEntry, HowToStep, IconItem, JumpLink } from '@/types'
 
 export const HOW_TO_STEPS: HowToStep[] = [
   {

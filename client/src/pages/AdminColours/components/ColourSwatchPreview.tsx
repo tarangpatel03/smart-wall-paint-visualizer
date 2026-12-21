@@ -1,7 +1,6 @@
-import { ColourBlock } from '@/components/ui/ColourBlock'
-import { Tag } from '@/components/ui/Tag'
-import { isValidHex } from '@/utils/adminColour.util'
-import type { AdminColourForm } from '@/types/adminColour.type'
+import { ColourBlock, Tag } from '@/components/ui'
+import { isValidHex } from '@/utils'
+import type { AdminColourForm } from '@/types'
 
 export interface ColourSwatchPreviewProps {
   form: AdminColourForm

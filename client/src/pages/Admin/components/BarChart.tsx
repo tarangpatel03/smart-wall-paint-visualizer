@@ -1,5 +1,5 @@
-import type { AdminChartData } from '@/types/admin.type'
-import { getBarHeightPercent } from '@/utils/admin.util'
+import type { AdminChartData } from '@/types'
+import { getBarHeightPercent } from '@/utils'
 
 export interface BarChartProps {
   data: AdminChartData

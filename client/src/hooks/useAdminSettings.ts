@@ -5,10 +5,9 @@ import {
   ADMIN_SETTINGS_LOAD_MS,
   ADMIN_SETTINGS_TOAST_MS,
   DEFAULT_ADMIN_SETTINGS,
-} from '@/constants/adminSettings.constant'
-import type { AdminFileType, AdminSettings } from '@/types/adminSettings.type'
-import { toggleListValue } from '@/utils/adminColour.util'
-import { isValidUploadSize } from '@/utils/adminSettings.util'
+} from '@/constants'
+import type { AdminFileType, AdminSettings } from '@/types'
+import { isValidUploadSize, toggleListValue } from '@/utils'
 
 export const useAdminSettings = () => {
   const [isLoading, setIsLoading] = useState(true)

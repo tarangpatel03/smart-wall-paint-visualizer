@@ -1,5 +1,5 @@
-import { FinishBall } from '@/pages/Landing/components/FinishBall'
-import type { FinishOption } from '@/types/landing.type'
+import { FinishBall } from './FinishBall'
+import type { FinishOption } from '@/types'
 
 export interface FinishButtonProps {
   finish: FinishOption

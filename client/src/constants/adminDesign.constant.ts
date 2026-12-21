@@ -1,5 +1,5 @@
-import { ADMIN_USERS } from '@/constants/adminUser.constant'
-import type { AdminDesign, AdminDesignFilters, AdminDesignSort } from '@/types/adminDesign.type'
+import { ADMIN_USERS } from './adminUser.constant'
+import type { AdminDesign, AdminDesignFilters, AdminDesignSort } from '@/types'
 
 export const ADMIN_DESIGNS_LOAD_MS = 900
 export const ADMIN_DESIGNS_TOTAL = 862

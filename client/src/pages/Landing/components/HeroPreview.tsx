@@ -1,9 +1,8 @@
-import { ColourBlock } from '@/components/ui/ColourBlock'
+import { ColourBlock, FinishButton } from '@/components/ui'
 import { Sun } from 'lucide-react'
-import { FINISHES, SAMPLE_COLOURS } from '@/constants/landing.constant'
-import { BeforeAfterSlider } from '@/pages/Landing/components/BeforeAfterSlider'
-import { FinishButton } from '@/pages/Landing/components/FinishButton'
-import type { ColourSample, FinishOption } from '@/types/landing.type'
+import { FINISHES, SAMPLE_COLOURS } from '@/constants'
+import { BeforeAfterSlider } from './BeforeAfterSlider'
+import type { ColourSample, FinishOption } from '@/types'
 
 export interface HeroPreviewProps {
   colour: ColourSample

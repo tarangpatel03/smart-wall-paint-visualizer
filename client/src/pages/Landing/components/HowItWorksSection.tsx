@@ -1,7 +1,6 @@
-import { HighlightWord } from '@/components/ui/HighlightWord'
-import { SectionHeading } from '@/components/ui/SectionHeading'
-import { HOW_STEPS } from '@/constants/landing.constant'
-import { StepCard } from '@/pages/Landing/components/StepCard'
+import { HighlightWord, SectionHeading } from '@/components/ui'
+import { HOW_STEPS } from '@/constants'
+import { StepCard } from './StepCard'
 
 export const HowItWorksSection = () => (
   <section id="how" className="border-y-[1.5px] border-line bg-surface">

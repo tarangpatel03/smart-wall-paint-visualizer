@@ -1,12 +1,9 @@
-import { Logo } from '@/components/layout/Logo'
-import { NavItem } from '@/components/layout/NavItem'
-import { Button } from '@/components/ui/Button'
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { DropdownPanel } from '@/components/ui/DropdownPanel'
+import { Logo } from './Logo'
+import { NavItem } from './NavItem'
+import { Button, ButtonLink, DropdownPanel, MenuLink } from '@/components/ui'
 import { Menu, X } from 'lucide-react'
-import { MenuLink } from '@/components/ui/MenuLink'
-import { PUBLIC_NAV_LINKS, ROUTE_PATHS } from '@/constants/navigation.constant'
-import { useActiveMenu } from '@/hooks/useActiveMenu'
+import { PUBLIC_NAV_LINKS, ROUTE_PATHS } from '@/constants'
+import { useActiveMenu } from '@/hooks'
 
 export const PublicHeader = () => {
   const { activeMenu, toggleMenu, closeMenu } = useActiveMenu<'nav'>()

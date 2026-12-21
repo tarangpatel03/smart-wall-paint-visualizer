@@ -6,9 +6,9 @@ import {
   WALL_NAME_MAX_LENGTH,
   ZOOM_MIN,
   ZOOM_STEP,
-} from '@/constants/wall.constant'
-import type { Point, ViewState, Wall, WallTool } from '@/types/wall.type'
-import { clampZoom, getNextWallNo } from '@/utils/wall.util'
+} from '@/constants'
+import type { Point, ViewState, Wall, WallTool } from '@/types'
+import { clampZoom, getNextWallNo } from '@/utils'
 
 interface UndoState {
   message: string

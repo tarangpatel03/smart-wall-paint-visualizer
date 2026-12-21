@@ -1,8 +1,7 @@
-import { HighlightWord } from '@/components/ui/HighlightWord'
+import { HighlightWord, SectionHeading } from '@/components/ui'
 import { Info } from 'lucide-react'
-import { SectionHeading } from '@/components/ui/SectionHeading'
-import { EXAMPLES } from '@/constants/landing.constant'
-import { ExampleCard } from '@/pages/Landing/components/ExampleCard'
+import { EXAMPLES } from '@/constants'
+import { ExampleCard } from './ExampleCard'
 
 export const ExamplesSection = () => (
   <section id="examples" className="page-container pt-16 pb-12 md:pt-20 xl:pt-24 xl:pb-16">

@@ -1,5 +1,5 @@
-import { PAINT_CARDS } from '@/constants/landing.constant'
-import { PaintFanCard } from '@/pages/Landing/components/PaintFanCard'
+import { PAINT_CARDS } from '@/constants'
+import { PaintFanCard } from './PaintFanCard'
 
 // A fan of paint cards held by one pin. Decoration only.
 export const PaintFan = () => (

@@ -1,10 +1,7 @@
-import { ChipCard } from "@/components/ui/ChipCard";
-import { ColourBlock } from "@/components/ui/ColourBlock";
-import { RoomScene } from "@/components/ui/room/RoomScene";
-import { Tag } from "@/components/ui/Tag";
-import { AUTH_PANELS } from "@/constants/auth.constant";
-import { SAMPLE_COLOURS } from "@/constants/landing.constant";
-import type { AuthMode } from "@/types/auth.type";
+import { ChipCard, ColourBlock, Tag } from "@/components/ui";
+import { RoomScene } from "@/components/ui/room";
+import { AUTH_PANELS, SAMPLE_COLOURS } from "@/constants";
+import type { AuthMode } from "@/types";
 
 export interface AuthPanelProps {
   mode: AuthMode;

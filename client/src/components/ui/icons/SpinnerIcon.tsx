@@ -1,5 +1,5 @@
-import { IconBase } from "@/components/ui/icons/IconBase";
-import type { IconProps } from "@/types/icon.type";
+import { IconBase } from "./IconBase";
+import type { IconProps } from "@/types";
 
 export const SpinnerIcon = ({ className = "size-5" }: IconProps) => (
   <IconBase

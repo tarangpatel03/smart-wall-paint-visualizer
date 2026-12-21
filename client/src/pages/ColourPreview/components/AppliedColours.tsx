@@ -1,4 +1,4 @@
-import type { AppliedColour } from '@/utils/paint.util'
+import type { AppliedColour } from '@/utils'
 
 export interface AppliedColoursProps {
   items: AppliedColour[]

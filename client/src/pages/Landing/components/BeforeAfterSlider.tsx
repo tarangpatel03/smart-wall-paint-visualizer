@@ -1,11 +1,11 @@
 import type { CSSProperties } from 'react'
 
-import { CompareIcon } from '@/components/ui/icons/CompareIcon'
-import { Tag } from '@/components/ui/Tag'
-import { ORIGINAL_WALL_COLOUR } from '@/constants/landing.constant'
-import { useCompareSlider } from '@/hooks/useCompareSlider'
-import { RoomScene } from '@/components/ui/room/RoomScene'
-import type { RoomType } from '@/types/landing.type'
+import { CompareIcon } from '@/components/ui/icons'
+import { Tag } from '@/components/ui'
+import { ORIGINAL_WALL_COLOUR } from '@/constants'
+import { useCompareSlider } from '@/hooks'
+import { RoomScene } from '@/components/ui/room'
+import type { RoomType } from '@/types'
 
 export interface BeforeAfterSliderProps {
   room: RoomType

@@ -1,8 +1,6 @@
-import { ChipCard } from '@/components/ui/ChipCard'
-import { ColourBlock } from '@/components/ui/ColourBlock'
-import { Tag } from '@/components/ui/Tag'
-import { BeforeAfterSlider } from '@/pages/Landing/components/BeforeAfterSlider'
-import type { ExampleItem } from '@/types/landing.type'
+import { ChipCard, ColourBlock, Tag } from '@/components/ui'
+import { BeforeAfterSlider } from './BeforeAfterSlider'
+import type { ExampleItem } from '@/types'
 
 export const ExampleCard = ({ room, title, family, colour, finish }: ExampleItem) => (
   <ChipCard family={family} hole>

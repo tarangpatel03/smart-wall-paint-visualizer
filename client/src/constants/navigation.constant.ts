@@ -1,4 +1,4 @@
-import type { FooterColumnItem, NavLinkItem } from '@/types/navigation.type'
+import type { FooterColumnItem, NavLinkItem } from '@/types'
 
 export const ROUTE_PATHS = {
   landing: '/',

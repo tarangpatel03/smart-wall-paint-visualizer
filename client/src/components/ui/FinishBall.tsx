@@ -1,4 +1,4 @@
-import type { FinishOption } from '@/types/landing.type'
+import type { FinishOption } from '@/types'
 
 export interface FinishBallProps {
   hex: string

@@ -1,10 +1,12 @@
-import { useLandingPreview } from '@/hooks/useLandingPreview'
-import { ColourLibrarySection } from '@/pages/Landing/components/ColourLibrarySection'
-import { CtaSection } from '@/pages/Landing/components/CtaSection'
-import { ExamplesSection } from '@/pages/Landing/components/ExamplesSection'
-import { FeaturesSection } from '@/pages/Landing/components/FeaturesSection'
-import { HeroSection } from '@/pages/Landing/components/HeroSection'
-import { HowItWorksSection } from '@/pages/Landing/components/HowItWorksSection'
+import { useLandingPreview } from '@/hooks'
+import {
+  ColourLibrarySection,
+  CtaSection,
+  ExamplesSection,
+  FeaturesSection,
+  HeroSection,
+  HowItWorksSection,
+} from './components'
 
 const Landing = () => {
   const { colour, finish, selectColour, selectFinish } = useLandingPreview()

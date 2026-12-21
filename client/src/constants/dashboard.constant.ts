@@ -1,4 +1,4 @@
-import type { DesignItem, FavouriteColour, SortOption } from '@/types/dashboard.type'
+import type { DesignItem, FavouriteColour, DesignSortOption } from '@/types'
 
 // Temporary mock data until saved designs come from the backend.
 export const MOCK_DESIGNS: DesignItem[] = [
@@ -101,7 +101,7 @@ export const MOCK_FAVOURITE_COLOURS: FavouriteColour[] = [
   { name: 'Oat Field', code: 'SW 6107', hex: '#CDBFA6' },
 ]
 
-export const SORT_OPTIONS: SortOption[] = [
+export const DESIGN_SORT_OPTIONS: DesignSortOption[] = [
   { value: 'newest', label: 'Newest' },
   { value: 'oldest', label: 'Oldest' },
   { value: 'name', label: 'Name A to Z' },

@@ -1,13 +1,10 @@
 import { useEffect } from 'react'
 import { Heart, X } from 'lucide-react'
 
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { Button } from '@/components/ui/Button'
-import { ColourBlock } from '@/components/ui/ColourBlock'
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
-import { LIGHTING_NOTE } from '@/constants/paint.constant'
-import type { LibraryColour } from '@/types/library.type'
-import { hexToRgb } from '@/utils/library.util'
+import { Button, ButtonLink, ColourBlock } from '@/components/ui'
+import { LIGHTING_NOTE, ROUTE_PATHS } from '@/constants'
+import type { LibraryColour } from '@/types'
+import { hexToRgb } from '@/utils'
 
 export interface ColourDetailProps {
   colour: LibraryColour

@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Check, ChevronDown, Search, SlidersHorizontal } from 'lucide-react'
 
-import { DropdownPanel } from '@/components/ui/DropdownPanel'
-import { SORT_OPTIONS } from '@/constants/library.constant'
-import type { LibrarySort } from '@/types/library.type'
+import { DropdownPanel } from '@/components/ui'
+import { LIBRARY_SORT_OPTIONS } from '@/constants'
+import type { LibrarySort } from '@/types'
 
 export interface LibraryToolbarProps {
   search: string
@@ -28,7 +28,7 @@ export const LibraryToolbar = ({
   onOpenFilters,
 }: LibraryToolbarProps) => {
   const [isSortOpen, setIsSortOpen] = useState(false)
-  const sortLabel = SORT_OPTIONS.find((option) => option.value === sort)?.label
+  const sortLabel = LIBRARY_SORT_OPTIONS.find((option) => option.value === sort)?.label
 
   return (
     <div className={`flex flex-wrap items-center gap-3 ${disabled ? 'pointer-events-none opacity-60' : ''}`}>
@@ -57,7 +57,7 @@ export const LibraryToolbar = ({
         </button>
         {isSortOpen && (
           <DropdownPanel onClose={() => setIsSortOpen(false)} widthClassName="w-[210px]">
-            {SORT_OPTIONS.map((option) => (
+            {LIBRARY_SORT_OPTIONS.map((option) => (
               <button
                 key={option.value}
                 type="button"

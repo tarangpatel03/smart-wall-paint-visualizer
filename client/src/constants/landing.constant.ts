@@ -1,9 +1,5 @@
 import { Bookmark, Palette, Upload } from 'lucide-react'
-import { BrushIcon } from '@/components/ui/icons/BrushIcon'
-import { CompareIcon } from '@/components/ui/icons/CompareIcon'
-import { LayersIcon } from '@/components/ui/icons/LayersIcon'
-import { PolygonIcon } from '@/components/ui/icons/PolygonIcon'
-import { SlidersIcon } from '@/components/ui/icons/SlidersIcon'
+import { BrushIcon, CompareIcon, LayersIcon, PolygonIcon, SlidersIcon } from '@/components/ui/icons'
 import type {
   BulletItem,
   ColourFilter,
@@ -13,7 +9,7 @@ import type {
   IconItem,
   PaintCardItem,
   StepItem,
-} from '@/types/landing.type'
+} from '@/types'
 
 // Wall colour of the "before" photo in every preview.
 export const ORIGINAL_WALL_COLOUR = '#CFC8BC'

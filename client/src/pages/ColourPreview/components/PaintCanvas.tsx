@@ -1,14 +1,12 @@
 import type { CSSProperties } from 'react'
 
-import { CompareIcon } from '@/components/ui/icons/CompareIcon'
-import { RoomScene } from '@/components/ui/room/RoomScene'
-import { Tag } from '@/components/ui/Tag'
-import { SAMPLE_ROOM_COLOUR } from '@/constants/upload.constant'
-import { useCompareSlider } from '@/hooks/useCompareSlider'
-import type { CompareMode, PaintTrial } from '@/types/paint.type'
-import type { Wall } from '@/types/wall.type'
-import { getBrightnessOverlay, getFinishSheen, getWallColour } from '@/utils/paint.util'
-import { pointsToPath } from '@/utils/wall.util'
+import { CompareIcon } from '@/components/ui/icons'
+import { RoomScene } from '@/components/ui/room'
+import { Tag } from '@/components/ui'
+import { SAMPLE_ROOM_COLOUR } from '@/constants'
+import { useCompareSlider } from '@/hooks'
+import type { CompareMode, PaintTrial, Wall } from '@/types'
+import { getBrightnessOverlay, getFinishSheen, getWallColour, pointsToPath } from '@/utils'
 
 export interface PaintCanvasProps {
   walls: Wall[]

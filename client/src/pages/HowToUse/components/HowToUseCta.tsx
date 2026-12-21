@@ -1,8 +1,7 @@
 import { Plus } from 'lucide-react'
 
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { HighlightWord } from '@/components/ui/HighlightWord'
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
+import { ButtonLink, HighlightWord } from '@/components/ui'
+import { ROUTE_PATHS } from '@/constants'
 
 export const HowToUseCta = () => (
   <section

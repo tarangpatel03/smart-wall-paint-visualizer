@@ -1,21 +1,20 @@
 import { useNavigate } from 'react-router'
 
-import { HighlightWord } from '@/components/ui/HighlightWord'
-import { StepProgress } from '@/components/ui/StepProgress'
-import { Toast } from '@/components/ui/Toast'
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
-import { PROJECT_STEPS } from '@/constants/upload.constant'
-import { useWallSelection } from '@/hooks/useWallSelection'
-import type { ColourPreviewState } from '@/types/paint.type'
-import { BrushSizeControl } from '@/pages/WallSelection/components/BrushSizeControl'
-import { CanvasHint } from '@/pages/WallSelection/components/CanvasHint'
-import { ClearWallsModal } from '@/pages/WallSelection/components/ClearWallsModal'
-import { DraftBar } from '@/pages/WallSelection/components/DraftBar'
-import { WallActionBar } from '@/pages/WallSelection/components/WallActionBar'
-import { WallCanvas } from '@/pages/WallSelection/components/WallCanvas'
-import { WallList } from '@/pages/WallSelection/components/WallList'
-import { WallListSheet } from '@/pages/WallSelection/components/WallListSheet'
-import { WallToolbar } from '@/pages/WallSelection/components/WallToolbar'
+import { HighlightWord, StepProgress, Toast } from '@/components/ui'
+import { PROJECT_STEPS, ROUTE_PATHS } from '@/constants'
+import { useWallSelection } from '@/hooks'
+import type { ColourPreviewState } from '@/types'
+import {
+  BrushSizeControl,
+  CanvasHint,
+  ClearWallsModal,
+  DraftBar,
+  WallActionBar,
+  WallCanvas,
+  WallList,
+  WallListSheet,
+  WallToolbar,
+} from './components'
 
 const WallSelection = () => {
   const navigate = useNavigate()

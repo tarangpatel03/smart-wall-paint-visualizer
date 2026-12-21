@@ -7,18 +7,18 @@ import {
   LIBRARY_MORE_MS,
   LIBRARY_PAGE_SIZE,
   LIBRARY_TOAST_MS,
-} from '@/constants/library.constant'
-import type { FinishName } from '@/types/landing.type'
+} from '@/constants'
 import type {
   ActiveFilter,
+  FinishName,
   LibraryBrand,
   LibraryCategory,
   LibraryFamily,
   LibraryFilters,
   LibrarySort,
   LibraryTab,
-} from '@/types/library.type'
-import { getActiveFilters, queryColours, toggleValue } from '@/utils/library.util'
+} from '@/types'
+import { getActiveFilters, queryColours, toggleValue } from '@/utils'
 
 // Mock library state. Everything lives in the browser and is lost on reload.
 export const useColourLibrary = () => {

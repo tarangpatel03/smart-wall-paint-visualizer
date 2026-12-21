@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
-import { SAMPLE_COLOURS } from '@/constants/landing.constant'
-import type { ColourFilter } from '@/types/landing.type'
+import { SAMPLE_COLOURS } from '@/constants'
+import type { ColourFilter } from '@/types'
 
 export const useColourFilter = () => {
   const [filter, setFilter] = useState<ColourFilter>('All')

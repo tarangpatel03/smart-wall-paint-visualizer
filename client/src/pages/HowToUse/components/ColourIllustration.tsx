@@ -1,5 +1,5 @@
-import { RoomScene } from '@/components/ui/room/RoomScene'
-import { ORIGINAL_WALL_COLOUR, SAMPLE_COLOURS } from '@/constants/landing.constant'
+import { RoomScene } from '@/components/ui/room'
+import { ORIGINAL_WALL_COLOUR, SAMPLE_COLOURS } from '@/constants'
 
 const SWATCHES = SAMPLE_COLOURS.slice(0, 4)
 

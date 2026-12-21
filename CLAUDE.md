@@ -12,14 +12,15 @@ A web app where users upload a room photo, select wall areas, and preview paint 
 - `client/`: React, TypeScript, Vite, TailwindCSS
 - `server/`: Express, TypeScript
 - Planned later, not set up yet: MongoDB Atlas free tier, Cloudinary free tier, Vercel deploy
-- First versions are local-only and backendless. Do not add APIs, env files, a database or cloud services unless asked.
 
 ## Working rules
 - Work happens on the `development` branch. Never commit, push, branch or open a PR.
 - Do only what is asked. Do not add features, files or setup beyond the request.
-- Keep these untouched unless told otherwise: `.claude/`, `docs/`, `.mcp.json`, `.gitignore`, and backend setup.
-- Do not run or verify the app. After making changes, say the changes are made and list what the owner should check.
+- Keep these untouched unless told otherwise: `.claude/`, `docs/`, `.mcp.json`, `.gitignore`.
+- Do not run or verify the app. After making changes, say the changes are made and list what the owner should check. Test app only when asked to check.
 - Follow `docs/RULES.md` for style: arrow functions, PascalCase components, camelCase variables, `.type.ts` style suffixes, one component per file, pages as `pages/<PageName>/index.tsx` with parts in `components/`.
+- Barrels: every code folder has an `index.ts` (`export * from './File'`). Import from the folder (`@/components/ui`), never the file. Siblings in the same folder import by file (`./Button`). A page's `index.tsx` imports its parts from `./components`. Update `index.ts` whenever a file is added or deleted.
+- Shared components: a component used by more than one page lives in `src/components/` (`ui/` or `layout/`). Pages never import from another page's `components/`; move the component instead.
 - Reuse code where it stays simple. Do not force reuse that makes code complex.
 - Remove unused code and files in the same change that makes them unused.
 - Ask the owner when a decision is unclear. Prefer a short question over a guess.
@@ -28,9 +29,8 @@ A web app where users upload a room photo, select wall areas, and preview paint 
 1. When asked to plan, only plan. Do not edit any file in plan mode.
 2. The plan must list every file to create or change with its FULL path, and one line on what changes in each.
 3. After the plan, STOP and wait for my explicit approval. Do not start on your own.
-4. After approval, work one file at a time. Show each change and wait for my approval before the next file.
-5. Never create many files in one go. Do not continue to the next step until I say so.
-6. Do not commit or push. Do not run or verify the app.
+4. Never create many files in one go. Do not continue to the next step until I say so.
+5. Do not commit or push. Do not run or verify the app.
 
 ## Reporting (keep output tiny)
 - After finishing a task, reply with ONE short line, e.g. `Landing hero done. Please review.`

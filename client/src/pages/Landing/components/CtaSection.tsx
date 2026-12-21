@@ -1,8 +1,7 @@
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { HighlightWord } from '@/components/ui/HighlightWord'
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
-import { PaintFan } from '@/pages/Landing/components/PaintFan'
-import { getButtonClassName } from '@/utils/button.util'
+import { ButtonLink, HighlightWord } from '@/components/ui'
+import { ROUTE_PATHS } from '@/constants'
+import { PaintFan } from './PaintFan'
+import { getButtonClassName } from '@/utils'
 
 export const CtaSection = () => (
   <section className="page-container pt-8 pb-16 xl:pb-24">

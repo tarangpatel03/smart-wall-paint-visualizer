@@ -1,5 +1,5 @@
-import { FINISHES, SAMPLE_COLOURS } from '@/constants/landing.constant'
-import type { ColourListFilter, PaintColour, PaintStatus, PaintTrial } from '@/types/paint.type'
+import { FINISHES, SAMPLE_COLOURS } from './landing.constant'
+import type { ColourListFilter, PaintColour, PaintStatus, PaintTrial } from '@/types'
 
 export const MAX_TRIALS = 4
 

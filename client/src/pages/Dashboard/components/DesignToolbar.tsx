@@ -1,9 +1,9 @@
 import { useState } from 'react'
 
-import { DropdownPanel } from '@/components/ui/DropdownPanel'
+import { DropdownPanel } from '@/components/ui'
 import { Check, ChevronDown, Heart, Search } from 'lucide-react'
-import { SORT_OPTIONS } from '@/constants/dashboard.constant'
-import type { DesignSort } from '@/types/dashboard.type'
+import { DESIGN_SORT_OPTIONS } from '@/constants'
+import type { DesignSort } from '@/types'
 
 export interface DesignToolbarProps {
   query: string
@@ -28,7 +28,7 @@ export const DesignToolbar = ({
   onToggleFavourites,
 }: DesignToolbarProps) => {
   const [isSortOpen, setIsSortOpen] = useState(false)
-  const sortLabel = SORT_OPTIONS.find((option) => option.value === sort)?.label
+  const sortLabel = DESIGN_SORT_OPTIONS.find((option) => option.value === sort)?.label
 
   return (
     <div className={`flex flex-wrap items-center gap-3 ${disabled ? 'pointer-events-none opacity-60' : ''}`}>
@@ -57,7 +57,7 @@ export const DesignToolbar = ({
         </button>
         {isSortOpen && (
           <DropdownPanel onClose={() => setIsSortOpen(false)} widthClassName="w-[190px]">
-            {SORT_OPTIONS.map((option) => (
+            {DESIGN_SORT_OPTIONS.map((option) => (
               <button
                 key={option.value}
                 type="button"

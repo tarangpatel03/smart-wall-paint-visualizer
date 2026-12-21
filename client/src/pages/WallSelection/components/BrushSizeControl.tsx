@@ -1,4 +1,4 @@
-import { BRUSH_SIZE_MAX, BRUSH_SIZE_MIN } from '@/constants/wall.constant'
+import { BRUSH_SIZE_MAX, BRUSH_SIZE_MIN } from '@/constants'
 
 export interface BrushSizeControlProps {
   value: number

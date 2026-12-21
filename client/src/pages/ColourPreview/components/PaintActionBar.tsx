@@ -1,8 +1,8 @@
 import { ArrowLeft, Download, Save } from 'lucide-react'
 
-import { Button } from '@/components/ui/Button'
-import type { PaintStatus } from '@/types/paint.type'
-import { getPaintStatusText } from '@/utils/paint.util'
+import { Button } from '@/components/ui'
+import type { PaintStatus } from '@/types'
+import { getPaintStatusText } from '@/utils'
 
 export interface PaintActionBarProps {
   status: PaintStatus

@@ -1,5 +1,5 @@
 import { Upload } from 'lucide-react'
-import { getButtonClassName } from '@/utils/button.util'
+import { getButtonClassName } from '@/utils'
 
 export interface UploadIdleProps {
   isOver: boolean

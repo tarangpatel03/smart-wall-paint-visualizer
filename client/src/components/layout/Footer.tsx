@@ -1,7 +1,6 @@
-import { FooterColumn } from '@/components/layout/FooterColumn'
-import { Logo } from '@/components/layout/Logo'
-import { APP_NAME, APP_TAGLINE, FOOTER_DISCLAIMER } from '@/constants/app.constant'
-import { FOOTER_COLUMNS } from '@/constants/navigation.constant'
+import { FooterColumn } from './FooterColumn'
+import { Logo } from './Logo'
+import { APP_NAME, APP_TAGLINE, FOOTER_COLUMNS, FOOTER_DISCLAIMER } from '@/constants'
 
 export const Footer = () => (
   <footer className="border-t-[1.5px] border-line bg-surface">

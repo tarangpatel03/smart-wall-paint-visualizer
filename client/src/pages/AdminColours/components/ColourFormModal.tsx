@@ -1,21 +1,17 @@
 import type { FormEventHandler } from 'react'
 import { X } from 'lucide-react'
 
-import { Button } from '@/components/ui/Button'
-import { Modal } from '@/components/ui/Modal'
-import { Switch } from '@/components/ui/Switch'
-import { TextField } from '@/components/ui/TextField'
+import { Button, Modal, Switch, TextField } from '@/components/ui'
 import {
   ADMIN_COLOUR_BRANDS,
   ADMIN_COLOUR_FINISHES,
   ADMIN_COLOUR_HEX_PRESETS,
   ADMIN_COLOUR_TAG_FAMILY,
   ADMIN_COLOUR_TAGS,
-} from '@/constants/adminColour.constant'
-import { ColourSwatchPreview } from '@/pages/AdminColours/components/ColourSwatchPreview'
-import type { AdminColourForm } from '@/types/adminColour.type'
-import { toggleListValue } from '@/utils/adminColour.util'
-import { TAG_FAMILY_CLASSES } from '@/utils/tag.util'
+} from '@/constants'
+import { ColourSwatchPreview } from './ColourSwatchPreview'
+import type { AdminColourForm } from '@/types'
+import { TAG_FAMILY_CLASSES, toggleListValue } from '@/utils'
 
 export interface ColourFormModalProps {
   isEdit: boolean

@@ -1,5 +1,5 @@
-import type { ColourSample, FinishName } from '@/types/landing.type'
-import type { Wall } from '@/types/wall.type'
+import type { ColourSample, FinishName } from './landing.type'
+import type { Wall } from './wall.type'
 
 export type CompareMode = 'before' | 'compare' | 'after'
 

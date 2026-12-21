@@ -1,12 +1,13 @@
-import { AdminPageHeader } from '@/components/ui/AdminPageHeader'
-import { Tag } from '@/components/ui/Tag'
-import { useAdminOverview } from '@/hooks/useAdminOverview'
-import { ActivityList } from '@/pages/Admin/components/ActivityList'
-import { BarChart } from '@/pages/Admin/components/BarChart'
-import { ChartCard } from '@/pages/Admin/components/ChartCard'
-import { LineChart } from '@/pages/Admin/components/LineChart'
-import { OverviewSkeleton } from '@/pages/Admin/components/OverviewSkeleton'
-import { StatCard } from '@/pages/Admin/components/StatCard'
+import { AdminPageHeader, Tag } from '@/components/ui'
+import { useAdminOverview } from '@/hooks'
+import {
+  ActivityList,
+  BarChart,
+  ChartCard,
+  LineChart,
+  OverviewSkeleton,
+  StatCard,
+} from './components'
 
 const Admin = () => {
   const { overview, isLoading } = useAdminOverview()

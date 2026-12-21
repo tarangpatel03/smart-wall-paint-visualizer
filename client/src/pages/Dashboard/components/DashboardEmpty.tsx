@@ -1,7 +1,6 @@
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { HighlightWord } from '@/components/ui/HighlightWord'
+import { ButtonLink, HighlightWord } from '@/components/ui'
 import { Plus, Upload } from 'lucide-react'
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
+import { ROUTE_PATHS } from '@/constants'
 
 export const DashboardEmpty = () => (
   <section className="flex flex-col items-center gap-3.5 rounded-[26px_26px_26px_8px] bg-surface px-6 py-12 text-center shadow-sm md:px-8 md:py-14">

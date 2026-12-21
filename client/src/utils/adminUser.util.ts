@@ -1,5 +1,5 @@
-import { ALL_ROLES } from '@/constants/adminUser.constant'
-import type { AdminUser, AdminUserFilters } from '@/types/adminUser.type'
+import { ALL_ROLES } from '@/constants'
+import type { AdminUser, AdminUserFilters } from '@/types'
 
 export const filterAdminUsers = (users: AdminUser[], filters: AdminUserFilters) => {
   const query = filters.query.trim().toLowerCase()

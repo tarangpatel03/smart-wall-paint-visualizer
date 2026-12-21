@@ -1,6 +1,6 @@
 import { Info } from 'lucide-react'
 
-import { LIGHTING_NOTE } from '@/constants/paint.constant'
+import { LIGHTING_NOTE } from '@/constants'
 
 export const LightingNote = () => (
   <p className="flex items-start gap-2.5 rounded-xl bg-info-tint px-4 py-3 text-body-sm text-ink-soft">

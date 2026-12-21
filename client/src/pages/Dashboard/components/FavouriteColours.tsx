@@ -1,9 +1,8 @@
 import { Link } from 'react-router'
 
-import { ColourBlock } from '@/components/ui/ColourBlock'
+import { ColourBlock } from '@/components/ui'
 import { ArrowRight } from 'lucide-react'
-import { MOCK_FAVOURITE_COLOURS } from '@/constants/dashboard.constant'
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
+import { MOCK_FAVOURITE_COLOURS, ROUTE_PATHS } from '@/constants'
 
 export const FavouriteColours = () => (
   <section className="flex flex-col gap-5">

@@ -1,4 +1,4 @@
-import type { LibraryTab } from '@/types/library.type'
+import type { LibraryTab } from '@/types'
 
 export interface LibraryTabsProps {
   tab: LibraryTab

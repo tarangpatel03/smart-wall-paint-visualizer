@@ -1,6 +1,6 @@
 import { ChevronDown } from 'lucide-react'
 
-import type { FaqEntry } from '@/types/howToUse.type'
+import type { FaqEntry } from '@/types'
 
 export interface FaqItemProps {
   entry: FaqEntry

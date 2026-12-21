@@ -4,9 +4,9 @@ import {
   SAMPLE_ROOM_FILE_NAME,
   UPLOAD_PROGRESS_STEP,
   UPLOAD_TICK_MS,
-} from '@/constants/upload.constant'
-import type { UploadErrorKind, UploadFile, UploadPhase } from '@/types/upload.type'
-import { validateImageFile } from '@/utils/upload.util'
+} from '@/constants'
+import type { UploadErrorKind, UploadFile, UploadPhase } from '@/types'
+import { validateImageFile } from '@/utils'
 
 // Mock upload: nothing is sent anywhere. The progress bar is simulated and the photo stays in the browser.
 export const useImageUpload = () => {

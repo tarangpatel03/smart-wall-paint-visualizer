@@ -1,6 +1,6 @@
-import { ADMIN_COLOUR_GRID_CLASS } from '@/constants/adminColour.constant'
-import { ColourRow } from '@/pages/AdminColours/components/ColourRow'
-import type { AdminColour } from '@/types/adminColour.type'
+import { ADMIN_COLOUR_GRID_CLASS } from '@/constants'
+import { ColourRow } from './ColourRow'
+import type { AdminColour } from '@/types'
 
 export interface ColoursTableProps {
   colours: AdminColour[]

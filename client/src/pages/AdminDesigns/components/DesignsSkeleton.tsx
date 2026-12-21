@@ -1,4 +1,4 @@
-import { ADMIN_DESIGN_GRID_CLASS, ADMIN_DESIGNS_LOADING_CARDS } from '@/constants/adminDesign.constant'
+import { ADMIN_DESIGN_GRID_CLASS, ADMIN_DESIGNS_LOADING_CARDS } from '@/constants'
 
 const Bar = ({ className }: { className: string }) => <div className={`animate-pulse rounded-md bg-linen ${className}`} />
 

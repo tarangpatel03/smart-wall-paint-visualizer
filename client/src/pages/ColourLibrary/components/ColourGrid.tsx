@@ -1,6 +1,6 @@
-import { Button } from '@/components/ui/Button'
-import { LibraryColourCard } from '@/pages/ColourLibrary/components/LibraryColourCard'
-import type { LibraryColour } from '@/types/library.type'
+import { Button } from '@/components/ui'
+import { LibraryColourCard } from './LibraryColourCard'
+import type { LibraryColour } from '@/types'
 
 export const COLOUR_GRID_CLASSES = 'grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4'
 

@@ -1,5 +1,5 @@
-import type { RoomType } from '@/types/landing.type'
-import type { TagFamily } from '@/types/tag.type'
+import type { RoomType } from './landing.type'
+import type { TagFamily } from './tag.type'
 
 export type DesignSort = 'newest' | 'oldest' | 'name'
 
@@ -16,7 +16,7 @@ export interface DesignItem {
   isFavourite: boolean
 }
 
-export interface SortOption {
+export interface DesignSortOption {
   value: DesignSort
   label: string
 }

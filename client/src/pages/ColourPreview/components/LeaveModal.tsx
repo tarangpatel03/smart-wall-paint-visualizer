@@ -1,7 +1,6 @@
 import { TriangleAlert } from 'lucide-react'
 
-import { Button } from '@/components/ui/Button'
-import { Modal } from '@/components/ui/Modal'
+import { Button, Modal } from '@/components/ui'
 
 export interface LeaveModalProps {
   onLeave: () => void

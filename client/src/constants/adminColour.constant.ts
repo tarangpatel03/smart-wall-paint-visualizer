@@ -1,4 +1,4 @@
-import { LIBRARY_BRANDS, LIBRARY_FINISHES } from '@/constants/library.constant'
+import { LIBRARY_BRANDS, LIBRARY_FINISHES } from './library.constant'
 import type {
   AdminColour,
   AdminColourBrandFilter,
@@ -7,8 +7,8 @@ import type {
   AdminColourStatus,
   AdminColourStatusFilter,
   AdminColourTag,
-} from '@/types/adminColour.type'
-import type { TagFamily } from '@/types/tag.type'
+  TagFamily,
+} from '@/types'
 
 export const ADMIN_COLOURS_LOAD_MS = 900
 export const ADMIN_COLOURS_TOAST_MS = 2600

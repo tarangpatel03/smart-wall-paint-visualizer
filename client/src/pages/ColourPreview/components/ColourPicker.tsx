@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { Check, ChevronDown, Search } from 'lucide-react'
 
-import { Button } from '@/components/ui/Button'
-import { DropdownPanel } from '@/components/ui/DropdownPanel'
-import { COLOUR_LIST_FILTERS, PAINT_BRANDS } from '@/constants/paint.constant'
-import { ColourSwatchCard } from '@/pages/ColourPreview/components/ColourSwatchCard'
-import type { ColourListFilter, PaintColour } from '@/types/paint.type'
+import { Button, DropdownPanel } from '@/components/ui'
+import { COLOUR_LIST_FILTERS, PAINT_BRANDS } from '@/constants'
+import { ColourSwatchCard } from './ColourSwatchCard'
+import type { ColourListFilter, PaintColour } from '@/types'
 
 export interface ColourPickerProps {
   colours: PaintColour[]

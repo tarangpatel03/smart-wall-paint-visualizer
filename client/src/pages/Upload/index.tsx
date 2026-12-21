@@ -1,11 +1,12 @@
-import { HighlightWord } from '@/components/ui/HighlightWord'
-import { StepProgress } from '@/components/ui/StepProgress'
-import { PROJECT_STEPS } from '@/constants/upload.constant'
-import { useImageUpload } from '@/hooks/useImageUpload'
-import { PhotoTips } from '@/pages/Upload/components/PhotoTips'
-import { ProjectNameField } from '@/pages/Upload/components/ProjectNameField'
-import { SampleRoomCard } from '@/pages/Upload/components/SampleRoomCard'
-import { UploadDropZone } from '@/pages/Upload/components/UploadDropZone'
+import { HighlightWord, StepProgress } from '@/components/ui'
+import { PROJECT_STEPS } from '@/constants'
+import { useImageUpload } from '@/hooks'
+import {
+  PhotoTips,
+  ProjectNameField,
+  SampleRoomCard,
+  UploadDropZone,
+} from './components'
 
 const Upload = () => {
   const upload = useImageUpload()

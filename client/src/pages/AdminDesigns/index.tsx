@@ -1,11 +1,13 @@
-import { AdminPageHeader } from '@/components/ui/AdminPageHeader'
-import { ADMIN_DESIGNS_TOTAL } from '@/constants/adminDesign.constant'
-import { useAdminDesigns } from '@/hooks/useAdminDesigns'
-import { DesignsGrid } from '@/pages/AdminDesigns/components/DesignsGrid'
-import { DesignsNoMatch } from '@/pages/AdminDesigns/components/DesignsNoMatch'
-import { DesignsSkeleton } from '@/pages/AdminDesigns/components/DesignsSkeleton'
-import { DesignsToolbar } from '@/pages/AdminDesigns/components/DesignsToolbar'
-import { DesignViewModal } from '@/pages/AdminDesigns/components/DesignViewModal'
+import { AdminPageHeader } from '@/components/ui'
+import { ADMIN_DESIGNS_TOTAL } from '@/constants'
+import { useAdminDesigns } from '@/hooks'
+import {
+  DesignsGrid,
+  DesignsNoMatch,
+  DesignsSkeleton,
+  DesignsToolbar,
+  DesignViewModal,
+} from './components'
 
 const AdminDesigns = () => {
   const { isLoading, filters, visibleDesigns, viewedDesign, updateFilters, clearFilters, openDesign, closeDesign } =

@@ -1,6 +1,6 @@
-import { ChipCard } from '@/components/ui/ChipCard'
-import type { IconItem } from '@/types/landing.type'
-import { TAG_FAMILY_CLASSES } from '@/utils/tag.util'
+import { ChipCard } from '@/components/ui'
+import type { IconItem } from '@/types'
+import { TAG_FAMILY_CLASSES } from '@/utils'
 
 export const FeatureCard = ({ title, description, family, icon: Icon }: IconItem) => (
   <ChipCard family={family}>

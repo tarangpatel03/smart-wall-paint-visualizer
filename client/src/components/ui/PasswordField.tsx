@@ -1,5 +1,5 @@
-import type { TextFieldProps } from "@/components/ui/TextField";
-import { TextField } from "@/components/ui/TextField";
+import type { TextFieldProps } from "./TextField";
+import { TextField } from "./TextField";
 
 export interface PasswordFieldProps extends Omit<
   TextFieldProps,

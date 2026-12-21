@@ -1,7 +1,6 @@
 import { Trash2 } from 'lucide-react'
 
-import { Button } from '@/components/ui/Button'
-import { Modal } from '@/components/ui/Modal'
+import { Button, Modal } from '@/components/ui'
 
 export interface ClearWallsModalProps {
   wallCount: number

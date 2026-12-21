@@ -1,6 +1,6 @@
-import { ADMIN_DESIGN_GRID_CLASS } from '@/constants/adminDesign.constant'
-import { AdminDesignCard } from '@/pages/AdminDesigns/components/AdminDesignCard'
-import type { AdminDesign } from '@/types/adminDesign.type'
+import { ADMIN_DESIGN_GRID_CLASS } from '@/constants'
+import { AdminDesignCard } from './AdminDesignCard'
+import type { AdminDesign } from '@/types'
 
 export interface DesignsGridProps {
   designs: AdminDesign[]

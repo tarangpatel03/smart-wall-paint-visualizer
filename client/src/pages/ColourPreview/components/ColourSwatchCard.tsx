@@ -1,6 +1,6 @@
 import { Check, Heart } from 'lucide-react'
 
-import type { PaintColour } from '@/types/paint.type'
+import type { PaintColour } from '@/types'
 
 export interface ColourSwatchCardProps {
   colour: PaintColour

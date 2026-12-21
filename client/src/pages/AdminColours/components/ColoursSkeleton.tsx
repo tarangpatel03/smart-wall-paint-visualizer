@@ -1,4 +1,4 @@
-import { ADMIN_COLOURS_LOADING_ROWS } from '@/constants/adminColour.constant'
+import { ADMIN_COLOURS_LOADING_ROWS } from '@/constants'
 
 export const ColoursSkeleton = () => (
   <div role="status" aria-label="Loading colours" className="flex flex-col gap-3">

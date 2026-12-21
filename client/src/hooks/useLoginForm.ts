@@ -2,13 +2,9 @@ import type { ChangeEvent, FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
-import {
-  MOCK_FAILING_EMAIL,
-  MOCK_SUBMIT_DELAY_MS,
-} from "@/constants/auth.constant";
-import { ROUTE_PATHS } from "@/constants/navigation.constant";
-import type { FieldErrors, LoginValues } from "@/types/auth.type";
-import { hasErrors, validateLogin } from "@/utils/auth.util";
+import { MOCK_FAILING_EMAIL, MOCK_SUBMIT_DELAY_MS, ROUTE_PATHS } from "@/constants";
+import type { FieldErrors, LoginValues } from "@/types";
+import { hasErrors, validateLogin } from "@/utils";
 
 const EMPTY_VALUES: LoginValues = { email: "", password: "" };
 

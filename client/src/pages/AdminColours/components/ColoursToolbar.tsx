@@ -1,7 +1,6 @@
-import { AdminSearchField } from '@/components/ui/AdminSearchField'
-import { AdminSelect } from '@/components/ui/AdminSelect'
-import { ADMIN_COLOUR_BRAND_FILTERS, ADMIN_COLOUR_STATUS_FILTERS } from '@/constants/adminColour.constant'
-import type { AdminColourFilters } from '@/types/adminColour.type'
+import { AdminSearchField, AdminSelect } from '@/components/ui'
+import { ADMIN_COLOUR_BRAND_FILTERS, ADMIN_COLOUR_STATUS_FILTERS } from '@/constants'
+import type { AdminColourFilters } from '@/types'
 
 export interface ColoursToolbarProps {
   filters: AdminColourFilters

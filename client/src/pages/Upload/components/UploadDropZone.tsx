@@ -1,10 +1,10 @@
 import type { ChangeEvent, DragEvent } from 'react'
 
-import { UploadError } from '@/pages/Upload/components/UploadError'
-import { UploadIdle } from '@/pages/Upload/components/UploadIdle'
-import { UploadProgress } from '@/pages/Upload/components/UploadProgress'
-import { UploadSuccess } from '@/pages/Upload/components/UploadSuccess'
-import type { UploadErrorKind, UploadFile, UploadPhase } from '@/types/upload.type'
+import { UploadError } from './UploadError'
+import { UploadIdle } from './UploadIdle'
+import { UploadProgress } from './UploadProgress'
+import { UploadSuccess } from './UploadSuccess'
+import type { UploadErrorKind, UploadFile, UploadPhase } from '@/types'
 
 export interface UploadDropZoneProps {
   phase: UploadPhase

@@ -1,8 +1,7 @@
-import { Alert } from "@/components/ui/Alert";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Alert, ButtonLink } from "@/components/ui";
 import { Check } from "lucide-react";
-import { ROUTE_PATHS } from "@/constants/navigation.constant";
-import { TAG_FAMILY_CLASSES } from "@/utils/tag.util";
+import { ROUTE_PATHS } from "@/constants";
+import { TAG_FAMILY_CLASSES } from "@/utils";
 
 export interface RegisterSuccessProps {
   firstName: string;

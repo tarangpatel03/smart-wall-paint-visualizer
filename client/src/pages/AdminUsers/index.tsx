@@ -1,10 +1,12 @@
-import { AdminPageHeader } from '@/components/ui/AdminPageHeader'
-import { ADMIN_USERS_TOTAL } from '@/constants/adminUser.constant'
-import { useAdminUsers } from '@/hooks/useAdminUsers'
-import { UsersNoMatch } from '@/pages/AdminUsers/components/UsersNoMatch'
-import { UsersSkeleton } from '@/pages/AdminUsers/components/UsersSkeleton'
-import { UsersTable } from '@/pages/AdminUsers/components/UsersTable'
-import { UsersToolbar } from '@/pages/AdminUsers/components/UsersToolbar'
+import { AdminPageHeader } from '@/components/ui'
+import { ADMIN_USERS_TOTAL } from '@/constants'
+import { useAdminUsers } from '@/hooks'
+import {
+  UsersNoMatch,
+  UsersSkeleton,
+  UsersTable,
+  UsersToolbar,
+} from './components'
 
 const AdminUsers = () => {
   const { isLoading, filters, visibleUsers, updateFilters, clearFilters } = useAdminUsers()

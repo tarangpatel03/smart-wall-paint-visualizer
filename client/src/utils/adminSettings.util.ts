@@ -1,4 +1,4 @@
-import { MAX_UPLOAD_MB, MIN_UPLOAD_MB } from '@/constants/adminSettings.constant'
+import { MAX_UPLOAD_MB, MIN_UPLOAD_MB } from '@/constants'
 
 // A whole number from 1 to 25.
 export const isValidUploadSize = (value: string) => {

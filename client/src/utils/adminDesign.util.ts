@@ -1,8 +1,5 @@
-import { ADMIN_COLOURS } from '@/constants/adminColour.constant'
-import { ADMIN_DESIGN_TRIM_COLOURS, ALL_OWNERS } from '@/constants/adminDesign.constant'
-import { ADMIN_USERS } from '@/constants/adminUser.constant'
-import type { AdminDesign, AdminDesignColour, AdminDesignFilters } from '@/types/adminDesign.type'
-import type { AdminUser } from '@/types/adminUser.type'
+import { ADMIN_COLOURS, ADMIN_DESIGN_TRIM_COLOURS, ADMIN_USERS, ALL_OWNERS } from '@/constants'
+import type { AdminDesign, AdminDesignColour, AdminDesignFilters, AdminUser } from '@/types'
 
 export const getDesignOwner = (design: AdminDesign): AdminUser => {
   const owner = ADMIN_USERS.find((user) => user.id === design.ownerId)

@@ -1,16 +1,18 @@
-import { Toast } from '@/components/ui/Toast'
-import { LIBRARY_DISCLAIMER } from '@/constants/library.constant'
-import { useColourLibrary } from '@/hooks/useColourLibrary'
-import { ActiveFilters } from '@/pages/ColourLibrary/components/ActiveFilters'
-import { ColourDetail } from '@/pages/ColourLibrary/components/ColourDetail'
-import { ColourGrid } from '@/pages/ColourLibrary/components/ColourGrid'
-import { FilterPanel } from '@/pages/ColourLibrary/components/FilterPanel'
-import { LibraryEmpty } from '@/pages/ColourLibrary/components/LibraryEmpty'
-import { LibraryHero } from '@/pages/ColourLibrary/components/LibraryHero'
-import { LibrarySkeleton } from '@/pages/ColourLibrary/components/LibrarySkeleton'
-import { LibraryTabs } from '@/pages/ColourLibrary/components/LibraryTabs'
-import { LibraryToolbar } from '@/pages/ColourLibrary/components/LibraryToolbar'
-import { formatColourCount } from '@/utils/library.util'
+import { Toast } from '@/components/ui'
+import { LIBRARY_DISCLAIMER } from '@/constants'
+import { useColourLibrary } from '@/hooks'
+import {
+  ActiveFilters,
+  ColourDetail,
+  ColourGrid,
+  FilterPanel,
+  LibraryEmpty,
+  LibraryHero,
+  LibrarySkeleton,
+  LibraryTabs,
+  LibraryToolbar,
+} from './components'
+import { formatColourCount } from '@/utils'
 
 const ColourLibrary = () => {
   const library = useColourLibrary()

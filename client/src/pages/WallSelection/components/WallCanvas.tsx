@@ -1,11 +1,15 @@
 import { useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 
-import { RoomScene } from '@/components/ui/room/RoomScene'
-import { MIN_POLYGON_POINTS, POINT_TOUCH_PX, POINT_VISIBLE_PX } from '@/constants/wall.constant'
-import { SAMPLE_ROOM_COLOUR } from '@/constants/upload.constant'
-import type { Point, ViewState, Wall, WallTool } from '@/types/wall.type'
-import { getWallCentre, pointsToPath } from '@/utils/wall.util'
+import { RoomScene } from '@/components/ui/room'
+import {
+  MIN_POLYGON_POINTS,
+  POINT_TOUCH_PX,
+  POINT_VISIBLE_PX,
+  SAMPLE_ROOM_COLOUR,
+} from '@/constants'
+import type { Point, ViewState, Wall, WallTool } from '@/types'
+import { getWallCentre, pointsToPath } from '@/utils'
 
 export interface WallCanvasProps {
   walls: Wall[]

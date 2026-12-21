@@ -1,4 +1,4 @@
-import { HighlightWord } from '@/components/ui/HighlightWord'
+import { HighlightWord } from '@/components/ui'
 
 export const LibraryHero = () => (
   <section className="flex flex-col gap-2">

@@ -1,16 +1,16 @@
 import { Plus } from 'lucide-react'
 
-import { AdminPageHeader } from '@/components/ui/AdminPageHeader'
-import { Button } from '@/components/ui/Button'
-import { Toast } from '@/components/ui/Toast'
-import { ADMIN_COLOURS_TOTAL } from '@/constants/adminColour.constant'
-import { useAdminColours } from '@/hooks/useAdminColours'
-import { ColourFormModal } from '@/pages/AdminColours/components/ColourFormModal'
-import { ColoursEmpty } from '@/pages/AdminColours/components/ColoursEmpty'
-import { ColoursSkeleton } from '@/pages/AdminColours/components/ColoursSkeleton'
-import { ColoursTable } from '@/pages/AdminColours/components/ColoursTable'
-import { ColoursToolbar } from '@/pages/AdminColours/components/ColoursToolbar'
-import { DeleteColourModal } from '@/pages/AdminColours/components/DeleteColourModal'
+import { AdminPageHeader, Button, Toast } from '@/components/ui'
+import { ADMIN_COLOURS_TOTAL } from '@/constants'
+import { useAdminColours } from '@/hooks'
+import {
+  ColourFormModal,
+  ColoursEmpty,
+  ColoursSkeleton,
+  ColoursTable,
+  ColoursToolbar,
+  DeleteColourModal,
+} from './components'
 
 const AdminColours = () => {
   const colourState = useAdminColours()

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { DASHBOARD_SUBLINES, MOCK_DESIGNS, TOAST_DURATION_MS } from '@/constants/dashboard.constant'
-import type { DesignItem, DesignSort } from '@/types/dashboard.type'
-import { filterDesigns, getCountText } from '@/utils/dashboard.util'
+import { DASHBOARD_SUBLINES, MOCK_DESIGNS, TOAST_DURATION_MS } from '@/constants'
+import type { DesignItem, DesignSort } from '@/types'
+import { filterDesigns, getCountText } from '@/utils'
 
 interface ToastState {
   message: string

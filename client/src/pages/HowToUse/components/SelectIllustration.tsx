@@ -1,5 +1,5 @@
-import { RoomScene } from '@/components/ui/room/RoomScene'
-import { ORIGINAL_WALL_COLOUR } from '@/constants/landing.constant'
+import { RoomScene } from '@/components/ui/room'
+import { ORIGINAL_WALL_COLOUR } from '@/constants'
 
 const WALL_POINTS = 'M10 8 L200 8 L200 128 L10 128z'
 

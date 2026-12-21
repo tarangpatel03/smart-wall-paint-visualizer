@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router'
 
-import { Logo } from '@/components/layout/Logo'
-import { ADMIN_BACK_LINK, ADMIN_NAV_LINKS } from '@/constants/admin.constant'
+import { Logo } from './Logo'
+import { ADMIN_BACK_LINK, ADMIN_NAV_LINKS } from '@/constants'
 
 const linkBaseClassName =
   'flex h-12 items-center gap-3 rounded-xl px-3.5 text-[15px] leading-5 hover:bg-linen focus-visible:shadow-ring focus-visible:outline-none'

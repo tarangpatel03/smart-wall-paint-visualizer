@@ -1,5 +1,5 @@
-import { ActivityRow } from '@/pages/Admin/components/ActivityRow'
-import type { AdminActivity } from '@/types/admin.type'
+import { ActivityRow } from './ActivityRow'
+import type { AdminActivity } from '@/types'
 
 export interface ActivityListProps {
   activity: AdminActivity[]

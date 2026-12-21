@@ -1,4 +1,4 @@
-import type { FinishName } from '@/types/landing.type'
+import type { FinishName } from './landing.type'
 
 export type AdminFileType = 'jpg' | 'png' | 'webp' | 'heic'
 

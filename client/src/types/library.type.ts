@@ -1,5 +1,5 @@
-import type { FinishName } from '@/types/landing.type'
-import type { TagFamily } from '@/types/tag.type'
+import type { FinishName } from './landing.type'
+import type { TagFamily } from './tag.type'
 
 export type LibraryBrand = 'Sherwin-Williams' | 'Behr' | 'Benjamin Moore'
 
@@ -32,7 +32,7 @@ export interface LibraryFilters {
   families: LibraryFamily[]
 }
 
-export interface SortOption {
+export interface LibrarySortOption {
   value: LibrarySort
   label: string
 }

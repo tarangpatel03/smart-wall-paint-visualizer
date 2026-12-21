@@ -1,12 +1,11 @@
-import type { PaintController } from '@/hooks/usePaintPreview'
-import { AdjustControls } from '@/pages/ColourPreview/components/AdjustControls'
-import { AppliedColours } from '@/pages/ColourPreview/components/AppliedColours'
-import { ColourPicker } from '@/pages/ColourPreview/components/ColourPicker'
-import { SelectedColourInfo } from '@/pages/ColourPreview/components/SelectedColourInfo'
-import { WallPicker } from '@/pages/ColourPreview/components/WallPicker'
-import type { PaintSheetTab } from '@/types/paint.type'
-import type { Wall } from '@/types/wall.type'
-import { getAppliedColours, getWallColour } from '@/utils/paint.util'
+import type { PaintController } from '@/hooks'
+import { AdjustControls } from './AdjustControls'
+import { AppliedColours } from './AppliedColours'
+import { ColourPicker } from './ColourPicker'
+import { SelectedColourInfo } from './SelectedColourInfo'
+import { WallPicker } from './WallPicker'
+import type { PaintSheetTab, Wall } from '@/types'
+import { getAppliedColours, getWallColour } from '@/utils'
 
 export interface PaintPanelProps {
   walls: Wall[]

@@ -1,4 +1,4 @@
-import { DESIGN_GRID_CLASSES } from '@/pages/Dashboard/components/DesignGrid'
+import { DESIGN_GRID_CLASSES } from './DesignGrid'
 
 const SKELETON_COUNT = 8
 

@@ -1,5 +1,5 @@
-import { ZOOM_MAX, ZOOM_MIN } from '@/constants/wall.constant'
-import type { Point, Wall } from '@/types/wall.type'
+import { ZOOM_MAX, ZOOM_MIN } from '@/constants'
+import type { Point, Wall } from '@/types'
 
 const pluralise = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`
 

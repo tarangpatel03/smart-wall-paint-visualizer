@@ -1,6 +1,6 @@
-import { HighlightWord } from '@/components/ui/HighlightWord'
-import { HOW_TO_JUMP_LINKS } from '@/constants/howToUse.constant'
-import { TAG_FAMILY_CLASSES } from '@/utils/tag.util'
+import { HighlightWord } from '@/components/ui'
+import { HOW_TO_JUMP_LINKS } from '@/constants'
+import { TAG_FAMILY_CLASSES } from '@/utils'
 
 export const HowToUseHero = () => (
   <section className="flex flex-col gap-5">

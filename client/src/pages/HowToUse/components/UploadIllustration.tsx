@@ -1,7 +1,7 @@
 import { Upload } from 'lucide-react'
 
-import { RoomScene } from '@/components/ui/room/RoomScene'
-import { ORIGINAL_WALL_COLOUR } from '@/constants/landing.constant'
+import { RoomScene } from '@/components/ui/room'
+import { ORIGINAL_WALL_COLOUR } from '@/constants'
 
 export const UploadIllustration = () => (
   <div className="absolute inset-0 bg-sky/55">

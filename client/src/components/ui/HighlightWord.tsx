@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
-import type { HighlightTone } from '@/types/tag.type'
-import { HIGHLIGHT_FILL_CLASSES } from '@/utils/tag.util'
+import type { HighlightTone } from '@/types'
+import { HIGHLIGHT_FILL_CLASSES } from '@/utils'
 
 export interface HighlightWordProps {
   tone: HighlightTone

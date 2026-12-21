@@ -1,8 +1,8 @@
 import { Maximize, ZoomIn, ZoomOut } from 'lucide-react'
 
-import { ZOOM_MAX, ZOOM_MIN } from '@/constants/wall.constant'
-import type { CompareMode } from '@/types/paint.type'
-import { formatZoom } from '@/utils/wall.util'
+import { ZOOM_MAX, ZOOM_MIN } from '@/constants'
+import type { CompareMode } from '@/types'
+import { formatZoom } from '@/utils'
 
 export interface CompareToggleProps {
   mode: CompareMode

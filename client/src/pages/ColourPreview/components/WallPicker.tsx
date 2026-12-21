@@ -1,9 +1,8 @@
 import { Link } from 'react-router'
 
-import { ROUTE_PATHS } from '@/constants/navigation.constant'
-import type { PaintTrial } from '@/types/paint.type'
-import type { Wall } from '@/types/wall.type'
-import { getWallColour } from '@/utils/paint.util'
+import { ROUTE_PATHS } from '@/constants'
+import type { PaintTrial, Wall } from '@/types'
+import { getWallColour } from '@/utils'
 
 export interface WallPickerProps {
   walls: Wall[]

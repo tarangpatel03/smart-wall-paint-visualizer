@@ -1,9 +1,9 @@
 import { ArrowDown, ArrowUp } from 'lucide-react'
 
-import { Tag } from '@/components/ui/Tag'
-import { ADMIN_STATS_COMPARISON } from '@/constants/admin.constant'
-import type { AdminStat } from '@/types/admin.type'
-import { TAG_FAMILY_CLASSES } from '@/utils/tag.util'
+import { Tag } from '@/components/ui'
+import { ADMIN_STATS_COMPARISON } from '@/constants'
+import type { AdminStat } from '@/types'
+import { TAG_FAMILY_CLASSES } from '@/utils'
 
 export interface StatCardProps {
   stat: AdminStat

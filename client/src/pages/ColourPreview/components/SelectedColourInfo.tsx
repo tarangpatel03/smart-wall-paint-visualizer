@@ -1,4 +1,4 @@
-import type { PaintColour, PaintTrial } from '@/types/paint.type'
+import type { PaintColour, PaintTrial } from '@/types'
 
 export interface SelectedColourInfoProps {
   colour: PaintColour

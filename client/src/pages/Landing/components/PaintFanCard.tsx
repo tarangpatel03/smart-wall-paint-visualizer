@@ -1,5 +1,5 @@
-import type { PaintCardItem } from '@/types/landing.type'
-import { TAG_FAMILY_CLASSES } from '@/utils/tag.util'
+import type { PaintCardItem } from '@/types'
+import { TAG_FAMILY_CLASSES } from '@/utils'
 
 export const PaintFanCard = ({ name, family, rotateClassName }: PaintCardItem) => {
   const classes = TAG_FAMILY_CLASSES[family]

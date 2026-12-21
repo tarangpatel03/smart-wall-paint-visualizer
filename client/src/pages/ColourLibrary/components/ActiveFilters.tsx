@@ -1,7 +1,7 @@
 import { X } from 'lucide-react'
 
-import { Tag } from '@/components/ui/Tag'
-import type { ActiveFilter } from '@/types/library.type'
+import { Tag } from '@/components/ui'
+import type { ActiveFilter } from '@/types'
 
 export interface ActiveFiltersProps {
   filters: ActiveFilter[]

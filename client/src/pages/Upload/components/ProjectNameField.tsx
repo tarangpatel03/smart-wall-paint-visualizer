@@ -1,5 +1,5 @@
-import { TextField } from '@/components/ui/TextField'
-import { PROJECT_NAME_MAX_LENGTH } from '@/constants/upload.constant'
+import { TextField } from '@/components/ui'
+import { PROJECT_NAME_MAX_LENGTH } from '@/constants'
 
 export interface ProjectNameFieldProps {
   value: string

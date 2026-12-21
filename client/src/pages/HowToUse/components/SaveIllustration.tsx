@@ -1,9 +1,9 @@
 import { Bookmark, Download } from 'lucide-react'
 
-import { CompareIcon } from '@/components/ui/icons/CompareIcon'
-import { RoomScene } from '@/components/ui/room/RoomScene'
-import { ORIGINAL_WALL_COLOUR, SAMPLE_COLOURS } from '@/constants/landing.constant'
-import { getButtonClassName } from '@/utils/button.util'
+import { CompareIcon } from '@/components/ui/icons'
+import { RoomScene } from '@/components/ui/room'
+import { ORIGINAL_WALL_COLOUR, SAMPLE_COLOURS } from '@/constants'
+import { getButtonClassName } from '@/utils'
 
 export const SaveIllustration = () => (
   <>

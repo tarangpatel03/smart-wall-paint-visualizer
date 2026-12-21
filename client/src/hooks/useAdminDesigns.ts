@@ -4,9 +4,9 @@ import {
   ADMIN_DESIGNS,
   ADMIN_DESIGNS_LOAD_MS,
   EMPTY_ADMIN_DESIGN_FILTERS,
-} from '@/constants/adminDesign.constant'
-import type { AdminDesignFilters } from '@/types/adminDesign.type'
-import { filterAndSortAdminDesigns } from '@/utils/adminDesign.util'
+} from '@/constants'
+import type { AdminDesignFilters } from '@/types'
+import { filterAndSortAdminDesigns } from '@/utils'
 
 // Simulates a first load of the saved designs. Replace with an API call in Phase 7.
 export const useAdminDesigns = () => {

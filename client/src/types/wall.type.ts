@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 
-import type { IconProps } from '@/types/icon.type'
+import type { IconProps } from './icon.type'
 
 export interface Point {
   x: number

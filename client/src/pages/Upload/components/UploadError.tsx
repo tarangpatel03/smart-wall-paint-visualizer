@@ -1,8 +1,7 @@
 import { CircleAlert } from 'lucide-react'
-import { UPLOAD_ERRORS } from '@/constants/upload.constant'
-import type { UploadErrorKind, UploadFile } from '@/types/upload.type'
-import { getButtonClassName } from '@/utils/button.util'
-import { formatFileSize } from '@/utils/upload.util'
+import { UPLOAD_ERRORS } from '@/constants'
+import type { UploadErrorKind, UploadFile } from '@/types'
+import { formatFileSize, getButtonClassName } from '@/utils'
 
 export interface UploadErrorProps {
   kind: UploadErrorKind
