@@ -44,8 +44,8 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 
 | # | Checkpoint | Status |
 |---|------------|--------|
-| 2.1 | Server base: env config, `.env.example`, central error middleware with one error shape, helmet, CORS for the client origin, rate limit | todo |
-| 2.2 | Database: MongoDB Atlas connection (mongoose), User model and repository, seed admin account | todo |
+| 2.1 | Server base: env config, `.env.example`, central error middleware with one error shape, helmet, CORS for the client origin, rate limit | done |
+| 2.2 | Database: MongoDB Atlas connection (mongoose), User model and repository, seed admin account | done |
 | 2.3 | Auth API: zod DTOs, register and login with bcrypt and JWT in an httpOnly cookie, logout clears the cookie, `GET /api/auth/me`, CORS with credentials | todo |
 | 2.4 | Auth middleware: read and verify the JWT cookie, admin role guard | todo |
 | 2.5 | Client auth: auth service (requests send cookies), AuthContext loads the user from `/api/auth/me`, `useAuth` hook | todo |
@@ -81,3 +81,5 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 - Admin Saved designs done (checkpoint 1.9d): read-only grid of 8 mock designs with search, Owner filter and sort (newest, owner A to Z), cards with room picture, owner, date and colour dots, view dialog (picture, owner, colours used, Open design link), loading and no-match states. Card strip uses the owner's avatar tint, not the wall colour. No "no designs yet" state, no error state and no working paging (need a backend). Mock only. Not yet reviewed in the browser by the owner.
 - Admin Settings done (checkpoint 1.9e): app name, upload size limit (1 to 25 MB) with validation, allowed file type chips, default finish, Reset, Save with "Settings saved" toast or error banner, loading skeleton. Values live in memory only and do not change the rest of the app yet. No error state (needs a backend). Removed the unused PagePlaceholder. Checkpoint 1.9 (Admin) complete. Not yet reviewed in the browser by the owner.
 - Icons: matching custom icons replaced with lucide-react (needs `npm install lucide-react` in client). Kept custom: Polygon, Compare, Brush, Sliders, Layers, Spinner. New icons use Lucide first.
+- Server base done (checkpoint 2.1): zod-checked env (NODE_ENV, PORT, CLIENT_ORIGIN) loaded from server/.env via process.loadEnvFile, .env.example, helmet, CORS for the client origin, rate limit on /api (300 per 15 min), 404 and central error middleware with one `{ message }` shape. No trust proxy yet (needed on Vercel, Phase 8). Not yet run by the owner.
+- Database done (checkpoint 2.2): Atlas cluster `wall-paint` set up by the owner; mongoose connects at startup (exits on failure); User model (name, email unique, passwordHash hidden by default, role user/admin, timestamps) and repository (findUserByEmail, createUser); `npm run seed:admin` creates the admin from ADMIN_* env with bcryptjs and skips if it exists. Needs `npm install mongoose bcryptjs` in server. Not yet run by the owner.
