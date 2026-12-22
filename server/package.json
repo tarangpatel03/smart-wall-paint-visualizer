@@ -8,6 +8,7 @@
     "build": "tsc",
     "start": "node dist/server/src/index.js",
     "seed:admin": "tsx src/scripts/seed-admin.ts",
+    "seed:colours": "tsx src/scripts/seed-colours.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

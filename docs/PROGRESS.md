@@ -65,7 +65,24 @@ Agreed:
 - One response envelope for success and errors: `{ requestId, result, message, payload: P, statusCode }`. Errors have `result: false` and `payload: null`. `requestId` is `crypto.randomUUID()` per request, also sent as `X-Request-Id`. HTTP status equals `statusCode`. Logout returns 200 with `payload: null`.
 - Move `AuthUser`/`UserRole` (client) and `PublicUser`/`UserRole` (server) into `shared/`; the client interceptor reads `payload`.
 
-### Phase 4: Colours
+### Phase 4: Colours (in progress)
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 4.1 | Shared colour types | done |
+| 4.2 | Colour model and seed | done |
+| 4.3 | Colours API | todo |
+| 4.4 | Favourites API | todo |
+| 4.5 | Client colour API layer | todo |
+| 4.6 | Colour Library wired | todo |
+| 4.7 | Dashboard favourite colours wired | todo |
+
+Agreed:
+- Search, filter, sort and load-more stay client-side over all Active colours from `GET /api/colours`.
+- Wired now: Colour Library and Dashboard favourites. ColourPreview picker stays mock until Phase 6, Admin Colours until Phase 8.
+- Colour model has `status` (Active, Draft, Hidden); seed sets Active; API returns Active only. Client colour ids become Mongo string ids.
+- Categories use the library values; Admin tags ("Accent") are aligned in Phase 8.
+- Favourites are `favouriteColourIds` on the user and part of `PublicUser`; toggling updates the `auth.me` cache.
 
 ### Phase 5: Upload and wall selection
 
@@ -103,3 +120,5 @@ Agreed:
 - Route guards done (checkpoint 2.7): `ProtectedRoute` (layout) wraps the app pages and, with `adminOnly`, the admin pages; spinner while `/me` loads, signed-out users go to /auth (with `from`, login returns there), non-admins on /admin go to /dashboard. App and admin headers and the Dashboard greeting show the real user (initials via getInitials); Logout calls the API and lands on /auth; "Admin panel" link in the app account menu for admins. How to Use picks its header from the signed-in user. Removed MOCK_IS_SIGNED_IN and MOCK_USER. Signed-in users can still open /auth and the Landing page shows the public header. Phase 2 complete. Not yet run by the owner.
 - Shared folder done (checkpoint 3.1): root `shared/` with `UserRole` and `PublicUser` (type-only, barrel `shared/index.ts`), imported as `@shared` (tsconfig paths in client and server, Vite alias). Server rootDir is now the repo root, so the build writes to `dist/server/src/` and `start`/`main` point there. Client `AuthUser` renamed to `PublicUser`; server `auth.type.ts` removed. `shared/` has no package.json (treated as CommonJS by the server, fine while type-only). Not yet run by the owner.
 - Response envelope done (checkpoint 3.2): `ApiResponse<P>` in `shared/`; every server response (auth, health, 404, errors, rate limit) goes through `sendResponse` with `{ requestId, result, message, payload, statusCode }`, HTTP status equal to `statusCode`. `requestId` middleware runs first, sets `res.locals.requestId` (randomUUID) and the `X-Request-Id` header (not in CORS exposedHeaders). Auth payload is the `PublicUser`; logout now 200 with `payload: null`. Client API calls return `.data.payload`; the error interceptor reads the envelope message. Phase 3 complete. Not yet run by the owner.
+- Shared colour types done (checkpoint 4.1): `shared/colour.type.ts` with `ColourBrand`, `ColourFamily`, `ColourCategory`, `ColourFinish`, `ColourStatus` and `Colour` (string id, `categories` instead of `rooms`), exported from `shared/index.ts`. Not used yet. `favouriteColourIds` on `PublicUser` moved to 4.4 so the server keeps compiling.
+- Colour model and seed done (checkpoint 4.2): `server/src/features/colours/` with `ColourData` type, `ColourModel` (code unique, hex uppercased, enums for brand, family, categories, finishes, status default Active, timestamps) and repository (`countColours`, `insertColours`). `npm run seed:colours` inserts the 34 library colours (`scripts/colour-seed.data.ts`) only when the collection is empty. The client copy of the rows stays until 4.6. Not yet run by the owner.
