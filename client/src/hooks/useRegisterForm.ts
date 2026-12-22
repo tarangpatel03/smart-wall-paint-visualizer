@@ -1,7 +1,7 @@
 import type { ChangeEvent, FormEvent } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
-import { MOCK_SUBMIT_DELAY_MS } from "@/constants";
+import { useAuth } from "@/api";
 import type { FieldErrors, RegisterValues } from "@/types";
 import { getPasswordStrength, hasErrors, validateRegister } from "@/utils";
 
@@ -15,16 +15,12 @@ const EMPTY_VALUES: RegisterValues = {
   acceptedTerms: false,
 };
 
-// Mock register: no server. A valid form shows the success view after a short wait.
+// A valid form registers through the API, which also signs the user in.
 export const useRegisterForm = () => {
-  const timerRef = useRef<number>(undefined);
+  const { register } = useAuth();
   const [values, setValues] = useState<RegisterValues>(EMPTY_VALUES);
   const [hasTried, setHasTried] = useState(false);
   const [isPasswordShown, setIsPasswordShown] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [isDone, setIsDone] = useState(false);
-
-  useEffect(() => () => window.clearTimeout(timerRef.current), []);
 
   const errors: FieldErrors<RegisterValues> = hasTried
     ? validateRegister(values)
@@ -33,8 +29,10 @@ export const useRegisterForm = () => {
   const firstName = values.name.trim().split(" ")[0] || "there";
 
   const handleChange =
-    (field: RegisterTextField) => (event: ChangeEvent<HTMLInputElement>) =>
+    (field: RegisterTextField) => (event: ChangeEvent<HTMLInputElement>) => {
       setValues((current) => ({ ...current, [field]: event.target.value }));
+      register.reset();
+    };
 
   const handleTermsChange = (event: ChangeEvent<HTMLInputElement>) =>
     setValues((current) => ({
@@ -46,15 +44,13 @@ export const useRegisterForm = () => {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (isLoading) return;
+    if (register.isPending) return;
     setHasTried(true);
+    register.reset();
     if (hasErrors(validateRegister(values))) return;
 
-    setIsLoading(true);
-    timerRef.current = window.setTimeout(() => {
-      setIsLoading(false);
-      setIsDone(true);
-    }, MOCK_SUBMIT_DELAY_MS);
+    const { name, email, password } = values;
+    register.mutate({ name, email, password });
   };
 
   return {
@@ -63,8 +59,9 @@ export const useRegisterForm = () => {
     strength,
     firstName,
     isPasswordShown,
-    isLoading,
-    isDone,
+    isLoading: register.isPending,
+    isDone: register.isSuccess,
+    serverError: register.error?.message,
     handleChange,
     handleTermsChange,
     togglePassword,

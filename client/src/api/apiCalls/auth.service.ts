@@ -1,7 +1,7 @@
 import { API_ENDPOINTS } from "@/constants";
 import type { AuthUser, LoginValues } from "@/types";
 
-import { api } from "./axios.config";
+import { api } from "../axios.config";
 
 interface UserResponse {
   user: AuthUser;

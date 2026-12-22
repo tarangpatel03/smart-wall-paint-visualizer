@@ -5,12 +5,6 @@ import type {
   PasswordStrengthLevel,
 } from "@/types";
 
-// Mock only: this email always fails to log in, so the error state can be seen.
-export const MOCK_FAILING_EMAIL = "wrong@example.com";
-
-// How long the fake "logging in" and "creating account" states last.
-export const MOCK_SUBMIT_DELAY_MS = 1400;
-
 export const MIN_PASSWORD_LENGTH = 8;
 
 export const AUTH_PANELS: Record<AuthMode, AuthPanelContent> = {

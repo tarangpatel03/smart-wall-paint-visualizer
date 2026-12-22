@@ -1,4 +1,5 @@
 import {
+  Alert,
   Button,
   Checkbox,
   HighlightWord,
@@ -23,6 +24,7 @@ export const RegisterForm = ({ onSwitchToLogin }: RegisterFormProps) => {
     isPasswordShown,
     isLoading,
     isDone,
+    serverError,
     handleChange,
     handleTermsChange,
     togglePassword,
@@ -42,6 +44,7 @@ export const RegisterForm = ({ onSwitchToLogin }: RegisterFormProps) => {
           It is free and takes about a minute.
         </p>
       </div>
+      {serverError && <Alert variant="error" title={serverError} />}
       <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
         <TextField
           id="register-name"

@@ -7,4 +7,5 @@ export * from "./FooterColumn";
 export * from "./Layout";
 export * from "./Logo";
 export * from "./NavItem";
+export * from "./ProtectedRoute";
 export * from "./PublicHeader";

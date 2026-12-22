@@ -18,7 +18,7 @@ export const LoginForm = ({ onSwitchToRegister }: LoginFormProps) => {
     errors,
     isPasswordShown,
     isLoading,
-    hasLoginFailed,
+    serverError,
     handleChange,
     togglePassword,
     handleSubmit,
@@ -34,14 +34,7 @@ export const LoginForm = ({ onSwitchToRegister }: LoginFormProps) => {
           Log in to see your saved rooms.
         </p>
       </div>
-      {hasLoginFailed && (
-        <Alert
-          variant="error"
-          title="That email or password doesn't look right"
-        >
-          Check them and try again.
-        </Alert>
-      )}
+      {serverError && <Alert variant="error" title={serverError} />}
       <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
         <TextField
           id="login-email"
@@ -52,7 +45,7 @@ export const LoginForm = ({ onSwitchToRegister }: LoginFormProps) => {
           value={values.email}
           onChange={handleChange("email")}
           error={errors.email}
-          isInvalid={hasLoginFailed}
+          isInvalid={!!serverError}
         />
         <PasswordField
           id="login-password"
@@ -62,7 +55,7 @@ export const LoginForm = ({ onSwitchToRegister }: LoginFormProps) => {
           value={values.password}
           onChange={handleChange("password")}
           error={errors.password}
-          isInvalid={hasLoginFailed}
+          isInvalid={!!serverError}
           isShown={isPasswordShown}
           onToggle={togglePassword}
         />

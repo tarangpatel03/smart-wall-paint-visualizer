@@ -41,7 +41,7 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 | 1.9d | Admin Saved designs | done |
 | 1.9e | Admin Settings | done |
 
-### Phase 2: Auth and roles
+### Phase 2: Auth and roles (done)
 
 | # | Checkpoint | Status |
 |---|------------|--------|
@@ -50,8 +50,8 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 | 2.3 | Auth API: zod DTOs, register and login with bcrypt and JWT in an httpOnly cookie, logout clears the cookie, `GET /api/auth/me`, CORS with credentials | done |
 | 2.4 | Auth middleware: read and verify the JWT cookie, admin role guard | done |
 | 2.5 | Client auth: `src/api` layer (axios instance with cookies, interceptor, query client, query keys), auth API calls, `useAuth` loading the user from `/api/auth/me` | done |
-| 2.6 | Auth page wired to the API: real login and register, server errors shown, redirect after login | todo |
-| 2.7 | Route guards: protected user pages, admin-only `/admin/*`, logout, headers show the signed-in user, Admin link for admins | todo |
+| 2.6 | Auth page wired to the API: real login and register, server errors shown, redirect after login | done |
+| 2.7 | Route guards: protected user pages, admin-only `/admin/*`, logout, headers show the signed-in user, Admin link for admins | done |
 
 ### Phase 3: Shared contract
 
@@ -94,3 +94,5 @@ Checkpoint table is made when we plan this phase. Agreed so far:
 - Auth API done (checkpoint 2.3): `/api/auth` register (201, 409 if email taken), login (401 "Invalid email or password"), logout (204) and me. JWT (sub = user id, 7 days, HS256) in an httpOnly `token` cookie (sameSite lax, secure in production). zod DTOs, ZodError mapped to 400 in the error middleware, shared HttpError, cookie-parser, CORS with credentials. `requireAuth` middleware built here for `/me` (puts the id in `res.locals.userId`), so 2.4 only adds the admin guard. Needs JWT_SECRET (32+ chars) in server/.env. No stricter rate limit on auth routes yet. Not yet run by the owner.
 - Auth middleware done (checkpoint 2.4): cookie check (`requireAuth`) was built in 2.3; added `requireAdmin` (use after requireAuth, reads the role from the DB, 401 if the user is gone, 403 "Admins only"). Unused until the first admin routes in Phase 4 (`router.use(requireAuth, requireAdmin)`). Not yet run by the owner.
 - Client auth done (checkpoint 2.5): new `src/api` folder with axios instance (`VITE_API_URL`, sends cookies), error interceptor (server `{ message }` to `Error`), one QueryClient (provider in main.tsx), `QUERY_KEYS` built with the moved query key factory, auth calls (getMe, login, register, logout) using `API_ENDPOINTS` from constants, and `useAuth` (user from `/me` in the query cache, login/register/logout mutations update it). No AuthContext. Not used by any page yet (2.6, 2.7). Added Phase 3 (Shared contract) and shifted later phases by one. Needs `npm install axios @tanstack/react-query` in client and `client/.env` with `VITE_API_URL`. Not yet run by the owner.
+- Auth page wired (checkpoint 2.6): login and register forms call the real API through `useAuth` (client validation first), loading from the mutation, server message shown in an error Alert (login and register), typing clears it. Login sends admins to /admin and others to /dashboard; register keeps the success view (user is already signed in). Removed MOCK_FAILING_EMAIL and MOCK_SUBMIT_DELAY_MS. No guards and no redirect for signed-in users on /auth yet (2.7). Owner tested login (error and admin redirect).
+- Route guards done (checkpoint 2.7): `ProtectedRoute` (layout) wraps the app pages and, with `adminOnly`, the admin pages; spinner while `/me` loads, signed-out users go to /auth (with `from`, login returns there), non-admins on /admin go to /dashboard. App and admin headers and the Dashboard greeting show the real user (initials via getInitials); Logout calls the API and lands on /auth; "Admin panel" link in the app account menu for admins. How to Use picks its header from the signed-in user. Removed MOCK_IS_SIGNED_IN and MOCK_USER. Signed-in users can still open /auth and the Landing page shows the public header. Phase 2 complete. Not yet run by the owner.

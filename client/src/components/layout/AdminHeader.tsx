@@ -6,15 +6,23 @@ import {
   ADMIN_BACK_LINK,
   ADMIN_NAV_LINKS,
   ADMIN_ROLE_LABEL,
-  MOCK_USER,
   ROUTE_PATHS,
 } from "@/constants";
+import { useAuth } from "@/api";
 import { useActiveMenu } from "@/hooks";
+import { getInitials } from "@/utils";
 
 export const AdminHeader = () => {
+  const { user, logout } = useAuth();
   const { activeMenu, toggleMenu, closeMenu } = useActiveMenu<"nav" | "user">();
   const isNavOpen = activeMenu === "nav";
   const isUserOpen = activeMenu === "user";
+  const name = user?.name ?? "";
+
+  const handleLogout = () => {
+    closeMenu();
+    logout.mutate();
+  };
 
   return (
     <header className="relative z-30 flex h-16 items-center justify-between gap-4 border-b-[1.5px] border-line bg-surface px-4 md:px-8 xl:h-[72px] xl:px-10">
@@ -63,26 +71,26 @@ export const AdminHeader = () => {
           className="flex h-12 cursor-pointer items-center gap-2.5 rounded-2xl py-0 pr-2.5 pl-1 hover:bg-linen focus-visible:shadow-ring focus-visible:outline-none"
         >
           <span className="flex size-10 items-center justify-center rounded-xl bg-peach font-display text-body text-peach-ink shadow-[inset_4px_0_0_var(--color-peach-strip)]">
-            {MOCK_USER.initials}
+            {getInitials(name)}
           </span>
           <span className="hidden text-body-sm font-bold md:inline">
-            {MOCK_USER.name}
+            {name}
           </span>
           <ChevronDown className="size-4 text-ink-muted" />
         </button>
         {isUserOpen && (
           <DropdownPanel onClose={closeMenu} widthClassName="w-[240px]">
             <div className="mb-1 flex flex-col gap-0.5 border-b-[1.5px] border-line px-3 pt-2.5 pb-3">
-              <b className="text-[15px] leading-5">{MOCK_USER.name}</b>
+              <b className="text-[15px] leading-5">{name}</b>
               <span className="text-caption text-ink-muted">
-                {MOCK_USER.email} · {ADMIN_ROLE_LABEL}
+                {user?.email} · {ADMIN_ROLE_LABEL}
               </span>
             </div>
             <MenuLink to={ADMIN_BACK_LINK.to} onClick={closeMenu}>
               <ADMIN_BACK_LINK.icon className="size-5 flex-none" />
               {ADMIN_BACK_LINK.label}
             </MenuLink>
-            <MenuLink to={ROUTE_PATHS.auth} danger onClick={closeMenu}>
+            <MenuLink to={ROUTE_PATHS.auth} danger onClick={handleLogout}>
               Logout
             </MenuLink>
           </DropdownPanel>

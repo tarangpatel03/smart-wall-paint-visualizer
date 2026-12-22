@@ -2,8 +2,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import type { AuthUser } from "@/types";
 
-import { getMe, login, logout, register } from "./auth.service";
-import { QUERY_KEYS } from "./queryKey.constant";
+import { getMe, login, logout, register } from "../apiCalls";
+import { QUERY_KEYS } from "../queryKey.constant";
 
 // The signed-in user lives in the query cache; a failed /me means signed out.
 export const useAuth = () => {
