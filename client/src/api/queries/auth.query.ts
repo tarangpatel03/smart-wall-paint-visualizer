@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import type { AuthUser } from "@/types";
+import type { PublicUser } from "@shared";
 
 import { getMe, login, logout, register } from "../apiCalls";
 import { QUERY_KEYS } from "../queryKey.constant";
@@ -15,7 +15,7 @@ export const useAuth = () => {
     staleTime: Infinity,
   });
 
-  const setUser = (user: AuthUser | null) =>
+  const setUser = (user: PublicUser | null) =>
     queryClient.setQueryData(QUERY_KEYS.auth.me, user);
 
   const loginMutation = useMutation({ mutationFn: login, onSuccess: setUser });

@@ -1,11 +1,9 @@
+import type { ApiResponse, PublicUser } from "@shared";
+
 import { API_ENDPOINTS } from "@/constants";
-import type { AuthUser, LoginValues } from "@/types";
+import type { LoginValues } from "@/types";
 
 import { api } from "../axios.config";
-
-interface UserResponse {
-  user: AuthUser;
-}
 
 interface RegisterBody {
   name: string;
@@ -13,14 +11,16 @@ interface RegisterBody {
   password: string;
 }
 
-export const getMe = async (): Promise<AuthUser> =>
-  (await api.get<UserResponse>(API_ENDPOINTS.auth.me)).data.user;
+export const getMe = async (): Promise<PublicUser> =>
+  (await api.get<ApiResponse<PublicUser>>(API_ENDPOINTS.auth.me)).data.payload;
 
-export const login = async (values: LoginValues): Promise<AuthUser> =>
-  (await api.post<UserResponse>(API_ENDPOINTS.auth.login, values)).data.user;
+export const login = async (values: LoginValues): Promise<PublicUser> =>
+  (await api.post<ApiResponse<PublicUser>>(API_ENDPOINTS.auth.login, values))
+    .data.payload;
 
-export const register = async (body: RegisterBody): Promise<AuthUser> =>
-  (await api.post<UserResponse>(API_ENDPOINTS.auth.register, body)).data.user;
+export const register = async (body: RegisterBody): Promise<PublicUser> =>
+  (await api.post<ApiResponse<PublicUser>>(API_ENDPOINTS.auth.register, body))
+    .data.payload;
 
 export const logout = async (): Promise<void> => {
   await api.post(API_ENDPOINTS.auth.logout);

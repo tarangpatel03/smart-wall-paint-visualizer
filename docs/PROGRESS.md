@@ -53,9 +53,14 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 | 2.6 | Auth page wired to the API: real login and register, server errors shown, redirect after login | done |
 | 2.7 | Route guards: protected user pages, admin-only `/admin/*`, logout, headers show the signed-in user, Admin link for admins | done |
 
-### Phase 3: Shared contract
+### Phase 3: Shared contract (done)
 
-Checkpoint table is made when we plan this phase. Agreed so far:
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 3.1 | Shared folder and user types: root `shared/` (type-only), `@shared` alias in client and server, `PublicUser`/`UserRole` moved there | done |
+| 3.2 | Response envelope on server and client, request id per request, logout returns 200 | done |
+
+Agreed:
 - Root `shared/` folder, type-only (unions and interfaces, no TS `enum`), imported as `@shared` via tsconfig paths and a Vite alias; server rootDir moves up and the start path is updated.
 - One response envelope for success and errors: `{ requestId, result, message, payload: P, statusCode }`. Errors have `result: false` and `payload: null`. `requestId` is `crypto.randomUUID()` per request, also sent as `X-Request-Id`. HTTP status equals `statusCode`. Logout returns 200 with `payload: null`.
 - Move `AuthUser`/`UserRole` (client) and `PublicUser`/`UserRole` (server) into `shared/`; the client interceptor reads `payload`.
@@ -96,3 +101,5 @@ Checkpoint table is made when we plan this phase. Agreed so far:
 - Client auth done (checkpoint 2.5): new `src/api` folder with axios instance (`VITE_API_URL`, sends cookies), error interceptor (server `{ message }` to `Error`), one QueryClient (provider in main.tsx), `QUERY_KEYS` built with the moved query key factory, auth calls (getMe, login, register, logout) using `API_ENDPOINTS` from constants, and `useAuth` (user from `/me` in the query cache, login/register/logout mutations update it). No AuthContext. Not used by any page yet (2.6, 2.7). Added Phase 3 (Shared contract) and shifted later phases by one. Needs `npm install axios @tanstack/react-query` in client and `client/.env` with `VITE_API_URL`. Not yet run by the owner.
 - Auth page wired (checkpoint 2.6): login and register forms call the real API through `useAuth` (client validation first), loading from the mutation, server message shown in an error Alert (login and register), typing clears it. Login sends admins to /admin and others to /dashboard; register keeps the success view (user is already signed in). Removed MOCK_FAILING_EMAIL and MOCK_SUBMIT_DELAY_MS. No guards and no redirect for signed-in users on /auth yet (2.7). Owner tested login (error and admin redirect).
 - Route guards done (checkpoint 2.7): `ProtectedRoute` (layout) wraps the app pages and, with `adminOnly`, the admin pages; spinner while `/me` loads, signed-out users go to /auth (with `from`, login returns there), non-admins on /admin go to /dashboard. App and admin headers and the Dashboard greeting show the real user (initials via getInitials); Logout calls the API and lands on /auth; "Admin panel" link in the app account menu for admins. How to Use picks its header from the signed-in user. Removed MOCK_IS_SIGNED_IN and MOCK_USER. Signed-in users can still open /auth and the Landing page shows the public header. Phase 2 complete. Not yet run by the owner.
+- Shared folder done (checkpoint 3.1): root `shared/` with `UserRole` and `PublicUser` (type-only, barrel `shared/index.ts`), imported as `@shared` (tsconfig paths in client and server, Vite alias). Server rootDir is now the repo root, so the build writes to `dist/server/src/` and `start`/`main` point there. Client `AuthUser` renamed to `PublicUser`; server `auth.type.ts` removed. `shared/` has no package.json (treated as CommonJS by the server, fine while type-only). Not yet run by the owner.
+- Response envelope done (checkpoint 3.2): `ApiResponse<P>` in `shared/`; every server response (auth, health, 404, errors, rate limit) goes through `sendResponse` with `{ requestId, result, message, payload, statusCode }`, HTTP status equal to `statusCode`. `requestId` middleware runs first, sets `res.locals.requestId` (randomUUID) and the `X-Request-Id` header (not in CORS exposedHeaders). Auth payload is the `PublicUser`; logout now 200 with `payload: null`. Client API calls return `.data.payload`; the error interceptor reads the envelope message. Phase 3 complete. Not yet run by the owner.

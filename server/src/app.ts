@@ -5,11 +5,17 @@ import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
 
 import { env } from "./common/config/index.js";
-import { errorHandler, notFoundHandler } from "./common/middleware/index.js";
+import {
+  errorHandler,
+  notFoundHandler,
+  requestId,
+} from "./common/middleware/index.js";
+import { sendResponse } from "./common/utils/index.js";
 import { authRouter } from "./features/auth/index.js";
 
 const app = express();
 
+app.use(requestId);
 app.use(helmet());
 app.use(cors({ origin: env.CLIENT_ORIGIN, credentials: true }));
 app.use(
@@ -19,7 +25,8 @@ app.use(
     limit: 300,
     standardHeaders: "draft-8",
     legacyHeaders: false,
-    message: { message: "Too many requests, please try again later" },
+    handler: (_req, res) =>
+      sendResponse(res, 429, "Too many requests, please try again later", null),
   }),
 );
 app.use(express.json());
@@ -28,7 +35,7 @@ app.use(cookieParser());
 app.use("/api/auth", authRouter);
 
 app.get("/api/health", (_req, res) => {
-  res.json({ status: "ok" });
+  sendResponse(res, 200, "OK", null);
 });
 
 app.use(notFoundHandler);

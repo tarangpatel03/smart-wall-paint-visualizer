@@ -1,4 +1,4 @@
-export type UserRole = "user" | "admin";
+import type { UserRole } from "@shared";
 
 export interface User {
   name: string;
