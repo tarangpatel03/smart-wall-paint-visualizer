@@ -2,6 +2,15 @@ import type { ColourSample } from "./landing.type";
 
 export type AuthMode = "login" | "register";
 
+export type UserRole = "user" | "admin";
+
+export interface AuthUser {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+}
+
 export interface LoginValues {
   email: string;
   password: string;

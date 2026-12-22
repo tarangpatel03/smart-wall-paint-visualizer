@@ -10,6 +10,7 @@ Goal: build the Smart Wall Paint Visualizer (see DOCUMENT.md and PLAN.md), one s
 - Do not start the next checkpoint without a yes. Do not commit or push unless asked. Do not run the app.
 - When a phase is done, mark it done. Create the next phase's table only after we agree on its checkpoints.
 - Reports are one short line. Details only when asked.
+- Client API code lives in `client/src/api/` (axios instance, interceptors, query client, API calls, query hooks, `QUERY_KEYS`, key factory). Endpoints live in `constants/endpoint.constant.ts`. Every TanStack key comes from `QUERY_KEYS`.
 
 ## Phases
 
@@ -48,21 +49,28 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 | 2.2 | Database: MongoDB Atlas connection (mongoose), User model and repository, seed admin account | done |
 | 2.3 | Auth API: zod DTOs, register and login with bcrypt and JWT in an httpOnly cookie, logout clears the cookie, `GET /api/auth/me`, CORS with credentials | done |
 | 2.4 | Auth middleware: read and verify the JWT cookie, admin role guard | done |
-| 2.5 | Client auth: auth service (requests send cookies), AuthContext loads the user from `/api/auth/me`, `useAuth` hook | todo |
+| 2.5 | Client auth: `src/api` layer (axios instance with cookies, interceptor, query client, query keys), auth API calls, `useAuth` loading the user from `/api/auth/me` | done |
 | 2.6 | Auth page wired to the API: real login and register, server errors shown, redirect after login | todo |
 | 2.7 | Route guards: protected user pages, admin-only `/admin/*`, logout, headers show the signed-in user, Admin link for admins | todo |
 
-### Phase 3: Colours
+### Phase 3: Shared contract
 
-### Phase 4: Upload and wall selection
+Checkpoint table is made when we plan this phase. Agreed so far:
+- Root `shared/` folder, type-only (unions and interfaces, no TS `enum`), imported as `@shared` via tsconfig paths and a Vite alias; server rootDir moves up and the start path is updated.
+- One response envelope for success and errors: `{ requestId, result, message, payload: P, statusCode }`. Errors have `result: false` and `payload: null`. `requestId` is `crypto.randomUUID()` per request, also sent as `X-Request-Id`. HTTP status equals `statusCode`. Logout returns 200 with `payload: null`.
+- Move `AuthUser`/`UserRole` (client) and `PublicUser`/`UserRole` (server) into `shared/`; the client interceptor reads `payload`.
 
-### Phase 5: Painting engine
+### Phase 4: Colours
 
-### Phase 6: Projects
+### Phase 5: Upload and wall selection
 
-### Phase 7: Admin
+### Phase 6: Painting engine
 
-### Phase 8: Polish and release
+### Phase 7: Projects
+
+### Phase 8: Admin
+
+### Phase 9: Polish and release
 
 ## Progress log
 - Phase 0 setup done: client (Vite, React, TypeScript, Tailwind), server (Express, TypeScript), root .gitignore.
@@ -84,4 +92,5 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 - Server base done (checkpoint 2.1): zod-checked env (NODE_ENV, PORT, CLIENT_ORIGIN) loaded from server/.env via process.loadEnvFile, .env.example, helmet, CORS for the client origin, rate limit on /api (300 per 15 min), 404 and central error middleware with one `{ message }` shape. No trust proxy yet (needed on Vercel, Phase 8). Not yet run by the owner.
 - Database done (checkpoint 2.2): Atlas cluster `wall-paint` set up by the owner; mongoose connects at startup (exits on failure); User model (name, email unique, passwordHash hidden by default, role user/admin, timestamps) and repository (findUserByEmail, createUser); `npm run seed:admin` creates the admin from ADMIN_* env with bcryptjs and skips if it exists. Needs `npm install mongoose bcryptjs` in server. Not yet run by the owner.
 - Auth API done (checkpoint 2.3): `/api/auth` register (201, 409 if email taken), login (401 "Invalid email or password"), logout (204) and me. JWT (sub = user id, 7 days, HS256) in an httpOnly `token` cookie (sameSite lax, secure in production). zod DTOs, ZodError mapped to 400 in the error middleware, shared HttpError, cookie-parser, CORS with credentials. `requireAuth` middleware built here for `/me` (puts the id in `res.locals.userId`), so 2.4 only adds the admin guard. Needs JWT_SECRET (32+ chars) in server/.env. No stricter rate limit on auth routes yet. Not yet run by the owner.
-- Auth middleware done (checkpoint 2.4): cookie check (`requireAuth`) was built in 2.3; added `requireAdmin` (use after requireAuth, reads the role from the DB, 401 if the user is gone, 403 "Admins only"). Unused until the first admin routes in Phase 3 (`router.use(requireAuth, requireAdmin)`). Not yet run by the owner.
+- Auth middleware done (checkpoint 2.4): cookie check (`requireAuth`) was built in 2.3; added `requireAdmin` (use after requireAuth, reads the role from the DB, 401 if the user is gone, 403 "Admins only"). Unused until the first admin routes in Phase 4 (`router.use(requireAuth, requireAdmin)`). Not yet run by the owner.
+- Client auth done (checkpoint 2.5): new `src/api` folder with axios instance (`VITE_API_URL`, sends cookies), error interceptor (server `{ message }` to `Error`), one QueryClient (provider in main.tsx), `QUERY_KEYS` built with the moved query key factory, auth calls (getMe, login, register, logout) using `API_ENDPOINTS` from constants, and `useAuth` (user from `/me` in the query cache, login/register/logout mutations update it). No AuthContext. Not used by any page yet (2.6, 2.7). Added Phase 3 (Shared contract) and shifted later phases by one. Needs `npm install axios @tanstack/react-query` in client and `client/.env` with `VITE_API_URL`. Not yet run by the owner.

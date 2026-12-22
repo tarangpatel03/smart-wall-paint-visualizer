@@ -6,6 +6,7 @@ export * from "./adminUser.constant";
 export * from "./app.constant";
 export * from "./auth.constant";
 export * from "./dashboard.constant";
+export * from "./endpoint.constant";
 export * from "./howToUse.constant";
 export * from "./landing.constant";
 export * from "./library.constant";
