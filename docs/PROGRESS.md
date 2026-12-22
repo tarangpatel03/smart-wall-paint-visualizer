@@ -46,8 +46,8 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 |---|------------|--------|
 | 2.1 | Server base: env config, `.env.example`, central error middleware with one error shape, helmet, CORS for the client origin, rate limit | done |
 | 2.2 | Database: MongoDB Atlas connection (mongoose), User model and repository, seed admin account | done |
-| 2.3 | Auth API: zod DTOs, register and login with bcrypt and JWT in an httpOnly cookie, logout clears the cookie, `GET /api/auth/me`, CORS with credentials | todo |
-| 2.4 | Auth middleware: read and verify the JWT cookie, admin role guard | todo |
+| 2.3 | Auth API: zod DTOs, register and login with bcrypt and JWT in an httpOnly cookie, logout clears the cookie, `GET /api/auth/me`, CORS with credentials | done |
+| 2.4 | Auth middleware: read and verify the JWT cookie, admin role guard | done |
 | 2.5 | Client auth: auth service (requests send cookies), AuthContext loads the user from `/api/auth/me`, `useAuth` hook | todo |
 | 2.6 | Auth page wired to the API: real login and register, server errors shown, redirect after login | todo |
 | 2.7 | Route guards: protected user pages, admin-only `/admin/*`, logout, headers show the signed-in user, Admin link for admins | todo |
@@ -83,3 +83,5 @@ Status values: todo, in progress, done, blocked. Phases follow PLAN.md. Phase 1 
 - Icons: matching custom icons replaced with lucide-react (needs `npm install lucide-react` in client). Kept custom: Polygon, Compare, Brush, Sliders, Layers, Spinner. New icons use Lucide first.
 - Server base done (checkpoint 2.1): zod-checked env (NODE_ENV, PORT, CLIENT_ORIGIN) loaded from server/.env via process.loadEnvFile, .env.example, helmet, CORS for the client origin, rate limit on /api (300 per 15 min), 404 and central error middleware with one `{ message }` shape. No trust proxy yet (needed on Vercel, Phase 8). Not yet run by the owner.
 - Database done (checkpoint 2.2): Atlas cluster `wall-paint` set up by the owner; mongoose connects at startup (exits on failure); User model (name, email unique, passwordHash hidden by default, role user/admin, timestamps) and repository (findUserByEmail, createUser); `npm run seed:admin` creates the admin from ADMIN_* env with bcryptjs and skips if it exists. Needs `npm install mongoose bcryptjs` in server. Not yet run by the owner.
+- Auth API done (checkpoint 2.3): `/api/auth` register (201, 409 if email taken), login (401 "Invalid email or password"), logout (204) and me. JWT (sub = user id, 7 days, HS256) in an httpOnly `token` cookie (sameSite lax, secure in production). zod DTOs, ZodError mapped to 400 in the error middleware, shared HttpError, cookie-parser, CORS with credentials. `requireAuth` middleware built here for `/me` (puts the id in `res.locals.userId`), so 2.4 only adds the admin guard. Needs JWT_SECRET (32+ chars) in server/.env. No stricter rate limit on auth routes yet. Not yet run by the owner.
+- Auth middleware done (checkpoint 2.4): cookie check (`requireAuth`) was built in 2.3; added `requireAdmin` (use after requireAuth, reads the role from the DB, 401 if the user is gone, 403 "Admins only"). Unused until the first admin routes in Phase 3 (`router.use(requireAuth, requireAdmin)`). Not yet run by the owner.
