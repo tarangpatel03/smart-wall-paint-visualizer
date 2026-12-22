@@ -6,4 +6,5 @@ export interface PublicUser {
   name: string;
   email: string;
   role: UserRole;
+  favouriteColourIds: string[];
 }

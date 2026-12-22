@@ -1,4 +1,3 @@
-import type { PublicUser } from "@shared";
 import bcrypt from "bcryptjs";
 import type { HydratedDocument } from "mongoose";
 
@@ -9,16 +8,10 @@ import {
   findUserByEmail,
   findUserById,
   findUserWithPasswordByEmail,
+  toPublicUser,
   type User,
 } from "../users/index.js";
 import type { LoginDto, RegisterDto } from "./dto/index.js";
-
-const toPublicUser = (user: HydratedDocument<User>): PublicUser => ({
-  id: user.id,
-  name: user.name,
-  email: user.email,
-  role: user.role,
-});
 
 const withToken = (user: HydratedDocument<User>) => ({
   user: toPublicUser(user),

@@ -15,6 +15,10 @@ const userSchema = new Schema<User>(
     // Hidden from queries unless asked for with .select('+passwordHash').
     passwordHash: { type: String, required: true, select: false },
     role: { type: String, enum: ["user", "admin"], default: "user" },
+    favouriteColourIds: {
+      type: [{ type: Schema.Types.ObjectId, ref: "Colour" }],
+      default: [],
+    },
   },
   { timestamps: true },
 );

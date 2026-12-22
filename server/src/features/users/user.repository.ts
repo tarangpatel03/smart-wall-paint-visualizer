@@ -14,4 +14,19 @@ export const findUserWithPasswordByEmail = (email: string) =>
 export const findUserById = async (id: string) =>
   isValidObjectId(id) ? UserModel.findById(id).exec() : null;
 
-export const createUser = (data: User) => UserModel.create(data);
+export const createUser = (data: Omit<User, "favouriteColourIds">) =>
+  UserModel.create(data);
+
+export const addFavouriteColour = (userId: string, colourId: string) =>
+  UserModel.findByIdAndUpdate(
+    userId,
+    { $addToSet: { favouriteColourIds: colourId } },
+    { returnDocument: "after" },
+  ).exec();
+
+export const removeFavouriteColour = (userId: string, colourId: string) =>
+  UserModel.findByIdAndUpdate(
+    userId,
+    { $pull: { favouriteColourIds: colourId } },
+    { returnDocument: "after" },
+  ).exec();

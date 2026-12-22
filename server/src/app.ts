@@ -12,6 +12,7 @@ import {
 } from "./common/middleware/index.js";
 import { sendResponse } from "./common/utils/index.js";
 import { authRouter } from "./features/auth/index.js";
+import { colourRouter } from "./features/colours/index.js";
 
 const app = express();
 
@@ -33,6 +34,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use("/api/auth", authRouter);
+app.use("/api/colours", colourRouter);
 
 app.get("/api/health", (_req, res) => {
   sendResponse(res, 200, "OK", null);
