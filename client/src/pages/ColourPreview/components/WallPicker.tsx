@@ -1,17 +1,22 @@
-import { Link } from 'react-router'
+import { Link } from "react-router";
 
-import { ROUTE_PATHS } from '@/constants'
-import type { PaintTrial, Wall } from '@/types'
-import { getWallColour } from '@/utils'
+import { ROUTE_PATHS } from "@/constants";
+import type { PaintTrial, Wall } from "@/types";
+import { getWallColour } from "@/utils";
 
 export interface WallPickerProps {
-  walls: Wall[]
-  trial: PaintTrial
-  onToggleDualTone: () => void
-  onSelectWall: (id: string) => void
+  walls: Wall[];
+  trial: PaintTrial;
+  onToggleDualTone: () => void;
+  onSelectWall: (id: string) => void;
 }
 
-export const WallPicker = ({ walls, trial, onToggleDualTone, onSelectWall }: WallPickerProps) => (
+export const WallPicker = ({
+  walls,
+  trial,
+  onToggleDualTone,
+  onSelectWall,
+}: WallPickerProps) => (
   <div className="flex flex-col gap-3">
     <div className="flex items-center justify-between">
       <b className="font-display text-h6 font-normal">Walls</b>
@@ -32,17 +37,24 @@ export const WallPicker = ({ walls, trial, onToggleDualTone, onSelectWall }: Wal
     >
       <span className="flex min-w-0 flex-1 flex-col">
         <b className="text-body-sm font-bold">Dual-tone</b>
-        <span className="text-caption text-ink-soft">A different colour on each wall</span>
+        <span className="text-caption text-ink-soft">
+          A different colour on each wall
+        </span>
       </span>
-      <span aria-hidden className={`flex h-6 w-11 flex-none items-center rounded-full p-0.5 ${trial.isDualTone ? 'bg-brand-600' : 'bg-line'}`}>
-        <span className={`size-5 rounded-full bg-white shadow-xs transition-transform ${trial.isDualTone ? 'translate-x-5' : ''}`} />
+      <span
+        aria-hidden
+        className={`flex h-6 w-11 flex-none items-center rounded-full p-0.5 ${trial.isDualTone ? "bg-brand-600" : "bg-line"}`}
+      >
+        <span
+          className={`size-5 rounded-full bg-white shadow-xs transition-transform ${trial.isDualTone ? "translate-x-5" : ""}`}
+        />
       </span>
     </button>
 
     <ul className="flex flex-col gap-2">
       {walls.map((wall) => {
-        const isSelected = trial.isDualTone && wall.id === trial.selectedWallId
-        const colour = getWallColour(trial, wall.id)
+        const isSelected = trial.isDualTone && wall.id === trial.selectedWallId;
+        const colour = getWallColour(trial, wall.id);
         return (
           <li key={wall.id}>
             <button
@@ -51,7 +63,9 @@ export const WallPicker = ({ walls, trial, onToggleDualTone, onSelectWall }: Wal
               aria-pressed={isSelected}
               onClick={() => onSelectWall(wall.id)}
               className={`flex w-full items-center gap-3 rounded-xl bg-surface p-2.5 text-left focus-visible:shadow-ring focus-visible:outline-none enabled:cursor-pointer enabled:hover:bg-linen ${
-                isSelected ? 'shadow-[inset_0_0_0_2.5px_var(--color-brand-600)]' : 'shadow-[inset_0_0_0_1.5px_var(--color-line)]'
+                isSelected
+                  ? "shadow-[inset_0_0_0_2.5px_var(--color-brand-600)]"
+                  : "shadow-[inset_0_0_0_1.5px_var(--color-line)]"
               }`}
             >
               <span className="flex size-7 flex-none items-center justify-center rounded-lg bg-butter text-body-sm font-bold text-butter-ink">
@@ -63,16 +77,20 @@ export const WallPicker = ({ walls, trial, onToggleDualTone, onSelectWall }: Wal
                   {colour.name} · {colour.code}
                 </span>
               </span>
-              <span aria-hidden className="size-6 flex-none rounded-full shadow-[inset_0_0_0_1.5px_rgb(0_0_0/0.1)]" style={{ backgroundColor: colour.hex }} />
+              <span
+                aria-hidden
+                className="size-6 flex-none rounded-full shadow-[inset_0_0_0_1.5px_rgb(0_0_0/0.1)]"
+                style={{ backgroundColor: colour.hex }}
+              />
             </button>
           </li>
-        )
+        );
       })}
     </ul>
     <p className="text-caption text-ink-muted">
       {trial.isDualTone
-        ? 'Pick a wall, then pick a colour. Its outline shows on the photo.'
-        : 'One colour goes on every wall. Turn on dual-tone to choose a wall.'}
+        ? "Pick a wall, then pick a colour. Its outline shows on the photo."
+        : "One colour goes on every wall. Turn on dual-tone to choose a wall."}
     </p>
   </div>
-)
+);

@@ -5,7 +5,7 @@ import {
   HowToUseHero,
   StepsSection,
   TipsSection,
-} from './components'
+} from "./components";
 
 const HowToUse = () => (
   <div className="page-container flex flex-col gap-12 pt-8 pb-16 md:gap-[72px] md:pt-12 md:pb-[72px]">
@@ -16,6 +16,6 @@ const HowToUse = () => (
     <DisclaimerSection />
     <HowToUseCta />
   </div>
-)
+);
 
-export default HowToUse
+export default HowToUse;

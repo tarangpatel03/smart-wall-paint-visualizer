@@ -1,17 +1,23 @@
-import { Tag } from '@/components/ui'
-import { ADMIN_USER_GRID_CLASS, ADMIN_USER_ROLE_FAMILY, ADMIN_USER_TINTS } from '@/constants'
-import type { AdminUser } from '@/types'
-import { getInitials, TAG_FAMILY_CLASSES } from '@/utils'
+import { Tag } from "@/components/ui";
+import {
+  ADMIN_USER_GRID_CLASS,
+  ADMIN_USER_ROLE_FAMILY,
+  ADMIN_USER_TINTS,
+} from "@/constants";
+import type { AdminUser } from "@/types";
+import { getInitials, TAG_FAMILY_CLASSES } from "@/utils";
 
 export interface UserRowProps {
-  user: AdminUser
-  index: number
+  user: AdminUser;
+  index: number;
 }
 
-const cellLabelClassName = 'w-16 flex-none text-caption text-ink-muted lg:hidden'
+const cellLabelClassName =
+  "w-16 flex-none text-caption text-ink-muted lg:hidden";
 
 export const UserRow = ({ user, index }: UserRowProps) => {
-  const tint = TAG_FAMILY_CLASSES[ADMIN_USER_TINTS[index % ADMIN_USER_TINTS.length]]
+  const tint =
+    TAG_FAMILY_CLASSES[ADMIN_USER_TINTS[index % ADMIN_USER_TINTS.length]];
 
   return (
     <li
@@ -27,7 +33,9 @@ export const UserRow = ({ user, index }: UserRowProps) => {
       </div>
       <div className="flex items-center gap-2">
         <span className={cellLabelClassName}>Email</span>
-        <span className="text-body-sm [overflow-wrap:anywhere]">{user.email}</span>
+        <span className="text-body-sm [overflow-wrap:anywhere]">
+          {user.email}
+        </span>
       </div>
       <div className="flex items-center gap-2">
         <span className={cellLabelClassName}>Role</span>
@@ -42,5 +50,5 @@ export const UserRow = ({ user, index }: UserRowProps) => {
         <span className="font-mono text-body-sm">{user.projects}</span>
       </div>
     </li>
-  )
-}
+  );
+};

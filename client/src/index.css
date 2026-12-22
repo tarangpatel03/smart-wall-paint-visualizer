@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 /*
  * Design tokens, taken from docs/design (Style kitchen v2).
@@ -81,9 +81,9 @@
   --color-info-tint: rgb(226 236 248);
 
   /* Fonts */
-  --font-sans: 'Figtree', system-ui, sans-serif;
-  --font-display: 'Young Serif', Georgia, serif;
-  --font-mono: 'DM Mono', ui-monospace, monospace;
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --font-display: "Young Serif", Georgia, serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
 
   /* Type scale: size, line height, weight, letter spacing */
   --text-h1: 48px;
@@ -126,10 +126,13 @@
   /* Shadows */
   --shadow-xs: 0 1px 2px rgb(70 50 20 / 0.08);
   --shadow-sm: 0 2px 6px rgb(70 50 20 / 0.09), 0 1px 2px rgb(70 50 20 / 0.06);
-  --shadow-md: 0 8px 20px -2px rgb(70 50 20 / 0.13), 0 2px 6px rgb(70 50 20 / 0.06);
-  --shadow-lg: 0 18px 40px -6px rgb(70 50 20 / 0.2), 0 4px 10px rgb(70 50 20 / 0.07);
+  --shadow-md:
+    0 8px 20px -2px rgb(70 50 20 / 0.13), 0 2px 6px rgb(70 50 20 / 0.06);
+  --shadow-lg:
+    0 18px 40px -6px rgb(70 50 20 / 0.2), 0 4px 10px rgb(70 50 20 / 0.07);
   --shadow-sheet: 0 -10px 30px rgb(70 50 20 / 0.18);
-  --shadow-ring: 0 0 0 2px var(--color-canvas), 0 0 0 4px var(--color-brand-400);
+  --shadow-ring:
+    0 0 0 2px var(--color-canvas), 0 0 0 4px var(--color-brand-400);
 }
 
 @layer base {

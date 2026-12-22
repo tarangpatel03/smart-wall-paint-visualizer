@@ -1,25 +1,36 @@
-import { useState } from 'react'
-import type { FormEvent } from 'react'
+import { useState } from "react";
+import type { FormEvent } from "react";
 
-import { Button, Modal, TextField } from '@/components/ui'
+import { Button, Modal, TextField } from "@/components/ui";
 
 export interface RenameDesignModalProps {
-  title: string
-  onSave: (title: string) => void
-  onClose: () => void
+  title: string;
+  onSave: (title: string) => void;
+  onClose: () => void;
 }
 
-export const RenameDesignModal = ({ title, onSave, onClose }: RenameDesignModalProps) => {
-  const [value, setValue] = useState(title)
+export const RenameDesignModal = ({
+  title,
+  onSave,
+  onClose,
+}: RenameDesignModalProps) => {
+  const [value, setValue] = useState(title);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    onSave(value)
-  }
+    event.preventDefault();
+    onSave(value);
+  };
 
   return (
-    <Modal titleId="rename-design-title" onClose={onClose} onSubmit={handleSubmit}>
-      <h2 id="rename-design-title" className="font-display text-[26px] leading-8">
+    <Modal
+      titleId="rename-design-title"
+      onClose={onClose}
+      onSubmit={handleSubmit}
+    >
+      <h2
+        id="rename-design-title"
+        className="font-display text-[26px] leading-8"
+      >
         Rename design
       </h2>
       <TextField
@@ -38,5 +49,5 @@ export const RenameDesignModal = ({ title, onSave, onClose }: RenameDesignModalP
         </Button>
       </div>
     </Modal>
-  )
-}
+  );
+};

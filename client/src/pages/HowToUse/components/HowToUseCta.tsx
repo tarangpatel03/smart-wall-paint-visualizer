@@ -1,7 +1,7 @@
-import { Plus } from 'lucide-react'
+import { Plus } from "lucide-react";
 
-import { ButtonLink, HighlightWord } from '@/components/ui'
-import { ROUTE_PATHS } from '@/constants'
+import { ButtonLink, HighlightWord } from "@/components/ui";
+import { ROUTE_PATHS } from "@/constants";
 
 export const HowToUseCta = () => (
   <section
@@ -10,17 +10,25 @@ export const HowToUseCta = () => (
   >
     <div className="flex max-w-[560px] flex-col gap-2.5">
       <h2 id="how-cta-title" className="font-display text-h3">
-        Ready to try your first <HighlightWord tone="peach">colour</HighlightWord>?
+        Ready to try your first{" "}
+        <HighlightWord tone="peach">colour</HighlightWord>?
       </h2>
-      <p className="text-body-lg text-ink-soft">Pick a room, upload a photo and see it in a new shade in minutes.</p>
+      <p className="text-body-lg text-ink-soft">
+        Pick a room, upload a photo and see it in a new shade in minutes.
+      </p>
     </div>
     <div className="flex flex-wrap gap-3 max-md:flex-col">
       <ButtonLink to={ROUTE_PATHS.upload} size="lg" className="max-md:w-full">
         <Plus aria-hidden="true" /> Start a project
       </ButtonLink>
-      <ButtonLink to={ROUTE_PATHS.dashboard} variant="ghost" size="lg" className="max-md:w-full">
+      <ButtonLink
+        to={ROUTE_PATHS.dashboard}
+        variant="ghost"
+        size="lg"
+        className="max-md:w-full"
+      >
         Back to dashboard
       </ButtonLink>
     </div>
   </section>
-)
+);

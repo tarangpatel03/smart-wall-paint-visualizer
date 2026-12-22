@@ -1,22 +1,32 @@
-import { Plus } from 'lucide-react'
+import { Plus } from "lucide-react";
 
-import { MAX_TRIALS } from '@/constants'
-import type { PaintTrial, Wall } from '@/types'
-import { getTrialDots } from '@/utils'
+import { MAX_TRIALS } from "@/constants";
+import type { PaintTrial, Wall } from "@/types";
+import { getTrialDots } from "@/utils";
 
 export interface TrialTabsProps {
-  trials: PaintTrial[]
-  activeId: string
-  walls: Wall[]
-  onSelect: (id: string) => void
-  onAdd: () => void
+  trials: PaintTrial[];
+  activeId: string;
+  walls: Wall[];
+  onSelect: (id: string) => void;
+  onAdd: () => void;
 }
 
-export const TrialTabs = ({ trials, activeId, walls, onSelect, onAdd }: TrialTabsProps) => (
+export const TrialTabs = ({
+  trials,
+  activeId,
+  walls,
+  onSelect,
+  onAdd,
+}: TrialTabsProps) => (
   <div className="flex items-center gap-2 overflow-x-auto pb-1">
-    <div role="tablist" aria-label="Design trials" className="flex items-center gap-2">
+    <div
+      role="tablist"
+      aria-label="Design trials"
+      className="flex items-center gap-2"
+    >
       {trials.map((trial) => {
-        const isActive = trial.id === activeId
+        const isActive = trial.id === activeId;
         return (
           <button
             key={trial.id}
@@ -26,8 +36,8 @@ export const TrialTabs = ({ trials, activeId, walls, onSelect, onAdd }: TrialTab
             onClick={() => onSelect(trial.id)}
             className={`flex h-11 flex-none cursor-pointer items-center gap-2 rounded-xl px-4 text-[15px] font-bold focus-visible:shadow-ring focus-visible:outline-none ${
               isActive
-                ? 'bg-brand-600 text-white shadow-[inset_0_-3px_0_var(--color-brand-800)]'
-                : 'bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field),inset_0_-3px_0_var(--color-line)] hover:bg-linen'
+                ? "bg-brand-600 text-white shadow-[inset_0_-3px_0_var(--color-brand-800)]"
+                : "bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field),inset_0_-3px_0_var(--color-line)] hover:bg-linen"
             }`}
           >
             <span className="flex -space-x-1">
@@ -42,7 +52,7 @@ export const TrialTabs = ({ trials, activeId, walls, onSelect, onAdd }: TrialTab
             </span>
             {trial.name}
           </button>
-        )
+        );
       })}
     </div>
     {trials.length < MAX_TRIALS && (
@@ -56,4 +66,4 @@ export const TrialTabs = ({ trials, activeId, walls, onSelect, onAdd }: TrialTab
       </button>
     )}
   </div>
-)
+);

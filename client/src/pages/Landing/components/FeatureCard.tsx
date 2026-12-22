@@ -1,8 +1,13 @@
-import { ChipCard } from '@/components/ui'
-import type { IconItem } from '@/types'
-import { TAG_FAMILY_CLASSES } from '@/utils'
+import { ChipCard } from "@/components/ui";
+import type { IconItem } from "@/types";
+import { TAG_FAMILY_CLASSES } from "@/utils";
 
-export const FeatureCard = ({ title, description, family, icon: Icon }: IconItem) => (
+export const FeatureCard = ({
+  title,
+  description,
+  family,
+  icon: Icon,
+}: IconItem) => (
   <ChipCard family={family}>
     <div className="flex items-start gap-4 py-[22px] pr-[22px] pl-8">
       <span
@@ -16,4 +21,4 @@ export const FeatureCard = ({ title, description, family, icon: Icon }: IconItem
       </div>
     </div>
   </ChipCard>
-)
+);

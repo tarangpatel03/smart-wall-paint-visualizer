@@ -1,30 +1,36 @@
-import { useNavigate } from 'react-router'
+import { useNavigate } from "react-router";
 
-import { HighlightWord, StepProgress, Toast } from '@/components/ui'
-import { PROJECT_STEPS, ROUTE_PATHS } from '@/constants'
-import { useWallSelection } from '@/hooks'
-import type { ColourPreviewState } from '@/types'
+import {
+  ConfirmModal,
+  HighlightWord,
+  StepProgress,
+  Toast,
+} from "@/components/ui";
+import { PROJECT_STEPS, ROUTE_PATHS } from "@/constants";
+import { useWallSelection } from "@/hooks";
+import type { ColourPreviewState } from "@/types";
 import {
   BrushSizeControl,
   CanvasHint,
-  ClearWallsModal,
   DraftBar,
   WallActionBar,
   WallCanvas,
   WallList,
   WallListSheet,
   WallToolbar,
-} from './components'
+} from "./components";
 
 const WallSelection = () => {
-  const navigate = useNavigate()
-  const selection = useWallSelection()
+  const navigate = useNavigate();
+  const selection = useWallSelection();
 
   const handleContinue = () => {
-    if (!selection.tryContinue()) return
-    const state: ColourPreviewState = { walls: selection.walls.filter((wall) => !wall.isHidden) }
-    navigate(ROUTE_PATHS.colourPreview, { state })
-  }
+    if (!selection.tryContinue()) return;
+    const state: ColourPreviewState = {
+      walls: selection.walls.filter((wall) => !wall.isHidden),
+    };
+    navigate(ROUTE_PATHS.colourPreview, { state });
+  };
 
   const wallList = (
     <WallList
@@ -39,7 +45,7 @@ const WallSelection = () => {
       onDelete={selection.deleteWall}
       onClearAll={selection.openClear}
     />
-  )
+  );
 
   return (
     <div className="page-container flex flex-col gap-6 pt-6 pb-16 md:pt-8 md:pb-[72px]">
@@ -64,8 +70,11 @@ const WallSelection = () => {
             onZoomOut={selection.zoomOut}
             onFit={selection.fitView}
           />
-          {(selection.tool === 'brush' || selection.tool === 'eraser') && (
-            <BrushSizeControl value={selection.brushSize} onChange={selection.setBrushSize} />
+          {(selection.tool === "brush" || selection.tool === "eraser") && (
+            <BrushSizeControl
+              value={selection.brushSize}
+              onChange={selection.setBrushSize}
+            />
           )}
           <WallCanvas
             walls={selection.walls}
@@ -90,10 +99,15 @@ const WallSelection = () => {
               onClose={selection.closeDraft}
             />
           ) : (
-            <CanvasHint tool={selection.tool} hasWalls={selection.walls.length > 0} />
+            <CanvasHint
+              tool={selection.tool}
+              hasWalls={selection.walls.length > 0}
+            />
           )}
           <div className="lg:hidden">
-            <WallListSheet wallCount={selection.walls.length}>{wallList}</WallListSheet>
+            <WallListSheet wallCount={selection.walls.length}>
+              {wallList}
+            </WallListSheet>
           </div>
         </div>
         <aside className="hidden rounded-2xl bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--color-line)] lg:block">
@@ -108,17 +122,29 @@ const WallSelection = () => {
       />
 
       {selection.isClearOpen && (
-        <ClearWallsModal
-          wallCount={selection.walls.length}
+        <ConfirmModal
+          titleId="clear-walls-title"
+          title="Clear all walls?"
+          description={
+            selection.walls.length === 1
+              ? "The wall and its points will be removed. You can undo this straight after."
+              : `All ${selection.walls.length} walls and their points will be removed. You can undo this straight after.`
+          }
+          cancelLabel="Keep walls"
+          confirmLabel="Clear all"
           onConfirm={selection.clearAll}
           onClose={selection.closeClear}
         />
       )}
       {selection.undoMessage && (
-        <Toast message={selection.undoMessage} onUndo={selection.undo} onDismiss={selection.dismissUndo} />
+        <Toast
+          message={selection.undoMessage}
+          onUndo={selection.undo}
+          onDismiss={selection.dismissUndo}
+        />
       )}
     </div>
-  )
-}
+  );
+};
 
-export default WallSelection
+export default WallSelection;

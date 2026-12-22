@@ -1,17 +1,17 @@
-export type AdminUserRole = 'Admin' | 'User'
+export type AdminUserRole = "Admin" | "User";
 
 export interface AdminUser {
-  id: number
-  name: string
-  email: string
-  role: AdminUserRole
-  joined: string
-  projects: number
+  id: number;
+  name: string;
+  email: string;
+  role: AdminUserRole;
+  joined: string;
+  projects: number;
 }
 
-export type AdminUserRoleFilter = AdminUserRole | 'All roles'
+export type AdminUserRoleFilter = AdminUserRole | "All roles";
 
 export interface AdminUserFilters {
-  query: string
-  role: AdminUserRoleFilter
+  query: string;
+  role: AdminUserRoleFilter;
 }

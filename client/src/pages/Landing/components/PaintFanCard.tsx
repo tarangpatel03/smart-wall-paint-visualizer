@@ -1,8 +1,12 @@
-import type { PaintCardItem } from '@/types'
-import { TAG_FAMILY_CLASSES } from '@/utils'
+import type { PaintCardItem } from "@/types";
+import { TAG_FAMILY_CLASSES } from "@/utils";
 
-export const PaintFanCard = ({ name, family, rotateClassName }: PaintCardItem) => {
-  const classes = TAG_FAMILY_CLASSES[family]
+export const PaintFanCard = ({
+  name,
+  family,
+  rotateClassName,
+}: PaintCardItem) => {
+  const classes = TAG_FAMILY_CLASSES[family];
 
   return (
     <div
@@ -12,5 +16,5 @@ export const PaintFanCard = ({ name, family, rotateClassName }: PaintCardItem) =
       <div className="pt-2.5 text-center font-display text-caption">{name}</div>
       <span className="absolute bottom-3.5 left-[33px] size-3 rounded-full bg-canvas shadow-[inset_0_1px_2px_rgb(60_40_10/0.3)]" />
     </div>
-  )
-}
+  );
+};

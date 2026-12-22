@@ -1,20 +1,20 @@
-import { Plus } from 'lucide-react'
+import { Plus } from "lucide-react";
 
-import { Button } from '@/components/ui'
-import { WallRow } from './WallRow'
-import type { Wall } from '@/types'
+import { Button } from "@/components/ui";
+import { WallRow } from "./WallRow";
+import type { Wall } from "@/types";
 
 export interface WallListProps {
-  walls: Wall[]
-  selectedId: string | null
-  renamingId: string | null
-  onAddWall: () => void
-  onSelect: (id: string) => void
-  onToggleHidden: (id: string) => void
-  onStartRename: (id: string) => void
-  onFinishRename: (id: string, name: string) => void
-  onDelete: (id: string) => void
-  onClearAll: () => void
+  walls: Wall[];
+  selectedId: string | null;
+  renamingId: string | null;
+  onAddWall: () => void;
+  onSelect: (id: string) => void;
+  onToggleHidden: (id: string) => void;
+  onStartRename: (id: string) => void;
+  onFinishRename: (id: string, name: string) => void;
+  onDelete: (id: string) => void;
+  onClearAll: () => void;
 }
 
 export const WallList = ({
@@ -35,7 +35,12 @@ export const WallList = ({
       <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-linen px-2 text-body-sm font-bold text-ink-soft">
         {walls.length}
       </span>
-      <Button variant="outline" size="sm" className="ml-auto" onClick={onAddWall}>
+      <Button
+        variant="outline"
+        size="sm"
+        className="ml-auto"
+        onClick={onAddWall}
+      >
         <Plus className="size-4" />
         Add wall
       </Button>
@@ -64,10 +69,15 @@ export const WallList = ({
             />
           ))}
         </ul>
-        <Button variant="ghost" size="sm" className="self-start" onClick={onClearAll}>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="self-start"
+          onClick={onClearAll}
+        >
           Clear all walls
         </Button>
       </>
     )}
   </section>
-)
+);

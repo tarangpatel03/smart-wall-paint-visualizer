@@ -1,15 +1,15 @@
-import { HighlightWord, StepProgress } from '@/components/ui'
-import { PROJECT_STEPS } from '@/constants'
-import { useImageUpload } from '@/hooks'
+import { HighlightWord, StepProgress } from "@/components/ui";
+import { PROJECT_STEPS } from "@/constants";
+import { useImageUpload } from "@/hooks";
 import {
   PhotoTips,
   ProjectNameField,
   SampleRoomCard,
   UploadDropZone,
-} from './components'
+} from "./components";
 
 const Upload = () => {
-  const upload = useImageUpload()
+  const upload = useImageUpload();
 
   return (
     <div className="page-container flex flex-col gap-8 pt-6 pb-16 md:pt-8 md:pb-[72px]">
@@ -20,7 +20,8 @@ const Upload = () => {
           Upload your <HighlightWord tone="butter">room</HighlightWord> photo
         </h1>
         <p className="max-w-[640px] text-body-lg text-ink-soft">
-          Start with a clear photo of the room you want to paint. You will choose the walls next.
+          Start with a clear photo of the room you want to paint. You will
+          choose the walls next.
         </p>
       </section>
 
@@ -38,15 +39,21 @@ const Upload = () => {
             onCancel={upload.cancel}
             onReset={upload.reset}
           />
-          <ProjectNameField value={upload.projectName} onChange={upload.setProjectName} />
+          <ProjectNameField
+            value={upload.projectName}
+            onChange={upload.setProjectName}
+          />
         </div>
-        <aside aria-label="Help" className="grid gap-5 md:grid-cols-2 lg:grid-cols-1">
+        <aside
+          aria-label="Help"
+          className="grid gap-5 md:grid-cols-2 lg:grid-cols-1"
+        >
           <PhotoTips />
           <SampleRoomCard onUseSample={upload.loadSampleRoom} />
         </aside>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Upload
+export default Upload;

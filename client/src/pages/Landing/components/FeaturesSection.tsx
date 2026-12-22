@@ -1,7 +1,7 @@
-import { HighlightWord, SectionHeading } from '@/components/ui'
-import { FEATURES } from '@/constants'
-import { FeatureCard } from './FeatureCard'
-import { getButtonClassName } from '@/utils'
+import { HighlightWord, SectionHeading } from "@/components/ui";
+import { FEATURES } from "@/constants";
+import { FeatureCard } from "./FeatureCard";
+import { getButtonClassName } from "@/utils";
 
 export const FeaturesSection = () => (
   <section className="bg-oat/55">
@@ -12,12 +12,13 @@ export const FeaturesSection = () => (
             eyebrow="What you get"
             title={
               <>
-                Everything you need to choose with <HighlightWord tone="butter">confidence</HighlightWord>
+                Everything you need to choose with{" "}
+                <HighlightWord tone="butter">confidence</HighlightWord>
               </>
             }
             description="Made for people repainting a room, not for designers."
           />
-          <a href="#try" className={getButtonClassName('primary', 'lg', false)}>
+          <a href="#try" className={getButtonClassName("primary", "lg", false)}>
             Try it
           </a>
         </div>
@@ -29,4 +30,4 @@ export const FeaturesSection = () => (
       </div>
     </div>
   </section>
-)
+);

@@ -1,7 +1,7 @@
-import { CircleAlert, TriangleAlert } from 'lucide-react'
+import { CircleAlert, TriangleAlert } from "lucide-react";
 
-import { DISCLAIMER_POINTS, PHOTO_OWNERSHIP_NOTE } from '@/constants'
-import { TAG_FAMILY_CLASSES } from '@/utils'
+import { DISCLAIMER_POINTS, PHOTO_OWNERSHIP_NOTE } from "@/constants";
+import { TAG_FAMILY_CLASSES } from "@/utils";
 
 export const DisclaimerSection = () => (
   <section
@@ -19,8 +19,8 @@ export const DisclaimerSection = () => (
         Disclaimer
       </h2>
       <p className="text-body-lg text-ink-soft">
-        Your preview is a helpful guide, not a promise of the final paint colour. Always test a sample on your wall before
-        you buy.
+        Your preview is a helpful guide, not a promise of the final paint
+        colour. Always test a sample on your wall before you buy.
       </p>
     </div>
     <div className="flex flex-col gap-5">
@@ -38,7 +38,10 @@ export const DisclaimerSection = () => (
         </div>
       ))}
       <div className="relative flex items-start gap-3 overflow-hidden rounded-2xl bg-rose/50 py-[18px] pr-5 pl-[26px] before:absolute before:inset-y-0 before:left-0 before:w-2 before:bg-rose-strip">
-        <CircleAlert aria-hidden="true" className="mt-0.5 size-[22px] flex-none stroke-2 text-clay-600" />
+        <CircleAlert
+          aria-hidden="true"
+          className="mt-0.5 size-[22px] flex-none stroke-2 text-clay-600"
+        />
         <div className="flex flex-col gap-0.5">
           <b>{PHOTO_OWNERSHIP_NOTE.title}</b>
           <span className="text-body">{PHOTO_OWNERSHIP_NOTE.description}</span>
@@ -46,4 +49,4 @@ export const DisclaimerSection = () => (
       </div>
     </div>
   </section>
-)
+);

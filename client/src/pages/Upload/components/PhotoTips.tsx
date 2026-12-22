@@ -1,9 +1,10 @@
-import { Info } from 'lucide-react'
-import { Tag } from '@/components/ui'
-import { FILE_RULES, PHOTO_TIPS } from '@/constants'
-import { TAG_FAMILY_CLASSES } from '@/utils'
+import { Info } from "lucide-react";
+import { Tag } from "@/components/ui";
+import { FILE_RULES, PHOTO_TIPS } from "@/constants";
+import { TAG_FAMILY_CLASSES } from "@/utils";
 
-const CARD_CLASSES = 'flex flex-col gap-4 rounded-[20px] bg-surface p-6 shadow-sm'
+const CARD_CLASSES =
+  "flex flex-col gap-4 rounded-[20px] bg-surface p-6 shadow-sm";
 
 export const PhotoTips = () => (
   <>
@@ -43,4 +44,4 @@ export const PhotoTips = () => (
       </div>
     </div>
   </>
-)
+);

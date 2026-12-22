@@ -1,36 +1,46 @@
-import type { LibraryTab } from '@/types'
+import type { LibraryTab } from "@/types";
 
 export interface LibraryTabsProps {
-  tab: LibraryTab
-  favouriteCount: number
-  onChange: (tab: LibraryTab) => void
+  tab: LibraryTab;
+  favouriteCount: number;
+  onChange: (tab: LibraryTab) => void;
 }
 
 const TAB_CLASSES =
-  'flex h-11 flex-none items-center gap-2 rounded-xl px-4 text-[15px] font-bold focus-visible:shadow-ring focus-visible:outline-none'
+  "flex h-11 flex-none items-center gap-2 rounded-xl px-4 text-[15px] font-bold focus-visible:shadow-ring focus-visible:outline-none";
 
-export const LibraryTabs = ({ tab, favouriteCount, onChange }: LibraryTabsProps) => (
-  <div role="tablist" aria-label="Library views" className="flex items-center gap-2 overflow-x-auto pb-1">
+export const LibraryTabs = ({
+  tab,
+  favouriteCount,
+  onChange,
+}: LibraryTabsProps) => (
+  <div
+    role="tablist"
+    aria-label="Library views"
+    className="flex items-center gap-2 overflow-x-auto pb-1"
+  >
     <button
       type="button"
       role="tab"
-      aria-selected={tab === 'all'}
-      onClick={() => onChange('all')}
-      className={`${TAB_CLASSES} cursor-pointer ${tab === 'all' ? 'bg-brand-600 text-white' : 'bg-linen text-ink-soft hover:text-ink'}`}
+      aria-selected={tab === "all"}
+      onClick={() => onChange("all")}
+      className={`${TAB_CLASSES} cursor-pointer ${tab === "all" ? "bg-brand-600 text-white" : "bg-linen text-ink-soft hover:text-ink"}`}
     >
       All colours
     </button>
     <button
       type="button"
       role="tab"
-      aria-selected={tab === 'favourites'}
-      onClick={() => onChange('favourites')}
-      className={`${TAB_CLASSES} cursor-pointer ${tab === 'favourites' ? 'bg-brand-600 text-white' : 'bg-linen text-ink-soft hover:text-ink'}`}
+      aria-selected={tab === "favourites"}
+      onClick={() => onChange("favourites")}
+      className={`${TAB_CLASSES} cursor-pointer ${tab === "favourites" ? "bg-brand-600 text-white" : "bg-linen text-ink-soft hover:text-ink"}`}
     >
       My favourites
       <span
         className={`inline-flex h-6 min-w-6 items-center justify-center rounded-full px-2 text-body-sm font-bold ${
-          tab === 'favourites' ? 'bg-white/25 text-white' : 'bg-surface text-ink-soft'
+          tab === "favourites"
+            ? "bg-white/25 text-white"
+            : "bg-surface text-ink-soft"
         }`}
       >
         {favouriteCount}
@@ -46,4 +56,4 @@ export const LibraryTabs = ({ tab, favouriteCount, onChange }: LibraryTabsProps)
       Patterns · Later
     </button>
   </div>
-)
+);

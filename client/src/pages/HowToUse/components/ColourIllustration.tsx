@@ -1,7 +1,7 @@
-import { RoomScene } from '@/components/ui/room'
-import { ORIGINAL_WALL_COLOUR, SAMPLE_COLOURS } from '@/constants'
+import { RoomScene } from "@/components/ui/room";
+import { ORIGINAL_WALL_COLOUR, SAMPLE_COLOURS } from "@/constants";
 
-const SWATCHES = SAMPLE_COLOURS.slice(0, 4)
+const SWATCHES = SAMPLE_COLOURS.slice(0, 4);
 
 export const ColourIllustration = () => (
   <>
@@ -14,9 +14,9 @@ export const ColourIllustration = () => (
         <span
           key={id}
           style={{ backgroundColor: hex }}
-          className={`size-[30px] rounded-full shadow-[inset_0_0_0_1px_rgb(40_30_10/0.18)] ${index === 0 ? 'ring-2 ring-brand-600 ring-offset-2 ring-offset-white' : ''}`}
+          className={`size-[30px] rounded-full shadow-[inset_0_0_0_1px_rgb(40_30_10/0.18)] ${index === 0 ? "ring-2 ring-brand-600 ring-offset-2 ring-offset-white" : ""}`}
         />
       ))}
     </div>
   </>
-)
+);

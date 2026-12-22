@@ -1,21 +1,26 @@
-import { useState } from 'react'
-import { Check, ChevronDown } from 'lucide-react'
+import { useState } from "react";
+import { Check, ChevronDown } from "lucide-react";
 
 export interface AdminSelectProps<T extends string> {
-  label: string
-  value: T
-  options: T[]
-  onChange: (value: T) => void
+  label: string;
+  value: T;
+  options: T[];
+  onChange: (value: T) => void;
 }
 
 // Filter dropdown that shows "Label value" and opens a listbox.
-export const AdminSelect = <T extends string>({ label, value, options, onChange }: AdminSelectProps<T>) => {
-  const [isOpen, setIsOpen] = useState(false)
+export const AdminSelect = <T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: AdminSelectProps<T>) => {
+  const [isOpen, setIsOpen] = useState(false);
 
   const pick = (option: T) => {
-    onChange(option)
-    setIsOpen(false)
-  }
+    onChange(option);
+    setIsOpen(false);
+  };
 
   return (
     <div className="relative flex-none">
@@ -52,10 +57,14 @@ export const AdminSelect = <T extends string>({ label, value, options, onChange 
                 aria-selected={option === value}
                 onClick={() => pick(option)}
                 className={`flex h-11 w-full cursor-pointer items-center gap-2 rounded-lg px-3 text-left text-[15px] hover:bg-linen focus-visible:shadow-ring focus-visible:outline-none ${
-                  option === value ? 'bg-brand-50 font-bold text-brand-800' : 'font-medium text-ink'
+                  option === value
+                    ? "bg-brand-50 font-bold text-brand-800"
+                    : "font-medium text-ink"
                 }`}
               >
-                {option === value && <Check className="size-4 flex-none stroke-[2.5]" />}
+                {option === value && (
+                  <Check className="size-4 flex-none stroke-[2.5]" />
+                )}
                 {option}
               </button>
             ))}
@@ -63,5 +72,5 @@ export const AdminSelect = <T extends string>({ label, value, options, onChange 
         </>
       )}
     </div>
-  )
-}
+  );
+};

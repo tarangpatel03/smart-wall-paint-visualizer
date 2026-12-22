@@ -1,43 +1,43 @@
-import { useRef, useState } from 'react'
-import type { PointerEvent } from 'react'
+import { useRef, useState } from "react";
+import type { PointerEvent } from "react";
 
-import { RoomScene } from '@/components/ui/room'
+import { RoomScene } from "@/components/ui/room";
 import {
   MIN_POLYGON_POINTS,
   POINT_TOUCH_PX,
   POINT_VISIBLE_PX,
   SAMPLE_ROOM_COLOUR,
-} from '@/constants'
-import type { Point, ViewState, Wall, WallTool } from '@/types'
-import { getWallCentre, pointsToPath } from '@/utils'
+} from "@/constants";
+import type { Point, ViewState, Wall, WallTool } from "@/types";
+import { getWallCentre, pointsToPath } from "@/utils";
 
 export interface WallCanvasProps {
-  walls: Wall[]
-  selectedId: string | null
-  tool: WallTool
-  draft: Point[]
-  brushSize: number
-  view: ViewState
-  onAddDraftPoint: (point: Point) => void
-  onCloseDraft: () => void
-  onStroke: (stroke: Point[]) => void
-  onErase: (point: Point, radius: number) => void
-  onMovePoint: (id: string, index: number, point: Point) => void
-  onInsertPoint: (id: string, afterIndex: number, point: Point) => void
-  onSelectWall: (id: string) => void
-  onPan: (dx: number, dy: number) => void
+  walls: Wall[];
+  selectedId: string | null;
+  tool: WallTool;
+  draft: Point[];
+  brushSize: number;
+  view: ViewState;
+  onAddDraftPoint: (point: Point) => void;
+  onCloseDraft: () => void;
+  onStroke: (stroke: Point[]) => void;
+  onErase: (point: Point, radius: number) => void;
+  onMovePoint: (id: string, index: number, point: Point) => void;
+  onInsertPoint: (id: string, afterIndex: number, point: Point) => void;
+  onSelectWall: (id: string) => void;
+  onPan: (dx: number, dy: number) => void;
 }
 
 const CURSORS: Record<WallTool, string> = {
-  polygon: 'cursor-crosshair',
-  brush: 'cursor-crosshair',
-  eraser: 'cursor-cell',
-  pan: 'cursor-grab active:cursor-grabbing',
-}
+  polygon: "cursor-crosshair",
+  brush: "cursor-crosshair",
+  eraser: "cursor-cell",
+  pan: "cursor-grab active:cursor-grabbing",
+};
 
-const clamp = (value: number) => Math.min(100, Math.max(0, value))
+const clamp = (value: number) => Math.min(100, Math.max(0, value));
 
-const stopEvent = (event: PointerEvent) => event.stopPropagation()
+const stopEvent = (event: PointerEvent) => event.stopPropagation();
 
 export const WallCanvas = ({
   walls,
@@ -55,63 +55,69 @@ export const WallCanvas = ({
   onSelectWall,
   onPan,
 }: WallCanvasProps) => {
-  const frameRef = useRef<HTMLDivElement>(null)
-  const layerRef = useRef<HTMLDivElement>(null)
-  const lastPanRef = useRef<{ x: number; y: number } | null>(null)
-  const [liveStroke, setLiveStroke] = useState<Point[] | null>(null)
+  const frameRef = useRef<HTMLDivElement>(null);
+  const layerRef = useRef<HTMLDivElement>(null);
+  const lastPanRef = useRef<{ x: number; y: number } | null>(null);
+  const [liveStroke, setLiveStroke] = useState<Point[] | null>(null);
 
   // Converts a pointer position to canvas units (0 to 100), whatever the zoom and pan.
   const toPoint = (event: PointerEvent): Point => {
-    const rect = layerRef.current?.getBoundingClientRect()
-    if (!rect) return { x: 0, y: 0 }
+    const rect = layerRef.current?.getBoundingClientRect();
+    if (!rect) return { x: 0, y: 0 };
     return {
       x: clamp(((event.clientX - rect.left) / rect.width) * 100),
       y: clamp(((event.clientY - rect.top) / rect.height) * 100),
-    }
-  }
+    };
+  };
 
   const getEraserRadius = () => {
-    const width = layerRef.current?.getBoundingClientRect().width ?? 1
-    return (brushSize / 2 / width) * 100
-  }
+    const width = layerRef.current?.getBoundingClientRect().width ?? 1;
+    return (brushSize / 2 / width) * 100;
+  };
 
   const handlePointerDown = (event: PointerEvent) => {
-    event.currentTarget.setPointerCapture(event.pointerId)
-    if (tool === 'polygon') onAddDraftPoint(toPoint(event))
-    if (tool === 'brush') setLiveStroke([toPoint(event)])
-    if (tool === 'eraser') onErase(toPoint(event), getEraserRadius())
-    if (tool === 'pan') lastPanRef.current = { x: event.clientX, y: event.clientY }
-  }
+    event.currentTarget.setPointerCapture(event.pointerId);
+    if (tool === "polygon") onAddDraftPoint(toPoint(event));
+    if (tool === "brush") setLiveStroke([toPoint(event)]);
+    if (tool === "eraser") onErase(toPoint(event), getEraserRadius());
+    if (tool === "pan")
+      lastPanRef.current = { x: event.clientX, y: event.clientY };
+  };
 
   const handlePointerMove = (event: PointerEvent) => {
-    if (event.buttons === 0) return
-    if (tool === 'brush' && liveStroke) setLiveStroke([...liveStroke, toPoint(event)])
-    if (tool === 'eraser') onErase(toPoint(event), getEraserRadius())
-    if (tool === 'pan' && lastPanRef.current) {
-      const rect = frameRef.current?.getBoundingClientRect()
-      if (!rect) return
+    if (event.buttons === 0) return;
+    if (tool === "brush" && liveStroke)
+      setLiveStroke([...liveStroke, toPoint(event)]);
+    if (tool === "eraser") onErase(toPoint(event), getEraserRadius());
+    if (tool === "pan" && lastPanRef.current) {
+      const rect = frameRef.current?.getBoundingClientRect();
+      if (!rect) return;
       onPan(
         ((event.clientX - lastPanRef.current.x) / rect.width) * 100,
         ((event.clientY - lastPanRef.current.y) / rect.height) * 100,
-      )
-      lastPanRef.current = { x: event.clientX, y: event.clientY }
+      );
+      lastPanRef.current = { x: event.clientX, y: event.clientY };
     }
-  }
+  };
 
   const handlePointerUp = () => {
-    if (tool === 'brush' && liveStroke) onStroke(liveStroke)
-    setLiveStroke(null)
-    lastPanRef.current = null
-  }
+    if (tool === "brush" && liveStroke) onStroke(liveStroke);
+    setLiveStroke(null);
+    lastPanRef.current = null;
+  };
 
   const handleCornerMove = (event: PointerEvent, id: string, index: number) => {
-    if (event.buttons === 0) return
-    onMovePoint(id, index, toPoint(event))
-  }
+    if (event.buttons === 0) return;
+    onMovePoint(id, index, toPoint(event));
+  };
 
-  const strokeWidth = brushSize * view.zoom
-  const selectedWall = walls.find((wall) => wall.id === selectedId)
-  const showHandles = tool === 'polygon' && draft.length === 0 && selectedWall?.kind === 'polygon' && !selectedWall.isHidden
+  const strokeWidth = brushSize * view.zoom;
+  const selectedWall = walls.find((wall) => wall.id === selectedId);
+  const showHandles =
+    tool === "polygon" &&
+    draft.length === 0 &&
+    selectedWall?.kind === "polygon" &&
+    !selectedWall.isHidden;
 
   return (
     <div
@@ -124,19 +130,26 @@ export const WallCanvas = ({
     >
       <div
         ref={layerRef}
-        style={{ transform: `translate(${view.panX}%, ${view.panY}%) scale(${view.zoom})` }}
+        style={{
+          transform: `translate(${view.panX}%, ${view.panY}%) scale(${view.zoom})`,
+        }}
         className="absolute inset-0 origin-center"
       >
         <RoomScene room="living" wallColour={SAMPLE_ROOM_COLOUR} />
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden className="pointer-events-none absolute inset-0 size-full">
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden
+          className="pointer-events-none absolute inset-0 size-full"
+        >
           {walls
             .filter((wall) => !wall.isHidden)
             .map((wall) => {
               const tone =
                 wall.id === selectedId
-                  ? 'fill-brand-500/35 stroke-brand-600 text-brand-600'
-                  : 'fill-clay-400/30 stroke-clay-600 text-clay-600'
-              return wall.kind === 'polygon' ? (
+                  ? "fill-brand-500/35 stroke-brand-600 text-brand-600"
+                  : "fill-clay-400/30 stroke-clay-600 text-clay-600";
+              return wall.kind === "polygon" ? (
                 <path
                   key={wall.id}
                   d={pointsToPath(wall.points, true)}
@@ -148,19 +161,27 @@ export const WallCanvas = ({
                 wall.strokes.map((stroke, index) => (
                   <path
                     key={`${wall.id}-${index}`}
-                    d={pointsToPath(stroke.length === 1 ? [stroke[0], stroke[0]] : stroke, false)}
+                    d={pointsToPath(
+                      stroke.length === 1 ? [stroke[0], stroke[0]] : stroke,
+                      false,
+                    )}
                     vectorEffect="non-scaling-stroke"
                     strokeWidth={strokeWidth}
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className={`fill-none ${wall.id === selectedId ? 'stroke-brand-500/40' : 'stroke-clay-400/35'}`}
+                    className={`fill-none ${wall.id === selectedId ? "stroke-brand-500/40" : "stroke-clay-400/35"}`}
                   />
                 ))
-              )
+              );
             })}
           {liveStroke && (
             <path
-              d={pointsToPath(liveStroke.length === 1 ? [liveStroke[0], liveStroke[0]] : liveStroke, false)}
+              d={pointsToPath(
+                liveStroke.length === 1
+                  ? [liveStroke[0], liveStroke[0]]
+                  : liveStroke,
+                false,
+              )}
               vectorEffect="non-scaling-stroke"
               strokeWidth={strokeWidth}
               strokeLinecap="round"
@@ -181,26 +202,36 @@ export const WallCanvas = ({
         {walls
           .filter((wall) => !wall.isHidden)
           .map((wall) => {
-            const centre = getWallCentre(wall)
+            const centre = getWallCentre(wall);
             return (
               <button
                 key={wall.id}
                 type="button"
                 onPointerDown={stopEvent}
                 onClick={() => onSelectWall(wall.id)}
-                style={{ left: `${centre.x}%`, top: `${centre.y}%`, transform: `translate(-50%, -50%) scale(${1 / view.zoom})` }}
+                style={{
+                  left: `${centre.x}%`,
+                  top: `${centre.y}%`,
+                  transform: `translate(-50%, -50%) scale(${1 / view.zoom})`,
+                }}
                 className={`absolute cursor-pointer rounded-lg px-2.5 py-1 text-body-sm font-bold focus-visible:shadow-ring focus-visible:outline-none ${
-                  wall.id === selectedId ? 'bg-brand-600 text-white' : 'bg-butter text-butter-ink'
+                  wall.id === selectedId
+                    ? "bg-brand-600 text-white"
+                    : "bg-butter text-butter-ink"
                 }`}
               >
                 {wall.name}
               </button>
-            )
+            );
           })}
         {showHandles &&
           selectedWall.points.map((point, index) => {
-            const next = selectedWall.points[(index + 1) % selectedWall.points.length]
-            const middle = { x: (point.x + next.x) / 2, y: (point.y + next.y) / 2 }
+            const next =
+              selectedWall.points[(index + 1) % selectedWall.points.length];
+            const middle = {
+              x: (point.x + next.x) / 2,
+              y: (point.y + next.y) / 2,
+            };
             return (
               <div key={index}>
                 <span
@@ -208,14 +239,28 @@ export const WallCanvas = ({
                   tabIndex={0}
                   aria-label={`Move corner ${index + 1}`}
                   onPointerDown={(event) => {
-                    stopEvent(event)
-                    event.currentTarget.setPointerCapture(event.pointerId)
+                    stopEvent(event);
+                    event.currentTarget.setPointerCapture(event.pointerId);
                   }}
-                  onPointerMove={(event) => handleCornerMove(event, selectedWall.id, index)}
-                  style={{ left: `${point.x}%`, top: `${point.y}%`, width: POINT_TOUCH_PX, height: POINT_TOUCH_PX, transform: `translate(-50%, -50%) scale(${1 / view.zoom})` }}
+                  onPointerMove={(event) =>
+                    handleCornerMove(event, selectedWall.id, index)
+                  }
+                  style={{
+                    left: `${point.x}%`,
+                    top: `${point.y}%`,
+                    width: POINT_TOUCH_PX,
+                    height: POINT_TOUCH_PX,
+                    transform: `translate(-50%, -50%) scale(${1 / view.zoom})`,
+                  }}
                   className="absolute flex cursor-move items-center justify-center"
                 >
-                  <span style={{ width: POINT_VISIBLE_PX, height: POINT_VISIBLE_PX }} className="rounded-full bg-white shadow-[inset_0_0_0_3px_var(--color-brand-600)]" />
+                  <span
+                    style={{
+                      width: POINT_VISIBLE_PX,
+                      height: POINT_VISIBLE_PX,
+                    }}
+                    className="rounded-full bg-white shadow-[inset_0_0_0_3px_var(--color-brand-600)]"
+                  />
                 </span>
                 <span
                   role="button"
@@ -223,31 +268,41 @@ export const WallCanvas = ({
                   aria-label={`Add a point after corner ${index + 1}`}
                   onPointerDown={stopEvent}
                   onClick={() => onInsertPoint(selectedWall.id, index, middle)}
-                  style={{ left: `${middle.x}%`, top: `${middle.y}%`, transform: `translate(-50%, -50%) scale(${1 / view.zoom})` }}
+                  style={{
+                    left: `${middle.x}%`,
+                    top: `${middle.y}%`,
+                    transform: `translate(-50%, -50%) scale(${1 / view.zoom})`,
+                  }}
                   className="absolute size-3.5 cursor-copy rounded-full bg-brand-200 shadow-[inset_0_0_0_2px_var(--color-brand-600)]"
                 />
               </div>
-            )
+            );
           })}
         {draft.map((point, index) => {
-          const isClosing = index === 0 && draft.length >= MIN_POLYGON_POINTS
+          const isClosing = index === 0 && draft.length >= MIN_POLYGON_POINTS;
           return (
             <span
               key={index}
-              role={isClosing ? 'button' : undefined}
-              aria-label={isClosing ? 'Close shape' : undefined}
+              role={isClosing ? "button" : undefined}
+              aria-label={isClosing ? "Close shape" : undefined}
               onPointerDown={isClosing ? stopEvent : undefined}
               onClick={isClosing ? onCloseDraft : undefined}
-              style={{ left: `${point.x}%`, top: `${point.y}%`, width: POINT_VISIBLE_PX, height: POINT_VISIBLE_PX, transform: `translate(-50%, -50%) scale(${1 / view.zoom})` }}
+              style={{
+                left: `${point.x}%`,
+                top: `${point.y}%`,
+                width: POINT_VISIBLE_PX,
+                height: POINT_VISIBLE_PX,
+                transform: `translate(-50%, -50%) scale(${1 / view.zoom})`,
+              }}
               className={`absolute rounded-full ${
                 isClosing
-                  ? 'cursor-pointer bg-clay-500 shadow-[0_0_0_4px_rgb(255_255_255/0.8)]'
-                  : 'pointer-events-none bg-white shadow-[inset_0_0_0_3px_var(--color-clay-600)]'
+                  ? "cursor-pointer bg-clay-500 shadow-[0_0_0_4px_rgb(255_255_255/0.8)]"
+                  : "pointer-events-none bg-white shadow-[inset_0_0_0_3px_var(--color-clay-600)]"
               }`}
             />
-          )
+          );
         })}
       </div>
     </div>
-  )
-}
+  );
+};

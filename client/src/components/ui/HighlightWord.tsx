@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react";
 
-import type { HighlightTone } from '@/types'
-import { HIGHLIGHT_FILL_CLASSES } from '@/utils'
+import type { HighlightTone } from "@/types";
+import { HIGHLIGHT_FILL_CLASSES } from "@/utils";
 
 export interface HighlightWordProps {
-  tone: HighlightTone
-  children: ReactNode
+  tone: HighlightTone;
+  children: ReactNode;
 }
 
 // A word with a roller stroke of colour behind it.
@@ -24,4 +24,4 @@ export const HighlightWord = ({ tone, children }: HighlightWordProps) => (
     </svg>
     {children}
   </span>
-)
+);

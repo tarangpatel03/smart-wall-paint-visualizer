@@ -1,15 +1,18 @@
-import { HighlightWord, SectionHeading } from '@/components/ui'
-import { COLOUR_FILTERS } from '@/constants'
-import { useColourFilter } from '@/hooks'
-import { ColourCard } from './ColourCard'
+import { HighlightWord, SectionHeading } from "@/components/ui";
+import { COLOUR_FILTERS } from "@/constants";
+import { useColourFilter } from "@/hooks";
+import { ColourCard } from "./ColourCard";
 
 export interface ColourLibrarySectionProps {
-  selectedColourId: number
-  onSelectColour: (id: number) => void
+  selectedColourId: number;
+  onSelectColour: (id: number) => void;
 }
 
-export const ColourLibrarySection = ({ selectedColourId, onSelectColour }: ColourLibrarySectionProps) => {
-  const { filter, colours, setFilter } = useColourFilter()
+export const ColourLibrarySection = ({
+  selectedColourId,
+  onSelectColour,
+}: ColourLibrarySectionProps) => {
+  const { filter, colours, setFilter } = useColourFilter();
 
   return (
     <section id="colours" className="page-container py-16 md:py-20 xl:py-24">
@@ -18,7 +21,8 @@ export const ColourLibrarySection = ({ selectedColourId, onSelectColour }: Colou
           eyebrow="Colour library"
           title={
             <>
-              Real colours, always <HighlightWord tone="aqua">named</HighlightWord>
+              Real colours, always{" "}
+              <HighlightWord tone="aqua">named</HighlightWord>
             </>
           }
           description="Every swatch shows its name and code, so you can find it in the shop. Pick one to try it on the wall above."
@@ -32,8 +36,8 @@ export const ColourLibrarySection = ({ selectedColourId, onSelectColour }: Colou
               onClick={() => setFilter(option)}
               className={`inline-flex h-9 cursor-pointer items-center overflow-hidden rounded-[10px] pr-4 pl-0 text-body-sm font-semibold before:mr-2 before:w-3 before:self-stretch focus-visible:shadow-ring focus-visible:outline-none ${
                 filter === option
-                  ? 'bg-brand-50 text-brand-800 shadow-[inset_0_0_0_2px_var(--color-brand-600)] before:bg-brand-600'
-                  : 'bg-surface text-ink-soft shadow-[inset_0_0_0_1.5px_var(--color-line)] before:bg-field hover:bg-linen'
+                  ? "bg-brand-50 text-brand-800 shadow-[inset_0_0_0_2px_var(--color-brand-600)] before:bg-brand-600"
+                  : "bg-surface text-ink-soft shadow-[inset_0_0_0_1.5px_var(--color-line)] before:bg-field hover:bg-linen"
               }`}
             >
               {option}
@@ -51,7 +55,9 @@ export const ColourLibrarySection = ({ selectedColourId, onSelectColour }: Colou
           />
         ))}
       </div>
-      <p className="mt-5 text-caption text-ink-muted">Sample colours and codes are shown for illustration.</p>
+      <p className="mt-5 text-caption text-ink-muted">
+        Sample colours and codes are shown for illustration.
+      </p>
     </section>
-  )
-}
+  );
+};

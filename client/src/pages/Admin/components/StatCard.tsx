@@ -1,17 +1,17 @@
-import { ArrowDown, ArrowUp } from 'lucide-react'
+import { ArrowDown, ArrowUp } from "lucide-react";
 
-import { Tag } from '@/components/ui'
-import { ADMIN_STATS_COMPARISON } from '@/constants'
-import type { AdminStat } from '@/types'
-import { TAG_FAMILY_CLASSES } from '@/utils'
+import { Tag } from "@/components/ui";
+import { ADMIN_STATS_COMPARISON } from "@/constants";
+import type { AdminStat } from "@/types";
+import { TAG_FAMILY_CLASSES } from "@/utils";
 
 export interface StatCardProps {
-  stat: AdminStat
+  stat: AdminStat;
 }
 
 export const StatCard = ({ stat }: StatCardProps) => {
-  const classes = TAG_FAMILY_CLASSES[stat.family]
-  const TrendIcon = stat.trendDirection === 'up' ? ArrowUp : ArrowDown
+  const classes = TAG_FAMILY_CLASSES[stat.family];
+  const TrendIcon = stat.trendDirection === "up" ? ArrowUp : ArrowDown;
 
   return (
     <div
@@ -30,5 +30,5 @@ export const StatCard = ({ stat }: StatCardProps) => {
         <span className="text-caption">{ADMIN_STATS_COMPARISON}</span>
       </div>
     </div>
-  )
-}
+  );
+};

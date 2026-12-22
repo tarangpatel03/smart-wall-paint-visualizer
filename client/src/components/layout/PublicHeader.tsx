@@ -1,13 +1,13 @@
-import { Logo } from './Logo'
-import { NavItem } from './NavItem'
-import { Button, ButtonLink, DropdownPanel, MenuLink } from '@/components/ui'
-import { Menu, X } from 'lucide-react'
-import { PUBLIC_NAV_LINKS, ROUTE_PATHS } from '@/constants'
-import { useActiveMenu } from '@/hooks'
+import { Logo } from "./Logo";
+import { NavItem } from "./NavItem";
+import { Button, ButtonLink, DropdownPanel, MenuLink } from "@/components/ui";
+import { Menu, X } from "lucide-react";
+import { PUBLIC_NAV_LINKS, ROUTE_PATHS } from "@/constants";
+import { useActiveMenu } from "@/hooks";
 
 export const PublicHeader = () => {
-  const { activeMenu, toggleMenu, closeMenu } = useActiveMenu<'nav'>()
-  const isMenuOpen = activeMenu === 'nav'
+  const { activeMenu, toggleMenu, closeMenu } = useActiveMenu<"nav">();
+  const isMenuOpen = activeMenu === "nav";
 
   return (
     <header className="relative z-30 border-b-[1.5px] border-line bg-surface">
@@ -19,7 +19,11 @@ export const PublicHeader = () => {
           ))}
         </nav>
         <div className="relative flex items-center gap-2.5">
-          <ButtonLink to={ROUTE_PATHS.auth} variant="ghost" className="hidden md:inline-flex">
+          <ButtonLink
+            to={ROUTE_PATHS.auth}
+            variant="ghost"
+            className="hidden md:inline-flex"
+          >
             Log in
           </ButtonLink>
           <ButtonLink to={ROUTE_PATHS.register}>Sign up</ButtonLink>
@@ -27,20 +31,29 @@ export const PublicHeader = () => {
             variant="outline"
             iconOnly
             className="lg:hidden"
-            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
-            onClick={() => toggleMenu('nav')}
+            onClick={() => toggleMenu("nav")}
           >
             {isMenuOpen ? <X className="stroke-2" /> : <Menu />}
           </Button>
           {isMenuOpen && (
             <DropdownPanel onClose={closeMenu}>
               {PUBLIC_NAV_LINKS.map((link) => (
-                <MenuLink key={link.to} to={link.to} end={link.end} onClick={closeMenu}>
+                <MenuLink
+                  key={link.to}
+                  to={link.to}
+                  end={link.end}
+                  onClick={closeMenu}
+                >
                   {link.label}
                 </MenuLink>
               ))}
-              <MenuLink to={ROUTE_PATHS.auth} onClick={closeMenu} className="md:hidden">
+              <MenuLink
+                to={ROUTE_PATHS.auth}
+                onClick={closeMenu}
+                className="md:hidden"
+              >
                 Log in
               </MenuLink>
             </DropdownPanel>
@@ -48,5 +61,5 @@ export const PublicHeader = () => {
         </div>
       </div>
     </header>
-  )
-}
+  );
+};

@@ -1,31 +1,31 @@
-import type { ChangeEvent, DragEvent } from 'react'
+import type { ChangeEvent, DragEvent } from "react";
 
-import { UploadError } from './UploadError'
-import { UploadIdle } from './UploadIdle'
-import { UploadProgress } from './UploadProgress'
-import { UploadSuccess } from './UploadSuccess'
-import type { UploadErrorKind, UploadFile, UploadPhase } from '@/types'
+import { UploadError } from "./UploadError";
+import { UploadIdle } from "./UploadIdle";
+import { UploadProgress } from "./UploadProgress";
+import { UploadSuccess } from "./UploadSuccess";
+import type { UploadErrorKind, UploadFile, UploadPhase } from "@/types";
 
 export interface UploadDropZoneProps {
-  phase: UploadPhase
-  progress: number
-  file: UploadFile | null
-  errorKind: UploadErrorKind | null
-  onSelectFile: (file: File | undefined) => void
-  onDragOver: () => void
-  onDragLeave: () => void
-  onDrop: (file: File | undefined) => void
-  onCancel: () => void
-  onReset: () => void
+  phase: UploadPhase;
+  progress: number;
+  file: UploadFile | null;
+  errorKind: UploadErrorKind | null;
+  onSelectFile: (file: File | undefined) => void;
+  onDragOver: () => void;
+  onDragLeave: () => void;
+  onDrop: (file: File | undefined) => void;
+  onCancel: () => void;
+  onReset: () => void;
 }
 
 const ZONE_CLASSES: Record<UploadPhase, string> = {
-  idle: 'border-dashed border-brand-300 bg-surface',
-  over: 'border-solid border-brand-600 bg-brand-50',
-  error: 'border-dashed border-error bg-error-tint',
-  uploading: 'border-solid border-line bg-surface',
-  success: 'border-solid border-line bg-surface',
-}
+  idle: "border-dashed border-brand-300 bg-surface",
+  over: "border-solid border-brand-600 bg-brand-50",
+  error: "border-dashed border-error bg-error-tint",
+  uploading: "border-solid border-line bg-surface",
+  success: "border-solid border-line bg-surface",
+};
 
 export const UploadDropZone = ({
   phase,
@@ -40,24 +40,25 @@ export const UploadDropZone = ({
   onReset,
 }: UploadDropZoneProps) => {
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    onSelectFile(event.target.files?.[0])
+    onSelectFile(event.target.files?.[0]);
     // Lets the same file be chosen again after an error or reset.
-    event.target.value = ''
-  }
+    event.target.value = "";
+  };
 
   const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
-    event.preventDefault()
-    onDragOver()
-  }
+    event.preventDefault();
+    onDragOver();
+  };
 
   const handleDragLeave = (event: DragEvent<HTMLDivElement>) => {
-    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) onDragLeave()
-  }
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null))
+      onDragLeave();
+  };
 
   const handleDrop = (event: DragEvent<HTMLDivElement>) => {
-    event.preventDefault()
-    onDrop(event.dataTransfer.files[0])
-  }
+    event.preventDefault();
+    onDrop(event.dataTransfer.files[0]);
+  };
 
   return (
     <div
@@ -85,10 +86,18 @@ export const UploadDropZone = ({
         onChange={handleChange}
         className="sr-only"
       />
-      {(phase === 'idle' || phase === 'over') && <UploadIdle isOver={phase === 'over'} />}
-      {phase === 'uploading' && file && <UploadProgress file={file} progress={progress} onCancel={onCancel} />}
-      {phase === 'success' && file && <UploadSuccess file={file} onReset={onReset} />}
-      {phase === 'error' && file && errorKind && <UploadError kind={errorKind} file={file} />}
+      {(phase === "idle" || phase === "over") && (
+        <UploadIdle isOver={phase === "over"} />
+      )}
+      {phase === "uploading" && file && (
+        <UploadProgress file={file} progress={progress} onCancel={onCancel} />
+      )}
+      {phase === "success" && file && (
+        <UploadSuccess file={file} onReset={onReset} />
+      )}
+      {phase === "error" && file && errorKind && (
+        <UploadError kind={errorKind} file={file} />
+      )}
     </div>
-  )
-}
+  );
+};

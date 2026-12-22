@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { CircleAlert } from "lucide-react"
+import { CircleAlert } from "lucide-react";
 
 export interface TextFieldProps extends Omit<ComponentProps<"input">, "id"> {
   id: string;

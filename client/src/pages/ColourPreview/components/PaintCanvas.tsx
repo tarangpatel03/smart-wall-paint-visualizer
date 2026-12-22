@@ -1,38 +1,54 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties } from "react";
 
-import { CompareIcon } from '@/components/ui/icons'
-import { RoomScene } from '@/components/ui/room'
-import { Tag } from '@/components/ui'
-import { SAMPLE_ROOM_COLOUR } from '@/constants'
-import { useCompareSlider } from '@/hooks'
-import type { CompareMode, PaintTrial, Wall } from '@/types'
-import { getBrightnessOverlay, getFinishSheen, getWallColour, pointsToPath } from '@/utils'
+import { CompareIcon } from "@/components/ui/icons";
+import { RoomScene } from "@/components/ui/room";
+import { Tag } from "@/components/ui";
+import { SAMPLE_ROOM_COLOUR } from "@/constants";
+import { useCompareSlider } from "@/hooks";
+import type { CompareMode, PaintTrial, Wall } from "@/types";
+import {
+  getBrightnessOverlay,
+  getFinishSheen,
+  getWallColour,
+  pointsToPath,
+} from "@/utils";
 
 export interface PaintCanvasProps {
-  walls: Wall[]
-  trial: PaintTrial
-  compareMode: CompareMode
-  zoom: number
-  isLoading: boolean
+  walls: Wall[];
+  trial: PaintTrial;
+  compareMode: CompareMode;
+  zoom: number;
+  isLoading: boolean;
 }
 
-export const PaintCanvas = ({ walls, trial, compareMode, zoom, isLoading }: PaintCanvasProps) => {
-  const { position, handleChange } = useCompareSlider()
+export const PaintCanvas = ({
+  walls,
+  trial,
+  compareMode,
+  zoom,
+  isLoading,
+}: PaintCanvasProps) => {
+  const { position, handleChange } = useCompareSlider();
   // The one runtime value Tailwind cannot know in advance. Everything else is a class.
-  const positionStyle = { '--slider-position': position / 100 } as CSSProperties
-  const brightness = getBrightnessOverlay(trial.brightness)
-  const sheen = getFinishSheen(trial)
-  const isCompare = compareMode === 'compare'
+  const positionStyle = {
+    "--slider-position": position / 100,
+  } as CSSProperties;
+  const brightness = getBrightnessOverlay(trial.brightness);
+  const sheen = getFinishSheen(trial);
+  const isCompare = compareMode === "compare";
 
   // Draws one wall in a single flat colour. Brush walls are strokes, polygon walls are filled shapes.
   const renderShape = (wall: Wall, colour: string) =>
-    wall.kind === 'polygon' ? (
+    wall.kind === "polygon" ? (
       <path d={pointsToPath(wall.points, true)} fill={colour} />
     ) : (
       wall.strokes.map((stroke, index) => (
         <path
           key={index}
-          d={pointsToPath(stroke.length === 1 ? [stroke[0], stroke[0]] : stroke, false)}
+          d={pointsToPath(
+            stroke.length === 1 ? [stroke[0], stroke[0]] : stroke,
+            false,
+          )}
           vectorEffect="non-scaling-stroke"
           strokeWidth={wall.brushSize * zoom}
           strokeLinecap="round"
@@ -41,42 +57,58 @@ export const PaintCanvas = ({ walls, trial, compareMode, zoom, isLoading }: Pain
           className="fill-none"
         />
       ))
-    )
+    );
 
-  const before = <RoomScene room="living" wallColour={SAMPLE_ROOM_COLOUR} />
+  const before = <RoomScene room="living" wallColour={SAMPLE_ROOM_COLOUR} />;
 
   const after = (
     <>
       <RoomScene room="living" wallColour={SAMPLE_ROOM_COLOUR} />
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden className="pointer-events-none absolute inset-0 size-full">
+      <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden
+        className="pointer-events-none absolute inset-0 size-full"
+      >
         {walls.map((wall) => (
           <g key={wall.id}>
-            <g opacity={trial.opacity / 100}>{renderShape(wall, getWallColour(trial, wall.id).hex)}</g>
-            <g opacity={brightness.opacity}>{renderShape(wall, brightness.fill)}</g>
-            <g opacity={sheen}>{renderShape(wall, '#FFFFFF')}</g>
-            {trial.isDualTone && wall.id === trial.selectedWallId && wall.kind === 'polygon' && (
-              <path
-                d={pointsToPath(wall.points, true)}
-                vectorEffect="non-scaling-stroke"
-                strokeWidth={3}
-                className="fill-none stroke-brand-600"
-              />
-            )}
+            <g opacity={trial.opacity / 100}>
+              {renderShape(wall, getWallColour(trial, wall.id).hex)}
+            </g>
+            <g opacity={brightness.opacity}>
+              {renderShape(wall, brightness.fill)}
+            </g>
+            <g opacity={sheen}>{renderShape(wall, "#FFFFFF")}</g>
+            {trial.isDualTone &&
+              wall.id === trial.selectedWallId &&
+              wall.kind === "polygon" && (
+                <path
+                  d={pointsToPath(wall.points, true)}
+                  vectorEffect="non-scaling-stroke"
+                  strokeWidth={3}
+                  className="fill-none stroke-brand-600"
+                />
+              )}
           </g>
         ))}
       </svg>
     </>
-  )
+  );
 
   return (
     <div
       style={positionStyle}
       className="group relative isolate aspect-[8/5] w-full overflow-hidden rounded-2xl bg-linen select-none"
     >
-      <div style={{ transform: `scale(${zoom})` }} className="absolute inset-0 origin-center">
-        {compareMode === 'before' ? before : after}
+      <div
+        style={{ transform: `scale(${zoom})` }}
+        className="absolute inset-0 origin-center"
+      >
+        {compareMode === "before" ? before : after}
         {isCompare && (
-          <div className="absolute inset-0 [clip-path:inset(0_calc(100%_-_100%_*_var(--slider-position))_0_0)]">{before}</div>
+          <div className="absolute inset-0 [clip-path:inset(0_calc(100%_-_100%_*_var(--slider-position))_0_0)]">
+            {before}
+          </div>
         )}
       </div>
       {isCompare && (
@@ -104,17 +136,28 @@ export const PaintCanvas = ({ walls, trial, compareMode, zoom, isLoading }: Pain
         </>
       )}
       <Tag
-        family={compareMode === 'before' ? 'sky' : 'eucalyptus'}
+        family={compareMode === "before" ? "sky" : "eucalyptus"}
         className="pointer-events-none absolute top-3.5 left-3.5 shadow-[0_1px_3px_rgb(0_0_0/0.15)]"
       >
-        {compareMode === 'before' ? 'Before' : compareMode === 'after' ? 'After' : 'Before | After'}
+        {compareMode === "before"
+          ? "Before"
+          : compareMode === "after"
+            ? "After"
+            : "Before | After"}
       </Tag>
       {isLoading && (
-        <div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-surface/85 text-center">
-          <b className="font-display text-h5 font-normal">Mixing your colours…</b>
-          <span className="text-body-sm text-ink-soft">Getting your walls ready.</span>
+        <div
+          role="status"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-surface/85 text-center"
+        >
+          <b className="font-display text-h5 font-normal">
+            Mixing your colours…
+          </b>
+          <span className="text-body-sm text-ink-soft">
+            Getting your walls ready.
+          </span>
         </div>
       )}
     </div>
-  )
-}
+  );
+};

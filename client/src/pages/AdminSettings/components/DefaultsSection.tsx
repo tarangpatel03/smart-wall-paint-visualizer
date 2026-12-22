@@ -1,16 +1,23 @@
-import { ADMIN_COLOUR_HEX_PRESETS, FINISHES } from '@/constants'
-import { FinishButton } from '@/components/ui'
-import { SettingsCard } from './SettingsCard'
-import type { FinishName } from '@/types'
+import { ADMIN_COLOUR_HEX_PRESETS, FINISHES } from "@/constants";
+import { FinishButton } from "@/components/ui";
+import { SettingsCard } from "./SettingsCard";
+import type { FinishName } from "@/types";
 
 export interface DefaultsSectionProps {
-  defaultFinish: FinishName
-  onChange: (finish: FinishName) => void
+  defaultFinish: FinishName;
+  onChange: (finish: FinishName) => void;
 }
 
-export const DefaultsSection = ({ defaultFinish, onChange }: DefaultsSectionProps) => (
+export const DefaultsSection = ({
+  defaultFinish,
+  onChange,
+}: DefaultsSectionProps) => (
   <SettingsCard title="Defaults" description="What a new design starts with.">
-    <div role="group" aria-labelledby="default-finish-label" className="flex flex-col gap-2">
+    <div
+      role="group"
+      aria-labelledby="default-finish-label"
+      className="flex flex-col gap-2"
+    >
       <span id="default-finish-label" className="text-body-sm font-semibold">
         Default finish
       </span>
@@ -27,4 +34,4 @@ export const DefaultsSection = ({ defaultFinish, onChange }: DefaultsSectionProp
       </div>
     </div>
   </SettingsCard>
-)
+);

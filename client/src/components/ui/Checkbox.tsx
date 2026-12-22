@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { Check, CircleAlert } from "lucide-react"
+import { Check, CircleAlert } from "lucide-react";
 
 export interface CheckboxProps extends Omit<ComponentProps<"input">, "type"> {
   children: ReactNode;

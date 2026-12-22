@@ -1,36 +1,49 @@
-import { ExternalLink, X } from 'lucide-react'
+import { ExternalLink, X } from "lucide-react";
 
-import { Button, ButtonLink, ColourBlock, Modal } from '@/components/ui'
-import { RoomScene } from '@/components/ui/room'
-import { ADMIN_USER_TINTS, ROUTE_PATHS } from '@/constants'
-import type { AdminDesign } from '@/types'
+import { Button, ButtonLink, ColourBlock, Modal } from "@/components/ui";
+import { RoomScene } from "@/components/ui/room";
+import { ADMIN_USER_TINTS, ROUTE_PATHS } from "@/constants";
+import type { AdminDesign } from "@/types";
 import {
   getDesignColoursUsed,
   getDesignOwner,
   getInitials,
   getOwnerIndex,
   TAG_FAMILY_CLASSES,
-} from '@/utils'
+} from "@/utils";
 
 export interface DesignViewModalProps {
-  design: AdminDesign
-  onClose: () => void
+  design: AdminDesign;
+  onClose: () => void;
 }
 
-const sectionLabelClassName = 'text-caption font-bold tracking-[0.06em] text-ink-muted uppercase'
+const sectionLabelClassName =
+  "text-caption font-bold tracking-[0.06em] text-ink-muted uppercase";
 
 export const DesignViewModal = ({ design, onClose }: DesignViewModalProps) => {
-  const owner = getDesignOwner(design)
-  const tint = TAG_FAMILY_CLASSES[ADMIN_USER_TINTS[getOwnerIndex(design) % ADMIN_USER_TINTS.length]]
+  const owner = getDesignOwner(design);
+  const tint =
+    TAG_FAMILY_CLASSES[
+      ADMIN_USER_TINTS[getOwnerIndex(design) % ADMIN_USER_TINTS.length]
+    ];
 
   return (
-    <Modal titleId="design-view-title" onClose={onClose} widthClassName="max-w-[720px]">
+    <Modal
+      titleId="design-view-title"
+      onClose={onClose}
+      widthClassName="max-w-[720px]"
+    >
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h2 id="design-view-title" className="font-display text-[28px] leading-[34px]">
+          <h2
+            id="design-view-title"
+            className="font-display text-[28px] leading-[34px]"
+          >
             {design.title}
           </h2>
-          <span className="text-body-sm text-ink-soft">Saved {design.date}</span>
+          <span className="text-body-sm text-ink-soft">
+            Saved {design.date}
+          </span>
         </div>
         <Button variant="ghost" iconOnly aria-label="Close" onClick={onClose}>
           <X />
@@ -40,7 +53,9 @@ export const DesignViewModal = ({ design, onClose }: DesignViewModalProps) => {
       <div className="relative h-[300px] overflow-hidden rounded-2xl ring-1 ring-line">
         <RoomScene room={design.room} wallColour={design.wallColour} />
       </div>
-      <p className="text-body-sm text-ink-soft">Colours on screen are a guide only. Test a sample in your room first.</p>
+      <p className="text-body-sm text-ink-soft">
+        Colours on screen are a guide only. Test a sample in your room first.
+      </p>
 
       <div className="flex flex-wrap items-start gap-x-8 gap-y-4">
         <div className="flex flex-col gap-1.5">
@@ -62,10 +77,16 @@ export const DesignViewModal = ({ design, onClose }: DesignViewModalProps) => {
           <div className="flex flex-wrap gap-3">
             {getDesignColoursUsed(design).map((colour) => (
               <div key={colour.hex} className="flex items-center gap-2">
-                <ColourBlock hex={colour.hex} label={colour.name} className="size-7 rounded-full" />
+                <ColourBlock
+                  hex={colour.hex}
+                  label={colour.name}
+                  className="size-7 rounded-full"
+                />
                 <div className="flex flex-col">
                   <b className="text-body-sm font-bold">{colour.name}</b>
-                  <span className="font-mono text-caption text-ink-muted">{colour.code}</span>
+                  <span className="font-mono text-caption text-ink-muted">
+                    {colour.code}
+                  </span>
                 </div>
               </div>
             ))}
@@ -82,5 +103,5 @@ export const DesignViewModal = ({ design, onClose }: DesignViewModalProps) => {
         </ButtonLink>
       </div>
     </Modal>
-  )
-}
+  );
+};

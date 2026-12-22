@@ -1,10 +1,10 @@
-import { AdminSearchField, AdminSelect } from '@/components/ui'
-import { ADMIN_DESIGN_OWNER_FILTERS, ADMIN_DESIGN_SORTS } from '@/constants'
-import type { AdminDesignFilters } from '@/types'
+import { AdminSearchField, AdminSelect } from "@/components/ui";
+import { ADMIN_DESIGN_OWNER_FILTERS, ADMIN_DESIGN_SORTS } from "@/constants";
+import type { AdminDesignFilters } from "@/types";
 
 export interface DesignsToolbarProps {
-  filters: AdminDesignFilters
-  onChange: (changes: Partial<AdminDesignFilters>) => void
+  filters: AdminDesignFilters;
+  onChange: (changes: Partial<AdminDesignFilters>) => void;
 }
 
 export const DesignsToolbar = ({ filters, onChange }: DesignsToolbarProps) => (
@@ -28,4 +28,4 @@ export const DesignsToolbar = ({ filters, onChange }: DesignsToolbarProps) => (
       onChange={(sort) => onChange({ sort })}
     />
   </div>
-)
+);

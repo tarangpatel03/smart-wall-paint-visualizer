@@ -1,12 +1,15 @@
-import { TextField } from '@/components/ui'
-import { PROJECT_NAME_MAX_LENGTH } from '@/constants'
+import { TextField } from "@/components/ui";
+import { PROJECT_NAME_MAX_LENGTH } from "@/constants";
 
 export interface ProjectNameFieldProps {
-  value: string
-  onChange: (value: string) => void
+  value: string;
+  onChange: (value: string) => void;
 }
 
-export const ProjectNameField = ({ value, onChange }: ProjectNameFieldProps) => (
+export const ProjectNameField = ({
+  value,
+  onChange,
+}: ProjectNameFieldProps) => (
   <TextField
     id="project-name"
     label="Project name (optional)"
@@ -16,4 +19,4 @@ export const ProjectNameField = ({ value, onChange }: ProjectNameFieldProps) => 
     value={value}
     onChange={(event) => onChange(event.target.value)}
   />
-)
+);

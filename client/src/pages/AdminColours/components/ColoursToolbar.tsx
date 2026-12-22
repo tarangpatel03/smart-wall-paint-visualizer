@@ -1,10 +1,13 @@
-import { AdminSearchField, AdminSelect } from '@/components/ui'
-import { ADMIN_COLOUR_BRAND_FILTERS, ADMIN_COLOUR_STATUS_FILTERS } from '@/constants'
-import type { AdminColourFilters } from '@/types'
+import { AdminSearchField, AdminSelect } from "@/components/ui";
+import {
+  ADMIN_COLOUR_BRAND_FILTERS,
+  ADMIN_COLOUR_STATUS_FILTERS,
+} from "@/constants";
+import type { AdminColourFilters } from "@/types";
 
 export interface ColoursToolbarProps {
-  filters: AdminColourFilters
-  onChange: (changes: Partial<AdminColourFilters>) => void
+  filters: AdminColourFilters;
+  onChange: (changes: Partial<AdminColourFilters>) => void;
 }
 
 export const ColoursToolbar = ({ filters, onChange }: ColoursToolbarProps) => (
@@ -28,4 +31,4 @@ export const ColoursToolbar = ({ filters, onChange }: ColoursToolbarProps) => (
       onChange={(status) => onChange({ status })}
     />
   </div>
-)
+);

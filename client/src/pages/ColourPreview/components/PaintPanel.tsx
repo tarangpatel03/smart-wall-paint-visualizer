@@ -1,29 +1,31 @@
-import type { PaintController } from '@/hooks'
-import { AdjustControls } from './AdjustControls'
-import { AppliedColours } from './AppliedColours'
-import { ColourPicker } from './ColourPicker'
-import { SelectedColourInfo } from './SelectedColourInfo'
-import { WallPicker } from './WallPicker'
-import type { PaintSheetTab, Wall } from '@/types'
-import { getAppliedColours, getWallColour } from '@/utils'
+import type { PaintController } from "@/hooks";
+import { AdjustControls } from "./AdjustControls";
+import { AppliedColours } from "./AppliedColours";
+import { ColourPicker } from "./ColourPicker";
+import { SelectedColourInfo } from "./SelectedColourInfo";
+import { WallPicker } from "./WallPicker";
+import type { PaintSheetTab, Wall } from "@/types";
+import { getAppliedColours, getWallColour } from "@/utils";
 
 export interface PaintPanelProps {
-  walls: Wall[]
-  paint: PaintController
+  walls: Wall[];
+  paint: PaintController;
   // When set, only that tab's parts show. The desktop panel shows every part.
-  tab?: PaintSheetTab
+  tab?: PaintSheetTab;
 }
 
 export const PaintPanel = ({ walls, paint, tab }: PaintPanelProps) => {
-  const { trial } = paint
-  const selected = getWallColour(trial, trial.selectedWallId)
-  const applied = getAppliedColours(trial, walls)
-  const appliedTo = trial.isDualTone ? (walls.find((wall) => wall.id === trial.selectedWallId)?.name ?? '') : 'All walls'
-  const show = (name: PaintSheetTab) => tab === undefined || tab === name
+  const { trial } = paint;
+  const selected = getWallColour(trial, trial.selectedWallId);
+  const applied = getAppliedColours(trial, walls);
+  const appliedTo = trial.isDualTone
+    ? (walls.find((wall) => wall.id === trial.selectedWallId)?.name ?? "")
+    : "All walls";
+  const show = (name: PaintSheetTab) => tab === undefined || tab === name;
 
   return (
     <div className="flex flex-col gap-6">
-      {show('colours') && (
+      {show("colours") && (
         <ColourPicker
           colours={paint.colours}
           selectedId={selected.id}
@@ -40,9 +42,13 @@ export const PaintPanel = ({ walls, paint, tab }: PaintPanelProps) => {
           onClearFilters={paint.clearFilters}
         />
       )}
-      {show('controls') && (
+      {show("controls") && (
         <>
-          <SelectedColourInfo colour={selected} trial={trial} appliedTo={appliedTo} />
+          <SelectedColourInfo
+            colour={selected}
+            trial={trial}
+            appliedTo={appliedTo}
+          />
           <AdjustControls
             trial={trial}
             availableFinishes={selected.finishes}
@@ -52,7 +58,7 @@ export const PaintPanel = ({ walls, paint, tab }: PaintPanelProps) => {
           />
         </>
       )}
-      {show('walls') && (
+      {show("walls") && (
         <>
           <WallPicker
             walls={walls}
@@ -64,5 +70,5 @@ export const PaintPanel = ({ walls, paint, tab }: PaintPanelProps) => {
         </>
       )}
     </div>
-  )
-}
+  );
+};

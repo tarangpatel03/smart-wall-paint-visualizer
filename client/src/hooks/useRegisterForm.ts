@@ -3,11 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { MOCK_SUBMIT_DELAY_MS } from "@/constants";
 import type { FieldErrors, RegisterValues } from "@/types";
-import {
-  getPasswordStrength,
-  hasErrors,
-  validateRegister,
-} from "@/utils";
+import { getPasswordStrength, hasErrors, validateRegister } from "@/utils";
 
 type RegisterTextField = Exclude<keyof RegisterValues, "acceptedTerms">;
 

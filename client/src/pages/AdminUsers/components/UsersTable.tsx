@@ -1,9 +1,9 @@
-import { ADMIN_USER_GRID_CLASS } from '@/constants'
-import { UserRow } from './UserRow'
-import type { AdminUser } from '@/types'
+import { ADMIN_USER_GRID_CLASS } from "@/constants";
+import { UserRow } from "./UserRow";
+import type { AdminUser } from "@/types";
 
 export interface UsersTableProps {
-  users: AdminUser[]
+  users: AdminUser[];
 }
 
 export const UsersTable = ({ users }: UsersTableProps) => (
@@ -18,10 +18,13 @@ export const UsersTable = ({ users }: UsersTableProps) => (
       <span>Joined</span>
       <span className="hidden xl:block">Projects</span>
     </div>
-    <ul aria-label="Users" className="flex flex-col gap-3 lg:gap-0 lg:divide-y-[1.5px] lg:divide-line">
+    <ul
+      aria-label="Users"
+      className="flex flex-col gap-3 lg:gap-0 lg:divide-y-[1.5px] lg:divide-line"
+    >
       {users.map((user, index) => (
         <UserRow key={user.id} user={user} index={index} />
       ))}
     </ul>
   </div>
-)
+);

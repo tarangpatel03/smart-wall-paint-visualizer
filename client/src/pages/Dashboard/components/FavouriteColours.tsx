@@ -1,8 +1,8 @@
-import { Link } from 'react-router'
+import { Link } from "react-router";
 
-import { ColourBlock } from '@/components/ui'
-import { ArrowRight } from 'lucide-react'
-import { MOCK_FAVOURITE_COLOURS, ROUTE_PATHS } from '@/constants'
+import { ColourBlock } from "@/components/ui";
+import { ArrowRight } from "lucide-react";
+import { MOCK_FAVOURITE_COLOURS, ROUTE_PATHS } from "@/constants";
 
 export const FavouriteColours = () => (
   <section className="flex flex-col gap-5">
@@ -24,13 +24,20 @@ export const FavouriteColours = () => (
           aria-label={`${colour.name}, ${colour.code}`}
           className="flex flex-col overflow-hidden rounded-2xl bg-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:shadow-ring focus-visible:outline-none"
         >
-          <ColourBlock hex={colour.hex} className="h-[84px] w-full rounded-none" />
+          <ColourBlock
+            hex={colour.hex}
+            className="h-[84px] w-full rounded-none"
+          />
           <span className="flex flex-col gap-px px-3 pt-2 pb-2.5">
-            <span className="font-display text-body-sm leading-[18px]">{colour.name}</span>
-            <span className="font-mono text-[11px] leading-[14px] text-ink-muted">{colour.code}</span>
+            <span className="font-display text-body-sm leading-[18px]">
+              {colour.name}
+            </span>
+            <span className="font-mono text-[11px] leading-[14px] text-ink-muted">
+              {colour.code}
+            </span>
           </span>
         </Link>
       ))}
     </div>
   </section>
-)
+);

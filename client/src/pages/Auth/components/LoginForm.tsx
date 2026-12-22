@@ -1,4 +1,10 @@
-import { Alert, Button, HighlightWord, PasswordField, TextField } from "@/components/ui";
+import {
+  Alert,
+  Button,
+  HighlightWord,
+  PasswordField,
+  TextField,
+} from "@/components/ui";
 import { SpinnerIcon } from "@/components/ui/icons";
 import { useLoginForm } from "@/hooks";
 
@@ -24,10 +30,15 @@ export const LoginForm = ({ onSwitchToRegister }: LoginFormProps) => {
         <h1 className="font-display text-h3">
           Welcome <HighlightWord tone="butter">back</HighlightWord>
         </h1>
-        <p className="text-body text-ink-soft">Log in to see your saved rooms.</p>
+        <p className="text-body text-ink-soft">
+          Log in to see your saved rooms.
+        </p>
       </div>
       {hasLoginFailed && (
-        <Alert variant="error" title="That email or password doesn't look right">
+        <Alert
+          variant="error"
+          title="That email or password doesn't look right"
+        >
           Check them and try again.
         </Alert>
       )}

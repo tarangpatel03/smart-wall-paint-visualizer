@@ -1,16 +1,20 @@
-import { Button } from '@/components/ui'
-import { RoomScene } from '@/components/ui/room'
-import { SAMPLE_ROOM_COLOUR } from '@/constants'
-import type { UploadFile } from '@/types'
-import { getUploadedLabel } from '@/utils'
+import { Button } from "@/components/ui";
+import { RoomScene } from "@/components/ui/room";
+import { SAMPLE_ROOM_COLOUR } from "@/constants";
+import type { UploadFile } from "@/types";
+import { getUploadedLabel } from "@/utils";
 
 export interface UploadProgressProps {
-  file: UploadFile
-  progress: number
-  onCancel: () => void
+  file: UploadFile;
+  progress: number;
+  onCancel: () => void;
 }
 
-export const UploadProgress = ({ file, progress, onCancel }: UploadProgressProps) => (
+export const UploadProgress = ({
+  file,
+  progress,
+  onCancel,
+}: UploadProgressProps) => (
   <>
     <div className="relative h-[132px] w-[200px] max-w-[70%] overflow-hidden rounded-[14px] bg-linen shadow-md">
       {file.previewUrl ? (
@@ -35,4 +39,4 @@ export const UploadProgress = ({ file, progress, onCancel }: UploadProgressProps
       Cancel
     </Button>
   </>
-)
+);

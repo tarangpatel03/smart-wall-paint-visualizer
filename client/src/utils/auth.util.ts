@@ -43,7 +43,9 @@ export const getPasswordStrength = (password: string): PasswordStrength => {
   return { level, label: PASSWORD_STRENGTH_LABELS[level] };
 };
 
-export const validateLogin = (values: LoginValues): FieldErrors<LoginValues> => ({
+export const validateLogin = (
+  values: LoginValues,
+): FieldErrors<LoginValues> => ({
   email: getEmailError(values.email),
   password: values.password ? undefined : AUTH_ERRORS.passwordRequired,
 });

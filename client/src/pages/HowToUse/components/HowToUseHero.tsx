@@ -1,15 +1,17 @@
-import { HighlightWord } from '@/components/ui'
-import { HOW_TO_JUMP_LINKS } from '@/constants'
-import { TAG_FAMILY_CLASSES } from '@/utils'
+import { HighlightWord } from "@/components/ui";
+import { HOW_TO_JUMP_LINKS } from "@/constants";
+import { TAG_FAMILY_CLASSES } from "@/utils";
 
 export const HowToUseHero = () => (
   <section className="flex flex-col gap-5">
     <div className="flex flex-col gap-2.5">
       <h1 className="font-display text-h3 md:text-h2">
-        Paint your room in <HighlightWord tone="butter">four easy steps</HighlightWord>
+        Paint your room in{" "}
+        <HighlightWord tone="butter">four easy steps</HighlightWord>
       </h1>
       <p className="max-w-[640px] text-body-lg text-ink-soft">
-        No ladders, no mess. Upload a photo, choose your walls and try colours until one feels right. Here is how it works.
+        No ladders, no mess. Upload a photo, choose your walls and try colours
+        until one feels right. Here is how it works.
       </p>
     </div>
     <div className="flex flex-wrap gap-2">
@@ -24,4 +26,4 @@ export const HowToUseHero = () => (
       ))}
     </div>
   </section>
-)
+);

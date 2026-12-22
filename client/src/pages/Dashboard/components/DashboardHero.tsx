@@ -1,12 +1,12 @@
-import { ButtonLink, HighlightWord } from '@/components/ui'
-import { Plus } from 'lucide-react'
-import { MOCK_USER, ROUTE_PATHS } from '@/constants'
+import { ButtonLink, HighlightWord } from "@/components/ui";
+import { Plus } from "lucide-react";
+import { MOCK_USER, ROUTE_PATHS } from "@/constants";
 
 export interface DashboardHeroProps {
-  subline: string
+  subline: string;
 }
 
-const FIRST_NAME = MOCK_USER.name.split(' ')[0]
+const FIRST_NAME = MOCK_USER.name.split(" ")[0];
 
 export const DashboardHero = ({ subline }: DashboardHeroProps) => (
   <section className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -16,9 +16,13 @@ export const DashboardHero = ({ subline }: DashboardHeroProps) => (
       </h1>
       <p className="text-body-lg text-ink-soft">{subline}</p>
     </div>
-    <ButtonLink to={ROUTE_PATHS.upload} size="lg" className="self-start sm:self-auto">
+    <ButtonLink
+      to={ROUTE_PATHS.upload}
+      size="lg"
+      className="self-start sm:self-auto"
+    >
       <Plus className="stroke-[2.25]" />
       New project
     </ButtonLink>
   </section>
-)
+);

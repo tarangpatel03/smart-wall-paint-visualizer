@@ -1,15 +1,15 @@
-import { CircleAlert } from 'lucide-react'
-import { UPLOAD_ERRORS } from '@/constants'
-import type { UploadErrorKind, UploadFile } from '@/types'
-import { formatFileSize, getButtonClassName } from '@/utils'
+import { CircleAlert } from "lucide-react";
+import { UPLOAD_ERRORS } from "@/constants";
+import type { UploadErrorKind, UploadFile } from "@/types";
+import { formatFileSize, getButtonClassName } from "@/utils";
 
 export interface UploadErrorProps {
-  kind: UploadErrorKind
-  file: UploadFile
+  kind: UploadErrorKind;
+  file: UploadFile;
 }
 
 export const UploadError = ({ kind, file }: UploadErrorProps) => {
-  const copy = UPLOAD_ERRORS[kind]
+  const copy = UPLOAD_ERRORS[kind];
 
   return (
     <>
@@ -17,11 +17,18 @@ export const UploadError = ({ kind, file }: UploadErrorProps) => {
         <CircleAlert className="size-8 stroke-2" />
       </span>
       <h2 className="mt-1.5 text-h4 text-error">{copy.title}</h2>
-      <p className="max-w-[420px] text-body text-ink-soft">{copy.getBody(formatFileSize(file.size))}</p>
-      <span className="font-mono text-[13px] break-all text-ink-muted">{file.name}</span>
-      <label htmlFor="upload-file" className={`${getButtonClassName('primary', 'md', false)} mt-1.5`}>
+      <p className="max-w-[420px] text-body text-ink-soft">
+        {copy.getBody(formatFileSize(file.size))}
+      </p>
+      <span className="font-mono text-[13px] break-all text-ink-muted">
+        {file.name}
+      </span>
+      <label
+        htmlFor="upload-file"
+        className={`${getButtonClassName("primary", "md", false)} mt-1.5`}
+      >
         Choose another photo
       </label>
     </>
-  )
-}
+  );
+};

@@ -2,7 +2,11 @@ import type { ChangeEvent, FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
-import { MOCK_FAILING_EMAIL, MOCK_SUBMIT_DELAY_MS, ROUTE_PATHS } from "@/constants";
+import {
+  MOCK_FAILING_EMAIL,
+  MOCK_SUBMIT_DELAY_MS,
+  ROUTE_PATHS,
+} from "@/constants";
 import type { FieldErrors, LoginValues } from "@/types";
 import { hasErrors, validateLogin } from "@/utils";
 
@@ -20,7 +24,9 @@ export const useLoginForm = () => {
 
   useEffect(() => () => window.clearTimeout(timerRef.current), []);
 
-  const errors: FieldErrors<LoginValues> = hasTried ? validateLogin(values) : {};
+  const errors: FieldErrors<LoginValues> = hasTried
+    ? validateLogin(values)
+    : {};
 
   const handleChange =
     (field: keyof LoginValues) => (event: ChangeEvent<HTMLInputElement>) => {

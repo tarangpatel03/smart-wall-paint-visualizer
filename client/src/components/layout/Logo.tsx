@@ -1,6 +1,6 @@
-import { Link } from 'react-router'
+import { Link } from "react-router";
 
-import { APP_NAME, ROUTE_PATHS } from '@/constants'
+import { APP_NAME, ROUTE_PATHS } from "@/constants";
 
 export const Logo = () => (
   <Link
@@ -15,8 +15,22 @@ export const Logo = () => (
       xmlns="http://www.w3.org/2000/svg"
       className="block size-[30px] flex-none"
     >
-      <rect x="6" y="6" width="17" height="17" rx="3" className="fill-brand-600" />
-      <rect x="25" y="6" width="17" height="17" rx="3" className="fill-brand-300" />
+      <rect
+        x="6"
+        y="6"
+        width="17"
+        height="17"
+        rx="3"
+        className="fill-brand-600"
+      />
+      <rect
+        x="25"
+        y="6"
+        width="17"
+        height="17"
+        rx="3"
+        className="fill-brand-300"
+      />
       <rect
         x="6"
         y="25"
@@ -30,4 +44,4 @@ export const Logo = () => (
     </svg>
     {APP_NAME}
   </Link>
-)
+);

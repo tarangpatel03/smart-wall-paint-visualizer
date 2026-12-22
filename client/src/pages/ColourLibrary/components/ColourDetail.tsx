@@ -1,44 +1,58 @@
-import { useEffect } from 'react'
-import { Heart, X } from 'lucide-react'
+import { useEffect } from "react";
+import { Heart, X } from "lucide-react";
 
-import { Button, ButtonLink, ColourBlock } from '@/components/ui'
-import { LIGHTING_NOTE, ROUTE_PATHS } from '@/constants'
-import type { LibraryColour } from '@/types'
-import { hexToRgb } from '@/utils'
+import { Button, ButtonLink, ColourBlock } from "@/components/ui";
+import { LIGHTING_NOTE, ROUTE_PATHS } from "@/constants";
+import type { LibraryColour } from "@/types";
+import { hexToRgb } from "@/utils";
 
 export interface ColourDetailProps {
-  colour: LibraryColour
-  isFavourite: boolean
-  onToggleFavourite: (id: number) => void
-  onClose: () => void
+  colour: LibraryColour;
+  isFavourite: boolean;
+  onToggleFavourite: (id: number) => void;
+  onClose: () => void;
 }
 
 // Dialog on larger screens, bottom sheet on mobile.
-export const ColourDetail = ({ colour, isFavourite, onToggleFavourite, onClose }: ColourDetailProps) => {
+export const ColourDetail = ({
+  colour,
+  isFavourite,
+  onToggleFavourite,
+  onClose,
+}: ColourDetailProps) => {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [onClose])
+      if (event.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
 
   const rows = [
-    { label: 'HEX', value: colour.hex },
-    { label: 'RGB', value: hexToRgb(colour.hex) },
-    { label: 'Brand code', value: colour.code },
-  ]
+    { label: "HEX", value: colour.hex },
+    { label: "RGB", value: hexToRgb(colour.hex) },
+    { label: "Brand code", value: colour.code },
+  ];
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
-      <button type="button" aria-label="Close details" tabIndex={-1} onClick={onClose} className="absolute inset-0 cursor-default bg-ink/45" />
+      <button
+        type="button"
+        aria-label="Close details"
+        tabIndex={-1}
+        onClick={onClose}
+        className="absolute inset-0 cursor-default bg-ink/45"
+      />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="colour-detail-title"
         className="relative flex max-h-[92vh] w-full flex-col overflow-y-auto rounded-t-3xl bg-surface shadow-lg sm:max-w-[480px] sm:rounded-3xl"
       >
-        <ColourBlock hex={colour.hex} className="h-[160px] w-full flex-none rounded-none" />
+        <ColourBlock
+          hex={colour.hex}
+          className="h-[160px] w-full flex-none rounded-none"
+        />
         <button
           type="button"
           aria-label="Close details"
@@ -49,7 +63,10 @@ export const ColourDetail = ({ colour, isFavourite, onToggleFavourite, onClose }
         </button>
         <div className="flex flex-col gap-4 p-6">
           <div className="flex flex-col gap-0.5">
-            <h2 id="colour-detail-title" className="font-display text-[26px] leading-8">
+            <h2
+              id="colour-detail-title"
+              className="font-display text-[26px] leading-8"
+            >
               {colour.name}
             </h2>
             <span className="text-body-sm text-ink-soft">
@@ -59,9 +76,14 @@ export const ColourDetail = ({ colour, isFavourite, onToggleFavourite, onClose }
 
           <dl className="flex flex-col">
             {rows.map((row) => (
-              <div key={row.label} className="flex items-center justify-between border-b border-line py-2.5">
+              <div
+                key={row.label}
+                className="flex items-center justify-between border-b border-line py-2.5"
+              >
                 <dt className="text-body-sm text-ink-soft">{row.label}</dt>
-                <dd className="font-mono text-body-sm font-medium">{row.value}</dd>
+                <dd className="font-mono text-body-sm font-medium">
+                  {row.value}
+                </dd>
               </div>
             ))}
           </dl>
@@ -70,7 +92,10 @@ export const ColourDetail = ({ colour, isFavourite, onToggleFavourite, onClose }
             <b className="text-body-sm font-bold">Available finishes</b>
             <div className="flex flex-wrap gap-1.5">
               {colour.finishes.map((finish) => (
-                <span key={finish} className="rounded-md bg-linen px-2 py-1 text-caption font-semibold text-ink-soft">
+                <span
+                  key={finish}
+                  className="rounded-md bg-linen px-2 py-1 text-caption font-semibold text-ink-soft"
+                >
                   {finish}
                 </span>
               ))}
@@ -81,26 +106,38 @@ export const ColourDetail = ({ colour, isFavourite, onToggleFavourite, onClose }
             <b className="text-body-sm font-bold">Works well in</b>
             <div className="flex flex-wrap gap-1.5">
               {colour.rooms.map((room) => (
-                <span key={room} className="rounded-md bg-peach px-2 py-1 text-caption font-semibold text-peach-ink">
+                <span
+                  key={room}
+                  className="rounded-md bg-peach px-2 py-1 text-caption font-semibold text-peach-ink"
+                >
                   {room}
                 </span>
               ))}
             </div>
           </div>
 
-          <p className="rounded-xl bg-info-tint px-4 py-3 text-body-sm text-ink-soft">{LIGHTING_NOTE}</p>
+          <p className="rounded-xl bg-info-tint px-4 py-3 text-body-sm text-ink-soft">
+            {LIGHTING_NOTE}
+          </p>
 
           <div className="flex flex-col gap-2.5 sm:flex-row">
             <ButtonLink to={ROUTE_PATHS.upload} size="lg" className="flex-1">
               Use in a project
             </ButtonLink>
-            <Button variant="outline" size="lg" aria-pressed={isFavourite} onClick={() => onToggleFavourite(colour.id)}>
-              <Heart className={`size-5 ${isFavourite ? 'fill-current' : ''}`} />
-              {isFavourite ? 'Saved' : 'Save'}
+            <Button
+              variant="outline"
+              size="lg"
+              aria-pressed={isFavourite}
+              onClick={() => onToggleFavourite(colour.id)}
+            >
+              <Heart
+                className={`size-5 ${isFavourite ? "fill-current" : ""}`}
+              />
+              {isFavourite ? "Saved" : "Save"}
             </Button>
           </div>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};

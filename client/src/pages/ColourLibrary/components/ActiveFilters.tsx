@@ -1,18 +1,26 @@
-import { X } from 'lucide-react'
+import { X } from "lucide-react";
 
-import { Tag } from '@/components/ui'
-import type { ActiveFilter } from '@/types'
+import { Tag } from "@/components/ui";
+import type { ActiveFilter } from "@/types";
 
 export interface ActiveFiltersProps {
-  filters: ActiveFilter[]
-  onRemove: (filter: ActiveFilter) => void
-  onClearAll: () => void
+  filters: ActiveFilter[];
+  onRemove: (filter: ActiveFilter) => void;
+  onClearAll: () => void;
 }
 
-export const ActiveFilters = ({ filters, onRemove, onClearAll }: ActiveFiltersProps) => (
+export const ActiveFilters = ({
+  filters,
+  onRemove,
+  onClearAll,
+}: ActiveFiltersProps) => (
   <div className="flex flex-wrap items-center gap-2">
     {filters.map((filter) => (
-      <Tag key={`${filter.group}-${filter.value}`} family={filter.tag} className="h-8 pr-1">
+      <Tag
+        key={`${filter.group}-${filter.value}`}
+        family={filter.tag}
+        className="h-8 pr-1"
+      >
         {filter.value}
         <button
           type="button"
@@ -32,4 +40,4 @@ export const ActiveFilters = ({ filters, onRemove, onClearAll }: ActiveFiltersPr
       Clear all
     </button>
   </div>
-)
+);

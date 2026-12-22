@@ -1,28 +1,36 @@
-import { Pencil, Trash2 } from 'lucide-react'
+import { Pencil, Trash2 } from "lucide-react";
 
-import { Button, ColourBlock, Tag } from '@/components/ui'
+import { Button, ColourBlock, Tag } from "@/components/ui";
 import {
   ADMIN_COLOUR_GRID_CLASS,
   ADMIN_COLOUR_STATUS_FAMILY,
   ADMIN_COLOUR_TAG_FAMILY,
-} from '@/constants'
-import type { AdminColour } from '@/types'
+} from "@/constants";
+import type { AdminColour } from "@/types";
 
 export interface ColourRowProps {
-  colour: AdminColour
-  onEdit: (id: number) => void
-  onDelete: (id: number) => void
+  colour: AdminColour;
+  onEdit: (id: number) => void;
+  onDelete: (id: number) => void;
 }
 
-const cellLabelClassName = 'text-caption text-ink-muted lg:hidden'
+const cellLabelClassName = "text-caption text-ink-muted lg:hidden";
 
 export const ColourRow = ({ colour, onEdit, onDelete }: ColourRowProps) => (
-  <li className={`flex flex-col gap-3 rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-line lg:rounded-none lg:bg-transparent lg:px-5 lg:py-3.5 lg:shadow-none lg:ring-0 ${ADMIN_COLOUR_GRID_CLASS}`}>
+  <li
+    className={`flex flex-col gap-3 rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-line lg:rounded-none lg:bg-transparent lg:px-5 lg:py-3.5 lg:shadow-none lg:ring-0 ${ADMIN_COLOUR_GRID_CLASS}`}
+  >
     <div className="flex min-w-0 items-center gap-3">
-      <ColourBlock hex={colour.hex} label={`${colour.name} swatch`} className="size-11 flex-none rounded-xl" />
+      <ColourBlock
+        hex={colour.hex}
+        label={`${colour.name} swatch`}
+        className="size-11 flex-none rounded-xl"
+      />
       <div className="flex min-w-0 flex-col">
         <b className="truncate text-body font-bold">{colour.name}</b>
-        <span className="font-mono text-caption text-ink-muted">{colour.code}</span>
+        <span className="font-mono text-caption text-ink-muted">
+          {colour.code}
+        </span>
       </div>
     </div>
     <div className="flex items-center gap-2 lg:block">
@@ -51,10 +59,18 @@ export const ColourRow = ({ colour, onEdit, onDelete }: ColourRowProps) => (
     </div>
     <div className="flex items-center gap-2">
       <span className={cellLabelClassName}>Status</span>
-      <Tag family={ADMIN_COLOUR_STATUS_FAMILY[colour.status]}>{colour.status}</Tag>
+      <Tag family={ADMIN_COLOUR_STATUS_FAMILY[colour.status]}>
+        {colour.status}
+      </Tag>
     </div>
     <div className="flex justify-end gap-1.5">
-      <Button variant="ghost" size="sm" iconOnly aria-label={`Edit ${colour.name}`} onClick={() => onEdit(colour.id)}>
+      <Button
+        variant="ghost"
+        size="sm"
+        iconOnly
+        aria-label={`Edit ${colour.name}`}
+        onClick={() => onEdit(colour.id)}
+      >
         <Pencil />
       </Button>
       <Button
@@ -69,4 +85,4 @@ export const ColourRow = ({ colour, onEdit, onDelete }: ColourRowProps) => (
       </Button>
     </div>
   </li>
-)
+);

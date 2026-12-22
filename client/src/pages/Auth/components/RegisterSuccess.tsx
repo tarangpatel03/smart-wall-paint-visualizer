@@ -20,7 +20,8 @@ export const RegisterSuccess = ({ firstName, email }: RegisterSuccessProps) => (
     <div className="flex flex-col gap-2">
       <h1 className="font-display text-h3">You are all set, {firstName}</h1>
       <p className="text-body text-ink-soft">
-        Your account is ready. Upload a photo of your room and try your first colour.
+        Your account is ready. Upload a photo of your room and try your first
+        colour.
       </p>
     </div>
     <Alert variant="success" title="Account created" className="w-full">

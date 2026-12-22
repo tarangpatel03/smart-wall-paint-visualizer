@@ -1,10 +1,10 @@
-import { Button } from '@/components/ui'
-import { Palette } from 'lucide-react'
-import { RoomScene } from '@/components/ui/room'
-import { SAMPLE_ROOM_COLOUR } from '@/constants'
+import { Button } from "@/components/ui";
+import { Palette } from "lucide-react";
+import { RoomScene } from "@/components/ui/room";
+import { SAMPLE_ROOM_COLOUR } from "@/constants";
 
 export interface SampleRoomCardProps {
-  onUseSample: () => void
+  onUseSample: () => void;
 }
 
 export const SampleRoomCard = ({ onUseSample }: SampleRoomCardProps) => (
@@ -14,11 +14,13 @@ export const SampleRoomCard = ({ onUseSample }: SampleRoomCardProps) => (
       <div className="relative h-[76px] w-28 flex-none overflow-hidden rounded-xl shadow-sm">
         <RoomScene room="living" wallColour={SAMPLE_ROOM_COLOUR} />
       </div>
-      <p className="text-body-sm text-ink-soft">Try the tool with a sample living room.</p>
+      <p className="text-body-sm text-ink-soft">
+        Try the tool with a sample living room.
+      </p>
     </div>
     <Button variant="outline" onClick={onUseSample}>
       <Palette />
       Use a sample room
     </Button>
   </section>
-)
+);

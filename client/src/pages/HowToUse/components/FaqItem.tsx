@@ -1,19 +1,19 @@
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown } from "lucide-react";
 
-import type { FaqEntry } from '@/types'
+import type { FaqEntry } from "@/types";
 
 export interface FaqItemProps {
-  entry: FaqEntry
-  isOpen: boolean
-  onToggle: (id: string) => void
+  entry: FaqEntry;
+  isOpen: boolean;
+  onToggle: (id: string) => void;
 }
 
 export const FaqItem = ({ entry, isOpen, onToggle }: FaqItemProps) => {
-  const panelId = `faq-${entry.id}`
+  const panelId = `faq-${entry.id}`;
 
   return (
     <div
-      className={`overflow-hidden rounded-2xl bg-surface shadow-sm ${isOpen ? 'shadow-[inset_5px_0_0_var(--color-brand-600),var(--shadow-sm)]' : ''}`}
+      className={`overflow-hidden rounded-2xl bg-surface shadow-sm ${isOpen ? "shadow-[inset_5px_0_0_var(--color-brand-600),var(--shadow-sm)]" : ""}`}
     >
       <h3>
         <button
@@ -26,7 +26,7 @@ export const FaqItem = ({ entry, isOpen, onToggle }: FaqItemProps) => {
           <span>{entry.question}</span>
           <ChevronDown
             aria-hidden="true"
-            className={`size-[22px] flex-none text-brand-700 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+            className={`size-[22px] flex-none text-brand-700 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
           />
         </button>
       </h3>
@@ -36,5 +36,5 @@ export const FaqItem = ({ entry, isOpen, onToggle }: FaqItemProps) => {
         </div>
       )}
     </div>
-  )
-}
+  );
+};

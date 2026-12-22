@@ -1,12 +1,12 @@
 export interface NavLinkItem {
-  label: string
-  to: string
-  end?: boolean
+  label: string;
+  to: string;
+  end?: boolean;
 }
 
 export interface FooterColumnItem {
-  title: string
-  links: NavLinkItem[]
+  title: string;
+  links: NavLinkItem[];
 }
 
-export type LayoutVariant = 'public' | 'app'
+export type LayoutVariant = "public" | "app";

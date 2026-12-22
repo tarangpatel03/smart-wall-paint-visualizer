@@ -1,8 +1,8 @@
-import { Upload } from 'lucide-react'
-import { getButtonClassName } from '@/utils'
+import { Upload } from "lucide-react";
+import { getButtonClassName } from "@/utils";
 
 export interface UploadIdleProps {
-  isOver: boolean
+  isOver: boolean;
 }
 
 export const UploadIdle = ({ isOver }: UploadIdleProps) => {
@@ -15,7 +15,7 @@ export const UploadIdle = ({ isOver }: UploadIdleProps) => {
         <h2 className="mt-1.5 text-h4 text-brand-800">Drop to upload</h2>
         <p className="text-body text-ink-soft">Let go to add this photo.</p>
       </>
-    )
+    );
   }
 
   return (
@@ -24,24 +24,36 @@ export const UploadIdle = ({ isOver }: UploadIdleProps) => {
         <Upload className="size-8" />
       </span>
       <h2 className="mt-1.5 text-h4">
-        <span className="max-md:hidden">Drag and drop your room photo here</span>
+        <span className="max-md:hidden">
+          Drag and drop your room photo here
+        </span>
         <span className="md:hidden">Add a photo of your room</span>
       </h2>
       <p className="text-body text-ink-soft">
         <span className="max-md:hidden">or</span>
-        <span className="md:hidden">Take a new photo or pick one from your gallery.</span>
+        <span className="md:hidden">
+          Take a new photo or pick one from your gallery.
+        </span>
       </p>
       <div className="mt-1.5">
-        <label htmlFor="upload-file" className={`${getButtonClassName('primary', 'lg', false)} max-md:hidden`}>
+        <label
+          htmlFor="upload-file"
+          className={`${getButtonClassName("primary", "lg", false)} max-md:hidden`}
+        >
           <Upload />
           Browse files
         </label>
-        <label htmlFor="upload-file-camera" className={`${getButtonClassName('primary', 'lg', false)} md:hidden`}>
+        <label
+          htmlFor="upload-file-camera"
+          className={`${getButtonClassName("primary", "lg", false)} md:hidden`}
+        >
           <Upload />
           Take or choose photo
         </label>
       </div>
-      <span className="mt-1.5 text-body-sm text-ink-muted">JPG or PNG · up to 10 MB</span>
+      <span className="mt-1.5 text-body-sm text-ink-muted">
+        JPG or PNG · up to 10 MB
+      </span>
     </>
-  )
-}
+  );
+};

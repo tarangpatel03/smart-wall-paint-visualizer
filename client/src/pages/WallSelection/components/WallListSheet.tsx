@@ -1,15 +1,15 @@
-import { useState } from 'react'
-import type { ReactNode } from 'react'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { useState } from "react";
+import type { ReactNode } from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 export interface WallListSheetProps {
-  wallCount: number
-  children: ReactNode
+  wallCount: number;
+  children: ReactNode;
 }
 
 // Bottom sheet for tablet portrait and mobile. Shows a peek bar that opens the wall list.
 export const WallListSheet = ({ wallCount, children }: WallListSheetProps) => {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div className="flex flex-col rounded-t-2xl bg-surface shadow-[inset_0_0_0_1.5px_var(--color-line)]">
@@ -26,12 +26,18 @@ export const WallListSheet = ({ wallCount, children }: WallListSheetProps) => {
             {wallCount}
           </span>
           <span className="ml-auto flex items-center gap-1 text-body-sm font-bold text-brand-700">
-            {isOpen ? 'Hide list' : 'Show list'}
-            {isOpen ? <ChevronDown className="size-4" /> : <ChevronUp className="size-4" />}
+            {isOpen ? "Hide list" : "Show list"}
+            {isOpen ? (
+              <ChevronDown className="size-4" />
+            ) : (
+              <ChevronUp className="size-4" />
+            )}
           </span>
         </span>
       </button>
-      {isOpen && <div className="max-h-[50vh] overflow-y-auto px-4 pb-4">{children}</div>}
+      {isOpen && (
+        <div className="max-h-[50vh] overflow-y-auto px-4 pb-4">{children}</div>
+      )}
     </div>
-  )
-}
+  );
+};

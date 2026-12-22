@@ -1,8 +1,8 @@
-import type { FinishOption } from '@/types'
+import type { FinishOption } from "@/types";
 
 export interface FinishBallProps {
-  hex: string
-  finish: FinishOption
+  hex: string;
+  finish: FinishOption;
 }
 
 // A paint ball. The glare grows from matte to gloss.
@@ -21,4 +21,4 @@ export const FinishBall = ({ hex, finish }: FinishBallProps) => (
       />
     </svg>
   </span>
-)
+);

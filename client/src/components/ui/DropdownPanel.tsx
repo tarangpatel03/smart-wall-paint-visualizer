@@ -1,13 +1,17 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react";
 
 export interface DropdownPanelProps {
-  onClose: () => void
-  children: ReactNode
-  widthClassName?: string
+  onClose: () => void;
+  children: ReactNode;
+  widthClassName?: string;
 }
 
 // Menu panel that sits under its relatively positioned parent, with a click-away backdrop.
-export const DropdownPanel = ({ onClose, children, widthClassName = 'w-60' }: DropdownPanelProps) => (
+export const DropdownPanel = ({
+  onClose,
+  children,
+  widthClassName = "w-60",
+}: DropdownPanelProps) => (
   <>
     <button
       type="button"
@@ -23,4 +27,4 @@ export const DropdownPanel = ({ onClose, children, widthClassName = 'w-60' }: Dr
       {children}
     </div>
   </>
-)
+);

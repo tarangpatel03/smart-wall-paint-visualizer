@@ -1,20 +1,24 @@
-import { Button, ButtonLink, Tag } from '@/components/ui'
-import { ArrowRight, Check } from 'lucide-react'
-import { RoomScene } from '@/components/ui/room'
-import { ROUTE_PATHS, SAMPLE_ROOM_COLOUR } from '@/constants'
-import type { UploadFile } from '@/types'
-import { formatFileSize } from '@/utils'
+import { Button, ButtonLink, Tag } from "@/components/ui";
+import { ArrowRight, Check } from "lucide-react";
+import { RoomScene } from "@/components/ui/room";
+import { ROUTE_PATHS, SAMPLE_ROOM_COLOUR } from "@/constants";
+import type { UploadFile } from "@/types";
+import { formatFileSize } from "@/utils";
 
 export interface UploadSuccessProps {
-  file: UploadFile
-  onReset: () => void
+  file: UploadFile;
+  onReset: () => void;
 }
 
 export const UploadSuccess = ({ file, onReset }: UploadSuccessProps) => (
   <div className="flex w-full flex-col gap-[18px] text-left">
     <div className="relative h-[200px] overflow-hidden rounded-[14px] bg-linen shadow-sm md:h-[300px]">
       {file.previewUrl ? (
-        <img src={file.previewUrl} alt="Preview of your room photo" className="size-full object-cover" />
+        <img
+          src={file.previewUrl}
+          alt="Preview of your room photo"
+          className="size-full object-cover"
+        />
       ) : (
         <RoomScene room="living" wallColour={SAMPLE_ROOM_COLOUR} />
       )}
@@ -22,7 +26,9 @@ export const UploadSuccess = ({ file, onReset }: UploadSuccessProps) => (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div className="flex min-w-0 flex-col gap-0.5">
         <b className="text-[17px] leading-6 break-all">{file.name}</b>
-        <span className="text-body-sm text-ink-muted">{file.previewUrl ? formatFileSize(file.size) : 'Sample room'}</span>
+        <span className="text-body-sm text-ink-muted">
+          {file.previewUrl ? formatFileSize(file.size) : "Sample room"}
+        </span>
       </div>
       <Tag family="aqua">
         <Check className="size-3.5 stroke-3" />
@@ -39,4 +45,4 @@ export const UploadSuccess = ({ file, onReset }: UploadSuccessProps) => (
       </ButtonLink>
     </div>
   </div>
-)
+);

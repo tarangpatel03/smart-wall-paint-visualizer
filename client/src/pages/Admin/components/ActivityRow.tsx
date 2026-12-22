@@ -1,9 +1,9 @@
-import { Tag } from '@/components/ui'
-import type { AdminActivity } from '@/types'
-import { TAG_FAMILY_CLASSES } from '@/utils'
+import { Tag } from "@/components/ui";
+import type { AdminActivity } from "@/types";
+import { TAG_FAMILY_CLASSES } from "@/utils";
 
 export interface ActivityRowProps {
-  activity: AdminActivity
+  activity: AdminActivity;
 }
 
 export const ActivityRow = ({ activity }: ActivityRowProps) => (
@@ -18,7 +18,7 @@ export const ActivityRow = ({ activity }: ActivityRowProps) => (
         <b className="font-bold text-ink">{activity.name}</b> {activity.action}
         {activity.subject && (
           <>
-            {' '}
+            {" "}
             <b className="font-bold text-ink">{activity.subject}</b>
           </>
         )}
@@ -27,4 +27,4 @@ export const ActivityRow = ({ activity }: ActivityRowProps) => (
     </div>
     <Tag family={activity.kindFamily}>{activity.kind}</Tag>
   </li>
-)
+);

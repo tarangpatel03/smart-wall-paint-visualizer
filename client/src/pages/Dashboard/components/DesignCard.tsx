@@ -1,22 +1,22 @@
-import { Link } from 'react-router'
+import { Link } from "react-router";
 
-import { Button, ChipCard, ColourBlock } from '@/components/ui'
-import { Ellipsis, Heart } from 'lucide-react'
-import { RoomScene } from '@/components/ui/room'
-import { ROUTE_PATHS } from '@/constants'
-import { DesignCardMenu } from './DesignCardMenu'
-import type { DesignItem } from '@/types'
+import { Button, ChipCard, ColourBlock } from "@/components/ui";
+import { Ellipsis, Heart } from "lucide-react";
+import { RoomScene } from "@/components/ui/room";
+import { ROUTE_PATHS } from "@/constants";
+import { DesignCardMenu } from "./DesignCardMenu";
+import type { DesignItem } from "@/types";
 
 export interface DesignCardProps {
-  design: DesignItem
-  isMenuOpen: boolean
-  onToggleFavourite: () => void
-  onToggleMenu: () => void
-  onCloseMenu: () => void
-  onRename: () => void
-  onDuplicate: () => void
-  onDownload: () => void
-  onDelete: () => void
+  design: DesignItem;
+  isMenuOpen: boolean;
+  onToggleFavourite: () => void;
+  onToggleMenu: () => void;
+  onCloseMenu: () => void;
+  onRename: () => void;
+  onDuplicate: () => void;
+  onDownload: () => void;
+  onDelete: () => void;
 }
 
 export const DesignCard = ({
@@ -42,13 +42,17 @@ export const DesignCard = ({
       <button
         type="button"
         aria-pressed={design.isFavourite}
-        aria-label={`${design.isFavourite ? 'Remove from favourites' : 'Add to favourites'}: ${design.title}`}
+        aria-label={`${design.isFavourite ? "Remove from favourites" : "Add to favourites"}: ${design.title}`}
         onClick={onToggleFavourite}
         className={`absolute top-2.5 right-9 z-[4] flex size-8 cursor-pointer items-center justify-center rounded-full bg-surface shadow-sm focus-visible:shadow-ring focus-visible:outline-none ${
-          design.isFavourite ? 'text-clay-600' : 'text-ink-soft hover:text-clay-600'
+          design.isFavourite
+            ? "text-clay-600"
+            : "text-ink-soft hover:text-clay-600"
         }`}
       >
-        <Heart className={`size-[18px] ${design.isFavourite ? 'fill-current' : ''}`} />
+        <Heart
+          className={`size-[18px] ${design.isFavourite ? "fill-current" : ""}`}
+        />
       </button>
       <div className="flex flex-col gap-1 py-3.5 pr-4 pb-4 pl-6">
         <Link
@@ -61,7 +65,11 @@ export const DesignCard = ({
         <div className="mt-1.5 flex items-center justify-between">
           <div className="flex gap-1.5">
             {design.colours.map((hex) => (
-              <ColourBlock key={hex} hex={hex} className="size-[22px] rounded-full" />
+              <ColourBlock
+                key={hex}
+                hex={hex}
+                className="size-[22px] rounded-full"
+              />
             ))}
           </div>
           <Button
@@ -88,4 +96,4 @@ export const DesignCard = ({
       />
     )}
   </div>
-)
+);

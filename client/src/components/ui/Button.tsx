@@ -1,21 +1,25 @@
-import type { ButtonHTMLAttributes } from 'react'
+import type { ButtonHTMLAttributes } from "react";
 
-import type { ButtonSize, ButtonVariant } from '@/types'
-import { getButtonClassName } from '@/utils'
+import type { ButtonSize, ButtonVariant } from "@/types";
+import { getButtonClassName } from "@/utils";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant
-  size?: ButtonSize
-  iconOnly?: boolean
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  iconOnly?: boolean;
 }
 
 export const Button = ({
-  variant = 'primary',
-  size = 'md',
+  variant = "primary",
+  size = "md",
   iconOnly = false,
-  className = '',
-  type = 'button',
+  className = "",
+  type = "button",
   ...props
 }: ButtonProps) => (
-  <button type={type} className={`${getButtonClassName(variant, size, iconOnly)} ${className}`} {...props} />
-)
+  <button
+    type={type}
+    className={`${getButtonClassName(variant, size, iconOnly)} ${className}`}
+    {...props}
+  />
+);

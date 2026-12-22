@@ -1,14 +1,18 @@
-import { ADMIN_COLOUR_GRID_CLASS } from '@/constants'
-import { ColourRow } from './ColourRow'
-import type { AdminColour } from '@/types'
+import { ADMIN_COLOUR_GRID_CLASS } from "@/constants";
+import { ColourRow } from "./ColourRow";
+import type { AdminColour } from "@/types";
 
 export interface ColoursTableProps {
-  colours: AdminColour[]
-  onEdit: (id: number) => void
-  onDelete: (id: number) => void
+  colours: AdminColour[];
+  onEdit: (id: number) => void;
+  onDelete: (id: number) => void;
 }
 
-export const ColoursTable = ({ colours, onEdit, onDelete }: ColoursTableProps) => (
+export const ColoursTable = ({
+  colours,
+  onEdit,
+  onDelete,
+}: ColoursTableProps) => (
   <div className="lg:overflow-hidden lg:rounded-2xl lg:bg-surface lg:shadow-sm lg:ring-1 lg:ring-line">
     <div
       aria-hidden="true"
@@ -22,10 +26,18 @@ export const ColoursTable = ({ colours, onEdit, onDelete }: ColoursTableProps) =
       <span>Status</span>
       <span className="text-right">Actions</span>
     </div>
-    <ul aria-label="Colours" className="flex flex-col gap-3 lg:gap-0 lg:divide-y-[1.5px] lg:divide-line">
+    <ul
+      aria-label="Colours"
+      className="flex flex-col gap-3 lg:gap-0 lg:divide-y-[1.5px] lg:divide-line"
+    >
       {colours.map((colour) => (
-        <ColourRow key={colour.id} colour={colour} onEdit={onEdit} onDelete={onDelete} />
+        <ColourRow
+          key={colour.id}
+          colour={colour}
+          onEdit={onEdit}
+          onDelete={onDelete}
+        />
       ))}
     </ul>
   </div>
-)
+);

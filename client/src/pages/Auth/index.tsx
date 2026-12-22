@@ -10,9 +10,15 @@ const Auth = () => {
       <section className="flex items-center justify-center py-2 lg:px-6 lg:py-8">
         <div className="w-full max-w-[520px] lg:max-w-[460px]">
           {mode === "login" ? (
-            <LoginForm key="login" onSwitchToRegister={() => setMode("register")} />
+            <LoginForm
+              key="login"
+              onSwitchToRegister={() => setMode("register")}
+            />
           ) : (
-            <RegisterForm key="register" onSwitchToLogin={() => setMode("login")} />
+            <RegisterForm
+              key="register"
+              onSwitchToLogin={() => setMode("login")}
+            />
           )}
         </div>
       </section>

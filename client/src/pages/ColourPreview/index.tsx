@@ -34,7 +34,8 @@ const ColourPreview = () => {
   };
 
   // Without walls from the previous step there is nothing to paint.
-  if (walls.length === 0) return <Navigate to={ROUTE_PATHS.wallSelection} replace />;
+  if (walls.length === 0)
+    return <Navigate to={ROUTE_PATHS.wallSelection} replace />;
 
   const toastMessage =
     paint.status === "idle" ? null : PAINT_TOAST_MESSAGES[paint.status];

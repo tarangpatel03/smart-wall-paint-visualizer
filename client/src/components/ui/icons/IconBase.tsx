@@ -1,11 +1,15 @@
-import type { IconProps } from '@/types'
+import type { IconProps } from "@/types";
 
 export interface IconBaseProps extends IconProps {
-  path: string
-  strokeWidth?: number
+  path: string;
+  strokeWidth?: number;
 }
 
-export const IconBase = ({ path, strokeWidth = 1.75, className = 'size-5' }: IconBaseProps) => (
+export const IconBase = ({
+  path,
+  strokeWidth = 1.75,
+  className = "size-5",
+}: IconBaseProps) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -18,4 +22,4 @@ export const IconBase = ({ path, strokeWidth = 1.75, className = 'size-5' }: Ico
   >
     <path d={path} />
   </svg>
-)
+);

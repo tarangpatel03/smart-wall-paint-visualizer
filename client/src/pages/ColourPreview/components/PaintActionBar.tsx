@@ -1,19 +1,25 @@
-import { ArrowLeft, Download, Save } from 'lucide-react'
+import { ArrowLeft, Download, Save } from "lucide-react";
 
-import { Button } from '@/components/ui'
-import type { PaintStatus } from '@/types'
-import { getPaintStatusText } from '@/utils'
+import { Button } from "@/components/ui";
+import type { PaintStatus } from "@/types";
+import { getPaintStatusText } from "@/utils";
 
 export interface PaintActionBarProps {
-  status: PaintStatus
-  hasChanges: boolean
-  onBack: () => void
-  onDownload: () => void
-  onSave: () => void
+  status: PaintStatus;
+  hasChanges: boolean;
+  onBack: () => void;
+  onDownload: () => void;
+  onSave: () => void;
 }
 
-export const PaintActionBar = ({ status, hasChanges, onBack, onDownload, onSave }: PaintActionBarProps) => {
-  const isBusy = status === 'saving'
+export const PaintActionBar = ({
+  status,
+  hasChanges,
+  onBack,
+  onDownload,
+  onSave,
+}: PaintActionBarProps) => {
+  const isBusy = status === "saving";
 
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -21,17 +27,26 @@ export const PaintActionBar = ({ status, hasChanges, onBack, onDownload, onSave 
         <ArrowLeft className="size-5" />
         Back
       </Button>
-      <span aria-live="polite" className="ml-auto hidden text-body-sm text-ink-soft sm:inline">
+      <span
+        aria-live="polite"
+        className="ml-auto hidden text-body-sm text-ink-soft sm:inline"
+      >
         {getPaintStatusText(hasChanges, status)}
       </span>
-      <Button variant="secondary" size="lg" disabled={isBusy} onClick={onDownload} className="max-sm:ml-auto">
+      <Button
+        variant="secondary"
+        size="lg"
+        disabled={isBusy}
+        onClick={onDownload}
+        className="max-sm:ml-auto"
+      >
         <Download className="size-5" />
         Download image
       </Button>
       <Button size="lg" disabled={isBusy} onClick={onSave}>
         <Save className="size-5" />
-        {isBusy ? 'Saving…' : 'Save'}
+        {isBusy ? "Saving…" : "Save"}
       </Button>
     </div>
-  )
-}
+  );
+};

@@ -1,29 +1,29 @@
-import { useState } from 'react'
-import { Check, ChevronDown, Search } from 'lucide-react'
+import { useState } from "react";
+import { Check, ChevronDown, Search } from "lucide-react";
 
-import { Button, DropdownPanel } from '@/components/ui'
-import { COLOUR_LIST_FILTERS, PAINT_BRANDS } from '@/constants'
-import { ColourSwatchCard } from './ColourSwatchCard'
-import type { ColourListFilter, PaintColour } from '@/types'
+import { Button, DropdownPanel } from "@/components/ui";
+import { COLOUR_LIST_FILTERS, PAINT_BRANDS } from "@/constants";
+import { ColourSwatchCard } from "./ColourSwatchCard";
+import type { ColourListFilter, PaintColour } from "@/types";
 
 export interface ColourPickerProps {
-  colours: PaintColour[]
-  selectedId: number
-  search: string
-  brand: string
-  list: ColourListFilter
-  favouriteIds: number[]
-  hasFilters: boolean
-  onSearchChange: (search: string) => void
-  onBrandChange: (brand: string) => void
-  onListChange: (list: ColourListFilter) => void
-  onSelect: (id: number) => void
-  onToggleFavourite: (id: number) => void
-  onClearFilters: () => void
+  colours: PaintColour[];
+  selectedId: number;
+  search: string;
+  brand: string;
+  list: ColourListFilter;
+  favouriteIds: number[];
+  hasFilters: boolean;
+  onSearchChange: (search: string) => void;
+  onBrandChange: (brand: string) => void;
+  onListChange: (list: ColourListFilter) => void;
+  onSelect: (id: number) => void;
+  onToggleFavourite: (id: number) => void;
+  onClearFilters: () => void;
 }
 
 const CONTROL_CLASSES =
-  'flex h-11 items-center rounded-xl bg-surface shadow-[inset_0_0_0_1.5px_var(--color-field)] focus-within:shadow-[inset_0_0_0_2px_var(--color-brand-600),0_0_0_3px_rgb(95_120_203/0.35)]'
+  "flex h-11 items-center rounded-xl bg-surface shadow-[inset_0_0_0_1.5px_var(--color-field)] focus-within:shadow-[inset_0_0_0_2px_var(--color-brand-600),0_0_0_3px_rgb(95_120_203/0.35)]";
 
 export const ColourPicker = ({
   colours,
@@ -40,7 +40,7 @@ export const ColourPicker = ({
   onToggleFavourite,
   onClearFilters,
 }: ColourPickerProps) => {
-  const [isBrandOpen, setIsBrandOpen] = useState(false)
+  const [isBrandOpen, setIsBrandOpen] = useState(false);
 
   return (
     <div className="flex flex-col gap-3">
@@ -68,7 +68,10 @@ export const ColourPicker = ({
             <ChevronDown className="ml-auto size-4 flex-none text-ink-muted" />
           </button>
           {isBrandOpen && (
-            <DropdownPanel onClose={() => setIsBrandOpen(false)} widthClassName="w-[200px]">
+            <DropdownPanel
+              onClose={() => setIsBrandOpen(false)}
+              widthClassName="w-[200px]"
+            >
               {PAINT_BRANDS.map((name) => (
                 <button
                   key={name}
@@ -76,15 +79,19 @@ export const ColourPicker = ({
                   role="menuitemradio"
                   aria-checked={name === brand}
                   onClick={() => {
-                    onBrandChange(name)
-                    setIsBrandOpen(false)
+                    onBrandChange(name);
+                    setIsBrandOpen(false);
                   }}
                   className={`flex h-11 w-full cursor-pointer items-center gap-3 rounded-lg px-3 text-left text-[15px] hover:bg-linen focus-visible:shadow-ring focus-visible:outline-none ${
-                    name === brand ? 'bg-brand-50 font-bold text-brand-800' : 'font-medium'
+                    name === brand
+                      ? "bg-brand-50 font-bold text-brand-800"
+                      : "font-medium"
                   }`}
                 >
                   {name}
-                  {name === brand && <Check className="ml-auto size-4 stroke-3" />}
+                  {name === brand && (
+                    <Check className="ml-auto size-4 stroke-3" />
+                  )}
                 </button>
               ))}
             </DropdownPanel>
@@ -92,7 +99,11 @@ export const ColourPicker = ({
         </div>
       </div>
 
-      <div role="group" aria-label="Colour list" className="flex flex-wrap gap-2">
+      <div
+        role="group"
+        aria-label="Colour list"
+        className="flex flex-wrap gap-2"
+      >
         {COLOUR_LIST_FILTERS.map((option) => (
           <button
             key={option.value}
@@ -100,7 +111,9 @@ export const ColourPicker = ({
             aria-pressed={option.value === list}
             onClick={() => onListChange(option.value)}
             className={`h-9 cursor-pointer rounded-full px-3.5 text-body-sm font-bold focus-visible:shadow-ring focus-visible:outline-none ${
-              option.value === list ? 'bg-brand-600 text-white' : 'bg-linen text-ink-soft hover:text-ink'
+              option.value === list
+                ? "bg-brand-600 text-white"
+                : "bg-linen text-ink-soft hover:text-ink"
             }`}
           >
             {option.label}
@@ -110,7 +123,7 @@ export const ColourPicker = ({
 
       <div className="flex items-center justify-between">
         <span aria-live="polite" className="text-body-sm text-ink-soft">
-          {colours.length} {colours.length === 1 ? 'colour' : 'colours'}
+          {colours.length} {colours.length === 1 ? "colour" : "colours"}
         </span>
         {hasFilters && (
           <button
@@ -126,7 +139,9 @@ export const ColourPicker = ({
       {colours.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-linen px-4 py-8 text-center">
           <b className="font-display text-h5 font-normal">No colours found</b>
-          <p className="text-body-sm text-ink-soft">Try a different name or code, or clear the filters.</p>
+          <p className="text-body-sm text-ink-soft">
+            Try a different name or code, or clear the filters.
+          </p>
           <Button variant="outline" size="sm" onClick={onClearFilters}>
             Clear filters
           </Button>
@@ -146,5 +161,5 @@ export const ColourPicker = ({
         </div>
       )}
     </div>
-  )
-}
+  );
+};

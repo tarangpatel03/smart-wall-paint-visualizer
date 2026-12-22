@@ -1,29 +1,41 @@
-import { Maximize, ZoomIn, ZoomOut } from 'lucide-react'
+import { Maximize, ZoomIn, ZoomOut } from "lucide-react";
 
-import { WALL_TOOLS, ZOOM_MAX, ZOOM_MIN } from '@/constants'
-import type { WallTool } from '@/types'
-import { formatZoom } from '@/utils'
+import { WALL_TOOLS, ZOOM_MAX, ZOOM_MIN } from "@/constants";
+import type { WallTool } from "@/types";
+import { formatZoom } from "@/utils";
 
 export interface WallToolbarProps {
-  tool: WallTool
-  zoom: number
-  onChooseTool: (tool: WallTool) => void
-  onZoomIn: () => void
-  onZoomOut: () => void
-  onFit: () => void
+  tool: WallTool;
+  zoom: number;
+  onChooseTool: (tool: WallTool) => void;
+  onZoomIn: () => void;
+  onZoomOut: () => void;
+  onFit: () => void;
 }
 
 const BUTTON_CLASSES =
-  'inline-flex h-11 flex-none cursor-pointer items-center justify-center gap-2 rounded-xl text-[15px] font-bold focus-visible:shadow-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50'
+  "inline-flex h-11 flex-none cursor-pointer items-center justify-center gap-2 rounded-xl text-[15px] font-bold focus-visible:shadow-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50";
 
 const IDLE_CLASSES =
-  'bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field),inset_0_-3px_0_var(--color-line)] hover:bg-linen'
+  "bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field),inset_0_-3px_0_var(--color-line)] hover:bg-linen";
 
-const ACTIVE_CLASSES = 'bg-brand-600 text-white shadow-[inset_0_-3px_0_var(--color-brand-800)]'
+const ACTIVE_CLASSES =
+  "bg-brand-600 text-white shadow-[inset_0_-3px_0_var(--color-brand-800)]";
 
-export const WallToolbar = ({ tool, zoom, onChooseTool, onZoomIn, onZoomOut, onFit }: WallToolbarProps) => (
+export const WallToolbar = ({
+  tool,
+  zoom,
+  onChooseTool,
+  onZoomIn,
+  onZoomOut,
+  onFit,
+}: WallToolbarProps) => (
   <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-    <div role="group" aria-label="Selection tools" className="flex items-center gap-2">
+    <div
+      role="group"
+      aria-label="Selection tools"
+      className="flex items-center gap-2"
+    >
       {WALL_TOOLS.map((option) => (
         <button
           key={option.tool}
@@ -48,7 +60,10 @@ export const WallToolbar = ({ tool, zoom, onChooseTool, onZoomIn, onZoomOut, onF
       >
         <ZoomOut className="size-5" />
       </button>
-      <span aria-live="polite" className="w-14 text-center font-mono text-[15px] font-medium text-ink-soft">
+      <span
+        aria-live="polite"
+        className="w-14 text-center font-mono text-[15px] font-medium text-ink-soft"
+      >
         {formatZoom(zoom)}
       </span>
       <button
@@ -71,4 +86,4 @@ export const WallToolbar = ({ tool, zoom, onChooseTool, onZoomIn, onZoomOut, onF
       </button>
     </div>
   </div>
-)
+);

@@ -1,32 +1,32 @@
-import cors from 'cors'
-import express from 'express'
-import { rateLimit } from 'express-rate-limit'
-import helmet from 'helmet'
+import cors from "cors";
+import express from "express";
+import { rateLimit } from "express-rate-limit";
+import helmet from "helmet";
 
-import { env } from './common/config/index.js'
-import { errorHandler, notFoundHandler } from './common/middleware/index.js'
+import { env } from "./common/config/index.js";
+import { errorHandler, notFoundHandler } from "./common/middleware/index.js";
 
-const app = express()
+const app = express();
 
-app.use(helmet())
-app.use(cors({ origin: env.CLIENT_ORIGIN }))
+app.use(helmet());
+app.use(cors({ origin: env.CLIENT_ORIGIN }));
 app.use(
-  '/api',
+  "/api",
   rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 300,
-    standardHeaders: 'draft-8',
+    standardHeaders: "draft-8",
     legacyHeaders: false,
-    message: { message: 'Too many requests, please try again later' },
+    message: { message: "Too many requests, please try again later" },
   }),
-)
-app.use(express.json())
+);
+app.use(express.json());
 
-app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok' })
-})
+app.get("/api/health", (_req, res) => {
+  res.json({ status: "ok" });
+});
 
-app.use(notFoundHandler)
-app.use(errorHandler)
+app.use(notFoundHandler);
+app.use(errorHandler);
 
-export default app
+export default app;

@@ -1,25 +1,25 @@
-import { useState } from 'react'
-import type { MouseEvent } from 'react'
+import { useState } from "react";
+import type { MouseEvent } from "react";
 
-import type { AdminChartData } from '@/types'
-import { buildLineChartPaths, CHART_VIEW_SIZE } from '@/utils'
+import type { AdminChartProps } from "@/types";
+import { buildLineChartPaths, CHART_VIEW_SIZE } from "@/utils";
 
-export interface LineChartProps {
-  data: AdminChartData
-  label: string
-}
-
-export const LineChart = ({ data, label }: LineChartProps) => {
-  const { line, area, points } = buildLineChartPaths(data.values, data.max)
-  const [hoverIndex, setHoverIndex] = useState<number | null>(null)
-  const activeIndex = hoverIndex ?? points.length - 1
-  const activePoint = points[activeIndex]
+export const LineChart = ({ data, label }: AdminChartProps) => {
+  const { line, area, points } = buildLineChartPaths(data.values, data.max);
+  const [hoverIndex, setHoverIndex] = useState<number | null>(null);
+  const activeIndex = hoverIndex ?? points.length - 1;
+  const activePoint = points[activeIndex];
 
   const handleMove = (event: MouseEvent<HTMLDivElement>) => {
-    const bounds = event.currentTarget.getBoundingClientRect()
-    const ratio = (event.clientX - bounds.left) / bounds.width
-    setHoverIndex(Math.min(points.length - 1, Math.max(0, Math.round(ratio * (points.length - 1)))))
-  }
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const ratio = (event.clientX - bounds.left) / bounds.width;
+    setHoverIndex(
+      Math.min(
+        points.length - 1,
+        Math.max(0, Math.round(ratio * (points.length - 1))),
+      ),
+    );
+  };
 
   return (
     <div
@@ -58,5 +58,5 @@ export const LineChart = ({ data, label }: LineChartProps) => {
         </span>
       )}
     </div>
-  )
-}
+  );
+};

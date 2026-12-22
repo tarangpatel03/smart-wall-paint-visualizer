@@ -1,22 +1,22 @@
-import { useState } from 'react'
+import { useState } from "react";
 
-import { DropdownPanel } from '@/components/ui'
-import { Check, ChevronDown, Heart, Search } from 'lucide-react'
-import { DESIGN_SORT_OPTIONS } from '@/constants'
-import type { DesignSort } from '@/types'
+import { DropdownPanel } from "@/components/ui";
+import { Check, ChevronDown, Heart, Search } from "lucide-react";
+import { DESIGN_SORT_OPTIONS } from "@/constants";
+import type { DesignSort } from "@/types";
 
 export interface DesignToolbarProps {
-  query: string
-  sort: DesignSort
-  favouritesOnly: boolean
-  disabled: boolean
-  onQueryChange: (query: string) => void
-  onSortChange: (sort: DesignSort) => void
-  onToggleFavourites: () => void
+  query: string;
+  sort: DesignSort;
+  favouritesOnly: boolean;
+  disabled: boolean;
+  onQueryChange: (query: string) => void;
+  onSortChange: (sort: DesignSort) => void;
+  onToggleFavourites: () => void;
 }
 
 const CONTROL_CLASSES =
-  'flex h-12 items-center rounded-xl bg-surface shadow-[inset_0_0_0_1.5px_var(--color-field)] focus-within:shadow-[inset_0_0_0_2px_var(--color-brand-600),0_0_0_3px_rgb(95_120_203/0.35)]'
+  "flex h-12 items-center rounded-xl bg-surface shadow-[inset_0_0_0_1.5px_var(--color-field)] focus-within:shadow-[inset_0_0_0_2px_var(--color-brand-600),0_0_0_3px_rgb(95_120_203/0.35)]";
 
 export const DesignToolbar = ({
   query,
@@ -27,12 +27,18 @@ export const DesignToolbar = ({
   onSortChange,
   onToggleFavourites,
 }: DesignToolbarProps) => {
-  const [isSortOpen, setIsSortOpen] = useState(false)
-  const sortLabel = DESIGN_SORT_OPTIONS.find((option) => option.value === sort)?.label
+  const [isSortOpen, setIsSortOpen] = useState(false);
+  const sortLabel = DESIGN_SORT_OPTIONS.find(
+    (option) => option.value === sort,
+  )?.label;
 
   return (
-    <div className={`flex flex-wrap items-center gap-3 ${disabled ? 'pointer-events-none opacity-60' : ''}`}>
-      <label className={`${CONTROL_CLASSES} min-w-0 flex-1 gap-2.5 px-3.5 sm:max-w-[420px]`}>
+    <div
+      className={`flex flex-wrap items-center gap-3 ${disabled ? "pointer-events-none opacity-60" : ""}`}
+    >
+      <label
+        className={`${CONTROL_CLASSES} min-w-0 flex-1 gap-2.5 px-3.5 sm:max-w-[420px]`}
+      >
         <Search className="size-5 flex-none text-ink-muted" />
         <input
           type="search"
@@ -56,7 +62,10 @@ export const DesignToolbar = ({
           <ChevronDown className="ml-auto size-4 text-ink-muted" />
         </button>
         {isSortOpen && (
-          <DropdownPanel onClose={() => setIsSortOpen(false)} widthClassName="w-[190px]">
+          <DropdownPanel
+            onClose={() => setIsSortOpen(false)}
+            widthClassName="w-[190px]"
+          >
             {DESIGN_SORT_OPTIONS.map((option) => (
               <button
                 key={option.value}
@@ -64,15 +73,19 @@ export const DesignToolbar = ({
                 role="menuitemradio"
                 aria-checked={option.value === sort}
                 onClick={() => {
-                  onSortChange(option.value)
-                  setIsSortOpen(false)
+                  onSortChange(option.value);
+                  setIsSortOpen(false);
                 }}
                 className={`flex h-11 w-full cursor-pointer items-center gap-3 rounded-lg px-3 text-left text-[15px] hover:bg-linen focus-visible:shadow-ring focus-visible:outline-none ${
-                  option.value === sort ? 'bg-brand-50 font-bold text-brand-800' : 'font-medium'
+                  option.value === sort
+                    ? "bg-brand-50 font-bold text-brand-800"
+                    : "font-medium"
                 }`}
               >
                 {option.label}
-                {option.value === sort && <Check className="ml-auto size-4 stroke-3" />}
+                {option.value === sort && (
+                  <Check className="ml-auto size-4 stroke-3" />
+                )}
               </button>
             ))}
           </DropdownPanel>
@@ -84,13 +97,13 @@ export const DesignToolbar = ({
         onClick={onToggleFavourites}
         className={`flex h-12 flex-none cursor-pointer items-center gap-2 rounded-xl px-4 text-[15px] font-bold focus-visible:shadow-ring focus-visible:outline-none ${
           favouritesOnly
-            ? 'bg-rose text-rose-ink shadow-[inset_4px_0_0_var(--color-rose-strip)]'
-            : 'bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field)] hover:bg-linen'
+            ? "bg-rose text-rose-ink shadow-[inset_4px_0_0_var(--color-rose-strip)]"
+            : "bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field)] hover:bg-linen"
         }`}
       >
-        <Heart className={favouritesOnly ? 'fill-current' : ''} />
+        <Heart className={favouritesOnly ? "fill-current" : ""} />
         Favourites
       </button>
     </div>
-  )
-}
+  );
+};

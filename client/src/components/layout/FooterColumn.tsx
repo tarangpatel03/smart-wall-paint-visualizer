@@ -1,10 +1,12 @@
-import { Link } from 'react-router'
+import { Link } from "react-router";
 
-import type { FooterColumnItem } from '@/types'
+import type { FooterColumnItem } from "@/types";
 
 export const FooterColumn = ({ title, links }: FooterColumnItem) => (
   <div className="flex flex-col gap-1">
-    <span className="px-3.5 pb-2 text-h6 tracking-[0.08em] text-ink-muted uppercase">{title}</span>
+    <span className="px-3.5 pb-2 text-h6 tracking-[0.08em] text-ink-muted uppercase">
+      {title}
+    </span>
     {links.map((link) => (
       <Link
         key={link.to}
@@ -15,4 +17,4 @@ export const FooterColumn = ({ title, links }: FooterColumnItem) => (
       </Link>
     ))}
   </div>
-)
+);

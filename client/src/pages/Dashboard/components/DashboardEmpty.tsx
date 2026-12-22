@@ -1,6 +1,6 @@
-import { ButtonLink, HighlightWord } from '@/components/ui'
-import { Plus, Upload } from 'lucide-react'
-import { ROUTE_PATHS } from '@/constants'
+import { ButtonLink, HighlightWord } from "@/components/ui";
+import { Plus, Upload } from "lucide-react";
+import { ROUTE_PATHS } from "@/constants";
 
 export const DashboardEmpty = () => (
   <section className="flex flex-col items-center gap-3.5 rounded-[26px_26px_26px_8px] bg-surface px-6 py-12 text-center shadow-sm md:px-8 md:py-14">
@@ -11,7 +11,8 @@ export const DashboardEmpty = () => (
       No designs <HighlightWord tone="peach">yet</HighlightWord>
     </h2>
     <p className="max-w-[420px] text-body-lg text-ink-soft">
-      Upload a photo of a room and try your first colour. Your saved designs will appear here.
+      Upload a photo of a room and try your first colour. Your saved designs
+      will appear here.
     </p>
     <div className="mt-2 flex flex-wrap justify-center gap-3">
       <ButtonLink to={ROUTE_PATHS.upload} size="lg">
@@ -23,4 +24,4 @@ export const DashboardEmpty = () => (
       </ButtonLink>
     </div>
   </section>
-)
+);

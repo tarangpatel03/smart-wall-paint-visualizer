@@ -1,8 +1,8 @@
-import { ActivityRow } from './ActivityRow'
-import type { AdminActivity } from '@/types'
+import { ActivityRow } from "./ActivityRow";
+import type { AdminActivity } from "@/types";
 
 export interface ActivityListProps {
-  activity: AdminActivity[]
+  activity: AdminActivity[];
 }
 
 export const ActivityList = ({ activity }: ActivityListProps) => (
@@ -14,4 +14,4 @@ export const ActivityList = ({ activity }: ActivityListProps) => (
       ))}
     </ul>
   </section>
-)
+);

@@ -1,20 +1,28 @@
-import { Toast } from '@/components/ui'
-import { FOOTER_DISCLAIMER } from '@/constants'
-import { useDashboard } from '@/hooks'
+import { Search } from "lucide-react";
+
+import {
+  Button,
+  ConfirmModal,
+  EmptyState,
+  Skeleton,
+  SkeletonCard,
+  SkeletonGroup,
+  Toast,
+} from "@/components/ui";
+import { FOOTER_DISCLAIMER } from "@/constants";
+import { useDashboard } from "@/hooks";
 import {
   DashboardEmpty,
   DashboardHero,
-  DashboardNoResults,
-  DeleteDesignModal,
+  DESIGN_GRID_CLASSES,
   DesignGrid,
-  DesignSkeleton,
   DesignToolbar,
   FavouriteColours,
   RenameDesignModal,
-} from './components'
+} from "./components";
 
 const Dashboard = () => {
-  const dashboard = useDashboard()
+  const dashboard = useDashboard();
 
   return (
     <div className="page-container flex flex-col gap-10 pt-8 pb-16 md:pt-12 md:pb-[72px]">
@@ -39,8 +47,41 @@ const Dashboard = () => {
             onSortChange={dashboard.setSort}
             onToggleFavourites={dashboard.toggleFavouritesOnly}
           />
-          {dashboard.isLoading && <DesignSkeleton />}
-          {dashboard.isNoMatch && <DashboardNoResults onClearFilters={dashboard.clearFilters} />}
+          {dashboard.isLoading && (
+            <SkeletonGroup
+              label="Loading your designs"
+              count={8}
+              className={DESIGN_GRID_CLASSES}
+            >
+              <SkeletonCard
+                hasStrip
+                imageClassName="h-[148px]"
+                lines={["w-[70%]", "w-[45%]"]}
+              >
+                <div className="mt-1.5 flex gap-1.5">
+                  {[0, 1, 2].map((index) => (
+                    <Skeleton
+                      key={index}
+                      rounded="full"
+                      className="size-[22px]"
+                    />
+                  ))}
+                </div>
+              </SkeletonCard>
+            </SkeletonGroup>
+          )}
+          {dashboard.isNoMatch && (
+            <EmptyState
+              icon={Search}
+              family="sky"
+              title="No designs found"
+              description="Try a different name, or show all of your designs."
+            >
+              <Button variant="outline" onClick={dashboard.clearFilters}>
+                Show all designs
+              </Button>
+            </EmptyState>
+          )}
           {!dashboard.isLoading && !dashboard.isNoMatch && (
             <DesignGrid
               designs={dashboard.visibleDesigns}
@@ -62,8 +103,12 @@ const Dashboard = () => {
       <p className="text-caption text-ink-muted">{FOOTER_DISCLAIMER}</p>
 
       {dashboard.deleteDesign && (
-        <DeleteDesignModal
-          title={dashboard.deleteDesign.title}
+        <ConfirmModal
+          titleId="delete-design-title"
+          title={`Delete “${dashboard.deleteDesign.title}”?`}
+          description="This design and its colour choices will be removed. You can undo it for a few seconds after."
+          cancelLabel="Keep it"
+          confirmLabel="Delete design"
           onConfirm={dashboard.confirmDelete}
           onClose={dashboard.closeOverlays}
         />
@@ -72,7 +117,9 @@ const Dashboard = () => {
         <RenameDesignModal
           key={dashboard.renameDesign.id}
           title={dashboard.renameDesign.title}
-          onSave={(title) => dashboard.submitRename(dashboard.renameDesign!.id, title)}
+          onSave={(title) =>
+            dashboard.submitRename(dashboard.renameDesign!.id, title)
+          }
           onClose={dashboard.closeOverlays}
         />
       )}
@@ -84,7 +131,7 @@ const Dashboard = () => {
         />
       )}
     </div>
-  )
-}
+  );
+};
 
-export default Dashboard
+export default Dashboard;

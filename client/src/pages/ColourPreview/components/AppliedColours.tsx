@@ -1,7 +1,7 @@
-import type { AppliedColour } from '@/utils'
+import type { AppliedColour } from "@/utils";
 
 export interface AppliedColoursProps {
-  items: AppliedColour[]
+  items: AppliedColour[];
 }
 
 export const AppliedColours = ({ items }: AppliedColoursProps) => (
@@ -10,14 +10,22 @@ export const AppliedColours = ({ items }: AppliedColoursProps) => (
     <ul className="flex flex-col gap-2">
       {items.map(({ colour, wallNames }) => (
         <li key={colour.id} className="flex items-center gap-3">
-          <span aria-hidden className="size-8 flex-none rounded-lg shadow-[inset_0_0_0_1.5px_rgb(0_0_0/0.1)]" style={{ backgroundColor: colour.hex }} />
+          <span
+            aria-hidden
+            className="size-8 flex-none rounded-lg shadow-[inset_0_0_0_1.5px_rgb(0_0_0/0.1)]"
+            style={{ backgroundColor: colour.hex }}
+          />
           <span className="flex min-w-0 flex-1 flex-col">
             <b className="truncate text-body-sm font-bold">{colour.name}</b>
-            <span className="truncate text-caption text-ink-soft">{wallNames.join(', ')}</span>
+            <span className="truncate text-caption text-ink-soft">
+              {wallNames.join(", ")}
+            </span>
           </span>
-          <span className="font-mono text-caption text-ink-muted">{colour.code}</span>
+          <span className="font-mono text-caption text-ink-muted">
+            {colour.code}
+          </span>
         </li>
       ))}
     </ul>
   </div>
-)
+);

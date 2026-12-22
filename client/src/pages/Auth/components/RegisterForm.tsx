@@ -1,4 +1,10 @@
-import { Button, Checkbox, HighlightWord, PasswordField, TextField } from "@/components/ui";
+import {
+  Button,
+  Checkbox,
+  HighlightWord,
+  PasswordField,
+  TextField,
+} from "@/components/ui";
 import { SpinnerIcon } from "@/components/ui/icons";
 import { useRegisterForm } from "@/hooks";
 import { PasswordStrength } from "./PasswordStrength";
@@ -23,7 +29,8 @@ export const RegisterForm = ({ onSwitchToLogin }: RegisterFormProps) => {
     handleSubmit,
   } = useRegisterForm();
 
-  if (isDone) return <RegisterSuccess firstName={firstName} email={values.email} />;
+  if (isDone)
+    return <RegisterSuccess firstName={firstName} email={values.email} />;
 
   return (
     <div className="flex flex-col gap-6 rounded-[20px] bg-surface p-6 shadow-sm md:p-10">
@@ -31,7 +38,9 @@ export const RegisterForm = ({ onSwitchToLogin }: RegisterFormProps) => {
         <h1 className="font-display text-h3">
           Create your <HighlightWord tone="peach">account</HighlightWord>
         </h1>
-        <p className="text-body text-ink-soft">It is free and takes about a minute.</p>
+        <p className="text-body text-ink-soft">
+          It is free and takes about a minute.
+        </p>
       </div>
       <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
         <TextField
@@ -83,7 +92,8 @@ export const RegisterForm = ({ onSwitchToLogin }: RegisterFormProps) => {
           onChange={handleTermsChange}
           error={errors.acceptedTerms}
         >
-          I agree to the <b className="font-bold text-ink">Terms and Privacy notice</b>
+          I agree to the{" "}
+          <b className="font-bold text-ink">Terms and Privacy notice</b>
         </Checkbox>
         <Button
           type="submit"

@@ -1,7 +1,7 @@
-import { ButtonLink, HighlightWord } from '@/components/ui'
-import { ROUTE_PATHS } from '@/constants'
-import { PaintFan } from './PaintFan'
-import { getButtonClassName } from '@/utils'
+import { ButtonLink, HighlightWord } from "@/components/ui";
+import { ROUTE_PATHS } from "@/constants";
+import { PaintFan } from "./PaintFan";
+import { getButtonClassName } from "@/utils";
 
 export const CtaSection = () => (
   <section className="page-container pt-8 pb-16 xl:pb-24">
@@ -11,13 +11,22 @@ export const CtaSection = () => (
           Ready to find your <HighlightWord tone="brand">colour</HighlightWord>?
         </h2>
         <p className="text-body-lg text-ink-soft">
-          Upload a photo of your room and try your first colour in a few minutes.
+          Upload a photo of your room and try your first colour in a few
+          minutes.
         </p>
         <div className="mt-2 flex flex-wrap gap-3 max-md:flex-col">
-          <a href="#try" className={`${getButtonClassName('primary', 'lg', false)} max-md:w-full`}>
+          <a
+            href="#try"
+            className={`${getButtonClassName("primary", "lg", false)} max-md:w-full`}
+          >
             Try it
           </a>
-          <ButtonLink to={ROUTE_PATHS.register} variant="outline" size="lg" className="max-md:w-full">
+          <ButtonLink
+            to={ROUTE_PATHS.register}
+            variant="outline"
+            size="lg"
+            className="max-md:w-full"
+          >
             Sign up
           </ButtonLink>
         </div>
@@ -25,4 +34,4 @@ export const CtaSection = () => (
       <PaintFan />
     </div>
   </section>
-)
+);

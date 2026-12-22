@@ -1,10 +1,10 @@
-import { AdminSearchField, AdminSelect } from '@/components/ui'
-import { ADMIN_USER_ROLE_FILTERS } from '@/constants'
-import type { AdminUserFilters } from '@/types'
+import { AdminSearchField, AdminSelect } from "@/components/ui";
+import { ADMIN_USER_ROLE_FILTERS } from "@/constants";
+import type { AdminUserFilters } from "@/types";
 
 export interface UsersToolbarProps {
-  filters: AdminUserFilters
-  onChange: (changes: Partial<AdminUserFilters>) => void
+  filters: AdminUserFilters;
+  onChange: (changes: Partial<AdminUserFilters>) => void;
 }
 
 export const UsersToolbar = ({ filters, onChange }: UsersToolbarProps) => (
@@ -22,4 +22,4 @@ export const UsersToolbar = ({ filters, onChange }: UsersToolbarProps) => (
       onChange={(role) => onChange({ role })}
     />
   </div>
-)
+);

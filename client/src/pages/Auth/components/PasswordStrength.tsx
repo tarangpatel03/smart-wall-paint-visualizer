@@ -1,4 +1,7 @@
-import type { PasswordStrength as PasswordStrengthValue, PasswordStrengthLevel } from "@/types";
+import type {
+  PasswordStrength as PasswordStrengthValue,
+  PasswordStrengthLevel,
+} from "@/types";
 
 export interface PasswordStrengthProps {
   strength: PasswordStrengthValue;
@@ -34,7 +37,9 @@ export const PasswordStrength = ({ strength }: PasswordStrengthProps) => (
         />
       ))}
     </div>
-    <span className={`text-caption font-semibold ${LABEL_CLASSES[strength.level]}`}>
+    <span
+      className={`text-caption font-semibold ${LABEL_CLASSES[strength.level]}`}
+    >
       Password strength: {strength.label}
     </span>
   </div>

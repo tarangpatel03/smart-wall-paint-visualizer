@@ -1,13 +1,12 @@
-import type { AdminChartData } from '@/types'
-import { getBarHeightPercent } from '@/utils'
+import type { AdminChartProps } from "@/types";
+import { getBarHeightPercent } from "@/utils";
 
-export interface BarChartProps {
-  data: AdminChartData
-  label: string
-}
-
-export const BarChart = ({ data, label }: BarChartProps) => (
-  <div role="img" aria-label={label} className="absolute inset-0 flex items-end gap-2">
+export const BarChart = ({ data, label }: AdminChartProps) => (
+  <div
+    role="img"
+    aria-label={label}
+    className="absolute inset-0 flex items-end gap-2"
+  >
     {data.values.map((value, index) => (
       <div
         key={data.labels[index]}
@@ -21,9 +20,9 @@ export const BarChart = ({ data, label }: BarChartProps) => (
           {data.labels[index]}: {value}
         </span>
         <span
-          className={`block size-full rounded-t-md ${index === data.values.length - 1 ? 'bg-brand-800' : 'bg-brand-300 group-hover:bg-brand-500'}`}
+          className={`block size-full rounded-t-md ${index === data.values.length - 1 ? "bg-brand-800" : "bg-brand-300 group-hover:bg-brand-500"}`}
         />
       </div>
     ))}
   </div>
-)
+);

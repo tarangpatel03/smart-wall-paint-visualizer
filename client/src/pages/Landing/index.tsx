@@ -1,4 +1,4 @@
-import { useLandingPreview } from '@/hooks'
+import { useLandingPreview } from "@/hooks";
 import {
   ColourLibrarySection,
   CtaSection,
@@ -6,21 +6,29 @@ import {
   FeaturesSection,
   HeroSection,
   HowItWorksSection,
-} from './components'
+} from "./components";
 
 const Landing = () => {
-  const { colour, finish, selectColour, selectFinish } = useLandingPreview()
+  const { colour, finish, selectColour, selectFinish } = useLandingPreview();
 
   return (
     <>
-      <HeroSection colour={colour} finish={finish} onSelectColour={selectColour} onSelectFinish={selectFinish} />
+      <HeroSection
+        colour={colour}
+        finish={finish}
+        onSelectColour={selectColour}
+        onSelectFinish={selectFinish}
+      />
       <HowItWorksSection />
-      <ColourLibrarySection selectedColourId={colour.id} onSelectColour={selectColour} />
+      <ColourLibrarySection
+        selectedColourId={colour.id}
+        onSelectColour={selectColour}
+      />
       <FeaturesSection />
       <ExamplesSection />
       <CtaSection />
     </>
-  )
-}
+  );
+};
 
-export default Landing
+export default Landing;

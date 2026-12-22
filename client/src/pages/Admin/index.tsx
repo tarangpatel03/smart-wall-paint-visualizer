@@ -1,24 +1,38 @@
-import { AdminPageHeader, Tag } from '@/components/ui'
-import { useAdminOverview } from '@/hooks'
+import { AdminPageHeader, Skeleton, SkeletonGroup, Tag } from "@/components/ui";
+import { useAdminOverview } from "@/hooks";
 import {
   ActivityList,
   BarChart,
   ChartCard,
   LineChart,
-  OverviewSkeleton,
   StatCard,
-} from './components'
+} from "./components";
 
 const Admin = () => {
-  const { overview, isLoading } = useAdminOverview()
+  const { overview, isLoading } = useAdminOverview();
 
   return (
     <div className="flex flex-col gap-6">
-      <AdminPageHeader title="Overview" description="How people are using the visualizer.">
+      <AdminPageHeader
+        title="Overview"
+        description="How people are using the visualizer."
+      >
         <Tag family="oat">Last 30 days</Tag>
       </AdminPageHeader>
       {isLoading || !overview ? (
-        <OverviewSkeleton />
+        <SkeletonGroup label="Loading overview" className="flex flex-col gap-6">
+          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+            {[0, 1, 2, 3].map((index) => (
+              <Skeleton key={index} rounded="lg" className="h-[150px]" />
+            ))}
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {[0, 1].map((index) => (
+              <Skeleton key={index} rounded="lg" className="h-[300px]" />
+            ))}
+          </div>
+          <Skeleton rounded="lg" className="h-[360px]" />
+        </SkeletonGroup>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
@@ -33,7 +47,10 @@ const Admin = () => {
               yLabels={overview.dailySaves.yLabels}
               xLabels={overview.dailySaves.xLabels}
             >
-              <LineChart data={overview.dailySaves} label="Designs saved per day, last 30 days" />
+              <LineChart
+                data={overview.dailySaves}
+                label="Designs saved per day, last 30 days"
+              />
             </ChartCard>
             <ChartCard
               title="Images uploaded"
@@ -41,14 +58,17 @@ const Admin = () => {
               yLabels={overview.weeklyUploads.yLabels}
               xLabels={overview.weeklyUploads.xLabels}
             >
-              <BarChart data={overview.weeklyUploads} label="Images uploaded per week, last 10 weeks" />
+              <BarChart
+                data={overview.weeklyUploads}
+                label="Images uploaded per week, last 10 weeks"
+              />
             </ChartCard>
           </div>
           <ActivityList activity={overview.activity} />
         </>
       )}
     </div>
-  )
-}
+  );
+};
 
-export default Admin
+export default Admin;

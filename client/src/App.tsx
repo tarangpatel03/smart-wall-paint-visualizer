@@ -1,20 +1,20 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 
-import { AdminLayout, Layout } from '@/components/layout'
-import { MOCK_IS_SIGNED_IN, ROUTE_PATHS } from '@/constants'
-import Admin from '@/pages/Admin'
-import AdminColours from '@/pages/AdminColours'
-import AdminDesigns from '@/pages/AdminDesigns'
-import AdminSettings from '@/pages/AdminSettings'
-import AdminUsers from '@/pages/AdminUsers'
-import Auth from '@/pages/Auth'
-import ColourLibrary from '@/pages/ColourLibrary'
-import ColourPreview from '@/pages/ColourPreview'
-import Dashboard from '@/pages/Dashboard'
-import HowToUse from '@/pages/HowToUse'
-import Landing from '@/pages/Landing'
-import Upload from '@/pages/Upload'
-import WallSelection from '@/pages/WallSelection'
+import { AdminLayout, Layout } from "@/components/layout";
+import { MOCK_IS_SIGNED_IN, ROUTE_PATHS } from "@/constants";
+import Admin from "@/pages/Admin";
+import AdminColours from "@/pages/AdminColours";
+import AdminDesigns from "@/pages/AdminDesigns";
+import AdminSettings from "@/pages/AdminSettings";
+import AdminUsers from "@/pages/AdminUsers";
+import Auth from "@/pages/Auth";
+import ColourLibrary from "@/pages/ColourLibrary";
+import ColourPreview from "@/pages/ColourPreview";
+import Dashboard from "@/pages/Dashboard";
+import HowToUse from "@/pages/HowToUse";
+import Landing from "@/pages/Landing";
+import Upload from "@/pages/Upload";
+import WallSelection from "@/pages/WallSelection";
 
 const App = () => (
   <BrowserRouter>
@@ -23,7 +23,9 @@ const App = () => (
         <Route index element={<Landing />} />
         <Route path={ROUTE_PATHS.auth} element={<Auth />} />
       </Route>
-      <Route element={<Layout variant={MOCK_IS_SIGNED_IN ? 'app' : 'public'} />}>
+      <Route
+        element={<Layout variant={MOCK_IS_SIGNED_IN ? "app" : "public"} />}
+      >
         <Route path={ROUTE_PATHS.howToUse} element={<HowToUse />} />
       </Route>
       <Route element={<Layout variant="app" />}>
@@ -43,6 +45,6 @@ const App = () => (
       <Route path="*" element={<Navigate to={ROUTE_PATHS.landing} replace />} />
     </Routes>
   </BrowserRouter>
-)
+);
 
-export default App
+export default App;

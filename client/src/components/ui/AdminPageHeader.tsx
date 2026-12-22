@@ -1,12 +1,16 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react";
 
 export interface AdminPageHeaderProps {
-  title: string
-  description: string
-  children?: ReactNode
+  title: string;
+  description: string;
+  children?: ReactNode;
 }
 
-export const AdminPageHeader = ({ title, description, children }: AdminPageHeaderProps) => (
+export const AdminPageHeader = ({
+  title,
+  description,
+  children,
+}: AdminPageHeaderProps) => (
   <div className="flex flex-wrap items-end justify-between gap-4">
     <div className="flex flex-col gap-1.5">
       <h1 className="font-display text-h2">{title}</h1>
@@ -14,4 +18,4 @@ export const AdminPageHeader = ({ title, description, children }: AdminPageHeade
     </div>
     {children}
   </div>
-)
+);
