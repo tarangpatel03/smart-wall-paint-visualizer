@@ -98,7 +98,11 @@ const Dashboard = () => {
         </section>
       )}
 
-      {!dashboard.isEmpty && !dashboard.isLoading && <FavouriteColours />}
+      {!dashboard.isEmpty &&
+        !dashboard.isLoading &&
+        dashboard.favouriteColours && (
+          <FavouriteColours colours={dashboard.favouriteColours} />
+        )}
 
       <p className="text-caption text-ink-muted">{FOOTER_DISCLAIMER}</p>
 

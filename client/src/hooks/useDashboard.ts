@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
+import { useAuth, useColours } from "@/api";
 import {
   DASHBOARD_SUBLINES,
   MOCK_DESIGNS,
@@ -22,6 +23,8 @@ interface DeletedDesign {
 const MOCK_IS_LOADING = false;
 
 export const useDashboard = () => {
+  const coloursQuery = useColours();
+  const { user } = useAuth();
   const [designs, setDesigns] = useState<DesignItem[]>(MOCK_DESIGNS);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<DesignSort>("newest");
@@ -135,6 +138,12 @@ export const useDashboard = () => {
   const isNoMatch =
     !MOCK_IS_LOADING && designs.length > 0 && visibleDesigns.length === 0;
 
+  // Null while colours load or fail, so the section stays hidden.
+  const favouriteColours =
+    coloursQuery.data?.filter((colour) =>
+      user?.favouriteColourIds.includes(colour.id),
+    ) ?? null;
+
   let subline: string = DASHBOARD_SUBLINES.default;
   if (MOCK_IS_LOADING) subline = DASHBOARD_SUBLINES.loading;
   else if (isEmpty) subline = DASHBOARD_SUBLINES.empty;
@@ -148,6 +157,7 @@ export const useDashboard = () => {
       ? ""
       : getCountText(visibleDesigns.length, designs.length),
     visibleDesigns,
+    favouriteColours,
     query,
     sort,
     favouritesOnly,

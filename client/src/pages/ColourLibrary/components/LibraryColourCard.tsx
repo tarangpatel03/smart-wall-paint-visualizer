@@ -1,13 +1,14 @@
 import { Heart } from "lucide-react";
 
+import type { Colour } from "@shared";
+
 import { ColourBlock } from "@/components/ui";
-import type { LibraryColour } from "@/types";
 
 export interface LibraryColourCardProps {
-  colour: LibraryColour;
+  colour: Colour;
   isFavourite: boolean;
-  onOpen: (id: number) => void;
-  onToggleFavourite: (id: number) => void;
+  onOpen: (id: string) => void;
+  onToggleFavourite: (id: string) => void;
 }
 
 export const LibraryColourCard = ({

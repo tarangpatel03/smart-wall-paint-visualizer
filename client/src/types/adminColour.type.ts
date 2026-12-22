@@ -1,5 +1,6 @@
+import type { ColourBrand } from "@shared";
+
 import type { FinishName } from "./landing.type";
-import type { LibraryBrand } from "./library.type";
 
 export type AdminColourStatus = "Active" | "Draft" | "Hidden";
 
@@ -10,7 +11,7 @@ export interface AdminColour {
   name: string;
   hex: string;
   code: string;
-  brand: LibraryBrand;
+  brand: ColourBrand;
   finishes: FinishName[];
   tags: AdminColourTag[];
   status: AdminColourStatus;
@@ -18,7 +19,7 @@ export interface AdminColour {
 
 export type AdminColourForm = Omit<AdminColour, "id">;
 
-export type AdminColourBrandFilter = LibraryBrand | "All brands";
+export type AdminColourBrandFilter = ColourBrand | "All brands";
 
 export type AdminColourStatusFilter = AdminColourStatus | "All statuses";
 

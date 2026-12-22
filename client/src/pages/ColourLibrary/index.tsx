@@ -1,4 +1,4 @@
-import { Heart, Search } from "lucide-react";
+import { CloudOff, Heart, Search } from "lucide-react";
 
 import {
   Button,
@@ -51,6 +51,19 @@ const ColourLibrary = () => {
           />
         </SkeletonGroup>
       );
+    if (library.isError)
+      return (
+        <EmptyState
+          icon={CloudOff}
+          family="rose"
+          title="Couldn't load colours"
+          description="Check your connection and try again."
+        >
+          <Button variant="outline" onClick={library.retry}>
+            Try again
+          </Button>
+        </EmptyState>
+      );
     if (isFavouritesEmpty)
       return (
         <EmptyState
@@ -82,7 +95,6 @@ const ColourLibrary = () => {
         colours={library.visibleColours}
         favouriteIds={library.favouriteIds}
         remainingCount={library.remainingCount}
-        isLoadingMore={library.isLoadingMore}
         onOpen={library.selectColour}
         onToggleFavourite={library.toggleFavourite}
         onLoadMore={library.loadMore}
@@ -118,7 +130,7 @@ const ColourLibrary = () => {
               onClearAll={library.clearFilters}
             />
           )}
-          {!library.isLoading && !isFavouritesEmpty && (
+          {!library.isLoading && !library.isError && !isFavouritesEmpty && (
             <span aria-live="polite" className="text-body-sm text-ink-soft">
               {formatColourCount(
                 library.visibleColours.length,

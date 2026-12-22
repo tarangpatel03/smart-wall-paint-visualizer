@@ -1,4 +1,4 @@
-import type { DesignItem, DesignSortOption, NamedColour } from "@/types";
+import type { DesignItem, DesignSortOption } from "@/types";
 
 // Temporary mock data until saved designs come from the backend.
 export const MOCK_DESIGNS: DesignItem[] = [
@@ -90,15 +90,6 @@ export const MOCK_DESIGNS: DesignItem[] = [
     colours: ["#B6D3CB", "#C9D5E3", "#EDE7DA"],
     isFavourite: false,
   },
-];
-
-export const MOCK_FAVOURITE_COLOURS: NamedColour[] = [
-  { name: "Sage Mist", code: "SW 6204", hex: "#A9C7C0" },
-  { name: "Dusty Blush", code: "BR 214", hex: "#E3C9BE" },
-  { name: "Soft Butter", code: "SW 6385", hex: "#E7D7A8" },
-  { name: "Harbour Fog", code: "SW 7057", hex: "#C9D5E3" },
-  { name: "Plum Whisper", code: "BR 331", hex: "#D9CCE3" },
-  { name: "Oat Field", code: "SW 6107", hex: "#CDBFA6" },
 ];
 
 export const DESIGN_SORT_OPTIONS: DesignSortOption[] = [

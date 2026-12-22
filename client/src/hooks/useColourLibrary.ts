@@ -1,55 +1,42 @@
 import { useEffect, useRef, useState } from "react";
 
+import type { ColourBrand, ColourCategory, ColourFamily } from "@shared";
+
+import { useAuth, useColours, useToggleFavouriteColour } from "@/api";
 import {
   EMPTY_FILTERS,
-  LIBRARY_COLOURS,
-  LIBRARY_LOAD_MS,
-  LIBRARY_MORE_MS,
   LIBRARY_PAGE_SIZE,
   LIBRARY_TOAST_MS,
 } from "@/constants";
 import type {
   ActiveFilter,
   FinishName,
-  LibraryBrand,
-  LibraryCategory,
-  LibraryFamily,
   LibraryFilters,
   LibrarySort,
   LibraryTab,
 } from "@/types";
 import { getActiveFilters, queryColours, toggleValue } from "@/utils";
 
-// Mock library state. Everything lives in the browser and is lost on reload.
+// Colours come from the API; favourites live on the signed-in user.
 export const useColourLibrary = () => {
+  const coloursQuery = useColours();
+  const { user } = useAuth();
+  const toggleFavouriteMutation = useToggleFavouriteColour();
   const [tab, setTab] = useState<LibraryTab>("all");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<LibrarySort>("name");
   const [filters, setFilters] = useState<LibraryFilters>(EMPTY_FILTERS);
-  const [favouriteIds, setFavouriteIds] = useState<number[]>([]);
   const [visibleCount, setVisibleCount] = useState(LIBRARY_PAGE_SIZE);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [isFilterSheetOpen, setIsFilterSheetOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number>(0);
-  const moreTimerRef = useRef<number>(0);
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => setIsLoading(false), LIBRARY_LOAD_MS);
-    return () => window.clearTimeout(timer);
-  }, []);
+  useEffect(() => () => window.clearTimeout(toastTimerRef.current), []);
 
-  useEffect(
-    () => () => {
-      window.clearTimeout(toastTimerRef.current);
-      window.clearTimeout(moreTimerRef.current);
-    },
-    [],
-  );
-
-  const results = queryColours(LIBRARY_COLOURS, {
+  const colours = coloursQuery.data ?? [];
+  const favouriteIds = user?.favouriteColourIds ?? [];
+  const results = queryColours(colours, {
     tab,
     favouriteIds,
     search,
@@ -59,7 +46,7 @@ export const useColourLibrary = () => {
   const visibleColours = results.slice(0, visibleCount);
   const activeFilters = getActiveFilters(filters);
   const selectedColour =
-    LIBRARY_COLOURS.find((colour) => colour.id === selectedId) ?? null;
+    colours.find((colour) => colour.id === selectedId) ?? null;
 
   const resetPaging = () => setVisibleCount(LIBRARY_PAGE_SIZE);
 
@@ -77,24 +64,22 @@ export const useColourLibrary = () => {
     );
   };
 
-  const toggleFavourite = (id: number) => {
-    const colour = LIBRARY_COLOURS.find((item) => item.id === id);
+  const toggleFavourite = (id: string) => {
+    const colour = colours.find((item) => item.id === id);
     if (!colour) return;
     const isFavourite = favouriteIds.includes(id);
-    setFavouriteIds((current) => toggleValue(current, id));
-    showToast(
-      isFavourite
-        ? `${colour.name} removed from favourites`
-        : `${colour.name} added to favourites`,
+    toggleFavouriteMutation.mutate(
+      { id, isFavourite },
+      {
+        onSuccess: () =>
+          showToast(
+            isFavourite
+              ? `${colour.name} removed from favourites`
+              : `${colour.name} added to favourites`,
+          ),
+        onError: () => showToast("Couldn't update favourites. Try again."),
+      },
     );
-  };
-
-  const loadMore = () => {
-    setIsLoadingMore(true);
-    moreTimerRef.current = window.setTimeout(() => {
-      setVisibleCount((current) => current + LIBRARY_PAGE_SIZE);
-      setIsLoadingMore(false);
-    }, LIBRARY_MORE_MS);
   };
 
   const removeFilter = ({ group, value }: ActiveFilter) => {
@@ -119,8 +104,8 @@ export const useColourLibrary = () => {
     sort,
     filters,
     favouriteIds,
-    isLoading,
-    isLoadingMore,
+    isLoading: coloursQuery.isLoading,
+    isError: coloursQuery.isError,
     isFilterSheetOpen,
     toastMessage,
     results,
@@ -129,6 +114,7 @@ export const useColourLibrary = () => {
     activeFilters,
     selectedColour,
     hasQuery: search.trim() !== "" || activeFilters.length > 0,
+    retry: () => coloursQuery.refetch(),
     changeTab: (next: LibraryTab) => {
       setTab(next);
       resetPaging();
@@ -138,12 +124,12 @@ export const useColourLibrary = () => {
       resetPaging();
     },
     setSort,
-    setBrand: (brand: LibraryBrand | null) => updateFilters({ brand }),
-    toggleCategory: (category: LibraryCategory) =>
+    setBrand: (brand: ColourBrand | null) => updateFilters({ brand }),
+    toggleCategory: (category: ColourCategory) =>
       updateFilters({ categories: toggleValue(filters.categories, category) }),
     toggleFinish: (finish: FinishName) =>
       updateFilters({ finishes: toggleValue(filters.finishes, finish) }),
-    toggleFamily: (family: LibraryFamily) =>
+    toggleFamily: (family: ColourFamily) =>
       updateFilters({ families: toggleValue(filters.families, family) }),
     removeFilter,
     clearFilters: () => updateFilters(EMPTY_FILTERS),
@@ -152,7 +138,7 @@ export const useColourLibrary = () => {
       updateFilters(EMPTY_FILTERS);
     },
     toggleFavourite,
-    loadMore,
+    loadMore: () => setVisibleCount((current) => current + LIBRARY_PAGE_SIZE),
     selectColour: setSelectedId,
     openFilterSheet: () => setIsFilterSheetOpen(true),
     closeFilterSheet: () => setIsFilterSheetOpen(false),

@@ -1,17 +1,17 @@
+import type { Colour } from "@shared";
+
 import { Button } from "@/components/ui";
 import { LibraryColourCard } from "./LibraryColourCard";
-import type { LibraryColour } from "@/types";
 
 export const COLOUR_GRID_CLASSES =
   "grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4";
 
 export interface ColourGridProps {
-  colours: LibraryColour[];
-  favouriteIds: number[];
+  colours: Colour[];
+  favouriteIds: string[];
   remainingCount: number;
-  isLoadingMore: boolean;
-  onOpen: (id: number) => void;
-  onToggleFavourite: (id: number) => void;
+  onOpen: (id: string) => void;
+  onToggleFavourite: (id: string) => void;
   onLoadMore: () => void;
 }
 
@@ -19,7 +19,6 @@ export const ColourGrid = ({
   colours,
   favouriteIds,
   remainingCount,
-  isLoadingMore,
   onOpen,
   onToggleFavourite,
   onLoadMore,
@@ -38,13 +37,8 @@ export const ColourGrid = ({
     </div>
     {remainingCount > 0 && (
       <div className="flex flex-col items-center gap-2">
-        <Button
-          variant="outline"
-          size="lg"
-          disabled={isLoadingMore}
-          onClick={onLoadMore}
-        >
-          {isLoadingMore ? "Loading more…" : "Load more colours"}
+        <Button variant="outline" size="lg" onClick={onLoadMore}>
+          Load more colours
         </Button>
         <span className="text-body-sm text-ink-soft">
           {remainingCount} more to show

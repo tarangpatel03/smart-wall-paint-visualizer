@@ -1,7 +1,8 @@
+import type { Colour } from "@shared";
+
 import { FILTER_TAG_FAMILY } from "@/constants";
 import type {
   ActiveFilter,
-  LibraryColour,
   LibraryFilters,
   LibrarySort,
   LibraryTab,
@@ -9,7 +10,7 @@ import type {
 
 export interface LibraryQuery {
   tab: LibraryTab;
-  favouriteIds: number[];
+  favouriteIds: string[];
   search: string;
   filters: LibraryFilters;
   sort: LibrarySort;
@@ -25,10 +26,7 @@ const getLightness = (hex: string) => {
   return 0.299 * red + 0.587 * green + 0.114 * blue;
 };
 
-const SORTERS: Record<
-  LibrarySort,
-  (a: LibraryColour, b: LibraryColour) => number
-> = {
+const SORTERS: Record<LibrarySort, (a: Colour, b: Colour) => number> = {
   name: (a, b) => a.name.localeCompare(b.name),
   "name-desc": (a, b) => b.name.localeCompare(a.name),
   brand: (a, b) =>
@@ -41,7 +39,7 @@ export const toggleValue = <T>(list: T[], value: T) =>
     ? list.filter((item) => item !== value)
     : [...list, value];
 
-export const queryColours = (colours: LibraryColour[], query: LibraryQuery) => {
+export const queryColours = (colours: Colour[], query: LibraryQuery) => {
   const search = query.search.trim().toLowerCase();
   const { brand, categories, finishes, families } = query.filters;
   return colours
@@ -50,7 +48,9 @@ export const queryColours = (colours: LibraryColour[], query: LibraryQuery) => {
         (query.tab === "all" || query.favouriteIds.includes(colour.id)) &&
         (brand === null || colour.brand === brand) &&
         (categories.length === 0 ||
-          categories.some((category) => colour.rooms.includes(category))) &&
+          categories.some((category) =>
+            colour.categories.includes(category),
+          )) &&
         (finishes.length === 0 ||
           finishes.some((finish) => colour.finishes.includes(finish))) &&
         (families.length === 0 || families.includes(colour.family)) &&

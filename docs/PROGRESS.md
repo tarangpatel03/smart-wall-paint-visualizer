@@ -65,7 +65,7 @@ Agreed:
 - One response envelope for success and errors: `{ requestId, result, message, payload: P, statusCode }`. Errors have `result: false` and `payload: null`. `requestId` is `crypto.randomUUID()` per request, also sent as `X-Request-Id`. HTTP status equals `statusCode`. Logout returns 200 with `payload: null`.
 - Move `AuthUser`/`UserRole` (client) and `PublicUser`/`UserRole` (server) into `shared/`; the client interceptor reads `payload`.
 
-### Phase 4: Colours (in progress)
+### Phase 4: Colours (done)
 
 | # | Checkpoint | Status |
 |---|------------|--------|
@@ -73,9 +73,9 @@ Agreed:
 | 4.2 | Colour model and seed | done |
 | 4.3 | Colours API | done |
 | 4.4 | Favourites API | done |
-| 4.5 | Client colour API layer | todo |
-| 4.6 | Colour Library wired | todo |
-| 4.7 | Dashboard favourite colours wired | todo |
+| 4.5 | Client colour API layer | done |
+| 4.6 | Colour Library wired | done |
+| 4.7 | Dashboard favourite colours wired | done |
 
 Agreed:
 - Search, filter, sort and load-more stay client-side over all Active colours from `GET /api/colours`.
@@ -124,3 +124,6 @@ Agreed:
 - Colour model and seed done (checkpoint 4.2): `server/src/features/colours/` with `ColourData` type, `ColourModel` (code unique, hex uppercased, enums for brand, family, categories, finishes, status default Active, timestamps) and repository (`countColours`, `insertColours`). `npm run seed:colours` inserts the 34 library colours (`scripts/colour-seed.data.ts`) only when the collection is empty. The client copy of the rows stays until 4.6. Not yet run by the owner.
 - Colours API done (checkpoint 4.3): `GET /api/colours` (requireAuth) returns all Active colours sorted by name as `Colour[]` (`id` from `_id`, no timestamps) through `findActiveColours` → `listActiveColours` (service) → `listColoursHandler`; mounted in app.ts. Not yet run by the owner.
 - Favourites API done (checkpoint 4.4): `PublicUser.favouriteColourIds` (shared) and `User.favouriteColourIds` (ObjectId refs to Colour, default []). `PUT` and `DELETE /api/colours/:id/favourite` (requireAuth) use `$addToSet`/`$pull` and return the updated `PublicUser`. Bad id format 400 "Invalid colour id" (zod `colourIdDto`), unknown or non-Active colour on PUT 404, DELETE skips the colour check so stale ids can be cleared. `toPublicUser` moved to `users/user.service.ts`; `createUser` takes the user without favourites. Not yet run by the owner.
+- Client colour API layer done (checkpoint 4.5): `API_ENDPOINTS.colours` (list, favourite(id)), `QUERY_KEYS.colours` from the key factory, `getColours`, `addFavouriteColour`, `removeFavouriteColour` in `apiCalls/colour.service.ts`, and `useColours` (key `colours.lists()`) plus `useToggleFavouriteColour` (writes the returned user into `auth.me`, no optimistic update) in `queries/colour.query.ts`. Not used by any page yet (4.6). Not yet run by the owner.
+- Colour Library wired (checkpoint 4.6): `useColourLibrary` reads colours from `useColours` and favourites from `useAuth().user.favouriteColourIds`; the heart calls `useToggleFavouriteColour` (toast on success, "Couldn't update favourites. Try again." on failure), so favourites survive reload. New error state with "Try again" (refetch). Load more is instant (no fake timer). Ids are strings, `rooms` is now `categories`. Removed the 34 mock rows, `LIBRARY_LOAD_MS`, `LIBRARY_MORE_MS`, `LibraryBrand`/`LibraryCategory`/`LibraryFamily`/`LibraryColour` (shared types used instead, Admin Colours type too). Not yet run by the owner.
+- Dashboard favourite colours wired (checkpoint 4.7): `useDashboard` returns `favouriteColours` (all API colours in the user's `favouriteColourIds`, no limit, grid wraps; null while colours load or fail, so the section is hidden). `FavouriteColours` takes them as a prop and shows "No favourite colours yet…" when empty. Removed `MOCK_FAVOURITE_COLOURS`. Saved designs stay mock (Phase 7). Phase 4 complete. Not yet run by the owner.

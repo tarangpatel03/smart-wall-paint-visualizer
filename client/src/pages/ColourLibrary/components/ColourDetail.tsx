@@ -1,15 +1,16 @@
 import { useEffect } from "react";
 import { Heart, X } from "lucide-react";
 
+import type { Colour } from "@shared";
+
 import { Button, ButtonLink, ColourBlock } from "@/components/ui";
 import { LIGHTING_NOTE, ROUTE_PATHS } from "@/constants";
-import type { LibraryColour } from "@/types";
 import { hexToRgb } from "@/utils";
 
 export interface ColourDetailProps {
-  colour: LibraryColour;
+  colour: Colour;
   isFavourite: boolean;
-  onToggleFavourite: (id: number) => void;
+  onToggleFavourite: (id: string) => void;
   onClose: () => void;
 }
 
@@ -105,7 +106,7 @@ export const ColourDetail = ({
           <div className="flex flex-col gap-1.5">
             <b className="text-body-sm font-bold">Works well in</b>
             <div className="flex flex-wrap gap-1.5">
-              {colour.rooms.map((room) => (
+              {colour.categories.map((room) => (
                 <span
                   key={room}
                   className="rounded-md bg-peach px-2 py-1 text-caption font-semibold text-peach-ink"

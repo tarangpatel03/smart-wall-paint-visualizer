@@ -9,23 +9,19 @@ import {
   LIBRARY_FAMILIES,
   LIBRARY_FINISHES,
 } from "@/constants";
-import type {
-  FinishName,
-  LibraryBrand,
-  LibraryCategory,
-  LibraryFamily,
-  LibraryFilters,
-} from "@/types";
+import type { ColourBrand, ColourCategory, ColourFamily } from "@shared";
+
+import type { FinishName, LibraryFilters } from "@/types";
 
 export interface FilterPanelProps {
   filters: LibraryFilters;
   filterCount: number;
   // The sheet variant sits in a dimmed layer on small screens. The sidebar is always visible on desktop.
   variant: "sidebar" | "sheet";
-  onBrandChange: (brand: LibraryBrand | null) => void;
-  onToggleCategory: (category: LibraryCategory) => void;
+  onBrandChange: (brand: ColourBrand | null) => void;
+  onToggleCategory: (category: ColourCategory) => void;
   onToggleFinish: (finish: FinishName) => void;
-  onToggleFamily: (family: LibraryFamily) => void;
+  onToggleFamily: (family: ColourFamily) => void;
   onClear: () => void;
   onClose?: () => void;
 }
