@@ -26,7 +26,7 @@ export const getLuminance = (data: Uint8ClampedArray) => {
   return lum;
 };
 
-// Draws a detected class's mask stretched over the whole canvas, softened so the model's stepped edges blend.
+// Draws a detected class's mask stretched over the whole canvas (edges already snapped to the photo in the worker).
 const drawSegment = (context: CanvasRenderingContext2D, segment: Segment) => {
   const source = document.createElement("canvas");
   source.width = segment.width;
@@ -41,9 +41,7 @@ const drawSegment = (context: CanvasRenderingContext2D, segment: Segment) => {
     0,
     0,
   );
-  context.filter = "blur(1px)";
   context.drawImage(source, 0, 0, context.canvas.width, context.canvas.height);
-  context.filter = "none";
 };
 
 // Coverage of one wall, 0 to 255 per pixel. The canvas antialiases, so edges are soft.

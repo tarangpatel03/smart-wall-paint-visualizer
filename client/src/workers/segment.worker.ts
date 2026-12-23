@@ -1,9 +1,14 @@
-import { pipeline, type ProgressInfo } from "@huggingface/transformers";
+import {
+  pipeline,
+  RawImage,
+  type ProgressInfo,
+} from "@huggingface/transformers";
 
 import type { Segment, SegmentRequest, SegmentResponse } from "@/types";
+import { getGuide, refineMask } from "./maskRefine.util";
 
 // Kept here, not in @/constants: that barrel pulls in React components, which crash a worker.
-const SEGMENT_MODEL_ID = "Xenova/segformer-b0-finetuned-ade-512-512";
+const SEGMENT_MODEL_ID = "Xenova/segformer-b2-finetuned-ade-512-512";
 // Classes covering less of the photo than this are dropped as noise.
 const SEGMENT_MIN_AREA = 0.01;
 
@@ -21,7 +26,8 @@ const onProgress = (info: ProgressInfo) => {
 const loadSegmenter = (device: "webgpu" | "wasm") =>
   pipeline("image-segmentation", SEGMENT_MODEL_ID, {
     device,
-    dtype: device === "wasm" ? "q8" : "fp32",
+    // Quantized: ~29 MB instead of 110 MB.
+    dtype: "q8",
     progress_callback: onProgress,
   });
 
@@ -65,7 +71,15 @@ self.addEventListener(
     try {
       loadingId = id;
       segmenter ??= createSegmenter();
-      const output = await (await segmenter)(imageUrl);
+      // Loaded once: the model reads it and its pixels guide the edge snap.
+      const image = await RawImage.fromURL(imageUrl);
+      const output = await (await segmenter)(image);
+      const guide = getGuide(
+        image.data,
+        image.channels,
+        image.width,
+        image.height,
+      );
       const segments: Segment[] = output
         .filter(
           ({ label, mask }) => label && getArea(mask.data) >= SEGMENT_MIN_AREA,
@@ -74,11 +88,10 @@ self.addEventListener(
           label: label ?? "",
           width: mask.width,
           height: mask.height,
-          mask: new Uint8ClampedArray(
-            mask.data.buffer,
-            mask.data.byteOffset,
-            mask.data.length,
-          ),
+          mask:
+            mask.width === image.width && mask.height === image.height
+              ? refineMask(mask.data, guide, mask.width, mask.height)
+              : new Uint8ClampedArray(mask.data),
         }));
       post(
         { id, type: "done", segments },
