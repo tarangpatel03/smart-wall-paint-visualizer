@@ -32,12 +32,6 @@ export const getWallColour = (
 export const getFinishSheen = (trial: PaintTrial) =>
   FINISHES.find((finish) => finish.name === trial.finish)?.sheen ?? 0;
 
-// Brightness above zero lightens the paint with white, below zero darkens it with black.
-export const getBrightnessOverlay = (brightness: number) => ({
-  fill: brightness >= 0 ? "#FFFFFF" : "#000000",
-  opacity: Math.abs(brightness) / 100,
-});
-
 export const formatBrightness = (brightness: number) =>
   `${brightness > 0 ? "+" : ""}${brightness}`;
 

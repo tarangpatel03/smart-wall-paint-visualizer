@@ -15,8 +15,6 @@ export const BRIGHTNESS_MAX = 20;
 
 export const BRIGHTNESS_DEFAULT = 0;
 
-export const PREVIEW_LOAD_MS = 900;
-
 export const SAVE_MS = 1200;
 
 export const DOWNLOAD_MS = 900;

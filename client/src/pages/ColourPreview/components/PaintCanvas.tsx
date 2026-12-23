@@ -1,116 +1,128 @@
-import type { CSSProperties } from "react";
+import { useRef } from "react";
+import type { CSSProperties, PointerEvent } from "react";
 import type { Colour, Wall } from "@shared";
 
+import { Button, Tag } from "@/components/ui";
 import { CompareIcon } from "@/components/ui/icons";
-import { RoomScene } from "@/components/ui/room";
-import { Tag } from "@/components/ui";
-import { SAMPLE_ROOM_COLOUR } from "@/constants";
-import { useCompareSlider } from "@/hooks";
-import type { CompareMode, PaintTrial } from "@/types";
-import {
-  getBrightnessOverlay,
-  getFinishSheen,
-  getWallColour,
-  pointsToPath,
-} from "@/utils";
+import { useCompareSlider, usePaintRender } from "@/hooks";
+import type { CompareMode, PaintTrial, ViewState } from "@/types";
+import { getPhotoFrameStyle, pointsToPath } from "@/utils";
 
 export interface PaintCanvasProps {
+  imageUrl: string;
+  imageWidth: number;
+  imageHeight: number;
   walls: Wall[];
   colours: Colour[];
   trial: PaintTrial;
   compareMode: CompareMode;
-  zoom: number;
-  isLoading: boolean;
+  view: ViewState;
+  isPanning: boolean;
+  onPan: (dx: number, dy: number) => void;
 }
 
 export const PaintCanvas = ({
+  imageUrl,
+  imageWidth,
+  imageHeight,
   walls,
   colours,
   trial,
   compareMode,
-  zoom,
-  isLoading,
+  view,
+  isPanning,
+  onPan,
 }: PaintCanvasProps) => {
+  const lastPanRef = useRef<{ x: number; y: number } | null>(null);
   const { position, handleChange } = useCompareSlider();
+  const { canvasRef, isLoading, isError, retry } = usePaintRender({
+    imageUrl,
+    walls,
+    colours,
+    trial,
+  });
   // The one runtime value Tailwind cannot know in advance. Everything else is a class.
   const positionStyle = {
     "--slider-position": position / 100,
   } as CSSProperties;
-  const brightness = getBrightnessOverlay(trial.brightness);
-  const sheen = getFinishSheen(trial);
   const isCompare = compareMode === "compare";
+  const outlinedWall = trial.isDualTone
+    ? walls.find(
+        (wall) => wall.id === trial.selectedWallId && wall.kind === "polygon",
+      )
+    : undefined;
 
-  // Draws one wall in a single flat colour. Brush walls are strokes, polygon walls are filled shapes.
-  const renderShape = (wall: Wall, colour: string) =>
-    wall.kind === "polygon" ? (
-      <path d={pointsToPath(wall.points, true)} fill={colour} />
-    ) : (
-      wall.strokes.map((stroke, index) => (
-        <path
-          key={index}
-          d={pointsToPath(
-            stroke.length === 1 ? [stroke[0], stroke[0]] : stroke,
-            false,
-          )}
-          vectorEffect="non-scaling-stroke"
-          strokeWidth={wall.brushSize * zoom}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          stroke={colour}
-          className="fill-none"
-        />
-      ))
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (!isPanning) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    lastPanRef.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const last = lastPanRef.current;
+    if (!isPanning || !last) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    onPan(
+      ((event.clientX - last.x) / rect.width) * 100,
+      ((event.clientY - last.y) / rect.height) * 100,
     );
+    lastPanRef.current = { x: event.clientX, y: event.clientY };
+  };
 
-  const before = <RoomScene room="living" wallColour={SAMPLE_ROOM_COLOUR} />;
+  const stopPan = () => {
+    lastPanRef.current = null;
+  };
 
-  const after = (
-    <>
-      <RoomScene room="living" wallColour={SAMPLE_ROOM_COLOUR} />
-      <svg
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        aria-hidden
-        className="pointer-events-none absolute inset-0 size-full"
-      >
-        {walls.map((wall) => (
-          <g key={wall.id}>
-            <g opacity={trial.opacity / 100}>
-              {renderShape(
-                wall,
-                getWallColour(colours, trial, wall.id)?.hex ?? "transparent",
-              )}
-            </g>
-            <g opacity={brightness.opacity}>
-              {renderShape(wall, brightness.fill)}
-            </g>
-            <g opacity={sheen}>{renderShape(wall, "#FFFFFF")}</g>
-            {trial.isDualTone &&
-              wall.id === trial.selectedWallId &&
-              wall.kind === "polygon" && (
-                <path
-                  d={pointsToPath(wall.points, true)}
-                  vectorEffect="non-scaling-stroke"
-                  strokeWidth={3}
-                  className="fill-none stroke-brand-600"
-                />
-              )}
-          </g>
-        ))}
-      </svg>
-    </>
+  // The original photo, drawn over the painted canvas in Before and Compare.
+  const before = (
+    <img
+      src={imageUrl}
+      alt="Your room photo"
+      draggable={false}
+      className="absolute inset-0 size-full object-fill"
+    />
   );
 
   return (
     <div
-      style={positionStyle}
-      className="group relative isolate aspect-[8/5] w-full overflow-hidden rounded-2xl bg-linen select-none"
+      style={{
+        ...positionStyle,
+        ...getPhotoFrameStyle(imageWidth, imageHeight),
+      }}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={stopPan}
+      onPointerCancel={stopPan}
+      className={`group relative isolate mx-auto overflow-hidden rounded-2xl bg-linen select-none ${isPanning ? "cursor-grab touch-none active:cursor-grabbing" : ""}`}
     >
       <div
-        style={{ transform: `scale(${zoom})` }}
+        style={{
+          transform: `translate(${view.panX}%, ${view.panY}%) scale(${view.zoom})`,
+        }}
         className="absolute inset-0 origin-center"
       >
-        {compareMode === "before" ? before : after}
+        <canvas
+          ref={canvasRef}
+          role="img"
+          aria-label="Your room photo with the paint applied"
+          className="absolute inset-0 size-full"
+        />
+        {outlinedWall && (
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden
+            className="pointer-events-none absolute inset-0 size-full"
+          >
+            <path
+              d={pointsToPath(outlinedWall.points, true)}
+              vectorEffect="non-scaling-stroke"
+              strokeWidth={3}
+              className="fill-none stroke-brand-600"
+            />
+          </svg>
+        )}
+        {compareMode === "before" && before}
         {isCompare && (
           <div className="absolute inset-0 [clip-path:inset(0_calc(100%_-_100%_*_var(--slider-position))_0_0)]">
             {before}
@@ -137,7 +149,7 @@ export const PaintCanvas = ({
             value={position}
             onChange={handleChange}
             aria-label="Drag to compare before and after"
-            className="absolute inset-0 size-full cursor-ew-resize appearance-none bg-transparent opacity-0 [&::-moz-range-thumb]:h-[1200px] [&::-moz-range-thumb]:w-11 [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent [&::-webkit-slider-thumb]:h-[1200px] [&::-webkit-slider-thumb]:w-11 [&::-webkit-slider-thumb]:appearance-none"
+            className={`absolute inset-0 size-full cursor-ew-resize appearance-none bg-transparent opacity-0 [&::-moz-range-thumb]:h-[1200px] [&::-moz-range-thumb]:w-11 [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent [&::-webkit-slider-thumb]:h-[1200px] [&::-webkit-slider-thumb]:w-11 [&::-webkit-slider-thumb]:appearance-none ${isPanning ? "pointer-events-none" : ""}`}
           />
         </>
       )}
@@ -162,6 +174,22 @@ export const PaintCanvas = ({
           <span className="text-body-sm text-ink-soft">
             Getting your walls ready.
           </span>
+        </div>
+      )}
+      {isError && (
+        <div
+          role="alert"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-surface/90 p-4 text-center"
+        >
+          <b className="font-display text-h5 font-normal">
+            We couldn’t load your photo
+          </b>
+          <span className="text-body-sm text-ink-soft">
+            Check your connection and try again.
+          </span>
+          <Button variant="outline" size="sm" onClick={retry}>
+            Try again
+          </Button>
         </div>
       )}
     </div>

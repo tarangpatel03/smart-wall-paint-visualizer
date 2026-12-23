@@ -1,0 +1,144 @@
+import { useEffect, useRef, useState } from "react";
+import type { Colour, Wall } from "@shared";
+
+import { PAINT_MAX_SIDE } from "@/constants";
+import type { PaintTrial } from "@/types";
+import {
+  getFinishSheen,
+  getLuminance,
+  getMeanLuminance,
+  getWallColour,
+  getWallMask,
+  paintWall,
+} from "@/utils";
+
+interface PreparedWall {
+  id: string;
+  mask: Uint8ClampedArray;
+  mean: number;
+}
+
+// The photo's pixels and what the engine needs per wall. Built once per photo.
+interface PreparedPhoto {
+  width: number;
+  height: number;
+  base: Uint8ClampedArray;
+  lum: Float32Array;
+  walls: PreparedWall[];
+}
+
+export interface PaintRenderOptions {
+  imageUrl: string;
+  walls: Wall[];
+  colours: Colour[];
+  trial: PaintTrial;
+}
+
+// Paints the trial on the user's photo, in the browser. Returns the canvas to show.
+export const usePaintRender = ({
+  imageUrl,
+  walls,
+  colours,
+  trial,
+}: PaintRenderOptions) => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const preparedRef = useRef<PreparedPhoto | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  // Changes when the photo is ready, so the paint effect runs.
+  const [readyKey, setReadyKey] = useState(0);
+
+  useEffect(() => {
+    let isCancelled = false;
+    preparedRef.current = null;
+    setIsLoading(true);
+    setIsError(false);
+
+    const image = new Image();
+    // Needed to read the pixels back from a photo on another domain.
+    image.crossOrigin = "anonymous";
+    image.onload = () => {
+      if (isCancelled) return;
+      try {
+        const scale = Math.min(
+          1,
+          PAINT_MAX_SIDE / Math.max(image.naturalWidth, image.naturalHeight),
+        );
+        const width = Math.round(image.naturalWidth * scale);
+        const height = Math.round(image.naturalHeight * scale);
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("No canvas");
+        context.drawImage(image, 0, 0, width, height);
+        const base = context.getImageData(0, 0, width, height).data;
+        const lum = getLuminance(base);
+        preparedRef.current = {
+          width,
+          height,
+          base,
+          lum,
+          walls: walls.map((wall) => {
+            const mask = getWallMask(wall, width, height);
+            return { id: wall.id, mask, mean: getMeanLuminance(lum, mask) };
+          }),
+        };
+        setIsLoading(false);
+        setReadyKey((current) => current + 1);
+      } catch {
+        // Reading pixels fails when the photo's server does not allow it.
+        setIsError(true);
+        setIsLoading(false);
+      }
+    };
+    image.onerror = () => {
+      if (isCancelled) return;
+      setIsError(true);
+      setIsLoading(false);
+    };
+    image.src = imageUrl;
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [imageUrl, walls, attempt]);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      const prepared = preparedRef.current;
+      const canvas = canvasRef.current;
+      const context = canvas?.getContext("2d");
+      if (!prepared || !canvas || !context) return;
+
+      canvas.width = prepared.width;
+      canvas.height = prepared.height;
+      const out = new Uint8ClampedArray(prepared.base);
+      const sheen = getFinishSheen(trial);
+      prepared.walls.forEach(({ id, mask, mean }) => {
+        const colour = getWallColour(colours, trial, id);
+        if (!colour) return;
+        paintWall(out, prepared.lum, mask, mean, {
+          hex: colour.hex,
+          opacity: trial.opacity,
+          brightness: trial.brightness,
+          sheen,
+        });
+      });
+      context.putImageData(
+        new ImageData(out, prepared.width, prepared.height),
+        0,
+        0,
+      );
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [readyKey, trial, colours]);
+
+  return {
+    canvasRef,
+    isLoading,
+    isError,
+    retry: () => setAttempt((current) => current + 1),
+  };
+};

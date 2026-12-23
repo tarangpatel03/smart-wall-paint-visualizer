@@ -1,4 +1,4 @@
-import { Maximize, ZoomIn, ZoomOut } from "lucide-react";
+import { Hand, Maximize, ZoomIn, ZoomOut } from "lucide-react";
 
 import { ZOOM_MAX, ZOOM_MIN } from "@/constants";
 import type { CompareMode } from "@/types";
@@ -7,10 +7,12 @@ import { formatZoom } from "@/utils";
 export interface CompareToggleProps {
   mode: CompareMode;
   zoom: number;
+  isPanning: boolean;
   onChangeMode: (mode: CompareMode) => void;
   onZoomIn: () => void;
   onZoomOut: () => void;
   onFit: () => void;
+  onTogglePan: () => void;
 }
 
 const MODES: { value: CompareMode; label: string }[] = [
@@ -26,10 +28,12 @@ const ICON_BUTTON_CLASSES =
 export const CompareToggle = ({
   mode,
   zoom,
+  isPanning,
   onChangeMode,
   onZoomIn,
   onZoomOut,
   onFit,
+  onTogglePan,
 }: CompareToggleProps) => (
   <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
     <div
@@ -86,6 +90,16 @@ export const CompareToggle = ({
         className={ICON_BUTTON_CLASSES}
       >
         <Maximize className="size-5" />
+      </button>
+      <button
+        type="button"
+        aria-label="Pan"
+        aria-pressed={isPanning}
+        disabled={zoom <= ZOOM_MIN}
+        onClick={onTogglePan}
+        className={`${ICON_BUTTON_CLASSES} ${isPanning ? "bg-brand-600! text-white!" : ""}`}
+      >
+        <Hand className="size-5" />
       </button>
     </div>
   </div>

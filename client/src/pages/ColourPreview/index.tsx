@@ -83,19 +83,25 @@ const ColourPreview = () => {
             />
             <CompareToggle
               mode={paint.compareMode}
-              zoom={paint.zoom}
+              zoom={paint.view.zoom}
+              isPanning={paint.isPanning}
               onChangeMode={paint.setCompareMode}
               onZoomIn={paint.zoomIn}
               onZoomOut={paint.zoomOut}
               onFit={paint.fitView}
+              onTogglePan={paint.togglePan}
             />
             <PaintCanvas
+              imageUrl={paint.project.imageUrl}
+              imageWidth={paint.project.imageWidth}
+              imageHeight={paint.project.imageHeight}
               walls={walls}
               colours={paint.allColours}
               trial={paint.trial}
               compareMode={paint.compareMode}
-              zoom={paint.zoom}
-              isLoading={paint.isLoading}
+              view={paint.view}
+              isPanning={paint.isPanning}
+              onPan={paint.panBy}
             />
             <LightingNote />
             <div className="lg:hidden">

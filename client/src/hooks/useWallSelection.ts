@@ -6,31 +6,16 @@ import {
   BRUSH_SIZE_DEFAULT,
   MIN_POLYGON_POINTS,
   WALL_NAME_MAX_LENGTH,
-  ZOOM_MIN,
-  ZOOM_STEP,
 } from "@/constants";
-import type { ViewState, WallTool } from "@/types";
-import { clampZoom, getNextWallNo } from "@/utils";
+import type { WallTool } from "@/types";
+import { getNextWallNo } from "@/utils";
+import { useCanvasView } from "./useCanvasView";
 
 interface UndoState {
   message: string;
   walls: Wall[];
   selectedId: string | null;
 }
-
-const INITIAL_VIEW: ViewState = { zoom: ZOOM_MIN, panX: 0, panY: 0 };
-
-// Percent of the canvas that the photo may be moved by while zoomed in.
-const getPanLimit = (zoom: number) => ((zoom - 1) * 100) / 2;
-
-const clampView = (view: ViewState): ViewState => {
-  const limit = getPanLimit(view.zoom);
-  return {
-    zoom: view.zoom,
-    panX: Math.min(limit, Math.max(-limit, view.panX)),
-    panY: Math.min(limit, Math.max(-limit, view.panY)),
-  };
-};
 
 const isNear = (a: Point, b: Point, radius: number) =>
   Math.hypot(a.x - b.x, a.y - b.y) <= radius;
@@ -45,7 +30,7 @@ export const useWallSelection = (projectId: string) => {
   const [tool, setTool] = useState<WallTool>("polygon");
   const [draft, setDraft] = useState<Point[]>([]);
   const [brushSize, setBrushSize] = useState(BRUSH_SIZE_DEFAULT);
-  const [view, setView] = useState<ViewState>(INITIAL_VIEW);
+  const { view, zoomIn, zoomOut, fitView, panBy } = useCanvasView();
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [isClearOpen, setIsClearOpen] = useState(false);
   const [showWarning, setShowWarning] = useState(false);
@@ -202,27 +187,6 @@ export const useWallSelection = (projectId: string) => {
   };
 
   const dismissUndo = () => setUndoState(null);
-
-  const zoomIn = () =>
-    setView((current) =>
-      clampView({ ...current, zoom: clampZoom(current.zoom + ZOOM_STEP) }),
-    );
-
-  const zoomOut = () =>
-    setView((current) =>
-      clampView({ ...current, zoom: clampZoom(current.zoom - ZOOM_STEP) }),
-    );
-
-  const fitView = () => setView(INITIAL_VIEW);
-
-  const panBy = (dx: number, dy: number) =>
-    setView((current) =>
-      clampView({
-        ...current,
-        panX: current.panX + dx,
-        panY: current.panY + dy,
-      }),
-    );
 
   // Called by Continue. Shows the warning when no wall is ready, else saves every wall
   // (hidden ones too) and calls onSaved.

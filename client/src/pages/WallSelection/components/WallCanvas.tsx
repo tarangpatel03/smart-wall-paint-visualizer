@@ -8,7 +8,7 @@ import {
   POINT_VISIBLE_PX,
 } from "@/constants";
 import type { ViewState, WallTool } from "@/types";
-import { getWallCentre, pointsToPath } from "@/utils";
+import { getPhotoFrameStyle, getWallCentre, pointsToPath } from "@/utils";
 
 export interface WallCanvasProps {
   imageUrl: string;
@@ -40,9 +40,6 @@ const CURSORS: Record<WallTool, string> = {
 const clamp = (value: number) => Math.min(100, Math.max(0, value));
 
 const stopEvent = (event: PointerEvent) => event.stopPropagation();
-
-// Tall photos are kept to this share of the screen height.
-const MAX_FRAME_VH = 70;
 
 interface LiveStroke {
   points: Point[];
@@ -161,11 +158,7 @@ export const WallCanvas = ({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      // The frame has the photo's shape, so points in percent line up on any screen.
-      style={{
-        aspectRatio: `${imageWidth} / ${imageHeight}`,
-        width: `min(100%, ${(MAX_FRAME_VH * imageWidth) / imageHeight}vh)`,
-      }}
+      style={getPhotoFrameStyle(imageWidth, imageHeight)}
       className={`relative mx-auto touch-none overflow-hidden rounded-2xl bg-linen select-none ${CURSORS[tool]}`}
     >
       <div
@@ -178,6 +171,7 @@ export const WallCanvas = ({
         <img
           src={imageUrl}
           alt="Your room photo"
+          crossOrigin="anonymous"
           draggable={false}
           className="absolute inset-0 size-full object-fill"
         />

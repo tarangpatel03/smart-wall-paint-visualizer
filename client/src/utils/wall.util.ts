@@ -44,3 +44,10 @@ export const clampZoom = (zoom: number) =>
   Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, zoom));
 
 export const formatZoom = (zoom: number) => `${Math.round(zoom * 100)}%`;
+
+// Frame with the photo's shape, so points in percent line up on any screen.
+// Tall photos are kept to 70% of the screen height.
+export const getPhotoFrameStyle = (imageWidth: number, imageHeight: number) => ({
+  aspectRatio: `${imageWidth} / ${imageHeight}`,
+  width: `min(100%, ${(70 * imageWidth) / imageHeight}vh)`,
+});

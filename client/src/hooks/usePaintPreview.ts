@@ -12,10 +12,7 @@ import {
   MAX_TRIALS,
   PAINT_FAVOURITE_ERROR,
   PAINT_RECENT_MAX,
-  PREVIEW_LOAD_MS,
   SAVE_MS,
-  ZOOM_MIN,
-  ZOOM_STEP,
 } from "@/constants";
 import type {
   ColourListFilter,
@@ -24,7 +21,8 @@ import type {
   PaintStatus,
   PaintTrial,
 } from "@/types";
-import { clampZoom, filterColours } from "@/utils";
+import { filterColours } from "@/utils";
+import { useCanvasView } from "./useCanvasView";
 
 // Mock preview state. Everything lives in the browser and is lost on reload.
 export const usePaintPreview = (projectId: string) => {
@@ -41,8 +39,8 @@ export const usePaintPreview = (projectId: string) => {
   ]);
   const [activeId, setActiveId] = useState(trials[0].id);
   const [compareMode, setCompareMode] = useState<CompareMode>("after");
-  const [zoom, setZoom] = useState(ZOOM_MIN);
-  const [isLoading, setIsLoading] = useState(true);
+  const { view, zoomIn, zoomOut, fitView, panBy } = useCanvasView();
+  const [isPanning, setIsPanning] = useState(false);
   const [search, setSearch] = useState("");
   const [brand, setBrand] = useState(BRAND_ALL);
   const [list, setList] = useState<ColourListFilter>("all");
@@ -52,11 +50,6 @@ export const usePaintPreview = (projectId: string) => {
   const [hasChanges, setHasChanges] = useState(false);
   const [isLeaveOpen, setIsLeaveOpen] = useState(false);
   const timerRef = useRef<number>(0);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setIsLoading(false), PREVIEW_LOAD_MS);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   useEffect(() => () => window.clearTimeout(timerRef.current), []);
 
@@ -201,8 +194,8 @@ export const usePaintPreview = (projectId: string) => {
     trials,
     trial,
     compareMode,
-    zoom,
-    isLoading,
+    view,
+    isPanning,
     search,
     brand,
     list,
@@ -232,9 +225,11 @@ export const usePaintPreview = (projectId: string) => {
     clearFilters,
     save,
     download,
-    zoomIn: () => setZoom((current) => clampZoom(current + ZOOM_STEP)),
-    zoomOut: () => setZoom((current) => clampZoom(current - ZOOM_STEP)),
-    fitView: () => setZoom(ZOOM_MIN),
+    zoomIn,
+    zoomOut,
+    fitView,
+    panBy,
+    togglePan: () => setIsPanning((current) => !current),
     selectWall: (selectedWallId: string) => updateTrial({ selectedWallId }),
     setOpacity: (opacity: number) => updateTrial({ opacity }),
     setBrightness: (brightness: number) => updateTrial({ brightness }),
