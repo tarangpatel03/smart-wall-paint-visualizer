@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import type { Wall } from "@shared";
-
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useProject } from "@/api";
 import {
   BRAND_ALL,
   createTrial,
@@ -24,9 +23,14 @@ import { clampZoom, filterColours } from "@/utils";
 const FIRST_COLOUR_ID = PAINT_COLOURS[0].id;
 
 // Mock preview state. Everything lives in the browser and is lost on reload.
-export const usePaintPreview = (walls: Wall[]) => {
+export const usePaintPreview = (projectId: string) => {
+  const project = useProject(projectId);
+  const walls = useMemo(
+    () => project.data?.walls.filter((wall) => !wall.isHidden) ?? [],
+    [project.data],
+  );
   const [trials, setTrials] = useState<PaintTrial[]>([
-    createTrial(1, FIRST_COLOUR_ID, walls[0]?.id ?? ""),
+    createTrial(1, FIRST_COLOUR_ID, ""),
   ]);
   const [activeId, setActiveId] = useState(trials[0].id);
   const [compareMode, setCompareMode] = useState<CompareMode>("after");
@@ -48,6 +52,17 @@ export const usePaintPreview = (walls: Wall[]) => {
   }, []);
 
   useEffect(() => () => window.clearTimeout(timerRef.current), []);
+
+  // Once the walls arrive, trials that have no wall yet start on the first one.
+  if (walls.length > 0 && trials.some((item) => item.selectedWallId === "")) {
+    setTrials((current) =>
+      current.map((item) =>
+        item.selectedWallId === ""
+          ? { ...item, selectedWallId: walls[0].id }
+          : item,
+      ),
+    );
+  }
 
   const trial = trials.find((item) => item.id === activeId) ?? trials[0];
   const colours = filterColours({
@@ -159,6 +174,11 @@ export const usePaintPreview = (walls: Wall[]) => {
   const download = () => runMock("downloaded", DOWNLOAD_MS);
 
   return {
+    project: project.data,
+    walls,
+    isProjectLoading: project.isPending,
+    isProjectError: project.isError,
+    retryProject: () => void project.refetch(),
     trials,
     trial,
     compareMode,

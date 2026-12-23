@@ -7,7 +7,7 @@ export const ROUTE_PATHS = {
   dashboard: "/dashboard",
   upload: "/upload",
   wallSelection: "/wall-selection/:projectId",
-  colourPreview: "/colour-preview",
+  colourPreview: "/colour-preview/:projectId",
   colourLibrary: "/colour-library",
   howToUse: "/how-to-use",
   admin: "/admin",

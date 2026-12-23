@@ -111,15 +111,21 @@ export const useWallSelection = (projectId: string) => {
     setDraft([]);
   };
 
-  // Adds a finished brush stroke to the selected brush wall, or starts a new brush wall.
-  const addStroke = (stroke: Point[]) => {
+  // Adds a finished brush stroke to the selected brush wall, or starts a new brush wall
+  // with the given width in percent of the photo width.
+  const addStroke = (stroke: Point[], sizePercent: number) => {
     if (stroke.length === 0) return;
     const selected = walls.find((wall) => wall.id === selectedId);
     if (selected && selected.kind === "brush") {
       updateWall(selected.id, { strokes: [...selected.strokes, stroke] });
       return;
     }
-    addWall({ kind: "brush", points: [], strokes: [stroke], brushSize });
+    addWall({
+      kind: "brush",
+      points: [],
+      strokes: [stroke],
+      brushSize: sizePercent,
+    });
   };
 
   // Removes strokes of the selected brush wall that the eraser touches.
@@ -219,14 +225,11 @@ export const useWallSelection = (projectId: string) => {
     );
 
   // Called by Continue. Shows the warning when no wall is ready, else saves every wall
-  // (hidden ones too) and hands the visible ones to onSaved.
-  const saveAndContinue = (onSaved: (visibleWalls: Wall[]) => void) => {
+  // (hidden ones too) and calls onSaved.
+  const saveAndContinue = (onSaved: () => void) => {
     setShowWarning(!canContinue);
     if (!canContinue || saveWalls.isPending) return;
-    saveWalls.mutate(
-      { id: projectId, walls },
-      { onSuccess: () => onSaved(walls.filter((wall) => !wall.isHidden)) },
-    );
+    saveWalls.mutate({ id: projectId, walls }, { onSuccess: onSaved });
   };
 
   return {

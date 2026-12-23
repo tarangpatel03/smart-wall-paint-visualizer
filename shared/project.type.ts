@@ -16,6 +16,7 @@ export interface Wall {
   points: Point[];
   // Brush strokes for a brush wall. Each stroke is a list of points.
   strokes: Point[][];
+  // Brush width in percent of the photo width.
   brushSize: number;
   isHidden: boolean;
 }

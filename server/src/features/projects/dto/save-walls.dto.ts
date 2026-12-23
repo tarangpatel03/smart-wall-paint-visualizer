@@ -13,7 +13,8 @@ const wallDto = z.object({
   kind: z.enum(["polygon", "brush"]),
   points: z.array(pointDto).max(200),
   strokes: z.array(z.array(pointDto).max(2000)).max(100),
-  brushSize: z.number().min(1).max(200),
+  // Percent of the photo width.
+  brushSize: z.number().positive().max(100),
   isHidden: z.boolean(),
 });
 

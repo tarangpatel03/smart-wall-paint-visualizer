@@ -1,5 +1,5 @@
 import { CloudOff } from "lucide-react";
-import { useNavigate, useParams } from "react-router";
+import { generatePath, useNavigate, useParams } from "react-router";
 
 import {
   Button,
@@ -13,7 +13,6 @@ import {
 } from "@/components/ui";
 import { PROJECT_STEPS, ROUTE_PATHS } from "@/constants";
 import { useWallSelection } from "@/hooks";
-import type { ColourPreviewState } from "@/types";
 import {
   BrushSizeControl,
   CanvasHint,
@@ -32,10 +31,9 @@ const WallSelection = () => {
   const { project } = selection;
 
   const handleContinue = () =>
-    selection.saveAndContinue((walls) => {
-      const state: ColourPreviewState = { projectId, walls };
-      navigate(ROUTE_PATHS.colourPreview, { state });
-    });
+    selection.saveAndContinue(() =>
+      navigate(generatePath(ROUTE_PATHS.colourPreview, { projectId })),
+    );
 
   const renderEditor = () => {
     if (selection.isLoading)

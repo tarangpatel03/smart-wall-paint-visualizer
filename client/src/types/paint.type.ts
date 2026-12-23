@@ -1,5 +1,3 @@
-import type { Wall } from "@shared";
-
 import type { ColourSample, FinishName } from "./landing.type";
 
 export type CompareMode = "before" | "compare" | "after";
@@ -13,12 +11,6 @@ export type ColourListFilter = "all" | "favourites" | "recent";
 export interface PaintColour extends ColourSample {
   brand: string;
   finishes: FinishName[];
-}
-
-// Router state passed from the wall selection step.
-export interface ColourPreviewState {
-  projectId: string;
-  walls: Wall[];
 }
 
 export interface PaintTrial {

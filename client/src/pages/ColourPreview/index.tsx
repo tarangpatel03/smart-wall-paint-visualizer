@@ -1,6 +1,15 @@
-import { generatePath, Navigate, useLocation, useNavigate } from "react-router";
+import { CloudOff } from "lucide-react";
+import { generatePath, Navigate, useNavigate, useParams } from "react-router";
 
-import { HighlightWord, StepProgress, Toast } from "@/components/ui";
+import {
+  Button,
+  ButtonLink,
+  EmptyState,
+  HighlightWord,
+  Skeleton,
+  StepProgress,
+  Toast,
+} from "@/components/ui";
 import { PAINT_TOAST_MESSAGES, PROJECT_STEPS, ROUTE_PATHS } from "@/constants";
 import { usePaintPreview } from "@/hooks";
 import {
@@ -13,18 +22,13 @@ import {
   PaintSheet,
   TrialTabs,
 } from "./components";
-import type { ColourPreviewState } from "@/types";
 
 const ColourPreview = () => {
   const navigate = useNavigate();
-  const location = useLocation();
-  const state = location.state as ColourPreviewState | null;
-  const walls = state?.walls ?? [];
-  const paint = usePaintPreview(walls);
-  // Without a project from the wall step, start again from Upload.
-  const editWallsPath = state
-    ? generatePath(ROUTE_PATHS.wallSelection, { projectId: state.projectId })
-    : ROUTE_PATHS.upload;
+  const { projectId = "" } = useParams();
+  const paint = usePaintPreview(projectId);
+  const { walls } = paint;
+  const editWallsPath = generatePath(ROUTE_PATHS.wallSelection, { projectId });
 
   const goBack = () => navigate(editWallsPath);
 
@@ -38,11 +42,87 @@ const ColourPreview = () => {
     paint.save(goBack);
   };
 
-  // Without walls from the previous step there is nothing to paint.
-  if (walls.length === 0) return <Navigate to={editWallsPath} replace />;
+  // Without a visible wall there is nothing to paint.
+  if (paint.project && walls.length === 0)
+    return <Navigate to={editWallsPath} replace />;
 
   const toastMessage =
     paint.status === "idle" ? null : PAINT_TOAST_MESSAGES[paint.status];
+
+  const renderWorkspace = () => {
+    if (paint.isProjectLoading)
+      return <Skeleton className="aspect-[8/5] w-full" rounded="lg" />;
+    if (paint.isProjectError || !paint.project)
+      return (
+        <EmptyState
+          icon={CloudOff}
+          family="rose"
+          title="Couldn't open this project"
+          description="Check your connection and try again, or start again with a new photo."
+        >
+          <div className="flex flex-wrap justify-center gap-3">
+            <Button variant="outline" onClick={paint.retryProject}>
+              Try again
+            </Button>
+            <ButtonLink to={ROUTE_PATHS.upload}>Upload a new photo</ButtonLink>
+          </div>
+        </EmptyState>
+      );
+
+    return (
+      <>
+        <div className="grid items-start gap-6 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_400px]">
+          <div className="flex min-w-0 flex-col gap-4">
+            <TrialTabs
+              trials={paint.trials}
+              activeId={paint.trial.id}
+              walls={walls}
+              onSelect={paint.setActiveId}
+              onAdd={paint.addTrial}
+            />
+            <CompareToggle
+              mode={paint.compareMode}
+              zoom={paint.zoom}
+              onChangeMode={paint.setCompareMode}
+              onZoomIn={paint.zoomIn}
+              onZoomOut={paint.zoomOut}
+              onFit={paint.fitView}
+            />
+            <PaintCanvas
+              walls={walls}
+              trial={paint.trial}
+              compareMode={paint.compareMode}
+              zoom={paint.zoom}
+              isLoading={paint.isLoading}
+            />
+            <LightingNote />
+            <div className="lg:hidden">
+              <PaintSheet
+                walls={walls}
+                paint={paint}
+                editWallsPath={editWallsPath}
+              />
+            </div>
+          </div>
+          <aside className="hidden max-h-[calc(100vh-120px)] overflow-y-auto rounded-2xl bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--color-line)] lg:sticky lg:top-24 lg:block">
+            <PaintPanel
+              walls={walls}
+              paint={paint}
+              editWallsPath={editWallsPath}
+            />
+          </aside>
+        </div>
+
+        <PaintActionBar
+          status={paint.status}
+          hasChanges={paint.hasChanges}
+          onBack={handleBack}
+          onDownload={paint.download}
+          onSave={() => paint.save()}
+        />
+      </>
+    );
+  };
 
   return (
     <div className="page-container flex flex-col gap-6 pt-6 pb-16 md:pt-8 md:pb-[72px]">
@@ -57,55 +137,7 @@ const ColourPreview = () => {
         </p>
       </section>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_400px]">
-        <div className="flex min-w-0 flex-col gap-4">
-          <TrialTabs
-            trials={paint.trials}
-            activeId={paint.trial.id}
-            walls={walls}
-            onSelect={paint.setActiveId}
-            onAdd={paint.addTrial}
-          />
-          <CompareToggle
-            mode={paint.compareMode}
-            zoom={paint.zoom}
-            onChangeMode={paint.setCompareMode}
-            onZoomIn={paint.zoomIn}
-            onZoomOut={paint.zoomOut}
-            onFit={paint.fitView}
-          />
-          <PaintCanvas
-            walls={walls}
-            trial={paint.trial}
-            compareMode={paint.compareMode}
-            zoom={paint.zoom}
-            isLoading={paint.isLoading}
-          />
-          <LightingNote />
-          <div className="lg:hidden">
-            <PaintSheet
-              walls={walls}
-              paint={paint}
-              editWallsPath={editWallsPath}
-            />
-          </div>
-        </div>
-        <aside className="hidden max-h-[calc(100vh-120px)] overflow-y-auto rounded-2xl bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--color-line)] lg:sticky lg:top-24 lg:block">
-          <PaintPanel
-            walls={walls}
-            paint={paint}
-            editWallsPath={editWallsPath}
-          />
-        </aside>
-      </div>
-
-      <PaintActionBar
-        status={paint.status}
-        hasChanges={paint.hasChanges}
-        onBack={handleBack}
-        onDownload={paint.download}
-        onSave={() => paint.save()}
-      />
+      {renderWorkspace()}
 
       {paint.isLeaveOpen && (
         <LeaveModal

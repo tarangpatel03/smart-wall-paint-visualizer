@@ -22,7 +22,7 @@ export interface WallCanvasProps {
   view: ViewState;
   onAddDraftPoint: (point: Point) => void;
   onCloseDraft: () => void;
-  onStroke: (stroke: Point[]) => void;
+  onStroke: (stroke: Point[], sizePercent: number) => void;
   onErase: (point: Point, radius: number) => void;
   onMovePoint: (id: string, index: number, point: Point) => void;
   onInsertPoint: (id: string, afterIndex: number, point: Point) => void;
@@ -43,6 +43,12 @@ const stopEvent = (event: PointerEvent) => event.stopPropagation();
 
 // Tall photos are kept to this share of the screen height.
 const MAX_FRAME_VH = 70;
+
+interface LiveStroke {
+  points: Point[];
+  // Width in percent of the photo width.
+  size: number;
+}
 
 export const WallCanvas = ({
   imageUrl,
@@ -66,7 +72,18 @@ export const WallCanvas = ({
   const frameRef = useRef<HTMLDivElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
   const lastPanRef = useRef<{ x: number; y: number } | null>(null);
-  const [liveStroke, setLiveStroke] = useState<Point[] | null>(null);
+  const [liveStroke, setLiveStroke] = useState<LiveStroke | null>(null);
+  // Brush strokes use a viewBox with the photo's shape, so widths in percent stay round.
+  const ratio = imageHeight / imageWidth;
+
+  const toBrushPath = (stroke: Point[]) =>
+    pointsToPath(
+      (stroke.length === 1 ? [stroke[0], stroke[0]] : stroke).map((point) => ({
+        x: point.x,
+        y: point.y * ratio,
+      })),
+      false,
+    );
 
   // Converts a pointer position to canvas units (0 to 100), whatever the zoom and pan.
   const toPoint = (event: PointerEvent): Point => {
@@ -86,7 +103,14 @@ export const WallCanvas = ({
   const handlePointerDown = (event: PointerEvent) => {
     event.currentTarget.setPointerCapture(event.pointerId);
     if (tool === "polygon") onAddDraftPoint(toPoint(event));
-    if (tool === "brush") setLiveStroke([toPoint(event)]);
+    if (tool === "brush") {
+      // The frame is not scaled by zoom, so px on screen at 100% map to its width.
+      const width = frameRef.current?.getBoundingClientRect().width ?? 1;
+      setLiveStroke({
+        points: [toPoint(event)],
+        size: (brushSize / width) * 100,
+      });
+    }
     if (tool === "eraser") onErase(toPoint(event), getEraserRadius());
     if (tool === "pan")
       lastPanRef.current = { x: event.clientX, y: event.clientY };
@@ -95,7 +119,10 @@ export const WallCanvas = ({
   const handlePointerMove = (event: PointerEvent) => {
     if (event.buttons === 0) return;
     if (tool === "brush" && liveStroke)
-      setLiveStroke([...liveStroke, toPoint(event)]);
+      setLiveStroke({
+        ...liveStroke,
+        points: [...liveStroke.points, toPoint(event)],
+      });
     if (tool === "eraser") onErase(toPoint(event), getEraserRadius());
     if (tool === "pan" && lastPanRef.current) {
       const rect = frameRef.current?.getBoundingClientRect();
@@ -109,7 +136,8 @@ export const WallCanvas = ({
   };
 
   const handlePointerUp = () => {
-    if (tool === "brush" && liveStroke) onStroke(liveStroke);
+    if (tool === "brush" && liveStroke)
+      onStroke(liveStroke.points, liveStroke.size);
     setLiveStroke(null);
     lastPanRef.current = null;
   };
@@ -119,7 +147,6 @@ export const WallCanvas = ({
     onMovePoint(id, index, toPoint(event));
   };
 
-  const strokeWidth = brushSize * view.zoom;
   const selectedWall = walls.find((wall) => wall.id === selectedId);
   const showHandles =
     tool === "polygon" &&
@@ -155,58 +182,56 @@ export const WallCanvas = ({
           className="absolute inset-0 size-full object-fill"
         />
         <svg
+          viewBox={`0 0 100 ${100 * ratio}`}
+          preserveAspectRatio="none"
+          aria-hidden
+          className="pointer-events-none absolute inset-0 size-full"
+        >
+          {walls
+            .filter((wall) => !wall.isHidden && wall.kind === "brush")
+            .map((wall) =>
+              wall.strokes.map((stroke, index) => (
+                <path
+                  key={`${wall.id}-${index}`}
+                  d={toBrushPath(stroke)}
+                  strokeWidth={wall.brushSize}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className={`fill-none ${wall.id === selectedId ? "stroke-brand-500/40" : "stroke-clay-400/35"}`}
+                />
+              )),
+            )}
+          {liveStroke && (
+            <path
+              d={toBrushPath(liveStroke.points)}
+              strokeWidth={liveStroke.size}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="fill-none stroke-brand-500/40"
+            />
+          )}
+        </svg>
+        <svg
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
           aria-hidden
           className="pointer-events-none absolute inset-0 size-full"
         >
           {walls
-            .filter((wall) => !wall.isHidden)
-            .map((wall) => {
-              const tone =
-                wall.id === selectedId
-                  ? "fill-brand-500/35 stroke-brand-600 text-brand-600"
-                  : "fill-clay-400/30 stroke-clay-600 text-clay-600";
-              return wall.kind === "polygon" ? (
-                <path
-                  key={wall.id}
-                  d={pointsToPath(wall.points, true)}
-                  vectorEffect="non-scaling-stroke"
-                  strokeWidth={2}
-                  className={tone}
-                />
-              ) : (
-                wall.strokes.map((stroke, index) => (
-                  <path
-                    key={`${wall.id}-${index}`}
-                    d={pointsToPath(
-                      stroke.length === 1 ? [stroke[0], stroke[0]] : stroke,
-                      false,
-                    )}
-                    vectorEffect="non-scaling-stroke"
-                    strokeWidth={strokeWidth}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className={`fill-none ${wall.id === selectedId ? "stroke-brand-500/40" : "stroke-clay-400/35"}`}
-                  />
-                ))
-              );
-            })}
-          {liveStroke && (
-            <path
-              d={pointsToPath(
-                liveStroke.length === 1
-                  ? [liveStroke[0], liveStroke[0]]
-                  : liveStroke,
-                false,
-              )}
-              vectorEffect="non-scaling-stroke"
-              strokeWidth={strokeWidth}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="fill-none stroke-brand-500/40"
-            />
-          )}
+            .filter((wall) => !wall.isHidden && wall.kind === "polygon")
+            .map((wall) => (
+              <path
+                key={wall.id}
+                d={pointsToPath(wall.points, true)}
+                vectorEffect="non-scaling-stroke"
+                strokeWidth={2}
+                className={
+                  wall.id === selectedId
+                    ? "fill-brand-500/35 stroke-brand-600 text-brand-600"
+                    : "fill-clay-400/30 stroke-clay-600 text-clay-600"
+                }
+              />
+            ))}
           {draft.length > 1 && (
             <path
               d={pointsToPath(draft, false)}
