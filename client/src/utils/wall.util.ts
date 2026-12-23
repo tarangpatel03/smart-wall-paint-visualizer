@@ -15,7 +15,9 @@ export const pointsToPath = (points: Point[], isClosed: boolean) => {
 
 export const getWallSubtitle = (wall: Wall) => {
   const base =
-    wall.kind === "polygon"
+    wall.kind === "segment"
+      ? "Detected area"
+      : wall.kind === "polygon"
       ? pluralise(wall.points.length, "point")
       : `Brush · ${pluralise(wall.strokes.length, "stroke")}`;
   return wall.isHidden ? `${base} · Hidden` : base;

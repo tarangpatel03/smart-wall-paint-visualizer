@@ -1,14 +1,15 @@
 import { useState } from "react";
 import type { Point, Wall } from "@shared";
 
-import { useProject, useSaveProjectWalls } from "@/api";
+import { useProject, useSaveProjectWalls, useSegmentation } from "@/api";
 import {
   BRUSH_SIZE_DEFAULT,
   MIN_POLYGON_POINTS,
+  WALL_CLIP_LABEL,
   WALL_NAME_MAX_LENGTH,
 } from "@/constants";
-import type { WallTool } from "@/types";
-import { getNextWallNo } from "@/utils";
+import type { Segment, WallTool } from "@/types";
+import { getNextWallNo, getSegmentName } from "@/utils";
 import { useCanvasView } from "./useCanvasView";
 
 interface UndoState {
@@ -16,6 +17,9 @@ interface UndoState {
   walls: Wall[];
   selectedId: string | null;
 }
+
+// Stable empty list, so canvas effects do not rerun every render before segments arrive.
+const NO_SEGMENTS: Segment[] = [];
 
 const isNear = (a: Point, b: Point, radius: number) =>
   Math.hypot(a.x - b.x, a.y - b.y) <= radius;
@@ -35,6 +39,12 @@ export const useWallSelection = (projectId: string) => {
   const [isClearOpen, setIsClearOpen] = useState(false);
   const [showWarning, setShowWarning] = useState(false);
   const [undoState, setUndoState] = useState<UndoState | null>(null);
+  const segmentation = useSegmentation(project.data?.imageUrl);
+  const segments = segmentation.data ?? NO_SEGMENTS;
+  const [showAreas, setShowAreas] = useState(false);
+  // New outlines keep only wall pixels when the model found a wall.
+  const canClip = segments.some((segment) => segment.label === WALL_CLIP_LABEL);
+  const newWallLabel = canClip ? WALL_CLIP_LABEL : null;
 
   // Start from the saved walls once; later refetches must not overwrite edits.
   if (project.data && project.data.id !== loadedId) {
@@ -52,13 +62,15 @@ export const useWallSelection = (projectId: string) => {
 
   const addWall = (
     wall: Omit<Wall, "id" | "no" | "name" | "label" | "isHidden">,
+    label: string | null = null,
+    name = `Wall ${nextWallNo}`,
   ) => {
     const created: Wall = {
       ...wall,
-      label: null,
+      label,
       id: `wall-${nextWallNo}-${Date.now()}`,
       no: nextWallNo,
-      name: `Wall ${nextWallNo}`,
+      name,
       isHidden: false,
     };
     setWalls((current) => [...current, created]);
@@ -95,7 +107,10 @@ export const useWallSelection = (projectId: string) => {
 
   const closeDraft = () => {
     if (draft.length < MIN_POLYGON_POINTS) return;
-    addWall({ kind: "polygon", points: draft, strokes: [], brushSize });
+    addWall(
+      { kind: "polygon", points: draft, strokes: [], brushSize },
+      newWallLabel,
+    );
     setDraft([]);
   };
 
@@ -108,12 +123,10 @@ export const useWallSelection = (projectId: string) => {
       updateWall(selected.id, { strokes: [...selected.strokes, stroke] });
       return;
     }
-    addWall({
-      kind: "brush",
-      points: [],
-      strokes: [stroke],
-      brushSize: sizePercent,
-    });
+    addWall(
+      { kind: "brush", points: [], strokes: [stroke], brushSize: sizePercent },
+      newWallLabel,
+    );
   };
 
   // Removes strokes of the selected brush wall that the eraser touches.
@@ -170,6 +183,27 @@ export const useWallSelection = (projectId: string) => {
     if (selectedId === id) setSelectedId(null);
   };
 
+  // Adds the whole detected area of a class as a wall, or removes it (with Undo).
+  const toggleSegmentWall = (label: string) => {
+    const existing = walls.find(
+      (wall) => wall.kind === "segment" && wall.label === label,
+    );
+    if (existing) {
+      deleteWall(existing.id);
+      return;
+    }
+    addWall(
+      { kind: "segment", points: [], strokes: [], brushSize },
+      label,
+      getSegmentName(label),
+    );
+  };
+
+  const setWallClip = (id: string, label: string | null) =>
+    updateWall(id, { label });
+
+  const toggleShowAreas = () => setShowAreas((current) => !current);
+
   const openClear = () => setIsClearOpen(true);
 
   const closeClear = () => setIsClearOpen(false);
@@ -206,6 +240,13 @@ export const useWallSelection = (projectId: string) => {
     retry: () => void project.refetch(),
     isSaving: saveWalls.isPending,
     hasSaveError: saveWalls.isError,
+    segments,
+    isSegmenting: segmentation.isPending && !!project.data,
+    isSegmentError: segmentation.isError,
+    segmentProgress: segmentation.progress,
+    retrySegments: () => void segmentation.refetch(),
+    showAreas,
+    canClip,
     walls,
     selectedId,
     tool,
@@ -233,6 +274,9 @@ export const useWallSelection = (projectId: string) => {
     startRename,
     finishRename,
     deleteWall,
+    toggleSegmentWall,
+    setWallClip,
+    toggleShowAreas,
     openClear,
     closeClear,
     clearAll,

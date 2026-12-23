@@ -1,6 +1,6 @@
 import type { Wall } from "@shared";
 
-import type { PaintSettings } from "@/types";
+import type { PaintSettings, Segment } from "@/types";
 
 // Paint may darken or lighten a pixel by this much of the wall's average light.
 const SHADE_MIN = 0.4;
@@ -26,8 +26,35 @@ export const getLuminance = (data: Uint8ClampedArray) => {
   return lum;
 };
 
+// Draws a detected class's mask stretched over the whole canvas, softened so the model's stepped edges blend.
+const drawSegment = (context: CanvasRenderingContext2D, segment: Segment) => {
+  const source = document.createElement("canvas");
+  source.width = segment.width;
+  source.height = segment.height;
+  const sourceContext = source.getContext("2d");
+  if (!sourceContext) return;
+  const rgba = new Uint8ClampedArray(segment.mask.length * 4);
+  for (let i = 0; i < segment.mask.length; i++)
+    rgba[i * 4 + 3] = segment.mask[i];
+  sourceContext.putImageData(
+    new ImageData(rgba, segment.width, segment.height),
+    0,
+    0,
+  );
+  context.filter = "blur(1px)";
+  context.drawImage(source, 0, 0, context.canvas.width, context.canvas.height);
+  context.filter = "none";
+};
+
 // Coverage of one wall, 0 to 255 per pixel. The canvas antialiases, so edges are soft.
-export const getWallMask = (wall: Wall, width: number, height: number) => {
+// A segment wall covers its detected class; a polygon or brush wall with a label keeps only that class's pixels.
+// A class the model did not find paints nothing for a segment wall and leaves other walls unclipped.
+export const getWallMask = (
+  wall: Wall,
+  width: number,
+  height: number,
+  segments: Segment[] = [],
+) => {
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
@@ -39,7 +66,10 @@ export const getWallMask = (wall: Wall, width: number, height: number) => {
 
   context.fillStyle = "#000";
   context.strokeStyle = "#000";
-  if (wall.kind === "polygon") {
+  const segment = segments.find((item) => item.label === wall.label);
+  if (wall.kind === "segment") {
+    if (segment) drawSegment(context, segment);
+  } else if (wall.kind === "polygon") {
     context.beginPath();
     wall.points.forEach((point, index) =>
       index === 0
@@ -64,6 +94,10 @@ export const getWallMask = (wall: Wall, width: number, height: number) => {
         .forEach((point) => context.lineTo(toX(point.x), toY(point.y)));
       context.stroke();
     });
+  }
+  if (wall.kind !== "segment" && segment) {
+    context.globalCompositeOperation = "destination-in";
+    drawSegment(context, segment);
   }
 
   const rgba = context.getImageData(0, 0, width, height).data;

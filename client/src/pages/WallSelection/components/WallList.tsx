@@ -8,12 +8,14 @@ export interface WallListProps {
   walls: Wall[];
   selectedId: string | null;
   renamingId: string | null;
+  canClip: boolean;
   onAddWall: () => void;
   onSelect: (id: string) => void;
   onToggleHidden: (id: string) => void;
   onStartRename: (id: string) => void;
   onFinishRename: (id: string, name: string) => void;
   onDelete: (id: string) => void;
+  onToggleClip: (id: string) => void;
   onClearAll: () => void;
 }
 
@@ -21,12 +23,14 @@ export const WallList = ({
   walls,
   selectedId,
   renamingId,
+  canClip,
   onAddWall,
   onSelect,
   onToggleHidden,
   onStartRename,
   onFinishRename,
   onDelete,
+  onToggleClip,
   onClearAll,
 }: WallListProps) => (
   <section aria-label="Walls" className="flex flex-col gap-3">
@@ -61,11 +65,13 @@ export const WallList = ({
               wall={wall}
               isSelected={wall.id === selectedId}
               isRenaming={wall.id === renamingId}
+              canClip={canClip}
               onSelect={() => onSelect(wall.id)}
               onToggleHidden={() => onToggleHidden(wall.id)}
               onStartRename={() => onStartRename(wall.id)}
               onFinishRename={(name) => onFinishRename(wall.id, name)}
               onDelete={() => onDelete(wall.id)}
+              onToggleClip={() => onToggleClip(wall.id)}
             />
           ))}
         </ul>

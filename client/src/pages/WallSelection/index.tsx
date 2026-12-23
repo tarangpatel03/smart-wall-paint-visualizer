@@ -11,11 +11,12 @@ import {
   StepProgress,
   Toast,
 } from "@/components/ui";
-import { PROJECT_STEPS, ROUTE_PATHS } from "@/constants";
+import { PROJECT_STEPS, ROUTE_PATHS, WALL_CLIP_LABEL } from "@/constants";
 import { useWallSelection } from "@/hooks";
 import {
   BrushSizeControl,
   CanvasHint,
+  DetectedAreas,
   DraftBar,
   WallActionBar,
   WallCanvas,
@@ -55,19 +56,37 @@ const WallSelection = () => {
         </EmptyState>
       );
 
-    const wallList = (
-      <WallList
-        walls={selection.walls}
-        selectedId={selection.selectedId}
-        renamingId={selection.renamingId}
-        onAddWall={selection.startNewWall}
-        onSelect={selection.selectWall}
-        onToggleHidden={selection.toggleHidden}
-        onStartRename={selection.startRename}
-        onFinishRename={selection.finishRename}
-        onDelete={selection.deleteWall}
-        onClearAll={selection.openClear}
-      />
+    const sidePanel = (
+      <div className="flex flex-col gap-6">
+        <DetectedAreas
+          segments={selection.segments}
+          walls={selection.walls}
+          isSegmenting={selection.isSegmenting}
+          isError={selection.isSegmentError}
+          progress={selection.segmentProgress}
+          showAreas={selection.showAreas}
+          onRetry={selection.retrySegments}
+          onToggleSegment={selection.toggleSegmentWall}
+          onToggleShowAreas={selection.toggleShowAreas}
+        />
+        <WallList
+          walls={selection.walls}
+          selectedId={selection.selectedId}
+          renamingId={selection.renamingId}
+          canClip={selection.canClip}
+          onAddWall={selection.startNewWall}
+          onSelect={selection.selectWall}
+          onToggleHidden={selection.toggleHidden}
+          onStartRename={selection.startRename}
+          onFinishRename={selection.finishRename}
+          onDelete={selection.deleteWall}
+          onToggleClip={(id) => {
+            const wall = selection.walls.find((item) => item.id === id);
+            selection.setWallClip(id, wall?.label ? null : WALL_CLIP_LABEL);
+          }}
+          onClearAll={selection.openClear}
+        />
+      </div>
     );
 
     return (
@@ -93,6 +112,8 @@ const WallSelection = () => {
               imageWidth={project.imageWidth}
               imageHeight={project.imageHeight}
               walls={selection.walls}
+              segments={selection.segments}
+              showAreas={selection.showAreas}
               selectedId={selection.selectedId}
               tool={selection.tool}
               draft={selection.draft}
@@ -121,12 +142,12 @@ const WallSelection = () => {
             )}
             <div className="lg:hidden">
               <WallListSheet wallCount={selection.walls.length}>
-                {wallList}
+                {sidePanel}
               </WallListSheet>
             </div>
           </div>
           <aside className="hidden rounded-2xl bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--color-line)] lg:block">
-            {wallList}
+            {sidePanel}
           </aside>
         </div>
 

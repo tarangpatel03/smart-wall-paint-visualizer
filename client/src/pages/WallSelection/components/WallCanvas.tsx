@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import type { Point, Wall } from "@shared";
 
@@ -6,15 +6,24 @@ import {
   MIN_POLYGON_POINTS,
   POINT_TOUCH_PX,
   POINT_VISIBLE_PX,
+  SEGMENT_OVERLAY_MAX_SIDE,
 } from "@/constants";
-import type { ViewState, WallTool } from "@/types";
-import { getPhotoFrameStyle, getWallCentre, pointsToPath } from "@/utils";
+import type { Segment, ViewState, WallTool } from "@/types";
+import {
+  drawSegmentOverlay,
+  getPhotoFrameStyle,
+  getSegmentCentre,
+  getWallCentre,
+  pointsToPath,
+} from "@/utils";
 
 export interface WallCanvasProps {
   imageUrl: string;
   imageWidth: number;
   imageHeight: number;
   walls: Wall[];
+  segments: Segment[];
+  showAreas: boolean;
   selectedId: string | null;
   tool: WallTool;
   draft: Point[];
@@ -52,6 +61,8 @@ export const WallCanvas = ({
   imageWidth,
   imageHeight,
   walls,
+  segments,
+  showAreas,
   selectedId,
   tool,
   draft,
@@ -69,7 +80,33 @@ export const WallCanvas = ({
   const frameRef = useRef<HTMLDivElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
   const lastPanRef = useRef<{ x: number; y: number } | null>(null);
+  const overlayRef = useRef<HTMLCanvasElement>(null);
   const [liveStroke, setLiveStroke] = useState<LiveStroke | null>(null);
+  const overlayScale = Math.min(
+    1,
+    SEGMENT_OVERLAY_MAX_SIDE / Math.max(imageWidth, imageHeight),
+  );
+  const segmentCentres = useMemo(
+    () =>
+      new Map(
+        segments.map((segment) => [segment.label, getSegmentCentre(segment)]),
+      ),
+    [segments],
+  );
+
+  // Detected areas and the real area of segment and clipped walls.
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      if (overlayRef.current)
+        drawSegmentOverlay(overlayRef.current, {
+          segments,
+          walls,
+          selectedId,
+          showAreas,
+        });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [segments, walls, selectedId, showAreas]);
   // Brush strokes use a viewBox with the photo's shape, so widths in percent stay round.
   const ratio = imageHeight / imageWidth;
 
@@ -175,6 +212,13 @@ export const WallCanvas = ({
           draggable={false}
           className="absolute inset-0 size-full object-fill"
         />
+        <canvas
+          ref={overlayRef}
+          width={Math.round(imageWidth * overlayScale)}
+          height={Math.round(imageHeight * overlayScale)}
+          aria-hidden
+          className="pointer-events-none absolute inset-0 size-full"
+        />
         <svg
           viewBox={`0 0 100 ${100 * ratio}`}
           preserveAspectRatio="none"
@@ -182,7 +226,10 @@ export const WallCanvas = ({
           className="pointer-events-none absolute inset-0 size-full"
         >
           {walls
-            .filter((wall) => !wall.isHidden && wall.kind === "brush")
+            // Clipped brush walls are shown by the overlay instead.
+            .filter(
+              (wall) => !wall.isHidden && wall.kind === "brush" && !wall.label,
+            )
             .map((wall) =>
               wall.strokes.map((stroke, index) => (
                 <path
@@ -219,11 +266,11 @@ export const WallCanvas = ({
                 d={pointsToPath(wall.points, true)}
                 vectorEffect="non-scaling-stroke"
                 strokeWidth={2}
-                className={
+                className={`${
                   wall.id === selectedId
                     ? "fill-brand-500/35 stroke-brand-600 text-brand-600"
                     : "fill-clay-400/30 stroke-clay-600 text-clay-600"
-                }
+                } ${wall.label ? "fill-transparent!" : ""}`}
               />
             ))}
           {draft.length > 1 && (
@@ -239,7 +286,10 @@ export const WallCanvas = ({
         {walls
           .filter((wall) => !wall.isHidden)
           .map((wall) => {
-            const centre = getWallCentre(wall);
+            const centre =
+              wall.kind === "segment"
+                ? (segmentCentres.get(wall.label ?? "") ?? { x: 50, y: 50 })
+                : getWallCentre(wall);
             return (
               <button
                 key={wall.id}

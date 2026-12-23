@@ -35,7 +35,14 @@ export const PaintCanvas = ({
 }: PaintCanvasProps) => {
   const lastPanRef = useRef<{ x: number; y: number } | null>(null);
   const { position, handleChange } = useCompareSlider();
-  const { canvasRef, isLoading, isError, retry } = usePaintRender({
+  const {
+    canvasRef,
+    isLoading,
+    isError,
+    isSegmenting,
+    progress,
+    retry,
+  } = usePaintRender({
     imageUrl,
     walls,
     colours,
@@ -169,10 +176,14 @@ export const PaintCanvas = ({
           className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-surface/85 text-center"
         >
           <b className="font-display text-h5 font-normal">
-            Mixing your colours…
+            {isSegmenting ? "Finding your walls…" : "Mixing your colours…"}
           </b>
           <span className="text-body-sm text-ink-soft">
-            Getting your walls ready.
+            {!isSegmenting
+              ? "Getting your walls ready."
+              : progress > 0 && progress < 100
+                ? `Analysing your room (${Math.round(progress)}%)`
+                : "Analysing your room."}
           </span>
         </div>
       )}

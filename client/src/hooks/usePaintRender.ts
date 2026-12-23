@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Colour, Wall } from "@shared";
 
+import { useSegmentation } from "@/api";
 import { PAINT_MAX_SIDE } from "@/constants";
 import type { PaintTrial } from "@/types";
 import {
@@ -48,12 +49,19 @@ export const usePaintRender = ({
   const [attempt, setAttempt] = useState(0);
   // Changes when the photo is ready, so the paint effect runs.
   const [readyKey, setReadyKey] = useState(0);
+  // Only walls that use a detected class need the room analysed.
+  const needsSegments = walls.some((wall) => wall.label !== null);
+  const segmentation = useSegmentation(needsSegments ? imageUrl : undefined);
+  const isSegmenting = needsSegments && segmentation.isPending;
+  const segments = segmentation.data;
 
   useEffect(() => {
     let isCancelled = false;
     preparedRef.current = null;
     setIsLoading(true);
     setIsError(false);
+    // Masks wait for the analysis; a failed one leaves segments empty.
+    if (isSegmenting) return;
 
     const image = new Image();
     // Needed to read the pixels back from a photo on another domain.
@@ -81,7 +89,7 @@ export const usePaintRender = ({
           base,
           lum,
           walls: walls.map((wall) => {
-            const mask = getWallMask(wall, width, height);
+            const mask = getWallMask(wall, width, height, segments);
             return { id: wall.id, mask, mean: getMeanLuminance(lum, mask) };
           }),
         };
@@ -103,7 +111,7 @@ export const usePaintRender = ({
     return () => {
       isCancelled = true;
     };
-  }, [imageUrl, walls, attempt]);
+  }, [imageUrl, walls, attempt, isSegmenting, segments]);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
@@ -139,6 +147,8 @@ export const usePaintRender = ({
     canvasRef,
     isLoading,
     isError,
+    isSegmenting,
+    progress: segmentation.progress,
     retry: () => setAttempt((current) => current + 1),
   };
 };
