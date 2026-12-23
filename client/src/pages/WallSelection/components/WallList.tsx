@@ -1,8 +1,8 @@
 import { Plus } from "lucide-react";
+import type { Wall } from "@shared";
 
 import { Button } from "@/components/ui";
 import { WallRow } from "./WallRow";
-import type { Wall } from "@/types";
 
 export interface WallListProps {
   walls: Wall[];

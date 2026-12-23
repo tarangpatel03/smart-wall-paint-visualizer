@@ -1,7 +1,8 @@
 import { Plus } from "lucide-react";
+import type { Wall } from "@shared";
 
 import { MAX_TRIALS } from "@/constants";
-import type { PaintTrial, Wall } from "@/types";
+import type { PaintTrial } from "@/types";
 import { getTrialDots } from "@/utils";
 
 export interface TrialTabsProps {

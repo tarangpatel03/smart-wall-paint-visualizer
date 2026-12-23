@@ -13,6 +13,7 @@ import {
 import { sendResponse } from "./common/utils/index.js";
 import { authRouter } from "./features/auth/index.js";
 import { colourRouter } from "./features/colours/index.js";
+import { projectRouter } from "./features/projects/index.js";
 
 const app = express();
 
@@ -30,11 +31,13 @@ app.use(
       sendResponse(res, 429, "Too many requests, please try again later", null),
   }),
 );
-app.use(express.json());
+// Brush walls can be large.
+app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 
 app.use("/api/auth", authRouter);
 app.use("/api/colours", colourRouter);
+app.use("/api/projects", projectRouter);
 
 app.get("/api/health", (_req, res) => {
   sendResponse(res, 200, "OK", null);

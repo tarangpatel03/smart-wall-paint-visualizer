@@ -1,3 +1,4 @@
 export type * from "./api.type.js";
 export type * from "./colour.type.js";
+export type * from "./project.type.js";
 export type * from "./user.type.js";

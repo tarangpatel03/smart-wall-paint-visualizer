@@ -1,4 +1,6 @@
 import { CircleAlert } from "lucide-react";
+
+import { Button } from "@/components/ui";
 import { UPLOAD_ERRORS } from "@/constants";
 import type { UploadErrorKind, UploadFile } from "@/types";
 import { formatFileSize, getButtonClassName } from "@/utils";
@@ -6,9 +8,10 @@ import { formatFileSize, getButtonClassName } from "@/utils";
 export interface UploadErrorProps {
   kind: UploadErrorKind;
   file: UploadFile;
+  onRetry?: () => void;
 }
 
-export const UploadError = ({ kind, file }: UploadErrorProps) => {
+export const UploadError = ({ kind, file, onRetry }: UploadErrorProps) => {
   const copy = UPLOAD_ERRORS[kind];
 
   return (
@@ -23,12 +26,19 @@ export const UploadError = ({ kind, file }: UploadErrorProps) => {
       <span className="font-mono text-[13px] break-all text-ink-muted">
         {file.name}
       </span>
-      <label
-        htmlFor="upload-file"
-        className={`${getButtonClassName("primary", "md", false)} mt-1.5`}
-      >
-        Choose another photo
-      </label>
+      <div className="mt-1.5 flex flex-wrap justify-center gap-3">
+        {onRetry && <Button onClick={onRetry}>Try again</Button>}
+        <label
+          htmlFor="upload-file"
+          className={getButtonClassName(
+            onRetry ? "outline" : "primary",
+            "md",
+            false,
+          )}
+        >
+          Choose another photo
+        </label>
+      </div>
     </>
   );
 };

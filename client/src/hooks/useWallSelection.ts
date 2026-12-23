@@ -1,5 +1,7 @@
 import { useState } from "react";
+import type { Point, Wall } from "@shared";
 
+import { useProject, useSaveProjectWalls } from "@/api";
 import {
   BRUSH_SIZE_DEFAULT,
   MIN_POLYGON_POINTS,
@@ -7,7 +9,7 @@ import {
   ZOOM_MIN,
   ZOOM_STEP,
 } from "@/constants";
-import type { Point, ViewState, Wall, WallTool } from "@/types";
+import type { ViewState, WallTool } from "@/types";
 import { clampZoom, getNextWallNo } from "@/utils";
 
 interface UndoState {
@@ -33,9 +35,12 @@ const clampView = (view: ViewState): ViewState => {
 const isNear = (a: Point, b: Point, radius: number) =>
   Math.hypot(a.x - b.x, a.y - b.y) <= radius;
 
-// Mock selection state. Everything lives in the browser and is lost on reload.
-export const useWallSelection = () => {
+// Walls of one project: loaded from the server, edited here, saved on Continue.
+export const useWallSelection = (projectId: string) => {
+  const project = useProject(projectId);
+  const saveWalls = useSaveProjectWalls();
   const [walls, setWalls] = useState<Wall[]>([]);
+  const [loadedId, setLoadedId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [tool, setTool] = useState<WallTool>("polygon");
   const [draft, setDraft] = useState<Point[]>([]);
@@ -45,6 +50,12 @@ export const useWallSelection = () => {
   const [isClearOpen, setIsClearOpen] = useState(false);
   const [showWarning, setShowWarning] = useState(false);
   const [undoState, setUndoState] = useState<UndoState | null>(null);
+
+  // Start from the saved walls once; later refetches must not overwrite edits.
+  if (project.data && project.data.id !== loadedId) {
+    setLoadedId(project.data.id);
+    setWalls(project.data.walls);
+  }
 
   const nextWallNo = getNextWallNo(walls);
   const canContinue = walls.some((wall) => !wall.isHidden);
@@ -207,13 +218,24 @@ export const useWallSelection = () => {
       }),
     );
 
-  // Called by Continue. Shows the warning when no wall is ready, and returns whether to move on.
-  const tryContinue = () => {
+  // Called by Continue. Shows the warning when no wall is ready, else saves every wall
+  // (hidden ones too) and hands the visible ones to onSaved.
+  const saveAndContinue = (onSaved: (visibleWalls: Wall[]) => void) => {
     setShowWarning(!canContinue);
-    return canContinue;
+    if (!canContinue || saveWalls.isPending) return;
+    saveWalls.mutate(
+      { id: projectId, walls },
+      { onSuccess: () => onSaved(walls.filter((wall) => !wall.isHidden)) },
+    );
   };
 
   return {
+    project: project.data,
+    isLoading: project.isPending,
+    isError: project.isError,
+    retry: () => void project.refetch(),
+    isSaving: saveWalls.isPending,
+    hasSaveError: saveWalls.isError,
     walls,
     selectedId,
     tool,
@@ -250,6 +272,6 @@ export const useWallSelection = () => {
     zoomOut,
     fitView,
     panBy,
-    tryContinue,
+    saveAndContinue,
   };
 };

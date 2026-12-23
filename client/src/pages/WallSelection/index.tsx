@@ -1,8 +1,13 @@
-import { useNavigate } from "react-router";
+import { CloudOff } from "lucide-react";
+import { useNavigate, useParams } from "react-router";
 
 import {
+  Button,
+  ButtonLink,
   ConfirmModal,
+  EmptyState,
   HighlightWord,
+  Skeleton,
   StepProgress,
   Toast,
 } from "@/components/ui";
@@ -22,30 +27,121 @@ import {
 
 const WallSelection = () => {
   const navigate = useNavigate();
-  const selection = useWallSelection();
+  const { projectId = "" } = useParams();
+  const selection = useWallSelection(projectId);
+  const { project } = selection;
 
-  const handleContinue = () => {
-    if (!selection.tryContinue()) return;
-    const state: ColourPreviewState = {
-      walls: selection.walls.filter((wall) => !wall.isHidden),
-    };
-    navigate(ROUTE_PATHS.colourPreview, { state });
+  const handleContinue = () =>
+    selection.saveAndContinue((walls) => {
+      const state: ColourPreviewState = { projectId, walls };
+      navigate(ROUTE_PATHS.colourPreview, { state });
+    });
+
+  const renderEditor = () => {
+    if (selection.isLoading)
+      return <Skeleton className="aspect-[8/5] w-full" rounded="lg" />;
+    if (selection.isError || !project)
+      return (
+        <EmptyState
+          icon={CloudOff}
+          family="rose"
+          title="Couldn't open this project"
+          description="Check your connection and try again, or start again with a new photo."
+        >
+          <div className="flex flex-wrap justify-center gap-3">
+            <Button variant="outline" onClick={selection.retry}>
+              Try again
+            </Button>
+            <ButtonLink to={ROUTE_PATHS.upload}>Upload a new photo</ButtonLink>
+          </div>
+        </EmptyState>
+      );
+
+    const wallList = (
+      <WallList
+        walls={selection.walls}
+        selectedId={selection.selectedId}
+        renamingId={selection.renamingId}
+        onAddWall={selection.startNewWall}
+        onSelect={selection.selectWall}
+        onToggleHidden={selection.toggleHidden}
+        onStartRename={selection.startRename}
+        onFinishRename={selection.finishRename}
+        onDelete={selection.deleteWall}
+        onClearAll={selection.openClear}
+      />
+    );
+
+    return (
+      <>
+        <div className="grid items-start gap-6 lg:grid-cols-[1fr_320px] xl:grid-cols-[1fr_360px]">
+          <div className="flex min-w-0 flex-col gap-4">
+            <WallToolbar
+              tool={selection.tool}
+              zoom={selection.view.zoom}
+              onChooseTool={selection.chooseTool}
+              onZoomIn={selection.zoomIn}
+              onZoomOut={selection.zoomOut}
+              onFit={selection.fitView}
+            />
+            {(selection.tool === "brush" || selection.tool === "eraser") && (
+              <BrushSizeControl
+                value={selection.brushSize}
+                onChange={selection.setBrushSize}
+              />
+            )}
+            <WallCanvas
+              imageUrl={project.imageUrl}
+              imageWidth={project.imageWidth}
+              imageHeight={project.imageHeight}
+              walls={selection.walls}
+              selectedId={selection.selectedId}
+              tool={selection.tool}
+              draft={selection.draft}
+              brushSize={selection.brushSize}
+              view={selection.view}
+              onAddDraftPoint={selection.addDraftPoint}
+              onCloseDraft={selection.closeDraft}
+              onStroke={selection.addStroke}
+              onErase={selection.eraseAt}
+              onMovePoint={selection.movePoint}
+              onInsertPoint={selection.insertPoint}
+              onSelectWall={selection.selectWall}
+              onPan={selection.panBy}
+            />
+            {selection.draft.length > 0 ? (
+              <DraftBar
+                pointCount={selection.draft.length}
+                onCancel={selection.cancelDraft}
+                onClose={selection.closeDraft}
+              />
+            ) : (
+              <CanvasHint
+                tool={selection.tool}
+                hasWalls={selection.walls.length > 0}
+              />
+            )}
+            <div className="lg:hidden">
+              <WallListSheet wallCount={selection.walls.length}>
+                {wallList}
+              </WallListSheet>
+            </div>
+          </div>
+          <aside className="hidden rounded-2xl bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--color-line)] lg:block">
+            {wallList}
+          </aside>
+        </div>
+
+        <WallActionBar
+          wallCount={selection.walls.length}
+          showWarning={selection.showWarning}
+          isSaving={selection.isSaving}
+          hasSaveError={selection.hasSaveError}
+          onContinue={handleContinue}
+        />
+      </>
+    );
   };
-
-  const wallList = (
-    <WallList
-      walls={selection.walls}
-      selectedId={selection.selectedId}
-      renamingId={selection.renamingId}
-      onAddWall={selection.startNewWall}
-      onSelect={selection.selectWall}
-      onToggleHidden={selection.toggleHidden}
-      onStartRename={selection.startRename}
-      onFinishRename={selection.finishRename}
-      onDelete={selection.deleteWall}
-      onClearAll={selection.openClear}
-    />
-  );
 
   return (
     <div className="page-container flex flex-col gap-6 pt-6 pb-16 md:pt-8 md:pb-[72px]">
@@ -60,66 +156,7 @@ const WallSelection = () => {
         </p>
       </section>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[1fr_320px] xl:grid-cols-[1fr_360px]">
-        <div className="flex min-w-0 flex-col gap-4">
-          <WallToolbar
-            tool={selection.tool}
-            zoom={selection.view.zoom}
-            onChooseTool={selection.chooseTool}
-            onZoomIn={selection.zoomIn}
-            onZoomOut={selection.zoomOut}
-            onFit={selection.fitView}
-          />
-          {(selection.tool === "brush" || selection.tool === "eraser") && (
-            <BrushSizeControl
-              value={selection.brushSize}
-              onChange={selection.setBrushSize}
-            />
-          )}
-          <WallCanvas
-            walls={selection.walls}
-            selectedId={selection.selectedId}
-            tool={selection.tool}
-            draft={selection.draft}
-            brushSize={selection.brushSize}
-            view={selection.view}
-            onAddDraftPoint={selection.addDraftPoint}
-            onCloseDraft={selection.closeDraft}
-            onStroke={selection.addStroke}
-            onErase={selection.eraseAt}
-            onMovePoint={selection.movePoint}
-            onInsertPoint={selection.insertPoint}
-            onSelectWall={selection.selectWall}
-            onPan={selection.panBy}
-          />
-          {selection.draft.length > 0 ? (
-            <DraftBar
-              pointCount={selection.draft.length}
-              onCancel={selection.cancelDraft}
-              onClose={selection.closeDraft}
-            />
-          ) : (
-            <CanvasHint
-              tool={selection.tool}
-              hasWalls={selection.walls.length > 0}
-            />
-          )}
-          <div className="lg:hidden">
-            <WallListSheet wallCount={selection.walls.length}>
-              {wallList}
-            </WallListSheet>
-          </div>
-        </div>
-        <aside className="hidden rounded-2xl bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--color-line)] lg:block">
-          {wallList}
-        </aside>
-      </div>
-
-      <WallActionBar
-        wallCount={selection.walls.length}
-        showWarning={selection.showWarning}
-        onContinue={handleContinue}
-      />
+      {renderEditor()}
 
       {selection.isClearOpen && (
         <ConfirmModal

@@ -1,4 +1,4 @@
-import { Navigate, useLocation, useNavigate } from "react-router";
+import { generatePath, Navigate, useLocation, useNavigate } from "react-router";
 
 import { HighlightWord, StepProgress, Toast } from "@/components/ui";
 import { PAINT_TOAST_MESSAGES, PROJECT_STEPS, ROUTE_PATHS } from "@/constants";
@@ -18,10 +18,15 @@ import type { ColourPreviewState } from "@/types";
 const ColourPreview = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const walls = (location.state as ColourPreviewState | null)?.walls ?? [];
+  const state = location.state as ColourPreviewState | null;
+  const walls = state?.walls ?? [];
   const paint = usePaintPreview(walls);
+  // Without a project from the wall step, start again from Upload.
+  const editWallsPath = state
+    ? generatePath(ROUTE_PATHS.wallSelection, { projectId: state.projectId })
+    : ROUTE_PATHS.upload;
 
-  const goBack = () => navigate(ROUTE_PATHS.wallSelection);
+  const goBack = () => navigate(editWallsPath);
 
   const handleBack = () => {
     if (paint.hasChanges) paint.setIsLeaveOpen(true);
@@ -34,8 +39,7 @@ const ColourPreview = () => {
   };
 
   // Without walls from the previous step there is nothing to paint.
-  if (walls.length === 0)
-    return <Navigate to={ROUTE_PATHS.wallSelection} replace />;
+  if (walls.length === 0) return <Navigate to={editWallsPath} replace />;
 
   const toastMessage =
     paint.status === "idle" ? null : PAINT_TOAST_MESSAGES[paint.status];
@@ -79,11 +83,19 @@ const ColourPreview = () => {
           />
           <LightingNote />
           <div className="lg:hidden">
-            <PaintSheet walls={walls} paint={paint} />
+            <PaintSheet
+              walls={walls}
+              paint={paint}
+              editWallsPath={editWallsPath}
+            />
           </div>
         </div>
         <aside className="hidden max-h-[calc(100vh-120px)] overflow-y-auto rounded-2xl bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--color-line)] lg:sticky lg:top-24 lg:block">
-          <PaintPanel walls={walls} paint={paint} />
+          <PaintPanel
+            walls={walls}
+            paint={paint}
+            editWallsPath={editWallsPath}
+          />
         </aside>
       </div>
 

@@ -1,17 +1,19 @@
 import { useRef, useState } from "react";
 import type { PointerEvent } from "react";
+import type { Point, Wall } from "@shared";
 
-import { RoomScene } from "@/components/ui/room";
 import {
   MIN_POLYGON_POINTS,
   POINT_TOUCH_PX,
   POINT_VISIBLE_PX,
-  SAMPLE_ROOM_COLOUR,
 } from "@/constants";
-import type { Point, ViewState, Wall, WallTool } from "@/types";
+import type { ViewState, WallTool } from "@/types";
 import { getWallCentre, pointsToPath } from "@/utils";
 
 export interface WallCanvasProps {
+  imageUrl: string;
+  imageWidth: number;
+  imageHeight: number;
   walls: Wall[];
   selectedId: string | null;
   tool: WallTool;
@@ -39,7 +41,13 @@ const clamp = (value: number) => Math.min(100, Math.max(0, value));
 
 const stopEvent = (event: PointerEvent) => event.stopPropagation();
 
+// Tall photos are kept to this share of the screen height.
+const MAX_FRAME_VH = 70;
+
 export const WallCanvas = ({
+  imageUrl,
+  imageWidth,
+  imageHeight,
   walls,
   selectedId,
   tool,
@@ -126,7 +134,12 @@ export const WallCanvas = ({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className={`relative aspect-[8/5] w-full touch-none overflow-hidden rounded-2xl bg-linen select-none ${CURSORS[tool]}`}
+      // The frame has the photo's shape, so points in percent line up on any screen.
+      style={{
+        aspectRatio: `${imageWidth} / ${imageHeight}`,
+        width: `min(100%, ${(MAX_FRAME_VH * imageWidth) / imageHeight}vh)`,
+      }}
+      className={`relative mx-auto touch-none overflow-hidden rounded-2xl bg-linen select-none ${CURSORS[tool]}`}
     >
       <div
         ref={layerRef}
@@ -135,7 +148,12 @@ export const WallCanvas = ({
         }}
         className="absolute inset-0 origin-center"
       >
-        <RoomScene room="living" wallColour={SAMPLE_ROOM_COLOUR} />
+        <img
+          src={imageUrl}
+          alt="Your room photo"
+          draggable={false}
+          className="absolute inset-0 size-full object-fill"
+        />
         <svg
           viewBox="0 0 100 100"
           preserveAspectRatio="none"

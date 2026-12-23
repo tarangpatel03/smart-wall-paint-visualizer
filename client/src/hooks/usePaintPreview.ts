@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { Wall } from "@shared";
 
 import {
   BRAND_ALL,
@@ -17,7 +18,6 @@ import type {
   FinishName,
   PaintStatus,
   PaintTrial,
-  Wall,
 } from "@/types";
 import { clampZoom, filterColours } from "@/utils";
 

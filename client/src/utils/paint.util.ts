@@ -1,10 +1,11 @@
+import type { Wall } from "@shared";
+
 import { BRAND_ALL, FINISHES, PAINT_COLOURS } from "@/constants";
 import type {
   ColourListFilter,
   PaintColour,
   PaintStatus,
   PaintTrial,
-  Wall,
 } from "@/types";
 
 export interface ColourQuery {

@@ -1,9 +1,9 @@
 import { useState } from "react";
 import type { KeyboardEvent } from "react";
 import { Eye, EyeOff, Pencil, Trash2 } from "lucide-react";
+import type { Wall } from "@shared";
 
 import { WALL_NAME_MAX_LENGTH } from "@/constants";
-import type { Wall } from "@/types";
 import { getWallSubtitle } from "@/utils";
 
 export interface WallRowProps {

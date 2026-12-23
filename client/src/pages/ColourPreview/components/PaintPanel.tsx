@@ -1,20 +1,29 @@
+import type { Wall } from "@shared";
+
 import type { PaintController } from "@/hooks";
 import { AdjustControls } from "./AdjustControls";
 import { AppliedColours } from "./AppliedColours";
 import { ColourPicker } from "./ColourPicker";
 import { SelectedColourInfo } from "./SelectedColourInfo";
 import { WallPicker } from "./WallPicker";
-import type { PaintSheetTab, Wall } from "@/types";
+import type { PaintSheetTab } from "@/types";
 import { getAppliedColours, getWallColour } from "@/utils";
 
 export interface PaintPanelProps {
   walls: Wall[];
   paint: PaintController;
+  // Where "Edit walls" goes.
+  editWallsPath: string;
   // When set, only that tab's parts show. The desktop panel shows every part.
   tab?: PaintSheetTab;
 }
 
-export const PaintPanel = ({ walls, paint, tab }: PaintPanelProps) => {
+export const PaintPanel = ({
+  walls,
+  paint,
+  editWallsPath,
+  tab,
+}: PaintPanelProps) => {
   const { trial } = paint;
   const selected = getWallColour(trial, trial.selectedWallId);
   const applied = getAppliedColours(trial, walls);
@@ -63,6 +72,7 @@ export const PaintPanel = ({ walls, paint, tab }: PaintPanelProps) => {
           <WallPicker
             walls={walls}
             trial={trial}
+            editWallsPath={editWallsPath}
             onToggleDualTone={paint.toggleDualTone}
             onSelectWall={paint.selectWall}
           />

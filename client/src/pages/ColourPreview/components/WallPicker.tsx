@@ -1,12 +1,13 @@
 import { Link } from "react-router";
+import type { Wall } from "@shared";
 
-import { ROUTE_PATHS } from "@/constants";
-import type { PaintTrial, Wall } from "@/types";
+import type { PaintTrial } from "@/types";
 import { getWallColour } from "@/utils";
 
 export interface WallPickerProps {
   walls: Wall[];
   trial: PaintTrial;
+  editWallsPath: string;
   onToggleDualTone: () => void;
   onSelectWall: (id: string) => void;
 }
@@ -14,6 +15,7 @@ export interface WallPickerProps {
 export const WallPicker = ({
   walls,
   trial,
+  editWallsPath,
   onToggleDualTone,
   onSelectWall,
 }: WallPickerProps) => (
@@ -21,7 +23,7 @@ export const WallPicker = ({
     <div className="flex items-center justify-between">
       <b className="font-display text-h6 font-normal">Walls</b>
       <Link
-        to={ROUTE_PATHS.wallSelection}
+        to={editWallsPath}
         className="text-body-sm font-bold text-brand-700 underline underline-offset-[3px] focus-visible:shadow-ring focus-visible:outline-none"
       >
         Edit walls

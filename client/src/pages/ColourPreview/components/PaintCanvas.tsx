@@ -1,11 +1,12 @@
 import type { CSSProperties } from "react";
+import type { Wall } from "@shared";
 
 import { CompareIcon } from "@/components/ui/icons";
 import { RoomScene } from "@/components/ui/room";
 import { Tag } from "@/components/ui";
 import { SAMPLE_ROOM_COLOUR } from "@/constants";
 import { useCompareSlider } from "@/hooks";
-import type { CompareMode, PaintTrial, Wall } from "@/types";
+import type { CompareMode, PaintTrial } from "@/types";
 import {
   getBrightnessOverlay,
   getFinishSheen,

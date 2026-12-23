@@ -9,4 +9,12 @@ export const API_ENDPOINTS = {
     list: "/colours",
     favourite: (id: string) => `/colours/${id}/favourite`,
   },
+  projects: {
+    create: "/projects",
+    detail: (id: string) => `/projects/${id}`,
+    walls: (id: string) => `/projects/${id}/walls`,
+    uploadSignature: "/projects/upload-signature",
+  },
+  cloudinaryUpload: (cloudName: string) =>
+    `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
 } as const;

@@ -1,6 +1,4 @@
 import { Button } from "@/components/ui";
-import { RoomScene } from "@/components/ui/room";
-import { SAMPLE_ROOM_COLOUR } from "@/constants";
 import type { UploadFile } from "@/types";
 import { getUploadedLabel } from "@/utils";
 
@@ -17,10 +15,8 @@ export const UploadProgress = ({
 }: UploadProgressProps) => (
   <>
     <div className="relative h-[132px] w-[200px] max-w-[70%] overflow-hidden rounded-[14px] bg-linen shadow-md">
-      {file.previewUrl ? (
+      {file.previewUrl && (
         <img src={file.previewUrl} alt="" className="size-full object-cover" />
-      ) : (
-        <RoomScene room="living" wallColour={SAMPLE_ROOM_COLOUR} />
       )}
     </div>
     <b className="text-[17px] leading-6 break-all">{file.name}</b>

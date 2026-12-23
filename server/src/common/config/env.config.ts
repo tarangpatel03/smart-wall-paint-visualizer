@@ -10,6 +10,9 @@ const envSchema = z.object({
   CLIENT_ORIGIN: z.url().default("http://localhost:5173"),
   MONGODB_URI: z.string().startsWith("mongodb"),
   JWT_SECRET: z.string().min(32),
+  CLOUDINARY_CLOUD_NAME: z.string().trim().min(1),
+  CLOUDINARY_API_KEY: z.string().trim().min(1),
+  CLOUDINARY_API_SECRET: z.string().trim().min(1),
   // Seed script only.
   ADMIN_NAME: z.string().trim().min(1).default("Admin"),
   ADMIN_EMAIL: z.email().optional(),

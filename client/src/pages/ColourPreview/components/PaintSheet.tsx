@@ -6,14 +6,16 @@ import {
   Palette,
   SlidersHorizontal,
 } from "lucide-react";
+import type { Wall } from "@shared";
 
 import type { PaintController } from "@/hooks";
 import { PaintPanel } from "./PaintPanel";
-import type { PaintSheetTab, Wall } from "@/types";
+import type { PaintSheetTab } from "@/types";
 
 export interface PaintSheetProps {
   walls: Wall[];
   paint: PaintController;
+  editWallsPath: string;
 }
 
 const TABS = [
@@ -23,7 +25,11 @@ const TABS = [
 ] as const;
 
 // Bottom sheet for tablet portrait and mobile. Holds the same parts as the desktop panel in three tabs.
-export const PaintSheet = ({ walls, paint }: PaintSheetProps) => {
+export const PaintSheet = ({
+  walls,
+  paint,
+  editWallsPath,
+}: PaintSheetProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [tab, setTab] = useState<PaintSheetTab>("colours");
 
@@ -76,7 +82,12 @@ export const PaintSheet = ({ walls, paint }: PaintSheetProps) => {
             ))}
           </div>
           <div className="max-h-[55vh] overflow-y-auto">
-            <PaintPanel walls={walls} paint={paint} tab={tab} />
+            <PaintPanel
+              walls={walls}
+              paint={paint}
+              editWallsPath={editWallsPath}
+              tab={tab}
+            />
           </div>
         </div>
       )}

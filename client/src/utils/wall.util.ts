@@ -1,5 +1,6 @@
+import type { Point, Wall } from "@shared";
+
 import { ZOOM_MAX, ZOOM_MIN } from "@/constants";
-import type { Point, Wall } from "@/types";
 
 const pluralise = (count: number, word: string) =>
   `${count} ${word}${count === 1 ? "" : "s"}`;

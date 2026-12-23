@@ -6,7 +6,7 @@ export const ROUTE_PATHS = {
   register: "/auth?mode=register",
   dashboard: "/dashboard",
   upload: "/upload",
-  wallSelection: "/wall-selection",
+  wallSelection: "/wall-selection/:projectId",
   colourPreview: "/colour-preview",
   colourLibrary: "/colour-library",
   howToUse: "/how-to-use",

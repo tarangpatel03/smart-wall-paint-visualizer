@@ -6,11 +6,9 @@ export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
 export const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png"];
 
-export const UPLOAD_PROGRESS_STEP = 8;
-
-export const UPLOAD_TICK_MS = 220;
-
 export const SAMPLE_ROOM_COLOUR = "#A9C7C0";
+
+export const SAMPLE_ROOM_URL = "/sample-room.jpg";
 
 export const SAMPLE_ROOM_FILE_NAME = "sample-living-room.jpg";
 
@@ -28,6 +26,11 @@ export const UPLOAD_ERRORS: Record<UploadErrorKind, UploadErrorCopy> = {
     title: "That photo is too big",
     getBody: (sizeLabel) =>
       `Photos can be up to 10 MB. This one is ${sizeLabel}. Try a smaller one.`,
+  },
+  fail: {
+    title: "The upload did not finish",
+    getBody: () =>
+      "Check your connection and try again. Your photo was not saved.",
   },
 };
 

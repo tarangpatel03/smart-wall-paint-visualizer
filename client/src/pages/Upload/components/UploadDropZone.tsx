@@ -17,6 +17,11 @@ export interface UploadDropZoneProps {
   onDrop: (file: File | undefined) => void;
   onCancel: () => void;
   onReset: () => void;
+  // Set when a failed upload can be sent again.
+  onRetry?: () => void;
+  onContinue: () => void;
+  isContinuing: boolean;
+  hasContinueError: boolean;
 }
 
 const ZONE_CLASSES: Record<UploadPhase, string> = {
@@ -38,6 +43,10 @@ export const UploadDropZone = ({
   onDrop,
   onCancel,
   onReset,
+  onRetry,
+  onContinue,
+  isContinuing,
+  hasContinueError,
 }: UploadDropZoneProps) => {
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     onSelectFile(event.target.files?.[0]);
@@ -93,10 +102,16 @@ export const UploadDropZone = ({
         <UploadProgress file={file} progress={progress} onCancel={onCancel} />
       )}
       {phase === "success" && file && (
-        <UploadSuccess file={file} onReset={onReset} />
+        <UploadSuccess
+          file={file}
+          onReset={onReset}
+          onContinue={onContinue}
+          isContinuing={isContinuing}
+          hasContinueError={hasContinueError}
+        />
       )}
       {phase === "error" && file && errorKind && (
-        <UploadError kind={errorKind} file={file} />
+        <UploadError kind={errorKind} file={file} onRetry={onRetry} />
       )}
     </div>
   );
