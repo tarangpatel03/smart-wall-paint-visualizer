@@ -1,11 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useProject } from "@/api";
+import {
+  useAuth,
+  useColours,
+  useProject,
+  useToggleFavouriteColour,
+} from "@/api";
 import {
   BRAND_ALL,
   createTrial,
   DOWNLOAD_MS,
   MAX_TRIALS,
-  PAINT_COLOURS,
+  PAINT_FAVOURITE_ERROR,
+  PAINT_RECENT_MAX,
   PREVIEW_LOAD_MS,
   SAVE_MS,
   ZOOM_MIN,
@@ -20,17 +26,18 @@ import type {
 } from "@/types";
 import { clampZoom, filterColours } from "@/utils";
 
-const FIRST_COLOUR_ID = PAINT_COLOURS[0].id;
-
 // Mock preview state. Everything lives in the browser and is lost on reload.
 export const usePaintPreview = (projectId: string) => {
   const project = useProject(projectId);
+  const coloursQuery = useColours();
+  const { user } = useAuth();
+  const toggleFavouriteMutation = useToggleFavouriteColour();
   const walls = useMemo(
     () => project.data?.walls.filter((wall) => !wall.isHidden) ?? [],
     [project.data],
   );
   const [trials, setTrials] = useState<PaintTrial[]>([
-    createTrial(1, FIRST_COLOUR_ID, ""),
+    createTrial(1, "", ""),
   ]);
   const [activeId, setActiveId] = useState(trials[0].id);
   const [compareMode, setCompareMode] = useState<CompareMode>("after");
@@ -39,8 +46,8 @@ export const usePaintPreview = (projectId: string) => {
   const [search, setSearch] = useState("");
   const [brand, setBrand] = useState(BRAND_ALL);
   const [list, setList] = useState<ColourListFilter>("all");
-  const [favouriteIds, setFavouriteIds] = useState<number[]>([]);
-  const [recentIds, setRecentIds] = useState<number[]>([]);
+  const [recentIds, setRecentIds] = useState<string[]>([]);
+  const [favouriteError, setFavouriteError] = useState<string | null>(null);
   const [status, setStatus] = useState<PaintStatus>("idle");
   const [hasChanges, setHasChanges] = useState(false);
   const [isLeaveOpen, setIsLeaveOpen] = useState(false);
@@ -64,8 +71,19 @@ export const usePaintPreview = (projectId: string) => {
     );
   }
 
+  // Once the colours arrive, trials that have no colour yet start on the first one.
+  const allColours = coloursQuery.data ?? [];
+  if (allColours.length > 0 && trials.some((item) => item.colourId === "")) {
+    setTrials((current) =>
+      current.map((item) =>
+        item.colourId === "" ? { ...item, colourId: allColours[0].id } : item,
+      ),
+    );
+  }
+
   const trial = trials.find((item) => item.id === activeId) ?? trials[0];
-  const colours = filterColours({
+  const favouriteIds = user?.favouriteColourIds ?? [];
+  const colours = filterColours(allColours, {
     search,
     brand,
     list,
@@ -108,7 +126,7 @@ export const usePaintPreview = (projectId: string) => {
     markChanged();
   };
 
-  const chooseColour = (colourId: number) => {
+  const chooseColour = (colourId: string) => {
     if (trial.isDualTone) {
       updateTrial({
         wallColourIds: {
@@ -120,7 +138,7 @@ export const usePaintPreview = (projectId: string) => {
       updateTrial({ colourId });
     }
     setRecentIds((current) =>
-      [colourId, ...current.filter((id) => id !== colourId)].slice(0, 8),
+      [colourId, ...current.filter((id) => id !== colourId)].slice(0, PAINT_RECENT_MAX),
     );
   };
 
@@ -139,12 +157,13 @@ export const usePaintPreview = (projectId: string) => {
     });
   };
 
-  const toggleFavourite = (colourId: number) =>
-    setFavouriteIds((current) =>
-      current.includes(colourId)
-        ? current.filter((id) => id !== colourId)
-        : [...current, colourId],
+  const toggleFavourite = (id: string) => {
+    setFavouriteError(null);
+    toggleFavouriteMutation.mutate(
+      { id, isFavourite: favouriteIds.includes(id) },
+      { onError: () => setFavouriteError(PAINT_FAVOURITE_ERROR) },
     );
+  };
 
   const clearFilters = () => {
     setSearch("");
@@ -187,7 +206,13 @@ export const usePaintPreview = (projectId: string) => {
     search,
     brand,
     list,
+    allColours,
     colours,
+    isColoursLoading: coloursQuery.isPending,
+    isColoursError: coloursQuery.isError,
+    retryColours: () => void coloursQuery.refetch(),
+    favouriteError,
+    dismissFavouriteError: () => setFavouriteError(null),
     hasFilters,
     favouriteIds,
     recentIds,

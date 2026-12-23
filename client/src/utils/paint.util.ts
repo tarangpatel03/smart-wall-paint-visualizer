@@ -1,36 +1,33 @@
-import type { Wall } from "@shared";
+import type { Colour, Wall } from "@shared";
 
-import { BRAND_ALL, FINISHES, PAINT_COLOURS } from "@/constants";
-import type {
-  ColourListFilter,
-  PaintColour,
-  PaintStatus,
-  PaintTrial,
-} from "@/types";
+import { BRAND_ALL, FINISHES } from "@/constants";
+import type { ColourListFilter, PaintStatus, PaintTrial } from "@/types";
 
 export interface ColourQuery {
   search: string;
   brand: string;
   list: ColourListFilter;
-  favouriteIds: number[];
-  recentIds: number[];
+  favouriteIds: string[];
+  recentIds: string[];
 }
 
 export interface AppliedColour {
-  colour: PaintColour;
+  colour: Colour;
   wallNames: string[];
 }
 
-export const getColour = (id: number) =>
-  PAINT_COLOURS.find((colour) => colour.id === id) ?? PAINT_COLOURS[0];
-
 // Colour on one wall. With dual-tone off every wall shares the trial colour.
-export const getWallColour = (trial: PaintTrial, wallId: string) =>
-  getColour(
-    trial.isDualTone
-      ? (trial.wallColourIds[wallId] ?? trial.colourId)
-      : trial.colourId,
-  );
+// Undefined while the colours are still loading.
+export const getWallColour = (
+  colours: Colour[],
+  trial: PaintTrial,
+  wallId: string,
+) => {
+  const id = trial.isDualTone
+    ? (trial.wallColourIds[wallId] ?? trial.colourId)
+    : trial.colourId;
+  return colours.find((colour) => colour.id === id);
+};
 
 export const getFinishSheen = (trial: PaintTrial) =>
   FINISHES.find((finish) => finish.name === trial.finish)?.sheen ?? 0;
@@ -44,14 +41,16 @@ export const getBrightnessOverlay = (brightness: number) => ({
 export const formatBrightness = (brightness: number) =>
   `${brightness > 0 ? "+" : ""}${brightness}`;
 
-export const filterColours = (query: ColourQuery) => {
+export const filterColours = (colours: Colour[], query: ColourQuery) => {
   const search = query.search.trim().toLowerCase();
   const source =
     query.list === "favourites"
-      ? PAINT_COLOURS.filter((colour) => query.favouriteIds.includes(colour.id))
+      ? colours.filter((colour) => query.favouriteIds.includes(colour.id))
       : query.list === "recent"
-        ? query.recentIds.map(getColour)
-        : PAINT_COLOURS;
+        ? query.recentIds.flatMap((id) =>
+            colours.filter((colour) => colour.id === id),
+          )
+        : colours;
   return source.filter(
     (colour) =>
       (query.brand === BRAND_ALL || colour.brand === query.brand) &&
@@ -62,12 +61,14 @@ export const filterColours = (query: ColourQuery) => {
 };
 
 export const getAppliedColours = (
+  colours: Colour[],
   trial: PaintTrial,
   walls: Wall[],
 ): AppliedColour[] => {
   const applied: AppliedColour[] = [];
   walls.forEach((wall) => {
-    const colour = getWallColour(trial, wall.id);
+    const colour = getWallColour(colours, trial, wall.id);
+    if (!colour) return;
     const existing = applied.find((item) => item.colour.id === colour.id);
     if (existing) existing.wallNames.push(wall.name);
     else applied.push({ colour, wallNames: [wall.name] });
@@ -75,8 +76,11 @@ export const getAppliedColours = (
   return applied;
 };
 
-export const getTrialDots = (trial: PaintTrial, walls: Wall[]) =>
-  getAppliedColours(trial, walls).map((item) => item.colour.hex);
+export const getTrialDots = (
+  colours: Colour[],
+  trial: PaintTrial,
+  walls: Wall[],
+) => getAppliedColours(colours, trial, walls).map((item) => item.colour.hex);
 
 export const getPaintStatusText = (
   hasChanges: boolean,

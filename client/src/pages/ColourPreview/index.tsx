@@ -75,6 +75,7 @@ const ColourPreview = () => {
           <div className="flex min-w-0 flex-col gap-4">
             <TrialTabs
               trials={paint.trials}
+              colours={paint.allColours}
               activeId={paint.trial.id}
               walls={walls}
               onSelect={paint.setActiveId}
@@ -90,6 +91,7 @@ const ColourPreview = () => {
             />
             <PaintCanvas
               walls={walls}
+              colours={paint.allColours}
               trial={paint.trial}
               compareMode={paint.compareMode}
               zoom={paint.zoom}
@@ -146,8 +148,15 @@ const ColourPreview = () => {
           onSaveAndLeave={handleSaveAndLeave}
         />
       )}
-      {toastMessage && (
-        <Toast message={toastMessage} onDismiss={paint.dismissStatus} />
+      {paint.favouriteError ? (
+        <Toast
+          message={paint.favouriteError}
+          onDismiss={paint.dismissFavouriteError}
+        />
+      ) : (
+        toastMessage && (
+          <Toast message={toastMessage} onDismiss={paint.dismissStatus} />
+        )
       )}
     </div>
   );

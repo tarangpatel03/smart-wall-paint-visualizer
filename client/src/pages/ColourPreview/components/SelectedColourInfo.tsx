@@ -1,7 +1,9 @@
-import type { PaintColour, PaintTrial } from "@/types";
+import type { Colour } from "@shared";
+
+import type { PaintTrial } from "@/types";
 
 export interface SelectedColourInfoProps {
-  colour: PaintColour;
+  colour: Colour;
   trial: PaintTrial;
   appliedTo: string;
 }

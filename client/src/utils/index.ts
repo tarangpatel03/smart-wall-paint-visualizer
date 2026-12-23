@@ -8,6 +8,7 @@ export * from "./button.util";
 export * from "./dashboard.util";
 export * from "./library.util";
 export * from "./paint.util";
+export * from "./paintEngine.util";
 export * from "./tag.util";
 export * from "./upload.util";
 export * from "./wall.util";

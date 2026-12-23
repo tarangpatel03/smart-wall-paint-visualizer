@@ -1,11 +1,12 @@
 import { Link } from "react-router";
-import type { Wall } from "@shared";
+import type { Colour, Wall } from "@shared";
 
 import type { PaintTrial } from "@/types";
 import { getWallColour } from "@/utils";
 
 export interface WallPickerProps {
   walls: Wall[];
+  colours: Colour[];
   trial: PaintTrial;
   editWallsPath: string;
   onToggleDualTone: () => void;
@@ -14,6 +15,7 @@ export interface WallPickerProps {
 
 export const WallPicker = ({
   walls,
+  colours,
   trial,
   editWallsPath,
   onToggleDualTone,
@@ -56,7 +58,7 @@ export const WallPicker = ({
     <ul className="flex flex-col gap-2">
       {walls.map((wall) => {
         const isSelected = trial.isDualTone && wall.id === trial.selectedWallId;
-        const colour = getWallColour(trial, wall.id);
+        const colour = getWallColour(colours, trial, wall.id);
         return (
           <li key={wall.id}>
             <button
@@ -76,13 +78,13 @@ export const WallPicker = ({
               <span className="flex min-w-0 flex-1 flex-col">
                 <b className="text-body-sm font-bold">{wall.name}</b>
                 <span className="truncate text-caption text-ink-soft">
-                  {colour.name} · {colour.code}
+                  {colour ? `${colour.name} · ${colour.code}` : "Loading colour…"}
                 </span>
               </span>
               <span
                 aria-hidden
-                className="size-6 flex-none rounded-full shadow-[inset_0_0_0_1.5px_rgb(0_0_0/0.1)]"
-                style={{ backgroundColor: colour.hex }}
+                className="size-6 flex-none rounded-full bg-linen shadow-[inset_0_0_0_1.5px_rgb(0_0_0/0.1)]"
+                style={colour ? { backgroundColor: colour.hex } : undefined}
               />
             </button>
           </li>

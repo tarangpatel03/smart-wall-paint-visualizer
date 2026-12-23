@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { Wall } from "@shared";
+import type { Colour, Wall } from "@shared";
 
 import { CompareIcon } from "@/components/ui/icons";
 import { RoomScene } from "@/components/ui/room";
@@ -16,6 +16,7 @@ import {
 
 export interface PaintCanvasProps {
   walls: Wall[];
+  colours: Colour[];
   trial: PaintTrial;
   compareMode: CompareMode;
   zoom: number;
@@ -24,6 +25,7 @@ export interface PaintCanvasProps {
 
 export const PaintCanvas = ({
   walls,
+  colours,
   trial,
   compareMode,
   zoom,
@@ -74,7 +76,10 @@ export const PaintCanvas = ({
         {walls.map((wall) => (
           <g key={wall.id}>
             <g opacity={trial.opacity / 100}>
-              {renderShape(wall, getWallColour(trial, wall.id).hex)}
+              {renderShape(
+                wall,
+                getWallColour(colours, trial, wall.id)?.hex ?? "transparent",
+              )}
             </g>
             <g opacity={brightness.opacity}>
               {renderShape(wall, brightness.fill)}

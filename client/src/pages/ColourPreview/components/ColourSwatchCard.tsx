@@ -1,13 +1,13 @@
 import { Check, Heart } from "lucide-react";
 
-import type { PaintColour } from "@/types";
+import type { Colour } from "@shared";
 
 export interface ColourSwatchCardProps {
-  colour: PaintColour;
+  colour: Colour;
   isSelected: boolean;
   isFavourite: boolean;
-  onSelect: (id: number) => void;
-  onToggleFavourite: (id: number) => void;
+  onSelect: (id: string) => void;
+  onToggleFavourite: (id: string) => void;
 }
 
 export const ColourSwatchCard = ({

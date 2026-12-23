@@ -1,5 +1,5 @@
 import { Plus } from "lucide-react";
-import type { Wall } from "@shared";
+import type { Colour, Wall } from "@shared";
 
 import { MAX_TRIALS } from "@/constants";
 import type { PaintTrial } from "@/types";
@@ -7,6 +7,7 @@ import { getTrialDots } from "@/utils";
 
 export interface TrialTabsProps {
   trials: PaintTrial[];
+  colours: Colour[];
   activeId: string;
   walls: Wall[];
   onSelect: (id: string) => void;
@@ -15,6 +16,7 @@ export interface TrialTabsProps {
 
 export const TrialTabs = ({
   trials,
+  colours,
   activeId,
   walls,
   onSelect,
@@ -42,7 +44,7 @@ export const TrialTabs = ({
             }`}
           >
             <span className="flex -space-x-1">
-              {getTrialDots(trial, walls).map((hex) => (
+              {getTrialDots(colours, trial, walls).map((hex) => (
                 <span
                   key={hex}
                   aria-hidden

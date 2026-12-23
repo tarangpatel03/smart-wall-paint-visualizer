@@ -1,10 +1,5 @@
-import { FINISHES, SAMPLE_COLOURS } from "./landing.constant";
-import type {
-  ColourListFilter,
-  PaintColour,
-  PaintStatus,
-  PaintTrial,
-} from "@/types";
+import type { ColourListFilter, PaintStatus, PaintTrial } from "@/types";
+import { LIBRARY_BRANDS } from "./library.constant";
 
 export const MAX_TRIALS = 4;
 
@@ -28,18 +23,14 @@ export const DOWNLOAD_MS = 900;
 
 export const BRAND_ALL = "All brands";
 
-const BRAND_BY_PREFIX: Record<string, string> = {
-  SW: "Sherwin-Williams",
-  BR: "Behr",
-};
+export const PAINT_BRANDS = [BRAND_ALL, ...LIBRARY_BRANDS];
 
-export const PAINT_COLOURS: PaintColour[] = SAMPLE_COLOURS.map((colour) => ({
-  ...colour,
-  brand: BRAND_BY_PREFIX[colour.code.slice(0, 2)],
-  finishes: FINISHES.map((finish) => finish.name),
-}));
+export const PAINT_FAVOURITE_ERROR = "Couldn't update favourites. Try again.";
 
-export const PAINT_BRANDS = [BRAND_ALL, ...Object.values(BRAND_BY_PREFIX)];
+export const PAINT_RECENT_MAX = 8;
+
+// The photo is painted at this size on its longest side.
+export const PAINT_MAX_SIDE = 1600;
 
 export const COLOUR_LIST_FILTERS: { value: ColourListFilter; label: string }[] =
   [
@@ -50,7 +41,7 @@ export const COLOUR_LIST_FILTERS: { value: ColourListFilter; label: string }[] =
 
 export const createTrial = (
   number: number,
-  colourId: number,
+  colourId: string,
   selectedWallId: string,
 ): PaintTrial => ({
   id: `trial-${number}-${Date.now()}`,

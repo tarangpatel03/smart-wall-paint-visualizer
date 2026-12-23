@@ -1,25 +1,29 @@
 import { useState } from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
+import type { Colour } from "@shared";
 
-import { Button, DropdownPanel } from "@/components/ui";
+import { Alert, Button, DropdownPanel, Skeleton } from "@/components/ui";
 import { COLOUR_LIST_FILTERS, PAINT_BRANDS } from "@/constants";
 import { ColourSwatchCard } from "./ColourSwatchCard";
-import type { ColourListFilter, PaintColour } from "@/types";
+import type { ColourListFilter } from "@/types";
 
 export interface ColourPickerProps {
-  colours: PaintColour[];
-  selectedId: number;
+  colours: Colour[];
+  isLoading: boolean;
+  isError: boolean;
+  selectedId: string;
   search: string;
   brand: string;
   list: ColourListFilter;
-  favouriteIds: number[];
+  favouriteIds: string[];
   hasFilters: boolean;
   onSearchChange: (search: string) => void;
   onBrandChange: (brand: string) => void;
   onListChange: (list: ColourListFilter) => void;
-  onSelect: (id: number) => void;
-  onToggleFavourite: (id: number) => void;
+  onSelect: (id: string) => void;
+  onToggleFavourite: (id: string) => void;
   onClearFilters: () => void;
+  onRetry: () => void;
 }
 
 const CONTROL_CLASSES =
@@ -27,6 +31,8 @@ const CONTROL_CLASSES =
 
 export const ColourPicker = ({
   colours,
+  isLoading,
+  isError,
   selectedId,
   search,
   brand,
@@ -39,6 +45,7 @@ export const ColourPicker = ({
   onSelect,
   onToggleFavourite,
   onClearFilters,
+  onRetry,
 }: ColourPickerProps) => {
   const [isBrandOpen, setIsBrandOpen] = useState(false);
 
@@ -123,7 +130,9 @@ export const ColourPicker = ({
 
       <div className="flex items-center justify-between">
         <span aria-live="polite" className="text-body-sm text-ink-soft">
-          {colours.length} {colours.length === 1 ? "colour" : "colours"}
+          {isLoading || isError
+            ? " "
+            : `${colours.length} ${colours.length === 1 ? "colour" : "colours"}`}
         </span>
         {hasFilters && (
           <button
@@ -136,7 +145,31 @@ export const ColourPicker = ({
         )}
       </div>
 
-      {colours.length === 0 ? (
+      {isError ? (
+        <Alert variant="error" title="We couldn’t load the colours">
+          <p className="text-body-sm text-ink-soft">
+            Your preview is safe. Check your connection and try again.
+          </p>
+          <Button
+            variant="outline"
+            size="sm"
+            className="mt-2"
+            onClick={onRetry}
+          >
+            Try again
+          </Button>
+        </Alert>
+      ) : isLoading ? (
+        <div
+          role="status"
+          aria-label="Loading colours"
+          className="grid grid-cols-2 gap-3 p-0.5"
+        >
+          {Array.from({ length: 6 }, (_, index) => (
+            <Skeleton key={index} className="h-[122px]" rounded="lg" />
+          ))}
+        </div>
+      ) : colours.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-linen px-4 py-8 text-center">
           <b className="font-display text-h5 font-normal">No colours found</b>
           <p className="text-body-sm text-ink-soft">
