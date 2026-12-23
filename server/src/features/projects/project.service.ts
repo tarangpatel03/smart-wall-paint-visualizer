@@ -42,7 +42,8 @@ const toProject = (project: HydratedDocument<ProjectData>): Project => ({
   imageUrl: project.imageUrl,
   imageWidth: project.imageWidth,
   imageHeight: project.imageHeight,
-  walls: project.walls,
+  // Walls saved before labels existed have none.
+  walls: project.walls.map((wall) => ({ ...wall, label: wall.label ?? null })),
   createdAt: project.createdAt.toISOString(),
   updatedAt: project.updatedAt.toISOString(),
 });

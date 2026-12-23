@@ -12,4 +12,7 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
+  // The segmentation library code-splits (not allowed in iife workers) and ships its own WASM files.
+  worker: { format: "es" },
+  optimizeDeps: { exclude: ["@huggingface/transformers"] },
 });

@@ -12,5 +12,6 @@ export * from "./landing.constant";
 export * from "./library.constant";
 export * from "./navigation.constant";
 export * from "./paint.constant";
+export * from "./segment.constant";
 export * from "./upload.constant";
 export * from "./wall.constant";

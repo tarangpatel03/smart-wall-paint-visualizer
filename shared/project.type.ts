@@ -4,7 +4,7 @@ export interface Point {
   y: number;
 }
 
-export type WallKind = "polygon" | "brush";
+export type WallKind = "polygon" | "brush" | "segment";
 
 export interface Wall {
   id: string;
@@ -18,6 +18,8 @@ export interface Wall {
   strokes: Point[][];
   // Brush width in percent of the photo width.
   brushSize: number;
+  // Detected class: the area a segment wall paints, or the clip of a polygon/brush wall (null = no clip).
+  label: string | null;
   isHidden: boolean;
 }
 

@@ -12,6 +12,7 @@ export * from "./landing.type";
 export * from "./library.type";
 export * from "./navigation.type";
 export * from "./paint.type";
+export * from "./segment.type";
 export * from "./tag.type";
 export * from "./upload.type";
 export * from "./wall.type";

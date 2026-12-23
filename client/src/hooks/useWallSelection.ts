@@ -50,9 +50,12 @@ export const useWallSelection = (projectId: string) => {
       current.map((wall) => (wall.id === id ? { ...wall, ...changes } : wall)),
     );
 
-  const addWall = (wall: Omit<Wall, "id" | "no" | "name" | "isHidden">) => {
+  const addWall = (
+    wall: Omit<Wall, "id" | "no" | "name" | "label" | "isHidden">,
+  ) => {
     const created: Wall = {
       ...wall,
+      label: null,
       id: `wall-${nextWallNo}-${Date.now()}`,
       no: nextWallNo,
       name: `Wall ${nextWallNo}`,

@@ -103,7 +103,7 @@ Agreed:
 - Walls save once, on Continue. Points stay in percent of the photo; the canvas takes the photo's aspect ratio.
 - Route becomes `/wall-selection/:projectId`; ColourPreview router state gains `projectId`. ColourPreview keeps the SVG sample room until Phase 6.
 
-### Phase 6: Painting engine (done)
+### Phase 6: Painting engine (in progress)
 
 | # | Checkpoint | Status |
 |---|------------|--------|
@@ -113,6 +113,10 @@ Agreed:
 | 6.4 | Paint engine utils | done |
 | 6.5 | Canvas preview on the photo | done |
 | 6.6 | Pan in preview | done |
+| 6.7 | Wall data: `segment` kind and class clip, shared and server | done |
+| 6.8 | Segmentation worker and `useSegmentation` hook | done |
+| 6.9 | Masks from segments in the paint engine and preview | todo |
+| 6.10 | Wall page: detected areas panel, overlay, "Wall pixels only" | todo |
 
 Agreed:
 - Canvas pixel engine on the user's photo: only wall pixels are recoloured, keeping the photo's shadows and texture (shade from luminance against the wall's mean); brightness mixes in white or black, finish adds sheen on highlights, opacity and soft mask edges blend into the photo. Working size capped at 1600 px on the long side.
@@ -121,6 +125,9 @@ Agreed:
 - Picker uses API colours (`useColours`), favourites on the user (`useToggleFavouriteColour`), string ids; recent stays local. Colour load error shows the design's "We couldn't load the colours" alert with Try again.
 - Pan added to the preview; zoom and pan move into a shared `useCanvasView` hook used by WallSelection and ColourPreview.
 - Save, Download and saving trials stay mock until Phase 7.
+- AI room segmentation added by the owner (6.7 to 6.10; PLAN.md lists AI wall detection under Later and stays unchanged): SegFormer ADE20K (`Xenova/segformer-b0-finetuned-ade-512-512`) through `@huggingface/transformers` in a Web Worker (WebGPU, else WASM); the photo stays in the browser, the model downloads once and is cached. Result cached per photo with TanStack Query (`QUERY_KEYS.segments`).
+- Walls store only a class: new kind `segment` (a whole detected area such as Wall or Ceiling) and `Wall.label` as a clip on polygon and brush walls ("Wall pixels only" = shape ∩ detected wall). Old walls load with `label: null`. Manual tools stay; if the model fails, painting falls back to today's behaviour with a notice.
+- No design exists for the detected-areas panel and overlay; existing chip, switch and panel styles are reused unless the owner provides one.
 
 ### Phase 7: Projects
 
@@ -173,3 +180,5 @@ Agreed:
 - Paint engine utils done (checkpoint 6.4): `utils/paintEngine.util.ts` with `getLuminance`, `getWallMask` (offscreen canvas; polygon fill or round-cap strokes at `brushSize` percent of the width; antialiased alpha as the mask), `getMeanLuminance` and `paintWall` (colour scaled by pixel light against the wall's mean, clamped 0.4 to 1.6; brightness mixes toward white or black; finish adds a highlight above the mean; blended by opacity and mask coverage into the working copy). `PaintSettings` type and `PAINT_MAX_SIDE` (1600) added; the shade limits are private to the util so it can be checked in Node. Not used by any page yet (6.5). Client type check passes. No test runner in the repo, so a throwaway Node check (8 asserts: opacity 0, unmasked pixels, flat colour, shadows, brightness, gloss, half mask) was run outside the repo and passed; `getWallMask` (canvas) is untested until 6.5.
 - Canvas preview done (checkpoint 6.5): new `usePaintRender` loads the photo (`crossOrigin="anonymous"`), draws it at up to 1600 px on the long side, keeps its pixels, luminance and each wall's mask and mean, and on every trial, colour or wall change repaints one `requestAnimationFrame` later with `paintWall` (per-wall colour for dual-tone, sheen from the finish). `PaintCanvas` now takes the project photo (`imageUrl`, size), uses the photo's frame (`getPhotoFrameStyle`, shared with WallCanvas), always keeps the painted canvas and lays the original `<img>` over it for Before and Compare; "Mixing your colours…" while the photo loads and an error overlay "We couldn't load your photo" with Try again (also used if the browser blocks reading the pixels). Dual-tone polygon outline kept. WallSelection's photo `<img>` got `crossOrigin="anonymous"` so the cached copy allows canvas reads. Removed the SVG sample-room paint code, the mock preview load timer (`PREVIEW_LOAD_MS`, `isLoading` in `usePaintPreview`) and `getBrightnessOverlay`. Save and Download are still mock (Phase 7). Client type check passes. Not yet run by the owner; if the canvas shows the photo error, check the browser console for a CORS message.
 - Pan in preview done (checkpoint 6.6): zoom and pan moved into a shared `useCanvasView` hook (`view` with zoom, panX, panY in percent of the frame; zoomIn, zoomOut, fitView, panBy) used by `useWallSelection` (same behaviour) and `usePaintPreview`, which also gets `isPanning` and `togglePan`. `CompareToggle` has a Pan button (hand icon, pressed state, disabled at 100%). `PaintCanvas` takes `view`, `isPanning` and `onPan`: the zoom layer uses translate and scale, dragging the frame pans while Pan is on, and the compare slider ignores the pointer during panning. Phase 6 complete. Save, Download and saved trials stay mock until Phase 7. Client type check passes. Not yet run by the owner.
+- Wall data done (checkpoint 6.7): `WallKind` adds `segment`; `Wall.label: string | null` (class a segment wall paints, or the clip of a polygon/brush wall; null = no clip). Server zod accepts `segment` and `label` (trimmed, max 40, nullable, default null); `toProject` returns `label: null` for walls saved earlier. New walls in `useWallSelection` start with `label: null`. No UI or paint change yet (6.9, 6.10). Client and server type checks pass. Not yet run by the owner.
+- Segmentation worker done (checkpoint 6.8): `workers/segment.worker.ts` loads SegFormer (`SEGMENT_MODEL_ID`) once with `@huggingface/transformers` (WebGPU when available, else WASM q8), segments the photo URL, drops classes under 1% of the photo (`SEGMENT_MIN_AREA`) and posts `Segment { label, width, height, mask }` with transferred buffers, plus model download progress. `createSegmentWorker` (Vite module worker; the worker file stays out of the barrel), `segmentPhoto(imageUrl, onProgress)` (one shared worker, request ids, a crashed worker is replaced) and `useSegmentation(imageUrl)` (`QUERY_KEYS.segments`, never stale, retry 1, returns `progress`). Vite: `worker.format: "es"` and `@huggingface/transformers` excluded from pre-bundling. Friendly class names moved to 6.10. Nothing calls the hook yet. Type check passes except for the missing `@huggingface/transformers` package (owner installs). Not yet run by the owner.
