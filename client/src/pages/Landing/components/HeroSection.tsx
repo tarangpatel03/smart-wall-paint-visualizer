@@ -12,13 +12,13 @@ export const HeroSection = (props: HeroPreviewProps) => (
         <Tag family="aqua" className="self-start">
           Wall paint visualizer
         </Tag>
-        <h1 className="font-display text-[34px] leading-10 tracking-[-0.01em] md:text-h1">
+        <h1 className="font-display text-[34px] tracking-[-0.01em] max-md:leading-10 md:text-h1">
           See your walls in a new{" "}
           <HighlightWord tone="butter">colour</HighlightWord> before you paint
         </h1>
         <p className="max-w-[480px] text-body-lg text-ink-soft">
           Upload a photo of your room, paint the walls with real colours and
-          compare before and after. Pick a colour on the right to see it work.
+          compare before and after. Pick a colour in the preview to see it work.
         </p>
         <div className="flex flex-wrap gap-3">
           <a

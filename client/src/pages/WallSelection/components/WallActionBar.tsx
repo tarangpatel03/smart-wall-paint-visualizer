@@ -42,7 +42,9 @@ export const WallActionBar = ({
         disabled={isSaving}
         className="max-sm:ml-auto"
       >
-        Continue to painting
+        <span>
+          Continue<span className="max-sm:hidden"> to painting</span>
+        </span>
         {isSaving ? <SpinnerIcon /> : <ArrowRight className="size-5" />}
       </Button>
     </div>

@@ -51,7 +51,7 @@ const Upload = () => {
         </div>
         <aside
           aria-label="Help"
-          className="grid gap-5 md:grid-cols-2 lg:grid-cols-1"
+          className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-1"
         >
           <PhotoTips settings={upload.settings} />
           {/* The sample is a JPG. */}

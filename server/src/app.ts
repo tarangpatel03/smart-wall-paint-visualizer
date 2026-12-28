@@ -1,11 +1,11 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express from "express";
-import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
 
 import { env } from "./common/config/index.js";
 import {
+  apiLimiter,
   errorHandler,
   notFoundHandler,
   requestId,
@@ -20,20 +20,13 @@ import { userRouter } from "./features/users/index.js";
 
 const app = express();
 
+// Vercel's proxy passes on the visitor's address. Off locally, where the header could be faked.
+if (env.NODE_ENV === "production") app.set("trust proxy", 1);
+
 app.use(requestId);
 app.use(helmet());
 app.use(cors({ origin: env.CLIENT_ORIGIN, credentials: true }));
-app.use(
-  "/api",
-  rateLimit({
-    windowMs: 15 * 60 * 1000,
-    limit: 300,
-    standardHeaders: "draft-8",
-    legacyHeaders: false,
-    handler: (_req, res) =>
-      sendResponse(res, 429, "Too many requests, please try again later", null),
-  }),
-);
+app.use("/api", apiLimiter);
 // Brush walls can be large.
 app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());

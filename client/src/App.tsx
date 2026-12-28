@@ -24,10 +24,10 @@ const App = () => {
     <BrowserRouter>
       <Routes>
         <Route element={<Layout variant="public" />}>
-          <Route index element={<Landing />} />
           <Route path={ROUTE_PATHS.auth} element={<Auth />} />
         </Route>
         <Route element={<Layout variant={user ? "app" : "public"} />}>
+          <Route index element={<Landing />} />
           <Route path={ROUTE_PATHS.howToUse} element={<HowToUse />} />
         </Route>
         <Route element={<ProtectedRoute />}>

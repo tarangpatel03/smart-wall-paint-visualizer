@@ -41,10 +41,10 @@ export const PaintActionBar = ({
         size="lg"
         disabled={isBusy || !isReady}
         onClick={onDownload}
-        className="max-sm:ml-auto"
+        className="max-sm:ml-auto max-sm:px-4"
       >
         <Download className="size-5" />
-        Download image
+        <span className="max-sm:sr-only">Download image</span>
       </Button>
       <Button size="lg" disabled={isBusy || !isReady} onClick={onSave}>
         <Save className="size-5" />

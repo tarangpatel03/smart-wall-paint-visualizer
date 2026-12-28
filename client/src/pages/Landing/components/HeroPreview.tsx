@@ -31,7 +31,7 @@ export const HeroPreview = ({
         <div className="relative flex min-w-0 flex-1 items-center gap-3.5 overflow-hidden rounded-2xl border border-line py-3 pr-4 pl-[26px]">
           <ColourBlock
             hex={colour.hex}
-            className="absolute inset-y-0 left-0 w-2.5"
+            className="absolute! inset-y-0 left-0 w-2.5"
           />
           <ColourBlock
             hex={colour.hex}

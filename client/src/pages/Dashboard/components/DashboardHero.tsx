@@ -18,11 +18,7 @@ export const DashboardHero = ({ subline }: DashboardHeroProps) => {
         </h1>
         <p className="text-body-lg text-ink-soft">{subline}</p>
       </div>
-      <ButtonLink
-        to={ROUTE_PATHS.upload}
-        size="lg"
-        className="self-start sm:self-auto"
-      >
+      <ButtonLink to={ROUTE_PATHS.upload} size="lg">
         <Plus className="stroke-[2.25]" />
         New project
       </ButtonLink>

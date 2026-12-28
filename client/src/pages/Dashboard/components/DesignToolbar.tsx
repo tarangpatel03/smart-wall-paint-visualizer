@@ -37,7 +37,7 @@ export const DesignToolbar = ({
       className={`flex flex-wrap items-center gap-3 ${disabled ? "pointer-events-none opacity-60" : ""}`}
     >
       <label
-        className={`${CONTROL_CLASSES} min-w-0 flex-1 gap-2.5 px-3.5 sm:max-w-[420px]`}
+        className={`${CONTROL_CLASSES} min-w-0 flex-1 gap-2.5 px-3.5 max-sm:basis-full sm:max-w-[420px]`}
       >
         <Search className="size-5 flex-none text-ink-muted" />
         <input

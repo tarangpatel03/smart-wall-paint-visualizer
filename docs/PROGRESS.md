@@ -176,6 +176,22 @@ Agreed:
 
 ### Phase 9: Polish and release
 
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 9.1 | Cleanup and guide text | done |
+| 9.2 | Signed-in visitors and logout | done |
+| 9.3 | Server ready for production | done |
+| 9.4 | Responsive fixes | done |
+| 9.5 | README and API docs | todo |
+| 9.6 | Vercel config and deployment | todo |
+| 9.7 | Live check and close | todo |
+
+Agreed:
+- This is Phase 7 (Polish and release) of PLAN.md.
+- Claude checked the public and user pages in the browser (changed from the owner checking them); the owner checks the 5 admin pages.
+- One Vercel project with two services (client and server) on one address, because the sign-in cookie is `sameSite: lax`. Vercel Services is in beta, so a preview deployment comes first.
+- Not included: user satisfaction feedback, patterns and wallpapers, a custom domain, automated tests and CI.
+
 ## Progress log
 - Phase 0 setup done: client (Vite, React, TypeScript, Tailwind), server (Express, TypeScript), root .gitignore.
 - App shell done: theme tokens, layout, Tonal logo, routes and 9 placeholder pages.
@@ -244,3 +260,7 @@ Agreed:
 - Settings applied (checkpoint 8.6): the logo and footer show the app name (`useAppName`: blank while loading, "Tonal" if it cannot load, long names cut). The Upload page takes its picker types, checks, messages and file rules from the settings; the sample room skips the size limit and hides when JPG is off. A design without saved trials starts with the default finish. The upload signature allows JPG, PNG and WebP; `createProject` answers 400 for a type that is switched off, read from the Cloudinary URL. The size is checked in the browser only. Settings are cached for 5 minutes. How to Use and Landing texts no longer name types or sizes. Client and server type checks pass. Not yet run by the owner.
 - Activity and sessions recorded (checkpoint 8.7): new server `activity` feature. The `activities` collection logs "upload" (project created), "save" (first save of a design) and "join" (register) with the user, the project name at that moment and the time; duplicates and later saves add nothing. `requireAuth` updates the user's open session or starts a new one after a 30-minute gap; the session id is user plus 30-minute slot, so requests sent together cannot start two. Sessions are removed 90 days after they were last seen. Failures are logged and never fail the request. Known limits: painting sends no requests, so session times read a little low; the sample room counts as an upload. Nothing shows on screen until 8.8. Server type check passes. Not yet run by the owner.
 - Overview done (checkpoint 8.8): `GET /api/overview` (admin only) returns uploads, first saves, active users and average session time for the last 30 days and the 30 before them, saves per day (30), uploads per 7 days (10) and the 6 newest events; MongoDB does the counting and empty days are 0. The page shows them with trends ("Nothing to compare yet" when the previous period is empty), a chart scale that follows the data, load error and "No activity yet". Mock numbers removed. Known limits: days are UTC days, a visit with one request counts as a 0-second session, no live updating. Client and server type checks pass; periods, empty days, trends, chart scale and time texts were checked with a throwaway script, the database queries were not. Phase 8 (Admin) complete. Not yet run by the owner.
+- Cleanup and guide text (checkpoint 9.1): How to Use now mentions the detected areas and the eraser (step 2, a tip and an answer). Removed the unused `icons.svg` and fixed the line endings of the 17 files that failed the Prettier check (CRLF to LF, no code change). The 3 lint warnings stay (deliberate code). Not yet reviewed in the browser by the owner.
+- Signed-in visitors and logout (checkpoint 9.2): Landing shows the app header when signed in. Opening `/auth` while already signed in goes to the Dashboard (`/admin` for admins) through the new `useAuthRedirect`; signing in or registering on the page, and a running logout (`isLoggingOut` from `useAuth`), do not trigger it. Logout also removes the cached projects, colours, users and overview, so the next person on the same browser does not see them. Client type check, lint and Prettier pass. Not yet run by the owner.
+- Server ready for production (checkpoint 9.3): both rate limits live in `common/middleware/rate-limit.middleware.ts`: `apiLimiter` (300 requests per 15 minutes, as before) and the new `loginLimiter` on `POST /api/auth/login` (10 failed sign-ins per 15 minutes per address; successful ones do not count). In production `trust proxy` is 1, so each visitor is counted by their own address behind Vercel. Known limits: counts are in memory (reset on restart, separate per Vercel instance), and people behind one address share the 10 tries. Server type check and Prettier pass; a throwaway script confirmed the 11th failed login gets 429, other routes still answer, and production counts addresses separately. Not yet run by the owner.
+- Responsive fixes (checkpoint 9.4): the 8 public and user pages were checked in the browser at 1440, 1024, 768 and 390 px and compared with the designs. Fixed: tight line height of large headings on Landing and Auth, the misplaced colour strip on their colour card, the cut-off logo in the signed-out header on phones, squeezed search on the Dashboard and Colour Library, full-width "New project", "Continue" and an icon-only Download on phones, stretched help cards on Upload at tablet size, and the Landing text "on the right" (now "in the preview"). The changed pages were checked again in the browser, phone fixes also at 360 px. The admin pages were not checked. Client type check, lint and Prettier pass. Not yet reviewed by the owner.

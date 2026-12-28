@@ -5,7 +5,11 @@ const colourKeys = createQueryKeys("colours");
 const projectKeys = createQueryKeys("projects");
 
 export const QUERY_KEYS = {
-  auth: { ...authKeys, me: [...authKeys.all, "me"] as const },
+  auth: {
+    ...authKeys,
+    me: [...authKeys.all, "me"] as const,
+    logout: [...authKeys.all, "logout"] as const,
+  },
   // admin: every colour, whatever its status.
   colours: { ...colourKeys, admin: [...colourKeys.all, "admin"] as const },
   overview: createQueryKeys("overview"),

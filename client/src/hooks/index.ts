@@ -6,6 +6,7 @@ export * from "./useAdminSettings";
 export * from "./useAdminUsers";
 export * from "./useAppName";
 export * from "./useAuthMode";
+export * from "./useAuthRedirect";
 export * from "./useCanvasView";
 export * from "./useColourFilter";
 export * from "./useColourLibrary";

@@ -15,9 +15,7 @@ export const SectionHeading = ({
     <span className="text-h6 tracking-[0.08em] text-ink-muted uppercase">
       {eyebrow}
     </span>
-    <h2 className="font-display text-[28px] leading-[34px] md:text-h2">
-      {title}
-    </h2>
+    <h2 className="font-display text-h3 md:text-h2">{title}</h2>
     <p className="text-body text-ink-soft">{description}</p>
   </div>
 );

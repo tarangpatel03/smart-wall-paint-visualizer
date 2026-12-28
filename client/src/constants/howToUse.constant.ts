@@ -16,7 +16,7 @@ export const HOW_TO_STEPS: HowToStep[] = [
     label: "Step 2",
     title: "Select your walls",
     description:
-      "Draw around each wall you want to paint. You can fix points or redraw any time.",
+      "Tap an area we found in your photo, or draw around a wall yourself.",
     family: "rose",
   },
   {
@@ -55,7 +55,7 @@ export const HOW_TO_TIPS: IconItem[] = [
   {
     title: "Select walls carefully",
     description:
-      "Zoom in and place points right on the corners and edges for a clean result.",
+      "Zoom in to place points on the corners, and use the eraser to tidy the edges.",
     family: "peach",
     icon: PolygonIcon,
   },
@@ -85,7 +85,7 @@ export const HOW_TO_FAQS: FaqEntry[] = [
     id: "edit",
     question: "Can I change my wall selection later?",
     answer:
-      "Yes. Choose Edit walls from the colour step to go back, then redraw, rename or remove any wall.",
+      "Yes. Choose Edit walls from the colour step to go back, then add, erase, rename or remove any wall.",
   },
   {
     id: "save",

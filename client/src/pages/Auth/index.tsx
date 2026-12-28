@@ -1,8 +1,13 @@
-import { useAuthMode } from "@/hooks";
+import { Navigate } from "react-router";
+
+import { useAuthMode, useAuthRedirect } from "@/hooks";
 import { AuthPanel, LoginForm, RegisterForm } from "./components";
 
 const Auth = () => {
   const { mode, setMode } = useAuthMode();
+  const redirectPath = useAuthRedirect();
+
+  if (redirectPath) return <Navigate to={redirectPath} replace />;
 
   return (
     <div className="page-container grid gap-4 py-5 md:py-8 lg:grid-cols-2 lg:gap-6">

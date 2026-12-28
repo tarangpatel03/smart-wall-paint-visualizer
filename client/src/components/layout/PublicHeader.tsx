@@ -22,7 +22,7 @@ export const PublicHeader = () => {
           <ButtonLink
             to={ROUTE_PATHS.auth}
             variant="ghost"
-            className="hidden md:inline-flex"
+            className="max-md:hidden"
           >
             Log in
           </ButtonLink>

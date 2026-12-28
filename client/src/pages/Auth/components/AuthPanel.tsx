@@ -21,9 +21,7 @@ export const AuthPanel = ({ mode }: AuthPanelProps) => {
         <Tag family="aqua" className="self-start">
           Wall paint visualizer
         </Tag>
-        <h2 className="font-display text-[28px] leading-[34px] md:text-h2">
-          {title}
-        </h2>
+        <h2 className="font-display text-h3 md:text-h2">{title}</h2>
         <p className="hidden max-w-[460px] text-body-lg text-ink-soft md:block">
           {text}
         </p>
@@ -35,7 +33,7 @@ export const AuthPanel = ({ mode }: AuthPanelProps) => {
             <ChipCard family="oat" hole>
               <ColourBlock
                 hex={colour.hex}
-                className="absolute inset-y-0 left-0 z-[3] w-2.5"
+                className="absolute! inset-y-0 left-0 z-[3] w-2.5"
               />
               <div className="flex flex-col py-3 pr-3.5 pl-[26px]">
                 <span className="font-display text-[18px] leading-6">
