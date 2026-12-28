@@ -182,7 +182,7 @@ Agreed:
 | 9.2 | Signed-in visitors and logout | done |
 | 9.3 | Server ready for production | done |
 | 9.4 | Responsive fixes | done |
-| 9.5 | README and API docs | todo |
+| 9.5 | README and API docs | done |
 | 9.6 | Vercel config and deployment | todo |
 | 9.7 | Live check and close | todo |
 
@@ -264,3 +264,4 @@ Agreed:
 - Signed-in visitors and logout (checkpoint 9.2): Landing shows the app header when signed in. Opening `/auth` while already signed in goes to the Dashboard (`/admin` for admins) through the new `useAuthRedirect`; signing in or registering on the page, and a running logout (`isLoggingOut` from `useAuth`), do not trigger it. Logout also removes the cached projects, colours, users and overview, so the next person on the same browser does not see them. Client type check, lint and Prettier pass. Not yet run by the owner.
 - Server ready for production (checkpoint 9.3): both rate limits live in `common/middleware/rate-limit.middleware.ts`: `apiLimiter` (300 requests per 15 minutes, as before) and the new `loginLimiter` on `POST /api/auth/login` (10 failed sign-ins per 15 minutes per address; successful ones do not count). In production `trust proxy` is 1, so each visitor is counted by their own address behind Vercel. Known limits: counts are in memory (reset on restart, separate per Vercel instance), and people behind one address share the 10 tries. Server type check and Prettier pass; a throwaway script confirmed the 11th failed login gets 429, other routes still answer, and production counts addresses separately. Not yet run by the owner.
 - Responsive fixes (checkpoint 9.4): the 8 public and user pages were checked in the browser at 1440, 1024, 768 and 390 px and compared with the designs. Fixed: tight line height of large headings on Landing and Auth, the misplaced colour strip on their colour card, the cut-off logo in the signed-out header on phones, squeezed search on the Dashboard and Colour Library, full-width "New project", "Continue" and an icon-only Download on phones, stretched help cards on Upload at tablet size, and the Landing text "on the right" (now "in the preview"). The changed pages were checked again in the browser, phone fixes also at 360 px. The admin pages were not checked. Client type check, lint and Prettier pass. Not yet reviewed by the owner.
+- README and API docs (checkpoint 9.5): new root README (features, stack, setup, deployment steps not yet tried, known limits), `server/README.md` and `docs/API.md`; the Vite template in `client/README.md` is replaced. Written from the code; the 26 routes match the 26 rows of the API tables. Prettier passes. Not yet reviewed by the owner.

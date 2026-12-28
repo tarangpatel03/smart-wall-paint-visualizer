@@ -1,32 +1,44 @@
-# React + TypeScript + Vite
+# Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The web app of the Smart Wall Paint Visualizer: React 19, TypeScript, Vite, Tailwind CSS 4.
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Command           | Does                            |
+| ----------------- | ------------------------------- |
+| `npm run dev`     | Start on http://localhost:5173  |
+| `npm run build`   | Type check and build to `dist/` |
+| `npm run preview` | Serve the built app             |
+| `npm run lint`    | Run Oxlint                      |
 
-## React Compiler
+## Environment
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+In `client/.env`:
 
-## Expanding the Oxlint configuration
+| Variable       | Example                     | Meaning         |
+| -------------- | --------------------------- | --------------- |
+| `VITE_API_URL` | `http://localhost:5000/api` | Base of the API |
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Layout
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+| Path                     | Holds                                                 |
+| ------------------------ | ----------------------------------------------------- |
+| `src/pages/<Page>/`      | One page, with its own parts in `components/`         |
+| `src/components/ui/`     | Shared pieces                                         |
+| `src/components/layout/` | Headers, sidebar, footer, route guard                 |
+| `src/api/`               | axios instance, API calls, query hooks, query keys    |
+| `src/hooks/`             | Page logic                                            |
+| `src/constants/`         | Texts, routes, endpoints, limits                      |
+| `src/utils/`             | Plain functions, including the paint engine           |
+| `src/workers/`           | Wall area detection                                   |
+| `src/types/`             | Client types; API types are in [`shared/`](../shared) |
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Every folder has an `index.ts`; import from the folder. `@` means `src/`. Theme tokens are in `src/index.css`.
+
+## Area detection
+
+A web worker (`src/workers/segment.worker.ts`) runs the `Xenova/segformer-b2-finetuned-ade-512-512` model with Transformers.js, on WebGPU when the browser has it and on WebAssembly otherwise. The model, about 29 MB, is downloaded on first use. Areas smaller than 1% of the photo are dropped, and each mask's border is moved onto the edges in the photo with a guided filter. The photo is not sent to a server for this.
+
+## Painting
+
+Walls are stored as shapes in percent of the photo: a detected area, a polygon or brush strokes, with erased spots. `src/utils/paintEngine.util.ts` turns them into masks on a canvas, at most 1600 px on the longest side. Where walls overlap, the last one added gets the pixel. Each painted pixel is scaled by how light it is compared with the average of all walls, so shadows and highlights stay.
