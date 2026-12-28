@@ -18,7 +18,7 @@ export const SAMPLE_ROOM_FILE_NAME = "sample-living-room.jpg";
 
 export const PROJECT_NAME_MAX_LENGTH = 60;
 
-export const PROJECT_STEPS = ["Upload", "Select", "Paint", "Save"];
+export const PROJECT_STEPS = ["Upload", "Select", "Paint"];
 
 export const UPLOAD_ERRORS: Record<UploadErrorKind, UploadErrorCopy> = {
   type: {
