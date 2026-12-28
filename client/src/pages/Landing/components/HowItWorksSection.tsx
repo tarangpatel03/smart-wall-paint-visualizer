@@ -9,12 +9,12 @@ export const HowItWorksSection = () => (
         eyebrow="How it works"
         title={
           <>
-            Four simple <HighlightWord tone="peach">steps</HighlightWord>
+            Three simple <HighlightWord tone="peach">steps</HighlightWord>
           </>
         }
-        description="No design skills needed. Follow the same four steps you will see in the editor."
+        description="No design skills needed. Follow the same three steps you will see in the editor."
       />
-      <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {HOW_STEPS.map((step) => (
           <StepCard key={step.number} {...step} />
         ))}

@@ -7,7 +7,7 @@ export const HowToUseHero = () => (
     <div className="flex flex-col gap-2.5">
       <h1 className="font-display text-h3 md:text-h2">
         Paint your room in{" "}
-        <HighlightWord tone="butter">four easy steps</HighlightWord>
+        <HighlightWord tone="butter">three easy steps</HighlightWord>
       </h1>
       <p className="max-w-[640px] text-body-lg text-ink-soft">
         No ladders, no mess. Upload a photo, choose your walls and try colours

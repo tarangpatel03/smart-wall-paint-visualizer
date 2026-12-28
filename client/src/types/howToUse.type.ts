@@ -1,6 +1,6 @@
 import type { TagFamily } from "./tag.type";
 
-export type HowToStepId = "upload" | "select" | "colour" | "save";
+export type HowToStepId = "upload" | "select" | "colour";
 
 export interface HowToStep {
   id: HowToStepId;

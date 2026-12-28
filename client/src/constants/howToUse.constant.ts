@@ -24,16 +24,8 @@ export const HOW_TO_STEPS: HowToStep[] = [
     label: "Step 3",
     title: "Pick colours",
     description:
-      "Try colours, finishes and strength. Use the slider to compare before and after.",
+      "Try colours and finishes, compare before and after, then save or download your design.",
     family: "butter",
-  },
-  {
-    id: "save",
-    label: "Step 4",
-    title: "Save and download",
-    description:
-      "Save your design to come back later, or download an image to share.",
-    family: "aqua",
   },
 ];
 

@@ -4,7 +4,6 @@ export * from "./FaqItem";
 export * from "./FaqSection";
 export * from "./HowToUseCta";
 export * from "./HowToUseHero";
-export * from "./SaveIllustration";
 export * from "./SelectIllustration";
 export * from "./StepCard";
 export * from "./StepsSection";

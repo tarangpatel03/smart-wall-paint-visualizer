@@ -154,16 +154,10 @@ export const HOW_STEPS: StepItem[] = [
   {
     number: "03",
     title: "Pick colours",
-    description: "Browse real paint colours, then set opacity and finish.",
+    description:
+      "Set opacity and finish, compare before and after, then save or download.",
     family: "butter",
     icon: Palette,
-  },
-  {
-    number: "04",
-    title: "Save",
-    description: "Compare before and after, then save or download.",
-    family: "aqua",
-    icon: Bookmark,
   },
 ];
 
