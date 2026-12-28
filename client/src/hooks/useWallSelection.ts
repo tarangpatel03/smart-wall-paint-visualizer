@@ -9,7 +9,7 @@ import {
   WALL_NAME_MAX_LENGTH,
 } from "@/constants";
 import type { Segment, WallTool } from "@/types";
-import { getNextWallNo, getSegmentName } from "@/utils";
+import { eraseWalls, getNextWallNo, getSegmentName } from "@/utils";
 import { useCanvasView } from "./useCanvasView";
 
 interface UndoState {
@@ -20,9 +20,6 @@ interface UndoState {
 
 // Stable empty list, so canvas effects do not rerun every render before segments arrive.
 const NO_SEGMENTS: Segment[] = [];
-
-const isNear = (a: Point, b: Point, radius: number) =>
-  Math.hypot(a.x - b.x, a.y - b.y) <= radius;
 
 // Walls of one project: loaded from the server, edited here, saved on Continue.
 export const useWallSelection = (projectId: string) => {
@@ -129,15 +126,18 @@ export const useWallSelection = (projectId: string) => {
     );
   };
 
-  // Removes strokes of the selected brush wall that the eraser touches.
-  const eraseAt = (point: Point, radius: number) => {
-    const selected = walls.find((wall) => wall.id === selectedId);
-    if (!selected || selected.kind !== "brush") return;
-    const strokes = selected.strokes.filter(
-      (stroke) => !stroke.some((p) => isNear(p, point, radius)),
+  // Rubs the dragged area out of every visible wall under it.
+  const eraseStroke = (points: Point[], size: number) => {
+    if (!project.data || points.length === 0) return;
+    const next = eraseWalls(
+      walls,
+      { points, size },
+      project.data.imageHeight / project.data.imageWidth,
+      segments,
     );
-    if (strokes.length !== selected.strokes.length)
-      updateWall(selected.id, { strokes });
+    if (next.every((wall, index) => wall === walls[index])) return;
+    rememberForUndo("Area erased");
+    setWalls(next);
   };
 
   const movePoint = (id: string, index: number, point: Point) => {
@@ -267,7 +267,7 @@ export const useWallSelection = (projectId: string) => {
     cancelDraft,
     closeDraft,
     addStroke,
-    eraseAt,
+    eraseStroke,
     movePoint,
     insertPoint,
     toggleHidden,

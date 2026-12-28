@@ -8,6 +8,15 @@ export interface Point {
 
 export type WallKind = "polygon" | "brush" | "segment";
 
+// One eraser drag over a wall.
+export interface EraseStroke {
+  points: Point[];
+  // Eraser width in percent of the photo width.
+  size: number;
+  // Brush strokes the wall had then; later strokes paint over the erased spot.
+  strokeCount: number;
+}
+
 export interface Wall {
   id: string;
   // Wall number shown in the list and on the canvas tag.
@@ -23,6 +32,7 @@ export interface Wall {
   // Detected class: the area a segment wall paints, or the clip of a polygon/brush wall (null = no clip).
   label: string | null;
   isHidden: boolean;
+  erased?: EraseStroke[];
 }
 
 // One colour try-out of a room.

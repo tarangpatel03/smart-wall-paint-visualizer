@@ -21,7 +21,7 @@ export const TOOL_HINTS: Record<WallTool, ToolHint> = {
   },
   eraser: {
     title: "Eraser tool",
-    text: "Paint over a brush stroke to remove it from the selected wall.",
+    text: "Drag over any painted area to remove it.",
   },
   pan: {
     title: "Pan tool",
@@ -37,6 +37,9 @@ export const BRUSH_SIZE_MIN = 8;
 export const BRUSH_SIZE_MAX = 80;
 
 export const BRUSH_SIZE_DEFAULT = 28;
+
+// Width of the small masks that find which walls an eraser drag touches.
+export const ERASE_TEST_WIDTH = 400;
 
 export const ZOOM_MIN = 1;
 

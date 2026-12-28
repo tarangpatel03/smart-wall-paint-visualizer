@@ -11,12 +11,12 @@ import {
   getWallColour,
   getWallMask,
   paintWall,
+  separateMasks,
 } from "@/utils";
 
 interface PreparedWall {
   id: string;
   mask: Uint8ClampedArray;
-  mean: number;
 }
 
 // The photo's pixels and what the engine needs per wall. Built once per photo.
@@ -25,6 +25,8 @@ interface PreparedPhoto {
   height: number;
   base: Uint8ClampedArray;
   lum: Float32Array;
+  // Average light of all walls together.
+  mean: number;
   walls: PreparedWall[];
 }
 
@@ -83,15 +85,20 @@ export const usePaintRender = ({
         context.drawImage(image, 0, 0, width, height);
         const base = context.getImageData(0, 0, width, height).data;
         const lum = getLuminance(base);
+        const { separated, coverage } = separateMasks(
+          walls.map((wall) => getWallMask(wall, width, height, segments)),
+          width * height,
+        );
         preparedRef.current = {
           width,
           height,
           base,
           lum,
-          walls: walls.map((wall) => {
-            const mask = getWallMask(wall, width, height, segments);
-            return { id: wall.id, mask, mean: getMeanLuminance(lum, mask) };
-          }),
+          mean: getMeanLuminance(lum, coverage),
+          walls: walls.map((wall, index) => ({
+            id: wall.id,
+            mask: separated[index],
+          })),
         };
         setIsLoading(false);
         setReadyKey((current) => current + 1);
@@ -124,10 +131,10 @@ export const usePaintRender = ({
       canvas.height = prepared.height;
       const out = new Uint8ClampedArray(prepared.base);
       const sheen = getFinishSheen(trial);
-      prepared.walls.forEach(({ id, mask, mean }) => {
+      prepared.walls.forEach(({ id, mask }) => {
         const colour = getWallColour(colours, trial, id);
         if (!colour) return;
-        paintWall(out, prepared.lum, mask, mean, {
+        paintWall(out, prepared.lum, mask, prepared.mean, {
           hex: colour.hex,
           opacity: trial.opacity,
           brightness: trial.brightness,

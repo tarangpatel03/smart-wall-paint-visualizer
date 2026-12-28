@@ -1,6 +1,8 @@
-import type { Point, Wall } from "@shared";
+import type { EraseStroke, Point, Wall } from "@shared";
 
-import { ZOOM_MAX, ZOOM_MIN } from "@/constants";
+import { ERASE_TEST_WIDTH, ZOOM_MAX, ZOOM_MIN } from "@/constants";
+import type { Segment } from "@/types";
+import { getWallMask } from "./paintEngine.util";
 
 const pluralise = (count: number, word: string) =>
   `${count} ${word}${count === 1 ? "" : "s"}`;
@@ -18,8 +20,8 @@ export const getWallSubtitle = (wall: Wall) => {
     wall.kind === "segment"
       ? "Detected area"
       : wall.kind === "polygon"
-      ? pluralise(wall.points.length, "point")
-      : `Brush · ${pluralise(wall.strokes.length, "stroke")}`;
+        ? pluralise(wall.points.length, "point")
+        : `Brush · ${pluralise(wall.strokes.length, "stroke")}`;
   return wall.isHidden ? `${base} · Hidden` : base;
 };
 
@@ -42,6 +44,46 @@ export const isWallEmpty = (wall: Wall) =>
     ? wall.points.length === 0
     : wall.strokes.length === 0;
 
+export const isErased = (wall: Wall) => (wall.erased?.length ?? 0) > 0;
+
+// Adds an eraser drag to every visible wall it touches; the others come back unchanged.
+// `aspect` is the photo's height divided by its width.
+export const eraseWalls = (
+  walls: Wall[],
+  stroke: Omit<EraseStroke, "strokeCount">,
+  aspect: number,
+  segments: Segment[],
+) => {
+  const width = ERASE_TEST_WIDTH;
+  const height = Math.round(width * aspect);
+  const area = getWallMask(
+    {
+      id: "",
+      no: 0,
+      name: "",
+      kind: "brush",
+      points: [],
+      strokes: [stroke.points],
+      brushSize: stroke.size,
+      label: null,
+      isHidden: false,
+    },
+    width,
+    height,
+  );
+  return walls.map((wall) => {
+    if (wall.isHidden) return wall;
+    const mask = getWallMask(wall, width, height, segments);
+    if (!mask.some((value, i) => value > 0 && area[i] > 0)) return wall;
+    // shortcut: the server takes 200 drags per wall; merge strokes if anyone gets there.
+    const erased = [
+      ...(wall.erased ?? []),
+      { ...stroke, strokeCount: wall.strokes.length },
+    ];
+    return { ...wall, erased };
+  });
+};
+
 export const clampZoom = (zoom: number) =>
   Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, zoom));
 
@@ -49,7 +91,10 @@ export const formatZoom = (zoom: number) => `${Math.round(zoom * 100)}%`;
 
 // Frame with the photo's shape, so points in percent line up on any screen.
 // Tall photos are kept to 70% of the screen height.
-export const getPhotoFrameStyle = (imageWidth: number, imageHeight: number) => ({
+export const getPhotoFrameStyle = (
+  imageWidth: number,
+  imageHeight: number,
+) => ({
   aspectRatio: `${imageWidth} / ${imageHeight}`,
   width: `min(100%, ${(70 * imageWidth) / imageHeight}vh)`,
 });

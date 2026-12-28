@@ -3,6 +3,7 @@ import type { Point, Wall } from "@shared";
 import { SEGMENT_AREA_COLOURS, SEGMENT_NAMES } from "@/constants";
 import type { Segment } from "@/types";
 import { getWallMask } from "./paintEngine.util";
+import { isErased } from "./wall.util";
 
 const OVERLAY_OPACITY = 0.4;
 
@@ -57,7 +58,8 @@ interface SegmentOverlayOptions {
   showAreas: boolean;
 }
 
-// Wall page overlay: every detected class (when shown), then the real area of segment and clipped walls.
+// Wall page overlay: every detected class (when shown), then the real area of segment, clipped
+// and erased walls.
 export const drawSegmentOverlay = (
   canvas: HTMLCanvasElement,
   { segments, walls, selectedId, showAreas }: SegmentOverlayOptions,
@@ -81,7 +83,11 @@ export const drawSegmentOverlay = (
 
   const styles = getComputedStyle(canvas);
   walls
-    .filter((wall) => !wall.isHidden && (wall.kind === "segment" || wall.label))
+    .filter(
+      (wall) =>
+        !wall.isHidden &&
+        (wall.kind === "segment" || wall.label || isErased(wall)),
+    )
     .forEach((wall) =>
       tintMask(
         context,

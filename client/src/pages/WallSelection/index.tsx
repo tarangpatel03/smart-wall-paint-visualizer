@@ -122,7 +122,7 @@ const WallSelection = () => {
               onAddDraftPoint={selection.addDraftPoint}
               onCloseDraft={selection.closeDraft}
               onStroke={selection.addStroke}
-              onErase={selection.eraseAt}
+              onErase={selection.eraseStroke}
               onMovePoint={selection.movePoint}
               onInsertPoint={selection.insertPoint}
               onSelectWall={selection.selectWall}

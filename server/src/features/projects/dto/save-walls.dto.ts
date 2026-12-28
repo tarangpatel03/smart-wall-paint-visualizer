@@ -17,6 +17,16 @@ const wallDto = z.object({
   brushSize: z.number().positive().max(100),
   label: z.string().trim().min(1).max(40).nullable().default(null),
   isHidden: z.boolean(),
+  erased: z
+    .array(
+      z.object({
+        points: z.array(pointDto).min(1).max(2000),
+        size: z.number().positive().max(100),
+        strokeCount: z.number().int().min(0).max(100),
+      }),
+    )
+    .max(200)
+    .optional(),
 });
 
 export const saveWallsDto = z.object({

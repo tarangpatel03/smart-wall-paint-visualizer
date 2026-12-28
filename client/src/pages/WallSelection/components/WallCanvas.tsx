@@ -14,6 +14,7 @@ import {
   getPhotoFrameStyle,
   getSegmentCentre,
   getWallCentre,
+  isErased,
   pointsToPath,
 } from "@/utils";
 
@@ -32,7 +33,7 @@ export interface WallCanvasProps {
   onAddDraftPoint: (point: Point) => void;
   onCloseDraft: () => void;
   onStroke: (stroke: Point[], sizePercent: number) => void;
-  onErase: (point: Point, radius: number) => void;
+  onErase: (stroke: Point[], sizePercent: number) => void;
   onMovePoint: (id: string, index: number, point: Point) => void;
   onInsertPoint: (id: string, afterIndex: number, point: Point) => void;
   onSelectWall: (id: string) => void;
@@ -129,35 +130,30 @@ export const WallCanvas = ({
     };
   };
 
-  const getEraserRadius = () => {
-    const width = layerRef.current?.getBoundingClientRect().width ?? 1;
-    return (brushSize / 2 / width) * 100;
-  };
-
   const handlePointerDown = (event: PointerEvent) => {
     event.currentTarget.setPointerCapture(event.pointerId);
     if (tool === "polygon") onAddDraftPoint(toPoint(event));
-    if (tool === "brush") {
-      // The frame is not scaled by zoom, so px on screen at 100% map to its width.
-      const width = frameRef.current?.getBoundingClientRect().width ?? 1;
+    if (tool === "brush" || tool === "eraser") {
+      // The brush is measured on the frame, which zoom does not scale. The eraser is measured
+      // on the zoomed layer, so it gets finer when zoomed in.
+      const target = tool === "brush" ? frameRef : layerRef;
+      const width = target.current?.getBoundingClientRect().width ?? 1;
       setLiveStroke({
         points: [toPoint(event)],
         size: (brushSize / width) * 100,
       });
     }
-    if (tool === "eraser") onErase(toPoint(event), getEraserRadius());
     if (tool === "pan")
       lastPanRef.current = { x: event.clientX, y: event.clientY };
   };
 
   const handlePointerMove = (event: PointerEvent) => {
     if (event.buttons === 0) return;
-    if (tool === "brush" && liveStroke)
+    if (liveStroke)
       setLiveStroke({
         ...liveStroke,
         points: [...liveStroke.points, toPoint(event)],
       });
-    if (tool === "eraser") onErase(toPoint(event), getEraserRadius());
     if (tool === "pan" && lastPanRef.current) {
       const rect = frameRef.current?.getBoundingClientRect();
       if (!rect) return;
@@ -170,8 +166,10 @@ export const WallCanvas = ({
   };
 
   const handlePointerUp = () => {
-    if (tool === "brush" && liveStroke)
-      onStroke(liveStroke.points, liveStroke.size);
+    if (liveStroke) {
+      const finish = tool === "eraser" ? onErase : onStroke;
+      finish(liveStroke.points, liveStroke.size);
+    }
     setLiveStroke(null);
     lastPanRef.current = null;
   };
@@ -226,9 +224,13 @@ export const WallCanvas = ({
           className="pointer-events-none absolute inset-0 size-full"
         >
           {walls
-            // Clipped brush walls are shown by the overlay instead.
+            // Clipped and erased brush walls are shown by the overlay instead.
             .filter(
-              (wall) => !wall.isHidden && wall.kind === "brush" && !wall.label,
+              (wall) =>
+                !wall.isHidden &&
+                wall.kind === "brush" &&
+                !wall.label &&
+                !isErased(wall),
             )
             .map((wall) =>
               wall.strokes.map((stroke, index) => (
@@ -248,7 +250,7 @@ export const WallCanvas = ({
               strokeWidth={liveStroke.size}
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="fill-none stroke-brand-500/40"
+              className={`fill-none ${tool === "eraser" ? "stroke-white/60" : "stroke-brand-500/40"}`}
             />
           )}
         </svg>
@@ -270,7 +272,7 @@ export const WallCanvas = ({
                   wall.id === selectedId
                     ? "fill-brand-500/35 stroke-brand-600 text-brand-600"
                     : "fill-clay-400/30 stroke-clay-600 text-clay-600"
-                } ${wall.label ? "fill-transparent!" : ""}`}
+                } ${wall.label || isErased(wall) ? "fill-transparent!" : ""}`}
               />
             ))}
           {draft.length > 1 && (

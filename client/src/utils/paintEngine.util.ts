@@ -1,4 +1,4 @@
-import type { Wall } from "@shared";
+import type { EraseStroke, Point, Wall } from "@shared";
 
 import type { PaintSettings, Segment } from "@/types";
 
@@ -64,9 +64,32 @@ export const getWallMask = (
 
   context.fillStyle = "#000";
   context.strokeStyle = "#000";
+  const drawPath = (points: Point[], size: number) => {
+    if (points.length === 0) return;
+    context.lineWidth = (size / 100) * width;
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    context.beginPath();
+    context.moveTo(toX(points[0].x), toY(points[0].y));
+    // A single tap is a dot: draw a zero-length line so the round cap shows.
+    if (points.length === 1) context.lineTo(toX(points[0].x), toY(points[0].y));
+    points
+      .slice(1)
+      .forEach((point) => context.lineTo(toX(point.x), toY(point.y)));
+    context.stroke();
+  };
+  const erase = (isDue: (stroke: EraseStroke) => boolean) => {
+    context.globalCompositeOperation = "destination-out";
+    wall.erased
+      ?.filter(isDue)
+      .forEach((stroke) => drawPath(stroke.points, stroke.size));
+    context.globalCompositeOperation = "source-over";
+  };
+
   const segment = segments.find((item) => item.label === wall.label);
   if (wall.kind === "segment") {
     if (segment) drawSegment(context, segment);
+    erase(() => true);
   } else if (wall.kind === "polygon") {
     context.beginPath();
     wall.points.forEach((point, index) =>
@@ -76,22 +99,14 @@ export const getWallMask = (
     );
     context.closePath();
     context.fill();
+    erase(() => true);
   } else {
-    context.lineWidth = (wall.brushSize / 100) * width;
-    context.lineCap = "round";
-    context.lineJoin = "round";
-    wall.strokes.forEach((stroke) => {
-      if (stroke.length === 0) return;
-      context.beginPath();
-      context.moveTo(toX(stroke[0].x), toY(stroke[0].y));
-      // A single tap is a dot: draw a zero-length line so the round cap shows.
-      if (stroke.length === 1)
-        context.lineTo(toX(stroke[0].x), toY(stroke[0].y));
-      stroke
-        .slice(1)
-        .forEach((point) => context.lineTo(toX(point.x), toY(point.y)));
-      context.stroke();
+    // In the order they were made, so a later stroke paints over an erased spot.
+    wall.strokes.forEach((stroke, index) => {
+      erase((item) => item.strokeCount === index);
+      drawPath(stroke, wall.brushSize);
     });
+    erase((item) => item.strokeCount >= wall.strokes.length);
   }
   if (wall.kind !== "segment" && segment) {
     context.globalCompositeOperation = "destination-in";
@@ -104,7 +119,24 @@ export const getWallMask = (
   return mask;
 };
 
-// Average brightness of the wall, weighted by coverage. 1 when nothing is covered.
+// Gives every pixel to the top-most (last added) wall, so overlapping walls get one coat of paint.
+// `coverage` is all the walls together.
+export const separateMasks = (masks: Uint8ClampedArray[], size: number) => {
+  const coverage = new Uint8ClampedArray(size);
+  const separated = new Array<Uint8ClampedArray>(masks.length);
+  for (let wall = masks.length - 1; wall >= 0; wall--) {
+    const own = new Uint8ClampedArray(size);
+    for (let i = 0; i < size; i++) {
+      // A negative difference is clamped to 0 by the array.
+      own[i] = masks[wall][i] - coverage[i];
+      coverage[i] = Math.max(coverage[i], masks[wall][i]);
+    }
+    separated[wall] = own;
+  }
+  return { separated, coverage };
+};
+
+// Average brightness of an area, weighted by coverage. 1 when nothing is covered.
 export const getMeanLuminance = (
   lum: Float32Array,
   mask: Uint8ClampedArray,
@@ -119,7 +151,8 @@ export const getMeanLuminance = (
 };
 
 // Paints one wall into `out` (RGBA, starts as a copy of the photo). Each pixel keeps its
-// light and shadow: the colour is scaled by how bright the pixel is next to the wall's average.
+// light and shadow: the colour is scaled by how bright the pixel is next to `mean`, the average
+// of all walls, so a small wall in shadow stays shaded like its surroundings.
 export const paintWall = (
   out: Uint8ClampedArray,
   lum: Float32Array,
