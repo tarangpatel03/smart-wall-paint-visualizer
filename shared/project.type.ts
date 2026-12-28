@@ -1,3 +1,5 @@
+import type { ColourFinish } from "./colour.type.js";
+
 // A position on the photo in percent (0 to 100) of its width and height.
 export interface Point {
   x: number;
@@ -23,6 +25,21 @@ export interface Wall {
   isHidden: boolean;
 }
 
+// One colour try-out of a room.
+export interface PaintTrial {
+  id: string;
+  name: string;
+  // One colour for every wall, used when dual-tone is off.
+  colourId: string;
+  // Colour per wall id, used when dual-tone is on.
+  wallColourIds: Record<string, string>;
+  isDualTone: boolean;
+  selectedWallId: string;
+  opacity: number;
+  brightness: number;
+  finish: ColourFinish;
+}
+
 // A room photo with its walls, as the API sends it.
 export interface Project {
   id: string;
@@ -31,6 +48,9 @@ export interface Project {
   imageWidth: number;
   imageHeight: number;
   walls: Wall[];
+  // Empty until the design is first saved.
+  trials: PaintTrial[];
+  activeTrialId: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -41,6 +61,25 @@ export interface CreateProjectRequest {
   imagePublicId: string;
   imageWidth: number;
   imageHeight: number;
+}
+
+export interface SaveDesignRequest {
+  trials: PaintTrial[];
+  activeTrialId: string;
+  // Painted picture of the active trial, already uploaded to Cloudinary.
+  previewUrl: string;
+  previewPublicId: string;
+}
+
+// A saved design as the Dashboard lists it.
+export interface ProjectSummary {
+  id: string;
+  name: string;
+  previewUrl: string;
+  // Colours of the active trial.
+  colourIds: string[];
+  isFavourite: boolean;
+  savedAt: string;
 }
 
 // Everything the browser needs for a signed upload straight to Cloudinary.

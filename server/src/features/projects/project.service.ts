@@ -1,20 +1,37 @@
 import { createHash } from "node:crypto";
-import type { Project, UploadSignature, Wall } from "@shared";
+import type { Project, ProjectSummary, UploadSignature, Wall } from "@shared";
 import { Types, type HydratedDocument } from "mongoose";
 
 import { env } from "../../common/config/index.js";
 import { HttpError } from "../../common/errors/index.js";
-import type { CreateProjectDto } from "./dto/index.js";
+import type {
+  CreateProjectDto,
+  SaveDesignDto,
+  UpdateProjectDto,
+} from "./dto/index.js";
 import {
+  deleteOwnedProject,
   findOwnedProject,
+  findSavedProjects,
   insertProject,
-  updateOwnedProjectWalls,
+  isPictureUsed,
+  updateOwnedProject,
 } from "./project.repository.js";
 import type { ProjectData } from "./project.type.js";
 
 export const UPLOAD_FOLDER = "wall-paint/rooms";
 
 // Cloudinary signature: params sorted by name as `name=value&...`, then the secret, SHA-1 hex.
+const signParams = (params: Record<string, string>) => {
+  const toSign = Object.keys(params)
+    .sort()
+    .map((key) => `${key}=${params[key]}`)
+    .join("&");
+  return createHash("sha1")
+    .update(toSign + env.CLOUDINARY_API_SECRET)
+    .digest("hex");
+};
+
 export const createUploadSignature = (): UploadSignature => {
   const params: Record<string, string> = {
     allowed_formats: "jpg,png",
@@ -22,16 +39,10 @@ export const createUploadSignature = (): UploadSignature => {
     timestamp: String(Math.floor(Date.now() / 1000)),
     transformation: "c_limit,w_2000,h_2000",
   };
-  const toSign = Object.keys(params)
-    .sort()
-    .map((key) => `${key}=${params[key]}`)
-    .join("&");
   return {
     cloudName: env.CLOUDINARY_CLOUD_NAME,
     apiKey: env.CLOUDINARY_API_KEY,
-    signature: createHash("sha1")
-      .update(toSign + env.CLOUDINARY_API_SECRET)
-      .digest("hex"),
+    signature: signParams(params),
     params,
   };
 };
@@ -44,14 +55,73 @@ const toProject = (project: HydratedDocument<ProjectData>): Project => ({
   imageHeight: project.imageHeight,
   // Walls saved before labels existed have none.
   walls: project.walls.map((wall) => ({ ...wall, label: wall.label ?? null })),
+  trials: project.trials,
+  activeTrialId: project.activeTrialId,
   createdAt: project.createdAt.toISOString(),
   updatedAt: project.updatedAt.toISOString(),
 });
 
+const toSummary = (project: HydratedDocument<ProjectData>): ProjectSummary => {
+  const trial = project.trials.find(({ id }) => id === project.activeTrialId);
+  const wallColours = trial?.isDualTone
+    ? Object.values(trial.wallColourIds)
+    : [];
+  const colourIds = wallColours.length
+    ? wallColours
+    : trial
+      ? [trial.colourId]
+      : [];
+  return {
+    id: project.id,
+    name: project.name,
+    previewUrl: project.previewUrl,
+    colourIds: [...new Set(colourIds)],
+    isFavourite: project.isFavourite,
+    savedAt: (project.savedAt ?? project.updatedAt).toISOString(),
+  };
+};
+
 // Missing and not-yours look the same, so other users' ids are not revealed.
-const toOwnedProject = (project: HydratedDocument<ProjectData> | null) => {
+const requireFound = (project: HydratedDocument<ProjectData> | null) => {
   if (!project) throw new HttpError(404, "Project not found");
-  return toProject(project);
+  return project;
+};
+
+const toOwnedProject = (project: HydratedDocument<ProjectData> | null) =>
+  toProject(requireFound(project));
+
+const destroyPicture = async (publicId: string) => {
+  const params: Record<string, string> = {
+    invalidate: "true",
+    public_id: publicId,
+    timestamp: String(Math.floor(Date.now() / 1000)),
+  };
+  const response = await fetch(
+    `https://api.cloudinary.com/v1_1/${env.CLOUDINARY_CLOUD_NAME}/image/destroy`,
+    {
+      method: "POST",
+      body: new URLSearchParams({
+        ...params,
+        api_key: env.CLOUDINARY_API_KEY,
+        signature: signParams(params),
+      }),
+      signal: AbortSignal.timeout(5000),
+    },
+  );
+  if (!response.ok) throw new Error(`Cloudinary destroy: ${response.status}`);
+};
+
+// Never fails the request: at worst a picture stays in Cloudinary.
+const removeUnusedPictures = async (publicIds: string[]) => {
+  await Promise.all(
+    [...new Set(publicIds.filter(Boolean))].map(async (publicId) => {
+      try {
+        if (!(await isPictureUsed(publicId))) await destroyPicture(publicId);
+      } catch (error) {
+        console.error(error);
+      }
+    }),
+  );
 };
 
 export const createProject = async (ownerId: string, dto: CreateProjectDto) =>
@@ -67,4 +137,53 @@ export const getProject = async (ownerId: string, id: string) =>
   toOwnedProject(await findOwnedProject(id, ownerId));
 
 export const saveWalls = async (ownerId: string, id: string, walls: Wall[]) =>
-  toOwnedProject(await updateOwnedProjectWalls(id, ownerId, walls));
+  toOwnedProject(await updateOwnedProject(id, ownerId, { walls }));
+
+export const saveDesign = async (
+  ownerId: string,
+  id: string,
+  dto: SaveDesignDto,
+) => {
+  const before = requireFound(await findOwnedProject(id, ownerId));
+  const project = toOwnedProject(
+    await updateOwnedProject(id, ownerId, { ...dto, savedAt: new Date() }),
+  );
+  if (before.previewPublicId !== dto.previewPublicId)
+    await removeUnusedPictures([before.previewPublicId]);
+  return project;
+};
+
+export const listProjects = async (ownerId: string) =>
+  (await findSavedProjects(ownerId)).map(toSummary);
+
+export const updateProject = async (
+  ownerId: string,
+  id: string,
+  dto: UpdateProjectDto,
+) => toSummary(requireFound(await updateOwnedProject(id, ownerId, dto)));
+
+// The copy shares the source's pictures.
+export const duplicateProject = async (ownerId: string, id: string) => {
+  const source = requireFound(await findOwnedProject(id, ownerId));
+  return toSummary(
+    await insertProject({
+      owner: source.owner,
+      name: `${source.name.slice(0, 55)} copy`,
+      imageUrl: source.imageUrl,
+      imagePublicId: source.imagePublicId,
+      imageWidth: source.imageWidth,
+      imageHeight: source.imageHeight,
+      walls: source.walls,
+      trials: source.trials,
+      activeTrialId: source.activeTrialId,
+      previewUrl: source.previewUrl,
+      previewPublicId: source.previewPublicId,
+      savedAt: source.savedAt && new Date(),
+    }),
+  );
+};
+
+export const deleteProject = async (ownerId: string, id: string) => {
+  const project = requireFound(await deleteOwnedProject(id, ownerId));
+  await removeUnusedPictures([project.imagePublicId, project.previewPublicId]);
+};

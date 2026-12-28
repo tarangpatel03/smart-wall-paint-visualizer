@@ -17,8 +17,16 @@ const projectSchema = new Schema<ProjectData>(
     imageHeight: { type: Number, required: true },
     // Plain JSON: saveWallsDto, the only writer, checks the full shape.
     walls: { type: Schema.Types.Mixed, default: () => [] },
+    // Plain JSON too, checked by saveDesignDto.
+    trials: { type: Schema.Types.Mixed, default: () => [] },
+    activeTrialId: { type: String, default: "" },
+    previewUrl: { type: String, default: "" },
+    previewPublicId: { type: String, default: "" },
+    isFavourite: { type: Boolean, default: false },
+    savedAt: { type: Date, default: null },
   },
-  { timestamps: true },
+  // minimize off: an empty wallColourIds object must survive saving.
+  { timestamps: true, minimize: false },
 );
 
 export const ProjectModel = model<ProjectData>("Project", projectSchema);

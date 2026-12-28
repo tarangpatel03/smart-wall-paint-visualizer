@@ -134,6 +134,23 @@ Agreed:
 
 ### Phase 7: Projects
 
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 7.1 | Save design API | done |
+| 7.2 | List and manage API | done |
+| 7.3 | Client API layer | todo |
+| 7.4 | Preview: save and reopen trials | todo |
+| 7.5 | Download PNG from the preview | todo |
+| 7.6 | Dashboard: real designs | todo |
+| 7.7 | Dashboard: duplicate, delete, download | todo |
+
+Agreed:
+- Built on `development`; nothing is taken from the `imageProcessTest` experiment branch.
+- One Dashboard card per project, with up to 4 trials inside; the card shows the trial that was open on Save.
+- Save uploads the painted picture (JPG) to Cloudinary; it is used for the card and the card's Download.
+- The Dashboard lists saved designs only.
+- Download is PNG. Delete with Undo sends the server delete when the toast closes. Admin Saved designs stays mock until Phase 8.
+
 ### Phase 8: Admin
 
 ### Phase 9: Polish and release
@@ -189,3 +206,5 @@ Agreed:
 - Wall page segmentation done (checkpoint 6.10): `useWallSelection` runs `useSegmentation` on the photo and adds `toggleSegmentWall(label)` (adds the class as a `segment` wall named by `getSegmentName`, or removes it with Undo), `setWallClip`, `showAreas`; new polygon and brush walls start with `label: "wall"` when a wall was found. New `DetectedAreas` panel above the wall list (aside and mobile sheet): "Analysing your room…" with download percent, chips per class (colour dot, pressed when added), "Show detected areas" switch, error alert "Couldn't analyse this photo" with Try again. `WallCanvas` has an overlay canvas (`drawSegmentOverlay`, at most 800 px) showing the classes when on and the real area of segment and clipped walls (brand when selected, clay otherwise); clipped polygons keep only their outline, clipped brush walls are drawn by the overlay; segment wall tags sit at the class centre. `WallRow` has a "Wall pixels only" switch for drawn walls when a wall was found; segment walls read "Detected area". New `segment.util.ts`; `SEGMENT_NAMES`, `SEGMENT_AREA_COLOURS`, `SEGMENT_OVERLAY_MAX_SIDE`, `WALL_CLIP_LABEL` constants. Phase 6 complete. Fix after the owner's run: the worker crashed on load ("Couldn't analyse this photo") because importing the `@/constants` barrel pulled React components (Vite's refresh preamble needs `window`); the model id and minimum area now live in `segment.worker.ts`. Second fix: on machines where `navigator.gpu` exists but has no adapter ("No available adapters"), WebGPU failed at inference; the worker now asks for an adapter first and uses WASM (q8) without one, and logs the real error to the console.
 - Bigger model done (checkpoint 6.11): the worker uses `Xenova/segformer-b2-finetuned-ade-512-512` with `dtype: "q8"` on both WebGPU and WASM (~29 MB once). Checked in the browser on a sample photo: WebGPU path about 22 s including the first download, WASM inference about 6 s. Client type check passes.
 - Edge snap done (checkpoint 6.12): new `workers/maskRefine.util.ts` (`getGuide`, `refineMask`: guided filter with the photo as guide, radius 1% of the long side, eps 1e-3, then a 2x contrast step; O(pixels) box filter). The worker loads the photo once with `RawImage.fromURL`, segments it and refines each kept class mask; `drawSegment` no longer blurs. Throwaway Node check (step edge, mask 8 px off on a 2000 px row): border lands on the true edge, the wrong band fades instead of staying solid, flat full masks stay unchanged. Worker checked in the browser on two sample photos (about 10 s each including model load). Errors larger than the radius are only softened, not removed. Phase 6 complete. Client type check passes. Worker checked in the browser on a sample photo (6 classes in about 17 s on first load). Client type check passes.
+- Save design API (checkpoint 7.1): shared `PaintTrial`, `SaveDesignRequest`, `ProjectSummary`; `Project` gains `trials` and `activeTrialId`. Project documents gain trials, preview picture, `isFavourite` and `savedAt` (defaults, so old projects load). `PUT /api/projects/:id/design` (requireAuth, owner only, zod: 1 to 4 trials, picture from our folder). Server and client type checks pass. Not yet run by the owner.
+- List and manage API (checkpoint 7.2): `GET /api/projects` (saved designs, newest save first, `ProjectSummary[]`), `PATCH /api/projects/:id` (name, isFavourite), `POST /api/projects/:id/duplicate` (201, shares pictures), `DELETE /api/projects/:id`; all requireAuth and owner only. Delete and re-save remove Cloudinary pictures no project uses any more (signed destroy with built-in fetch, failures only logged). Server and client type checks pass. Not yet run by the owner.
