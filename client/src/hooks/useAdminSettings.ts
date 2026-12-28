@@ -1,78 +1,87 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import type { ImageFileType } from "@shared";
 
+import { useSaveSettings, useSettings } from "@/api";
+import { ADMIN_SETTINGS_TOAST_MS, DEFAULT_APP_SETTINGS } from "@/constants";
+import type { AdminSettingsForm } from "@/types";
 import {
-  ADMIN_SETTINGS_LOAD_MS,
-  ADMIN_SETTINGS_TOAST_MS,
-  DEFAULT_ADMIN_SETTINGS,
-} from "@/constants";
-import type { AdminFileType, AdminSettings } from "@/types";
-import { isValidUploadSize, toggleListValue } from "@/utils";
+  getAdminSettingsErrors,
+  toggleListValue,
+  toSettingsForm,
+} from "@/utils";
 
 export const useAdminSettings = () => {
-  const [isLoading, setIsLoading] = useState(true);
-  const [settings, setSettings] = useState<AdminSettings>(
-    DEFAULT_ADMIN_SETTINGS,
-  );
-  const [hasTriedSave, setHasTriedSave] = useState(false);
+  const settingsQuery = useSettings();
+  const saveMutation = useSaveSettings();
+  // Null until something is changed: the form then shows the saved settings.
+  const [draft, setDraft] = useState<AdminSettingsForm | null>(null);
+  const [hasTried, setHasTried] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number>(0);
 
-  useEffect(() => {
-    const timer = window.setTimeout(
-      () => setIsLoading(false),
-      ADMIN_SETTINGS_LOAD_MS,
-    );
-    return () => {
-      window.clearTimeout(timer);
-      window.clearTimeout(toastTimerRef.current);
-    };
-  }, []);
+  useEffect(() => () => window.clearTimeout(toastTimerRef.current), []);
 
-  const isSizeInvalid = !isValidUploadSize(settings.maxSizeMb);
-  // The field error shows once a save was tried, and clears when the value is valid again.
-  const showSizeError = hasTriedSave && isSizeInvalid;
+  const form =
+    draft ?? toSettingsForm(settingsQuery.data ?? DEFAULT_APP_SETTINGS);
+  const errors = getAdminSettingsErrors(form);
 
-  const updateSettings = (changes: Partial<AdminSettings>) =>
-    setSettings((current) => ({ ...current, ...changes }));
-  const toggleFileType = (type: AdminFileType) =>
-    setSettings((current) => ({
-      ...current,
-      allowedTypes: toggleListValue(current.allowedTypes, type),
-    }));
+  const hideToast = () => {
+    window.clearTimeout(toastTimerRef.current);
+    setToastMessage(null);
+  };
+
+  const updateForm = (changes: Partial<AdminSettingsForm>) =>
+    setDraft({ ...form, ...changes });
 
   const save = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    window.clearTimeout(toastTimerRef.current);
-    if (isSizeInvalid) {
-      setHasTriedSave(true);
-      setToastMessage(null);
+    if (saveMutation.isPending) return;
+    hideToast();
+    if (Object.keys(errors).length > 0) {
+      setHasTried(true);
       return;
     }
-    setHasTriedSave(false);
-    setToastMessage("Settings saved");
-    toastTimerRef.current = window.setTimeout(
-      () => setToastMessage(null),
-      ADMIN_SETTINGS_TOAST_MS,
+    setHasTried(false);
+    const { maxSizeMb, ...settings } = form;
+    saveMutation.mutate(
+      { ...settings, maxUploadMb: Number(maxSizeMb) },
+      {
+        onSuccess: () => {
+          // Keeps anything typed while the save was running.
+          setDraft((current) => (current === draft ? null : current));
+          setToastMessage("Settings saved");
+          toastTimerRef.current = window.setTimeout(
+            () => setToastMessage(null),
+            ADMIN_SETTINGS_TOAST_MS,
+          );
+        },
+      },
     );
   };
 
   const reset = () => {
-    window.clearTimeout(toastTimerRef.current);
-    setSettings(DEFAULT_ADMIN_SETTINGS);
-    setHasTriedSave(false);
-    setToastMessage(null);
+    hideToast();
+    saveMutation.reset();
+    setHasTried(false);
+    setDraft(toSettingsForm(DEFAULT_APP_SETTINGS));
   };
 
   return {
-    isLoading,
-    settings,
-    showSizeError,
+    isLoading: settingsQuery.isPending,
+    // A failed background refresh keeps showing the settings already loaded.
+    isError: settingsQuery.isError && !settingsQuery.data,
+    retry: () => void settingsQuery.refetch(),
+    form,
+    errors: hasTried ? errors : {},
+    isSaving: saveMutation.isPending,
+    saveError: saveMutation.error?.message,
     toastMessage,
-    updateSettings,
-    toggleFileType,
+    updateForm,
+    toggleFileType: (type: ImageFileType) =>
+      updateForm({ allowedTypes: toggleListValue(form.allowedTypes, type) }),
     save,
     reset,
-    dismissToast: () => setToastMessage(null),
+    dismissToast: hideToast,
   };
 };

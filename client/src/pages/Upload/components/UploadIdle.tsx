@@ -1,11 +1,14 @@
 import { Upload } from "lucide-react";
-import { getButtonClassName } from "@/utils";
+import type { AppSettings } from "@shared";
+
+import { getButtonClassName, getFileTypesText } from "@/utils";
 
 export interface UploadIdleProps {
+  settings: AppSettings;
   isOver: boolean;
 }
 
-export const UploadIdle = ({ isOver }: UploadIdleProps) => {
+export const UploadIdle = ({ settings, isOver }: UploadIdleProps) => {
   if (isOver) {
     return (
       <>
@@ -52,7 +55,8 @@ export const UploadIdle = ({ isOver }: UploadIdleProps) => {
         </label>
       </div>
       <span className="mt-1.5 text-body-sm text-ink-muted">
-        JPG or PNG · up to 10 MB
+        {getFileTypesText(settings.allowedTypes)} · up to {settings.maxUploadMb}{" "}
+        MB
       </span>
     </>
   );

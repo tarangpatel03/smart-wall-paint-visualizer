@@ -8,7 +8,7 @@ export const HOW_TO_STEPS: HowToStep[] = [
     label: "Step 1",
     title: "Upload a photo",
     description:
-      "Add a clear photo of your room. JPG or PNG files up to 10 MB work well.",
+      "Add a clear photo of your room, taken in good light and facing the wall.",
     family: "sky",
   },
   {
@@ -73,7 +73,7 @@ export const HOW_TO_FAQS: FaqEntry[] = [
     id: "file",
     question: "Which photos can I upload?",
     answer:
-      "JPG or PNG files up to 10 MB. Photos taken in daylight, facing the wall, give the best results.",
+      "The Upload page lists the file types and the largest size you can use. Photos taken in daylight, facing the wall, give the best results.",
   },
   {
     id: "look",

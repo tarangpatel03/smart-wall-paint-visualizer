@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { generatePath, useNavigate } from "react-router";
 
-import { uploadRoomPhoto, useCreateProject } from "@/api";
+import { uploadRoomPhoto, useCreateProject, useSettings } from "@/api";
 import {
+  DEFAULT_APP_SETTINGS,
   ROUTE_PATHS,
   SAMPLE_ROOM_FILE_NAME,
   SAMPLE_ROOM_URL,
@@ -19,6 +20,7 @@ import { validateImageFile } from "@/utils";
 export const useImageUpload = () => {
   const navigate = useNavigate();
   const createProject = useCreateProject();
+  const settings = useSettings().data ?? DEFAULT_APP_SETTINGS;
   const [phase, setPhase] = useState<UploadPhase>("idle");
   const [progress, setProgress] = useState(0);
   const [file, setFile] = useState<UploadFile | null>(null);
@@ -91,7 +93,7 @@ export const useImageUpload = () => {
 
   const selectFile = (selected: File | undefined) => {
     if (!selected) return;
-    const error = validateImageFile(selected);
+    const error = validateImageFile(selected, settings);
     if (error) {
       stopUpload();
       releasePreview();
@@ -127,7 +129,10 @@ export const useImageUpload = () => {
       const response = await fetch(SAMPLE_ROOM_URL);
       if (!response.ok) throw new Error("Sample room missing");
       const blob = await response.blob();
-      selectFile(new File([blob], SAMPLE_ROOM_FILE_NAME, { type: blob.type }));
+      // Our own file: not held to the upload limits.
+      void startUpload(
+        new File([blob], SAMPLE_ROOM_FILE_NAME, { type: blob.type }),
+      );
     } catch {
       stopUpload();
       releasePreview();
@@ -171,6 +176,7 @@ export const useImageUpload = () => {
   };
 
   return {
+    settings,
     phase,
     progress,
     file,

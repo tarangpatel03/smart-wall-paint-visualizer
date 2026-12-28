@@ -1,12 +1,16 @@
 import type { ChangeEvent, DragEvent } from "react";
+import type { AppSettings } from "@shared";
 
+import { IMAGE_MIME_TYPES } from "@/constants";
 import { UploadError } from "./UploadError";
 import { UploadIdle } from "./UploadIdle";
 import { UploadProgress } from "./UploadProgress";
 import { UploadSuccess } from "./UploadSuccess";
 import type { UploadErrorKind, UploadFile, UploadPhase } from "@/types";
+import { getFileTypesText } from "@/utils";
 
 export interface UploadDropZoneProps {
+  settings: AppSettings;
   phase: UploadPhase;
   progress: number;
   file: UploadFile | null;
@@ -33,6 +37,7 @@ const ZONE_CLASSES: Record<UploadPhase, string> = {
 };
 
 export const UploadDropZone = ({
+  settings,
   phase,
   progress,
   file,
@@ -48,6 +53,10 @@ export const UploadDropZone = ({
   isContinuing,
   hasContinueError,
 }: UploadDropZoneProps) => {
+  const accept = settings.allowedTypes
+    .map((type) => IMAGE_MIME_TYPES[type])
+    .join(",");
+
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     onSelectFile(event.target.files?.[0]);
     // Lets the same file be chosen again after an error or reset.
@@ -81,22 +90,22 @@ export const UploadDropZone = ({
       <input
         id="upload-file"
         type="file"
-        accept="image/jpeg,image/png,.jpg,.jpeg,.png"
-        aria-label="Choose a JPG or PNG photo"
+        accept={accept}
+        aria-label={`Choose a ${getFileTypesText(settings.allowedTypes)} photo`}
         onChange={handleChange}
         className="sr-only"
       />
       <input
         id="upload-file-camera"
         type="file"
-        accept="image/jpeg,image/png"
+        accept={accept}
         capture="environment"
         aria-label="Take or choose a photo"
         onChange={handleChange}
         className="sr-only"
       />
       {(phase === "idle" || phase === "over") && (
-        <UploadIdle isOver={phase === "over"} />
+        <UploadIdle settings={settings} isOver={phase === "over"} />
       )}
       {phase === "uploading" && file && (
         <UploadProgress file={file} progress={progress} onCancel={onCancel} />
@@ -111,7 +120,12 @@ export const UploadDropZone = ({
         />
       )}
       {phase === "error" && file && errorKind && (
-        <UploadError kind={errorKind} file={file} onRetry={onRetry} />
+        <UploadError
+          settings={settings}
+          kind={errorKind}
+          file={file}
+          onRetry={onRetry}
+        />
       )}
     </div>
   );

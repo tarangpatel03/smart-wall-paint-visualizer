@@ -140,7 +140,7 @@ export const HOW_STEPS: StepItem[] = [
   {
     number: "01",
     title: "Upload",
-    description: "Add a clear photo of your room. JPG, PNG or WebP.",
+    description: "Add a clear photo of the room you want to paint.",
     family: "sky",
     icon: Upload,
   },

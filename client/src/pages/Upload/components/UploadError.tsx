@@ -1,17 +1,24 @@
 import { CircleAlert } from "lucide-react";
+import type { AppSettings } from "@shared";
 
 import { Button } from "@/components/ui";
 import { UPLOAD_ERRORS } from "@/constants";
 import type { UploadErrorKind, UploadFile } from "@/types";
-import { formatFileSize, getButtonClassName } from "@/utils";
+import { formatFileSize, getButtonClassName, getFileTypesText } from "@/utils";
 
 export interface UploadErrorProps {
+  settings: AppSettings;
   kind: UploadErrorKind;
   file: UploadFile;
   onRetry?: () => void;
 }
 
-export const UploadError = ({ kind, file, onRetry }: UploadErrorProps) => {
+export const UploadError = ({
+  settings,
+  kind,
+  file,
+  onRetry,
+}: UploadErrorProps) => {
   const copy = UPLOAD_ERRORS[kind];
 
   return (
@@ -21,7 +28,11 @@ export const UploadError = ({ kind, file, onRetry }: UploadErrorProps) => {
       </span>
       <h2 className="mt-1.5 text-h4 text-error">{copy.title}</h2>
       <p className="max-w-[420px] text-body text-ink-soft">
-        {copy.getBody(formatFileSize(file.size))}
+        {copy.getBody({
+          sizeLabel: formatFileSize(file.size),
+          typesText: getFileTypesText(settings.allowedTypes),
+          maxUploadMb: settings.maxUploadMb,
+        })}
       </p>
       <span className="font-mono text-[13px] break-all text-ink-muted">
         {file.name}

@@ -1,10 +1,14 @@
+import type { ImageFileType } from "@shared";
+
 import { LayersIcon, PolygonIcon } from "@/components/ui/icons";
 import { Sun } from "lucide-react";
 import type { IconItem, UploadErrorCopy, UploadErrorKind } from "@/types";
 
-export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
-
-export const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png"];
+export const IMAGE_MIME_TYPES: Record<ImageFileType, string> = {
+  jpg: "image/jpeg",
+  png: "image/png",
+  webp: "image/webp",
+};
 
 export const SAMPLE_ROOM_COLOUR = "#A9C7C0";
 
@@ -19,13 +23,13 @@ export const PROJECT_STEPS = ["Upload", "Select", "Paint", "Save"];
 export const UPLOAD_ERRORS: Record<UploadErrorKind, UploadErrorCopy> = {
   type: {
     title: "That file type is not supported",
-    getBody: () =>
-      "Please choose a JPG or PNG photo. HEIC, GIF and PDF files cannot be used.",
+    getBody: ({ typesText }) =>
+      `Please choose a ${typesText} photo. Other files cannot be used.`,
   },
   size: {
     title: "That photo is too big",
-    getBody: (sizeLabel) =>
-      `Photos can be up to 10 MB. This one is ${sizeLabel}. Try a smaller one.`,
+    getBody: ({ sizeLabel, maxUploadMb }) =>
+      `Photos can be up to ${maxUploadMb} MB. This one is ${sizeLabel}. Try a smaller one.`,
   },
   fail: {
     title: "The upload did not finish",
@@ -53,10 +57,4 @@ export const PHOTO_TIPS: IconItem[] = [
     family: "eucalyptus",
     icon: LayersIcon,
   },
-];
-
-export const FILE_RULES = [
-  "JPG or PNG",
-  "Up to 10 MB",
-  "One photo per project",
 ];

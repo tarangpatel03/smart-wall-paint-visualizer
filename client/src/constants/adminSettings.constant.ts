@@ -1,22 +1,25 @@
-import { APP_NAME } from "./app.constant";
-import type { AdminFileTypeOption, AdminSettings } from "@/types";
+import type { AppSettings } from "@shared";
 
-export const ADMIN_SETTINGS_LOAD_MS = 900;
+import { APP_NAME } from "./app.constant";
+import type { ImageFileTypeOption } from "@/types";
+
 export const ADMIN_SETTINGS_TOAST_MS = 2600;
 
-export const MIN_UPLOAD_MB = 1;
-export const MAX_UPLOAD_MB = 25;
+export const APP_NAME_MAX = 40;
 
-export const DEFAULT_ADMIN_SETTINGS: AdminSettings = {
+export const MIN_UPLOAD_MB = 1;
+export const MAX_UPLOAD_MB = 10;
+
+// Same values as the server's defaults.
+export const DEFAULT_APP_SETTINGS: AppSettings = {
   appName: APP_NAME,
-  maxSizeMb: "10",
+  maxUploadMb: 10,
   allowedTypes: ["jpg", "png"],
-  defaultFinish: "Satin",
+  defaultFinish: "Matte",
 };
 
-export const ADMIN_FILE_TYPES: AdminFileTypeOption[] = [
+export const IMAGE_FILE_TYPES: ImageFileTypeOption[] = [
   { value: "jpg", label: "JPG" },
   { value: "png", label: "PNG" },
   { value: "webp", label: "WebP" },
-  { value: "heic", label: "HEIC" },
 ];

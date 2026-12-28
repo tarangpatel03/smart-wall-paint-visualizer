@@ -1,12 +1,18 @@
 import { Info } from "lucide-react";
+import type { AppSettings } from "@shared";
+
 import { Tag } from "@/components/ui";
-import { FILE_RULES, PHOTO_TIPS } from "@/constants";
-import { TAG_FAMILY_CLASSES } from "@/utils";
+import { PHOTO_TIPS } from "@/constants";
+import { getFileTypesText, TAG_FAMILY_CLASSES } from "@/utils";
+
+export interface PhotoTipsProps {
+  settings: AppSettings;
+}
 
 const CARD_CLASSES =
   "flex flex-col gap-4 rounded-[20px] bg-surface p-6 shadow-sm";
 
-export const PhotoTips = () => (
+export const PhotoTips = ({ settings }: PhotoTipsProps) => (
   <>
     <section className={CARD_CLASSES}>
       <h2 className="text-h5">Photo tips</h2>
@@ -27,7 +33,11 @@ export const PhotoTips = () => (
     <section className={CARD_CLASSES}>
       <h2 className="text-h5">File rules</h2>
       <div className="flex flex-wrap gap-2">
-        {FILE_RULES.map((rule) => (
+        {[
+          getFileTypesText(settings.allowedTypes),
+          `Up to ${settings.maxUploadMb} MB`,
+          "One photo per project",
+        ].map((rule) => (
           <Tag key={rule} family="oat" className="h-8">
             {rule}
           </Tag>

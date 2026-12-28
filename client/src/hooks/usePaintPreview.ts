@@ -5,6 +5,7 @@ import {
   useColours,
   useProject,
   useSaveDesign,
+  useSettings,
   useToggleFavouriteColour,
 } from "@/api";
 import {
@@ -32,6 +33,7 @@ import { useCanvasView } from "./useCanvasView";
 // Preview state of one project: saved trials are loaded once, then edited here until Save.
 export const usePaintPreview = (projectId: string) => {
   const project = useProject(projectId);
+  const settings = useSettings();
   const coloursQuery = useColours();
   const { user } = useAuth();
   const toggleFavouriteMutation = useToggleFavouriteColour();
@@ -62,11 +64,15 @@ export const usePaintPreview = (projectId: string) => {
   const [isLeaveOpen, setIsLeaveOpen] = useState(false);
 
   // Start from the saved trials once; a save's refreshed project must not overwrite edits.
-  if (project.data && project.data.id !== loadedId) {
+  // Waits for the settings, which hold the finish of a new design.
+  if (project.data && !settings.isPending && project.data.id !== loadedId) {
     setLoadedId(project.data.id);
     if (project.data.trials.length > 0) {
       setTrials(restoreTrials(project.data.trials, project.data.walls));
       setActiveId(project.data.activeTrialId);
+    } else if (settings.data) {
+      const finish = settings.data.defaultFinish;
+      setTrials((current) => current.map((item) => ({ ...item, finish })));
     }
   }
 
@@ -235,7 +241,7 @@ export const usePaintPreview = (projectId: string) => {
     canvasRef,
     setIsPainted,
     isReady: isPainted && allColours.length > 0,
-    isProjectLoading: project.isPending,
+    isProjectLoading: project.isPending || settings.isPending,
     isProjectError: project.isError,
     retryProject: () => void project.refetch(),
     trials,

@@ -1,16 +1,16 @@
-import type { FinishName } from "./landing.type";
+import type { AppSettings, ImageFileType } from "@shared";
 
-export type AdminFileType = "jpg" | "png" | "webp" | "heic";
-
-export interface AdminSettings {
-  appName: string;
+export interface AdminSettingsForm extends Omit<AppSettings, "maxUploadMb"> {
   // Kept as text so the field can hold what the admin types, then checked on save.
   maxSizeMb: string;
-  allowedTypes: AdminFileType[];
-  defaultFinish: FinishName;
 }
 
-export interface AdminFileTypeOption {
-  value: AdminFileType;
+// One message per wrong field.
+export type AdminSettingsErrors = Partial<
+  Record<"appName" | "maxSizeMb" | "allowedTypes", string>
+>;
+
+export interface ImageFileTypeOption {
+  value: ImageFileType;
   label: string;
 }

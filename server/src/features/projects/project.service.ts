@@ -10,6 +10,7 @@ import { Types, type HydratedDocument } from "mongoose";
 
 import { env } from "../../common/config/index.js";
 import { HttpError } from "../../common/errors/index.js";
+import { getSettings } from "../settings/index.js";
 import type {
   CreateProjectDto,
   SaveDesignDto,
@@ -41,7 +42,8 @@ const signParams = (params: Record<string, string>) => {
 
 export const createUploadSignature = (): UploadSignature => {
   const params: Record<string, string> = {
-    allowed_formats: "jpg,png",
+    // Every type, whatever the settings: saved design pictures are JPG and use this too.
+    allowed_formats: "jpg,png,webp",
     folder: UPLOAD_FOLDER,
     timestamp: String(Math.floor(Date.now() / 1000)),
     transformation: "c_limit,w_2000,h_2000",
@@ -134,14 +136,21 @@ const removeUnusedPictures = async (publicIds: string[]) => {
   );
 };
 
-export const createProject = async (ownerId: string, dto: CreateProjectDto) =>
-  toProject(
+export const createProject = async (ownerId: string, dto: CreateProjectDto) => {
+  const { allowedTypes } = await getSettings();
+  // Cloudinary ends the URL with the type it detected.
+  const type = dto.imageUrl.split(".").pop();
+  if (!allowedTypes.some((allowed) => allowed === type)) {
+    throw new HttpError(400, "This type of photo is not allowed");
+  }
+  return toProject(
     await insertProject({
       ...dto,
       owner: new Types.ObjectId(ownerId),
       walls: [],
     }),
   );
+};
 
 export const getProject = async (ownerId: string, id: string) =>
   toOwnedProject(await findOwnedProject(id, ownerId));

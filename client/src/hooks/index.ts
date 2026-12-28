@@ -4,6 +4,7 @@ export * from "./useAdminDesigns";
 export * from "./useAdminOverview";
 export * from "./useAdminSettings";
 export * from "./useAdminUsers";
+export * from "./useAppName";
 export * from "./useAuthMode";
 export * from "./useCanvasView";
 export * from "./useColourFilter";

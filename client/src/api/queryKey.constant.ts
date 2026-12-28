@@ -11,5 +11,6 @@ export const QUERY_KEYS = {
   // admin: every user's saved designs.
   projects: { ...projectKeys, admin: [...projectKeys.all, "admin"] as const },
   segments: createQueryKeys("segments"),
+  settings: createQueryKeys("settings"),
   users: createQueryKeys("users"),
 };

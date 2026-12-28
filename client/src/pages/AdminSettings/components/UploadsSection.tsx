@@ -1,22 +1,24 @@
 import { Check } from "lucide-react";
+import type { ImageFileType } from "@shared";
 
 import { TextField } from "@/components/ui";
-import { ADMIN_FILE_TYPES, MAX_UPLOAD_MB, MIN_UPLOAD_MB } from "@/constants";
+import { IMAGE_FILE_TYPES, MAX_UPLOAD_MB, MIN_UPLOAD_MB } from "@/constants";
 import { SettingsCard } from "./SettingsCard";
-import type { AdminFileType } from "@/types";
 
 export interface UploadsSectionProps {
   maxSizeMb: string;
-  allowedTypes: AdminFileType[];
-  hasSizeError: boolean;
+  allowedTypes: ImageFileType[];
+  sizeError?: string;
+  typesError?: string;
   onSizeChange: (maxSizeMb: string) => void;
-  onToggleType: (type: AdminFileType) => void;
+  onToggleType: (type: ImageFileType) => void;
 }
 
 export const UploadsSection = ({
   maxSizeMb,
   allowedTypes,
-  hasSizeError,
+  sizeError,
+  typesError,
   onSizeChange,
   onToggleType,
 }: UploadsSectionProps) => (
@@ -32,11 +34,7 @@ export const UploadsSection = ({
         className="font-mono"
         value={maxSizeMb}
         hint={`Between ${MIN_UPLOAD_MB} and ${MAX_UPLOAD_MB} MB.`}
-        error={
-          hasSizeError
-            ? `Enter a number from ${MIN_UPLOAD_MB} to ${MAX_UPLOAD_MB}.`
-            : undefined
-        }
+        error={sizeError}
         onChange={(event) => onSizeChange(event.target.value)}
         endAdornment={
           <span className="text-body-sm font-bold text-ink-muted">MB</span>
@@ -48,7 +46,7 @@ export const UploadsSection = ({
         Allowed file types
       </legend>
       <div className="flex flex-wrap gap-2.5">
-        {ADMIN_FILE_TYPES.map(({ value, label }) => {
+        {IMAGE_FILE_TYPES.map(({ value, label }) => {
           const isOn = allowedTypes.includes(value);
 
           return (
@@ -80,6 +78,14 @@ export const UploadsSection = ({
           );
         })}
       </div>
+      {typesError && (
+        <span
+          role="alert"
+          className="text-[13px] leading-[18px] font-medium text-error"
+        >
+          {typesError}
+        </span>
+      )}
     </fieldset>
   </SettingsCard>
 );

@@ -15,7 +15,15 @@ export interface UploadFile {
   previewUrl: string | null;
 }
 
+export interface UploadErrorDetails {
+  // Size of the refused file, for example "12.4 MB".
+  sizeLabel: string;
+  // Allowed types, for example "JPG or PNG".
+  typesText: string;
+  maxUploadMb: number;
+}
+
 export interface UploadErrorCopy {
   title: string;
-  getBody: (sizeLabel: string) => string;
+  getBody: (details: UploadErrorDetails) => string;
 }

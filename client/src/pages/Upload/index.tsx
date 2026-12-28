@@ -28,6 +28,7 @@ const Upload = () => {
       <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr] xl:grid-cols-[7fr_5fr] xl:gap-8">
         <div className="flex flex-col gap-6">
           <UploadDropZone
+            settings={upload.settings}
             phase={upload.phase}
             progress={upload.progress}
             file={upload.file}
@@ -52,8 +53,11 @@ const Upload = () => {
           aria-label="Help"
           className="grid gap-5 md:grid-cols-2 lg:grid-cols-1"
         >
-          <PhotoTips />
-          <SampleRoomCard onUseSample={upload.loadSampleRoom} />
+          <PhotoTips settings={upload.settings} />
+          {/* The sample is a JPG. */}
+          {upload.settings.allowedTypes.includes("jpg") && (
+            <SampleRoomCard onUseSample={upload.loadSampleRoom} />
+          )}
         </aside>
       </div>
     </div>
