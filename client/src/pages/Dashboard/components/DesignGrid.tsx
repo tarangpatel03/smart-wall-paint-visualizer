@@ -1,16 +1,17 @@
 import { DesignCard } from "./DesignCard";
-import type { DesignItem } from "@/types";
+import type { Colour, ProjectSummary } from "@shared";
 
 export interface DesignGridProps {
-  designs: DesignItem[];
-  menuDesignId: number | null;
-  onToggleFavourite: (id: number) => void;
-  onToggleMenu: (id: number) => void;
+  designs: ProjectSummary[];
+  colours: Colour[];
+  menuDesignId: string | null;
+  onToggleFavourite: (id: string) => void;
+  onToggleMenu: (id: string) => void;
   onCloseMenu: () => void;
-  onRename: (id: number) => void;
-  onDuplicate: (id: number) => void;
-  onDownload: () => void;
-  onDelete: (id: number) => void;
+  onRename: (id: string) => void;
+  onDuplicate: (id: string) => void;
+  onDownload: (id: string) => void;
+  onDelete: (id: string) => void;
 }
 
 export const DESIGN_GRID_CLASSES =
@@ -18,6 +19,7 @@ export const DESIGN_GRID_CLASSES =
 
 export const DesignGrid = ({
   designs,
+  colours,
   menuDesignId,
   onToggleFavourite,
   onToggleMenu,
@@ -32,13 +34,16 @@ export const DesignGrid = ({
       <DesignCard
         key={design.id}
         design={design}
+        hexes={design.colourIds.flatMap(
+          (id) => colours.find((colour) => colour.id === id)?.hex ?? [],
+        )}
         isMenuOpen={menuDesignId === design.id}
         onToggleFavourite={() => onToggleFavourite(design.id)}
         onToggleMenu={() => onToggleMenu(design.id)}
         onCloseMenu={onCloseMenu}
         onRename={() => onRename(design.id)}
         onDuplicate={() => onDuplicate(design.id)}
-        onDownload={onDownload}
+        onDownload={() => onDownload(design.id)}
         onDelete={() => onDelete(design.id)}
       />
     ))}

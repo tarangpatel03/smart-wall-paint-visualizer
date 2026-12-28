@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 
 import { Copy, Download, Palette, Pencil, Trash2 } from "lucide-react";
-import { ROUTE_PATHS } from "@/constants";
 
 export interface DesignCardMenuProps {
+  openPath: string;
   onClose: () => void;
   onRename: () => void;
   onDuplicate: () => void;
@@ -34,6 +34,7 @@ const MenuButton = ({ onClick, danger = false, children }: MenuButtonProps) => (
 
 // Sits over the bottom-right of the card, outside the card's clipped edge.
 export const DesignCardMenu = ({
+  openPath,
   onClose,
   onRename,
   onDuplicate,
@@ -53,7 +54,7 @@ export const DesignCardMenu = ({
       className="absolute right-2 bottom-14 z-30 flex w-48 flex-col gap-0.5 rounded-2xl bg-surface p-1.5 shadow-md ring-1 ring-line"
     >
       <Link
-        to={ROUTE_PATHS.colourPreview}
+        to={openPath}
         role="menuitem"
         className={`${ITEM_CLASSES} text-ink`}
       >

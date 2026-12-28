@@ -1,14 +1,16 @@
-import { Link } from "react-router";
+import { generatePath, Link } from "react-router";
+import type { ProjectSummary } from "@shared";
 
 import { Button, ChipCard, ColourBlock } from "@/components/ui";
 import { Ellipsis, Heart } from "lucide-react";
-import { RoomScene } from "@/components/ui/room";
-import { ROUTE_PATHS } from "@/constants";
+import { DESIGN_MAX_DOTS, ROUTE_PATHS } from "@/constants";
 import { DesignCardMenu } from "./DesignCardMenu";
-import type { DesignItem } from "@/types";
+import { getCardTint, getSavedLabel, getThumbnailUrl } from "@/utils";
 
 export interface DesignCardProps {
-  design: DesignItem;
+  design: ProjectSummary;
+  // Hex of each colour used in the saved trial.
+  hexes: string[];
   isMenuOpen: boolean;
   onToggleFavourite: () => void;
   onToggleMenu: () => void;
@@ -21,6 +23,7 @@ export interface DesignCardProps {
 
 export const DesignCard = ({
   design,
+  hexes,
   isMenuOpen,
   onToggleFavourite,
   onToggleMenu,
@@ -29,71 +32,85 @@ export const DesignCard = ({
   onDuplicate,
   onDownload,
   onDelete,
-}: DesignCardProps) => (
-  <div className="relative">
-    <ChipCard family={design.family} hole>
-      <Link
-        to={ROUTE_PATHS.colourPreview}
-        aria-label={`Open ${design.title}`}
-        className="relative ml-2.5 block h-[148px] focus-visible:shadow-ring focus-visible:outline-none"
-      >
-        <RoomScene room={design.room} wallColour={design.wallColour} />
-      </Link>
-      <button
-        type="button"
-        aria-pressed={design.isFavourite}
-        aria-label={`${design.isFavourite ? "Remove from favourites" : "Add to favourites"}: ${design.title}`}
-        onClick={onToggleFavourite}
-        className={`absolute top-2.5 right-9 z-[4] flex size-8 cursor-pointer items-center justify-center rounded-full bg-surface shadow-sm focus-visible:shadow-ring focus-visible:outline-none ${
-          design.isFavourite
-            ? "text-clay-600"
-            : "text-ink-soft hover:text-clay-600"
-        }`}
-      >
-        <Heart
-          className={`size-[18px] ${design.isFavourite ? "fill-current" : ""}`}
-        />
-      </button>
-      <div className="flex flex-col gap-1 py-3.5 pr-4 pb-4 pl-6">
+}: DesignCardProps) => {
+  const path = generatePath(ROUTE_PATHS.colourPreview, {
+    projectId: design.id,
+  });
+
+  return (
+    <div className="relative">
+      <ChipCard family={getCardTint(design.id)} hole>
         <Link
-          to={ROUTE_PATHS.colourPreview}
-          className="font-display text-xl leading-[26px] focus-visible:shadow-ring focus-visible:outline-none"
+          to={path}
+          aria-label={`Open ${design.name}`}
+          className="relative ml-2.5 block h-[148px] focus-visible:shadow-ring focus-visible:outline-none"
         >
-          {design.title}
+          <img
+            src={getThumbnailUrl(design.previewUrl)}
+            alt=""
+            loading="lazy"
+            className="size-full object-cover"
+          />
         </Link>
-        <span className="text-body-sm text-ink-muted">{design.savedLabel}</span>
-        <div className="mt-1.5 flex items-center justify-between">
-          <div className="flex gap-1.5">
-            {design.colours.map((hex) => (
-              <ColourBlock
-                key={hex}
-                hex={hex}
-                className="size-[22px] rounded-full"
-              />
-            ))}
-          </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            iconOnly
-            aria-haspopup="menu"
-            aria-expanded={isMenuOpen}
-            aria-label={`More options for ${design.title}`}
-            onClick={onToggleMenu}
+        <button
+          type="button"
+          aria-pressed={design.isFavourite}
+          aria-label={`${design.isFavourite ? "Remove from favourites" : "Add to favourites"}: ${design.name}`}
+          onClick={onToggleFavourite}
+          className={`absolute top-2.5 right-9 z-[4] flex size-8 cursor-pointer items-center justify-center rounded-full bg-surface shadow-sm focus-visible:shadow-ring focus-visible:outline-none ${
+            design.isFavourite
+              ? "text-clay-600"
+              : "text-ink-soft hover:text-clay-600"
+          }`}
+        >
+          <Heart
+            className={`size-[18px] ${design.isFavourite ? "fill-current" : ""}`}
+          />
+        </button>
+        <div className="flex flex-col gap-1 py-3.5 pr-4 pb-4 pl-6">
+          <Link
+            to={path}
+            className="font-display text-xl leading-[26px] focus-visible:shadow-ring focus-visible:outline-none"
           >
-            <Ellipsis />
-          </Button>
+            {design.name}
+          </Link>
+          <span className="text-body-sm text-ink-muted">
+            {getSavedLabel(design.savedAt)}
+          </span>
+          <div className="mt-1.5 flex items-center justify-between">
+            <div className="flex gap-1.5">
+              {hexes.slice(0, DESIGN_MAX_DOTS).map((hex, index) => (
+                <ColourBlock
+                  key={`${hex}-${index}`}
+                  hex={hex}
+                  className="size-[22px] rounded-full"
+                />
+              ))}
+            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              aria-haspopup="menu"
+              aria-expanded={isMenuOpen}
+              aria-label={`More options for ${design.name}`}
+              onClick={onToggleMenu}
+            >
+              <Ellipsis />
+            </Button>
+          </div>
         </div>
-      </div>
-    </ChipCard>
-    {isMenuOpen && (
-      <DesignCardMenu
-        onClose={onCloseMenu}
-        onRename={onRename}
-        onDuplicate={onDuplicate}
-        onDownload={onDownload}
-        onDelete={onDelete}
-      />
-    )}
-  </div>
-);
+      </ChipCard>
+      {isMenuOpen && (
+        <DesignCardMenu
+          openPath={path}
+          onClose={onCloseMenu}
+          onRename={onRename}
+          onDuplicate={onDuplicate}
+          onDownload={onDownload}
+          onDelete={onDelete}
+        />
+      )}
+    </div>
+  );
+};

@@ -117,3 +117,7 @@ export const duplicateProject = async (id: string): Promise<ProjectSummary> =>
 export const deleteProject = async (id: string): Promise<void> => {
   await api.delete(API_ENDPOINTS.projects.detail(id));
 };
+
+// A saved picture from Cloudinary (plain axios, like the upload).
+export const getPicture = async (url: string): Promise<Blob> =>
+  (await axios.get<Blob>(url, { responseType: "blob" })).data;

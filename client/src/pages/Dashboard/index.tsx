@@ -1,4 +1,4 @@
-import { Search } from "lucide-react";
+import { CloudOff, Search } from "lucide-react";
 
 import {
   Button,
@@ -30,7 +30,20 @@ const Dashboard = () => {
 
       {dashboard.isEmpty && <DashboardEmpty />}
 
-      {!dashboard.isEmpty && (
+      {dashboard.isError && (
+        <EmptyState
+          icon={CloudOff}
+          family="rose"
+          title="Couldn't load your designs"
+          description="Check your connection and try again."
+        >
+          <Button variant="outline" onClick={dashboard.retry}>
+            Try again
+          </Button>
+        </EmptyState>
+      )}
+
+      {!dashboard.isEmpty && !dashboard.isError && (
         <section className="flex flex-col gap-6">
           <div className="flex items-baseline justify-between gap-4">
             <h2 className="text-h4">Saved designs</h2>
@@ -85,13 +98,14 @@ const Dashboard = () => {
           {!dashboard.isLoading && !dashboard.isNoMatch && (
             <DesignGrid
               designs={dashboard.visibleDesigns}
+              colours={dashboard.colours}
               menuDesignId={dashboard.menuDesignId}
               onToggleFavourite={dashboard.toggleFavourite}
               onToggleMenu={dashboard.toggleMenu}
               onCloseMenu={dashboard.closeOverlays}
               onRename={dashboard.openRename}
               onDuplicate={dashboard.duplicateDesign}
-              onDownload={dashboard.downloadDesign}
+              onDownload={(id) => void dashboard.downloadDesign(id)}
               onDelete={dashboard.openDelete}
             />
           )}
@@ -99,6 +113,7 @@ const Dashboard = () => {
       )}
 
       {!dashboard.isEmpty &&
+        !dashboard.isError &&
         !dashboard.isLoading &&
         dashboard.favouriteColours && (
           <FavouriteColours colours={dashboard.favouriteColours} />
@@ -109,7 +124,7 @@ const Dashboard = () => {
       {dashboard.deleteDesign && (
         <ConfirmModal
           titleId="delete-design-title"
-          title={`Delete “${dashboard.deleteDesign.title}”?`}
+          title={`Delete “${dashboard.deleteDesign.name}”?`}
           description="This design and its colour choices will be removed. You can undo it for a few seconds after."
           cancelLabel="Keep it"
           confirmLabel="Delete design"
@@ -120,7 +135,7 @@ const Dashboard = () => {
       {dashboard.renameDesign && (
         <RenameDesignModal
           key={dashboard.renameDesign.id}
-          title={dashboard.renameDesign.title}
+          title={dashboard.renameDesign.name}
           onSave={(title) =>
             dashboard.submitRename(dashboard.renameDesign!.id, title)
           }

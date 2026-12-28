@@ -37,6 +37,7 @@ export const RenameDesignModal = ({
         id="design-name"
         label="Design name"
         value={value}
+        maxLength={60}
         autoFocus
         onChange={(event) => setValue(event.target.value)}
       />
