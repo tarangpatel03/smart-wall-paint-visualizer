@@ -82,6 +82,12 @@ export interface ProjectSummary {
   savedAt: string;
 }
 
+// At least one field is required.
+export interface UpdateProjectRequest {
+  name?: string;
+  isFavourite?: boolean;
+}
+
 // Everything the browser needs for a signed upload straight to Cloudinary.
 export interface UploadSignature {
   cloudName: string;

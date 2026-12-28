@@ -3,6 +3,9 @@ import type {
   ApiResponse,
   CreateProjectRequest,
   Project,
+  ProjectSummary,
+  SaveDesignRequest,
+  UpdateProjectRequest,
   UploadSignature,
   Wall,
 } from "@shared";
@@ -33,8 +36,8 @@ export const getUploadSignature = async (
 // Sends the photo straight to Cloudinary (plain axios: other host, no cookies, no envelope).
 export const uploadRoomPhoto = async (
   file: File,
-  onProgress: (percent: number) => void,
-  signal: AbortSignal,
+  onProgress?: (percent: number) => void,
+  signal?: AbortSignal,
 ): Promise<UploadedPhoto> => {
   const { cloudName, apiKey, signature, params } =
     await getUploadSignature(signal);
@@ -50,7 +53,7 @@ export const uploadRoomPhoto = async (
     {
       signal,
       onUploadProgress: ({ loaded, total }) => {
-        if (total) onProgress(Math.round((loaded / total) * 100));
+        if (total) onProgress?.(Math.round((loaded / total) * 100));
       },
     },
   );
@@ -81,3 +84,36 @@ export const saveProjectWalls = async (
       walls,
     })
   ).data.payload;
+
+export const getProjects = async (): Promise<ProjectSummary[]> =>
+  (await api.get<ApiResponse<ProjectSummary[]>>(API_ENDPOINTS.projects.list))
+    .data.payload;
+
+export const saveDesign = async (
+  id: string,
+  body: SaveDesignRequest,
+): Promise<Project> =>
+  (await api.put<ApiResponse<Project>>(API_ENDPOINTS.projects.design(id), body))
+    .data.payload;
+
+export const updateProject = async (
+  id: string,
+  body: UpdateProjectRequest,
+): Promise<ProjectSummary> =>
+  (
+    await api.patch<ApiResponse<ProjectSummary>>(
+      API_ENDPOINTS.projects.detail(id),
+      body,
+    )
+  ).data.payload;
+
+export const duplicateProject = async (id: string): Promise<ProjectSummary> =>
+  (
+    await api.post<ApiResponse<ProjectSummary>>(
+      API_ENDPOINTS.projects.duplicate(id),
+    )
+  ).data.payload;
+
+export const deleteProject = async (id: string): Promise<void> => {
+  await api.delete(API_ENDPOINTS.projects.detail(id));
+};

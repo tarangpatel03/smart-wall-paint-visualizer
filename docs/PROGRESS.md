@@ -138,7 +138,7 @@ Agreed:
 |---|------------|--------|
 | 7.1 | Save design API | done |
 | 7.2 | List and manage API | done |
-| 7.3 | Client API layer | todo |
+| 7.3 | Client API layer | done |
 | 7.4 | Preview: save and reopen trials | todo |
 | 7.5 | Download PNG from the preview | todo |
 | 7.6 | Dashboard: real designs | todo |
@@ -208,3 +208,4 @@ Agreed:
 - Edge snap done (checkpoint 6.12): new `workers/maskRefine.util.ts` (`getGuide`, `refineMask`: guided filter with the photo as guide, radius 1% of the long side, eps 1e-3, then a 2x contrast step; O(pixels) box filter). The worker loads the photo once with `RawImage.fromURL`, segments it and refines each kept class mask; `drawSegment` no longer blurs. Throwaway Node check (step edge, mask 8 px off on a 2000 px row): border lands on the true edge, the wrong band fades instead of staying solid, flat full masks stay unchanged. Worker checked in the browser on two sample photos (about 10 s each including model load). Errors larger than the radius are only softened, not removed. Phase 6 complete. Client type check passes. Worker checked in the browser on a sample photo (6 classes in about 17 s on first load). Client type check passes.
 - Save design API (checkpoint 7.1): shared `PaintTrial`, `SaveDesignRequest`, `ProjectSummary`; `Project` gains `trials` and `activeTrialId`. Project documents gain trials, preview picture, `isFavourite` and `savedAt` (defaults, so old projects load). `PUT /api/projects/:id/design` (requireAuth, owner only, zod: 1 to 4 trials, picture from our folder). Server and client type checks pass. Not yet run by the owner.
 - List and manage API (checkpoint 7.2): `GET /api/projects` (saved designs, newest save first, `ProjectSummary[]`), `PATCH /api/projects/:id` (name, isFavourite), `POST /api/projects/:id/duplicate` (201, shares pictures), `DELETE /api/projects/:id`; all requireAuth and owner only. Delete and re-save remove Cloudinary pictures no project uses any more (signed destroy with built-in fetch, failures only logged). Server and client type checks pass. Not yet run by the owner.
+- Client API layer (checkpoint 7.3): `getProjects`, `saveDesign`, `updateProject`, `duplicateProject`, `deleteProject` and hooks `useProjects`, `useSaveDesign` (uploads the painted picture, then saves), `useUpdateProject`, `useDuplicateProject`, `useDeleteProject`; shared `UpdateProjectRequest`. No screen uses them yet. Client and server type checks pass.
