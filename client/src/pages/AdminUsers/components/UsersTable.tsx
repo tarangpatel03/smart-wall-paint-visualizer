@@ -1,6 +1,7 @@
+import type { AdminUser } from "@shared";
+
 import { ADMIN_USER_GRID_CLASS } from "@/constants";
 import { UserRow } from "./UserRow";
-import type { AdminUser } from "@/types";
 
 export interface UsersTableProps {
   users: AdminUser[];

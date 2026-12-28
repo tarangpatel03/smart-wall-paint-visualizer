@@ -8,3 +8,15 @@ export interface PublicUser {
   role: UserRole;
   favouriteColourIds: string[];
 }
+
+// One row of the admin user list.
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  // ISO date of registration.
+  createdAt: string;
+  // Every project, also the ones never saved as a design.
+  projectCount: number;
+}

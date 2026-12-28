@@ -1,22 +1,29 @@
-import { Search } from "lucide-react";
+import { Layers, Search } from "lucide-react";
 
 import {
+  AdminLoadError,
   AdminPageHeader,
   Button,
   EmptyState,
   SkeletonCard,
   SkeletonGroup,
 } from "@/components/ui";
-import { ADMIN_DESIGN_GRID_CLASS, ADMIN_DESIGNS_TOTAL } from "@/constants";
+import { ADMIN_DESIGN_GRID_CLASS } from "@/constants";
 import { useAdminDesigns } from "@/hooks";
 import { DesignsGrid, DesignsToolbar, DesignViewModal } from "./components";
 
 const AdminDesigns = () => {
   const {
     isLoading,
+    isError,
+    retry,
+    isEmpty,
+    total,
     filters,
+    ownerOptions,
     visibleDesigns,
     viewedDesign,
+    colours,
     updateFilters,
     clearFilters,
     openDesign,
@@ -29,7 +36,13 @@ const AdminDesigns = () => {
         title="Saved designs"
         description="Every design saved by every user."
       />
-      <DesignsToolbar filters={filters} onChange={updateFilters} />
+      {!isEmpty && !isError && (
+        <DesignsToolbar
+          filters={filters}
+          ownerOptions={ownerOptions}
+          onChange={updateFilters}
+        />
+      )}
       {isLoading ? (
         <SkeletonGroup
           label="Loading designs"
@@ -42,6 +55,15 @@ const AdminDesigns = () => {
             lines={["w-[70%]", "w-[50%]"]}
           />
         </SkeletonGroup>
+      ) : isError ? (
+        <AdminLoadError title="We couldn’t load the designs" onRetry={retry} />
+      ) : isEmpty ? (
+        <EmptyState
+          icon={Layers}
+          family="peach"
+          title="No saved designs yet"
+          description="Designs people save will show up here."
+        />
       ) : visibleDesigns.length === 0 ? (
         <EmptyState
           icon={Search}
@@ -55,14 +77,22 @@ const AdminDesigns = () => {
         </EmptyState>
       ) : (
         <>
-          <DesignsGrid designs={visibleDesigns} onView={openDesign} />
+          <DesignsGrid
+            designs={visibleDesigns}
+            colours={colours}
+            onView={openDesign}
+          />
           <p aria-live="polite" className="text-body-sm text-ink-muted">
-            Showing {visibleDesigns.length} of {ADMIN_DESIGNS_TOTAL} designs
+            Showing {visibleDesigns.length} of {total} designs
           </p>
         </>
       )}
       {viewedDesign && (
-        <DesignViewModal design={viewedDesign} onClose={closeDesign} />
+        <DesignViewModal
+          design={viewedDesign}
+          colours={colours}
+          onClose={closeDesign}
+        />
       )}
     </div>
   );

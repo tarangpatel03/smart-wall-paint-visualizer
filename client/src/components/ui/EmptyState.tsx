@@ -9,8 +9,8 @@ export interface EmptyStateProps {
   family: TagFamily;
   title: string;
   description: string;
-  // The action button.
-  children: ReactNode;
+  // The action button, if there is one.
+  children?: ReactNode;
 }
 
 export const EmptyState = ({

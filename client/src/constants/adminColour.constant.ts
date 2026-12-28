@@ -1,42 +1,34 @@
-import { LIBRARY_BRANDS, LIBRARY_FINISHES } from "./library.constant";
+import type { ColourCategory, ColourStatus } from "@shared";
+
+import { LIBRARY_BRANDS } from "./library.constant";
 import type {
-  AdminColour,
   AdminColourBrandFilter,
   AdminColourFilters,
   AdminColourForm,
-  AdminColourStatus,
   AdminColourStatusFilter,
-  AdminColourTag,
   TagFamily,
 } from "@/types";
 
-export const ADMIN_COLOURS_LOAD_MS = 900;
 export const ADMIN_COLOURS_TOAST_MS = 2600;
-export const ADMIN_COLOURS_TOTAL = 128;
+export const ADMIN_COLOUR_DELETE_ERROR =
+  "Couldn't remove the colour. Try again.";
 
-export const ADMIN_COLOUR_FINISHES = LIBRARY_FINISHES;
-export const ADMIN_COLOUR_BRANDS = LIBRARY_BRANDS;
+// Same limits as the server.
+export const ADMIN_COLOUR_NAME_MAX = 60;
+export const ADMIN_COLOUR_CODE_MAX = 20;
 
-export const ADMIN_COLOUR_TAGS: AdminColourTag[] = [
-  "Living Room",
-  "Bedroom",
-  "Kitchen",
-  "Accent",
-];
-
-export const ADMIN_COLOUR_TAG_FAMILY: Record<AdminColourTag, TagFamily> = {
-  "Living Room": "sky",
+export const ADMIN_COLOUR_TAG_FAMILY: Record<ColourCategory, TagFamily> = {
+  "Living room": "sky",
   Bedroom: "rose",
   Kitchen: "butter",
-  Accent: "peach",
+  Bathroom: "aqua",
 };
 
-export const ADMIN_COLOUR_STATUS_FAMILY: Record<AdminColourStatus, TagFamily> =
-  {
-    Active: "eucalyptus",
-    Draft: "butter",
-    Hidden: "oat",
-  };
+export const ADMIN_COLOUR_STATUS_FAMILY: Record<ColourStatus, TagFamily> = {
+  Active: "eucalyptus",
+  Draft: "butter",
+  Hidden: "oat",
+};
 
 export const ALL_BRANDS: AdminColourBrandFilter = "All brands";
 export const ALL_STATUSES: AdminColourStatusFilter = "All statuses";
@@ -72,93 +64,11 @@ export const EMPTY_ADMIN_COLOUR_FORM: AdminColourForm = {
   hex: "#A9C7C0",
   code: "",
   brand: "Sherwin-Williams",
+  family: null,
   finishes: ["Matte", "Satin"],
-  tags: [],
+  categories: [],
   status: "Active",
 };
-
-export const ADMIN_COLOURS: AdminColour[] = [
-  {
-    id: 1,
-    name: "Sage Mist",
-    hex: "#A9C7C0",
-    code: "SW 6204",
-    brand: "Sherwin-Williams",
-    finishes: ["Matte", "Satin", "Gloss"],
-    tags: ["Bedroom", "Living Room"],
-    status: "Active",
-  },
-  {
-    id: 2,
-    name: "Dusty Blush",
-    hex: "#E3C9BE",
-    code: "BR 214",
-    brand: "Behr",
-    finishes: ["Matte", "Satin"],
-    tags: ["Bedroom", "Accent"],
-    status: "Active",
-  },
-  {
-    id: 3,
-    name: "Cloud Nine",
-    hex: "#F1EEE9",
-    code: "BM 001",
-    brand: "Benjamin Moore",
-    finishes: ["Matte", "Satin"],
-    tags: ["Living Room", "Kitchen"],
-    status: "Active",
-  },
-  {
-    id: 4,
-    name: "Warm Linen",
-    hex: "#EADFCB",
-    code: "BR 102",
-    brand: "Behr",
-    finishes: ["Matte", "Satin", "Gloss"],
-    tags: ["Living Room"],
-    status: "Draft",
-  },
-  {
-    id: 5,
-    name: "Soft Butter",
-    hex: "#E7D7A8",
-    code: "SW 6385",
-    brand: "Sherwin-Williams",
-    finishes: ["Matte", "Satin"],
-    tags: ["Kitchen", "Accent"],
-    status: "Active",
-  },
-  {
-    id: 6,
-    name: "Harbour Fog",
-    hex: "#C9D5E3",
-    code: "SW 7057",
-    brand: "Sherwin-Williams",
-    finishes: ["Matte"],
-    tags: ["Bedroom"],
-    status: "Hidden",
-  },
-  {
-    id: 7,
-    name: "Plum Whisper",
-    hex: "#D9CCE3",
-    code: "BR 331",
-    brand: "Behr",
-    finishes: ["Matte", "Satin"],
-    tags: ["Accent"],
-    status: "Draft",
-  },
-  {
-    id: 8,
-    name: "Rosewater",
-    hex: "#EBC6C9",
-    code: "BM 108",
-    brand: "Benjamin Moore",
-    finishes: ["Satin", "Gloss"],
-    tags: ["Bedroom", "Accent"],
-    status: "Active",
-  },
-];
 
 // Table columns from large screens up. The tags column only shows from xl.
 export const ADMIN_COLOUR_GRID_CLASS =

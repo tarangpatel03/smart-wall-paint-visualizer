@@ -1,32 +1,26 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-import {
-  ADMIN_USERS,
-  ADMIN_USERS_LOAD_MS,
-  EMPTY_ADMIN_USER_FILTERS,
-} from "@/constants";
+import { useUsers } from "@/api";
+import { EMPTY_ADMIN_USER_FILTERS } from "@/constants";
 import type { AdminUserFilters } from "@/types";
 import { filterAdminUsers } from "@/utils";
 
-// Simulates a first load of the user list. Replace with an API call in Phase 7.
 export const useAdminUsers = () => {
-  const [isLoading, setIsLoading] = useState(true);
+  const usersQuery = useUsers();
   const [filters, setFilters] = useState<AdminUserFilters>(
     EMPTY_ADMIN_USER_FILTERS,
   );
 
-  useEffect(() => {
-    const timer = window.setTimeout(
-      () => setIsLoading(false),
-      ADMIN_USERS_LOAD_MS,
-    );
-    return () => window.clearTimeout(timer);
-  }, []);
+  const users = usersQuery.data ?? [];
 
   return {
-    isLoading,
+    isLoading: usersQuery.isPending,
+    // A failed background refresh keeps showing the list already loaded.
+    isError: usersQuery.isError && !usersQuery.data,
+    retry: () => void usersQuery.refetch(),
+    total: users.length,
+    visibleUsers: filterAdminUsers(users, filters),
     filters,
-    visibleUsers: filterAdminUsers(ADMIN_USERS, filters),
     updateFilters: (changes: Partial<AdminUserFilters>) =>
       setFilters((current) => ({ ...current, ...changes })),
     clearFilters: () => setFilters(EMPTY_ADMIN_USER_FILTERS),

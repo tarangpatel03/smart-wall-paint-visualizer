@@ -1,19 +1,27 @@
 import { Search } from "lucide-react";
 
 import {
+  AdminLoadError,
   AdminPageHeader,
   Button,
   EmptyState,
   Skeleton,
   SkeletonGroup,
 } from "@/components/ui";
-import { ADMIN_USERS_TOTAL } from "@/constants";
 import { useAdminUsers } from "@/hooks";
 import { UsersTable, UsersToolbar } from "./components";
 
 const AdminUsers = () => {
-  const { isLoading, filters, visibleUsers, updateFilters, clearFilters } =
-    useAdminUsers();
+  const {
+    isLoading,
+    isError,
+    retry,
+    total,
+    filters,
+    visibleUsers,
+    updateFilters,
+    clearFilters,
+  } = useAdminUsers();
 
   return (
     <div className="flex flex-col gap-6">
@@ -21,7 +29,7 @@ const AdminUsers = () => {
         title="Users"
         description="Everyone who has an account."
       />
-      <UsersToolbar filters={filters} onChange={updateFilters} />
+      {!isError && <UsersToolbar filters={filters} onChange={updateFilters} />}
       {isLoading ? (
         <SkeletonGroup
           label="Loading users"
@@ -30,6 +38,8 @@ const AdminUsers = () => {
         >
           <Skeleton rounded="lg" className="h-16" />
         </SkeletonGroup>
+      ) : isError ? (
+        <AdminLoadError title="We couldn’t load the users" onRetry={retry} />
       ) : visibleUsers.length === 0 ? (
         <EmptyState
           icon={Search}
@@ -45,7 +55,7 @@ const AdminUsers = () => {
         <>
           <UsersTable users={visibleUsers} />
           <p aria-live="polite" className="text-body-sm text-ink-muted">
-            Showing {visibleUsers.length} of {ADMIN_USERS_TOTAL} users
+            Showing {visibleUsers.length} of {total} users
           </p>
         </>
       )}

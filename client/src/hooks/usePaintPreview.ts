@@ -82,18 +82,24 @@ export const usePaintPreview = (projectId: string) => {
   }
 
   // Once the colours arrive, trials that have no colour yet start on the first one.
+  // Hidden colours still paint designs that use them, but cannot be picked.
   const allColours = coloursQuery.data ?? [];
-  if (allColours.length > 0 && trials.some((item) => item.colourId === "")) {
+  const activeColours = allColours.filter(
+    (colour) => colour.status === "Active",
+  );
+  if (activeColours.length > 0 && trials.some((item) => item.colourId === "")) {
     setTrials((current) =>
       current.map((item) =>
-        item.colourId === "" ? { ...item, colourId: allColours[0].id } : item,
+        item.colourId === ""
+          ? { ...item, colourId: activeColours[0].id }
+          : item,
       ),
     );
   }
 
   const trial = trials.find((item) => item.id === activeId) ?? trials[0];
   const favouriteIds = user?.favouriteColourIds ?? [];
-  const colours = filterColours(allColours, {
+  const colours = filterColours(activeColours, {
     search,
     brand,
     list,

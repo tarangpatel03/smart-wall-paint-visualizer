@@ -1,16 +1,23 @@
+import type { AdminDesign, Colour } from "@shared";
+
 import { ADMIN_DESIGN_GRID_CLASS } from "@/constants";
 import { AdminDesignCard } from "./AdminDesignCard";
-import type { AdminDesign } from "@/types";
 
 export interface DesignsGridProps {
   designs: AdminDesign[];
-  onView: (id: number) => void;
+  colours: Colour[];
+  onView: (id: string) => void;
 }
 
-export const DesignsGrid = ({ designs, onView }: DesignsGridProps) => (
+export const DesignsGrid = ({ designs, colours, onView }: DesignsGridProps) => (
   <div className={ADMIN_DESIGN_GRID_CLASS}>
     {designs.map((design) => (
-      <AdminDesignCard key={design.id} design={design} onView={onView} />
+      <AdminDesignCard
+        key={design.id}
+        design={design}
+        colours={colours}
+        onView={onView}
+      />
     ))}
   </div>
 );

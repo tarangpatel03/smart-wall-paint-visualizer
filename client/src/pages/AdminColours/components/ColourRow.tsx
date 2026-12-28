@@ -1,4 +1,5 @@
 import { Pencil, Trash2 } from "lucide-react";
+import type { Colour } from "@shared";
 
 import { Button, ColourBlock, Tag } from "@/components/ui";
 import {
@@ -6,12 +7,11 @@ import {
   ADMIN_COLOUR_STATUS_FAMILY,
   ADMIN_COLOUR_TAG_FAMILY,
 } from "@/constants";
-import type { AdminColour } from "@/types";
 
 export interface ColourRowProps {
-  colour: AdminColour;
-  onEdit: (id: number) => void;
-  onDelete: (id: number) => void;
+  colour: Colour;
+  onEdit: (id: string) => void;
+  onDelete: (id: string) => void;
 }
 
 const cellLabelClassName = "text-caption text-ink-muted lg:hidden";
@@ -51,7 +51,7 @@ export const ColourRow = ({ colour, onEdit, onDelete }: ColourRowProps) => (
     </div>
     <div className="flex flex-wrap items-center gap-1.5 lg:hidden xl:flex">
       <span className={cellLabelClassName}>Tags</span>
-      {colour.tags.map((tag) => (
+      {colour.categories.map((tag) => (
         <Tag key={tag} family={ADMIN_COLOUR_TAG_FAMILY[tag]}>
           {tag}
         </Tag>

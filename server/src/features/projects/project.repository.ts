@@ -1,3 +1,6 @@
+import type { Types } from "mongoose";
+
+import type { User } from "../users/index.js";
 import { ProjectModel } from "./project.model.js";
 import type { ProjectData } from "./project.type.js";
 
@@ -34,11 +37,58 @@ export const findSavedProjects = (ownerId: string) =>
     .select("-walls")
     .exec();
 
+// Every user's saved designs. The owner is null when the account is gone.
+export const findAllSavedProjects = () =>
+  ProjectModel.find({ savedAt: { $ne: null } })
+    .sort({ savedAt: -1 })
+    .select("-walls")
+    .populate<{
+      owner: (Pick<User, "name" | "email"> & { _id: Types.ObjectId }) | null;
+    }>("owner", "name email")
+    .exec();
+
+export const findOwnerTrials = async (ownerId: string) =>
+  (await ProjectModel.find({ owner: ownerId }).select("trials").exec()).flatMap(
+    (project) => project.trials,
+  );
+
 export const deleteOwnedProject = (id: string, ownerId: string) =>
   ProjectModel.findOneAndDelete({ _id: id, owner: ownerId }).exec();
+
+// Owners without projects are not in the result.
+export const countProjectsByOwner = () =>
+  ProjectModel.aggregate<{ _id: Types.ObjectId; count: number }>([
+    { $group: { _id: "$owner", count: { $sum: 1 } } },
+  ]).exec();
 
 // Any owner: a picture is only removed when nothing points at it.
 export const isPictureUsed = async (publicId: string) =>
   (await ProjectModel.exists({
     $or: [{ imagePublicId: publicId }, { previewPublicId: publicId }],
   }).exec()) !== null;
+
+// Any owner, any trial: the shared colour or one wall's colour.
+export const isColourUsed = async (colourId: string) => {
+  const wallColourIds = {
+    $map: {
+      input: { $objectToArray: "$trials.wallColourIds" },
+      in: "$$this.v",
+    },
+  };
+  const found = await ProjectModel.aggregate([
+    { $unwind: "$trials" },
+    {
+      $match: {
+        $expr: {
+          $or: [
+            { $eq: ["$trials.colourId", colourId] },
+            { $in: [colourId, wallColourIds] },
+          ],
+        },
+      },
+    },
+    { $limit: 1 },
+    { $project: { _id: 1 } },
+  ]).exec();
+  return found.length > 0;
+};

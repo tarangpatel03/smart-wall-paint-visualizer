@@ -1,5 +1,6 @@
 import axios from "axios";
 import type {
+  AdminDesign,
   ApiResponse,
   CreateProjectRequest,
   Project,
@@ -88,6 +89,10 @@ export const saveProjectWalls = async (
 export const getProjects = async (): Promise<ProjectSummary[]> =>
   (await api.get<ApiResponse<ProjectSummary[]>>(API_ENDPOINTS.projects.list))
     .data.payload;
+
+export const getAllDesigns = async (): Promise<AdminDesign[]> =>
+  (await api.get<ApiResponse<AdminDesign[]>>(API_ENDPOINTS.projects.all)).data
+    .payload;
 
 export const saveDesign = async (
   id: string,

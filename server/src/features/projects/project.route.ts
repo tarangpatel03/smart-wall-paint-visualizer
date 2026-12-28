@@ -1,11 +1,12 @@
 import { Router } from "express";
 
-import { requireAuth } from "../../common/middleware/index.js";
+import { requireAdmin, requireAuth } from "../../common/middleware/index.js";
 import {
   createProjectHandler,
   deleteProjectHandler,
   duplicateProjectHandler,
   getProjectHandler,
+  listAllDesignsHandler,
   listProjectsHandler,
   saveDesignHandler,
   saveWallsHandler,
@@ -17,6 +18,8 @@ export const projectRouter = Router();
 
 projectRouter.post("/upload-signature", requireAuth, uploadSignatureHandler);
 projectRouter.post("/", requireAuth, createProjectHandler);
+// Before "/:id", which would match it too.
+projectRouter.get("/all", requireAuth, requireAdmin, listAllDesignsHandler);
 projectRouter.get("/:id", requireAuth, getProjectHandler);
 projectRouter.put("/:id/walls", requireAuth, saveWallsHandler);
 projectRouter.put("/:id/design", requireAuth, saveDesignHandler);

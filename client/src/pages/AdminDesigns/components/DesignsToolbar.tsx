@@ -1,13 +1,18 @@
 import { AdminSearchField, AdminSelect } from "@/components/ui";
-import { ADMIN_DESIGN_OWNER_FILTERS, ADMIN_DESIGN_SORTS } from "@/constants";
+import { ADMIN_DESIGN_SORTS } from "@/constants";
 import type { AdminDesignFilters } from "@/types";
 
 export interface DesignsToolbarProps {
   filters: AdminDesignFilters;
+  ownerOptions: string[];
   onChange: (changes: Partial<AdminDesignFilters>) => void;
 }
 
-export const DesignsToolbar = ({ filters, onChange }: DesignsToolbarProps) => (
+export const DesignsToolbar = ({
+  filters,
+  ownerOptions,
+  onChange,
+}: DesignsToolbarProps) => (
   <div className="flex flex-wrap items-center gap-3">
     <AdminSearchField
       label="Search designs"
@@ -18,7 +23,7 @@ export const DesignsToolbar = ({ filters, onChange }: DesignsToolbarProps) => (
     <AdminSelect
       label="Owner"
       value={filters.owner}
-      options={ADMIN_DESIGN_OWNER_FILTERS}
+      options={ownerOptions}
       onChange={(owner) => onChange({ owner })}
     />
     <AdminSelect

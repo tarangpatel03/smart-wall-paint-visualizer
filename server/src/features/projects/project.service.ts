@@ -1,5 +1,11 @@
 import { createHash } from "node:crypto";
-import type { Project, ProjectSummary, UploadSignature, Wall } from "@shared";
+import type {
+  AdminDesign,
+  Project,
+  ProjectSummary,
+  UploadSignature,
+  Wall,
+} from "@shared";
 import { Types, type HydratedDocument } from "mongoose";
 
 import { env } from "../../common/config/index.js";
@@ -11,6 +17,7 @@ import type {
 } from "./dto/index.js";
 import {
   deleteOwnedProject,
+  findAllSavedProjects,
   findOwnedProject,
   findSavedProjects,
   insertProject,
@@ -61,7 +68,10 @@ const toProject = (project: HydratedDocument<ProjectData>): Project => ({
   updatedAt: project.updatedAt.toISOString(),
 });
 
-const toSummary = (project: HydratedDocument<ProjectData>): ProjectSummary => {
+// Without owner, so a project with its owner filled in fits too.
+const toSummary = (
+  project: Omit<HydratedDocument<ProjectData>, "owner">,
+): ProjectSummary => {
   const trial = project.trials.find(({ id }) => id === project.activeTrialId);
   const wallColours = trial?.isDualTone
     ? Object.values(trial.wallColourIds)
@@ -155,6 +165,16 @@ export const saveDesign = async (
 
 export const listProjects = async (ownerId: string) =>
   (await findSavedProjects(ownerId)).map(toSummary);
+
+export const listAllDesigns = async (): Promise<AdminDesign[]> =>
+  (await findAllSavedProjects()).flatMap((project) => {
+    const { owner } = project;
+    if (!owner) return [];
+    return {
+      ...toSummary(project),
+      owner: { id: String(owner._id), name: owner.name, email: owner.email },
+    };
+  });
 
 export const updateProject = async (
   ownerId: string,

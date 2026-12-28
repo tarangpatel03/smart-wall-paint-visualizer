@@ -34,8 +34,14 @@ export const useColourLibrary = () => {
 
   useEffect(() => () => window.clearTimeout(toastTimerRef.current), []);
 
-  const colours = coloursQuery.data ?? [];
-  const favouriteIds = user?.favouriteColourIds ?? [];
+  // The API also sends hidden colours the user's designs still use.
+  const activeColours = coloursQuery.data?.filter(
+    (colour) => colour.status === "Active",
+  );
+  const colours = activeColours ?? [];
+  const favouriteIds = (user?.favouriteColourIds ?? []).filter(
+    (id) => !activeColours || activeColours.some((colour) => colour.id === id),
+  );
   const results = queryColours(colours, {
     tab,
     favouriteIds,

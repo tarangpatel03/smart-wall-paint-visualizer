@@ -1,38 +1,21 @@
-import {
-  ADMIN_COLOURS,
-  ADMIN_DESIGN_TRIM_COLOURS,
-  ADMIN_USERS,
-  ALL_OWNERS,
-} from "@/constants";
-import type {
-  AdminDesign,
-  AdminDesignFilters,
-  AdminUser,
-  NamedColour,
-} from "@/types";
+import type { AdminDesign, Colour } from "@shared";
 
-export const getDesignOwner = (design: AdminDesign): AdminUser => {
-  const owner = ADMIN_USERS.find((user) => user.id === design.ownerId);
-  if (!owner) throw new Error(`Owner ${design.ownerId} not found`);
-  return owner;
-};
+import { ALL_OWNERS } from "@/constants";
+import type { AdminDesignFilters } from "@/types";
 
-// Index in the user list, used to pick the owner's avatar tint.
-export const getOwnerIndex = (design: AdminDesign) =>
-  ADMIN_USERS.findIndex((user) => user.id === design.ownerId);
-
-const getColourDetails = (hex: string): NamedColour => {
-  const match = ADMIN_COLOURS.find(
-    (colour) => colour.hex.toUpperCase() === hex.toUpperCase(),
+// Colours the design uses, in its own order. Colours not loaded are skipped.
+export const getDesignColours = (design: AdminDesign, colours: Colour[]) =>
+  design.colourIds.flatMap(
+    (id) => colours.find((colour) => colour.id === id) ?? [],
   );
-  return { hex, name: match?.name ?? "Custom colour", code: match?.code ?? "" };
-};
 
-export const getDesignColours = (design: AdminDesign) =>
-  [design.wallColour, ...ADMIN_DESIGN_TRIM_COLOURS].map(getColourDetails);
-
-export const getDesignColoursUsed = (design: AdminDesign) =>
-  [design.wallColour, ADMIN_DESIGN_TRIM_COLOURS[0]].map(getColourDetails);
+// shortcut: owners with the same name share one option, use ids when that confuses admins.
+export const getOwnerOptions = (designs: AdminDesign[]) => [
+  ALL_OWNERS,
+  ...[...new Set(designs.map(({ owner }) => owner.name))].sort((a, b) =>
+    a.localeCompare(b),
+  ),
+];
 
 // Newest first is the order of the list as given.
 export const filterAndSortAdminDesigns = (
@@ -41,19 +24,17 @@ export const filterAndSortAdminDesigns = (
 ) => {
   const query = filters.query.trim().toLowerCase();
 
-  const matches = designs.filter((design) => {
-    const ownerName = getDesignOwner(design).name;
+  const matches = designs.filter(({ name, owner }) => {
     const matchesQuery =
-      !query || `${design.title} ${ownerName}`.toLowerCase().includes(query);
+      !query ||
+      `${name} ${owner.name} ${owner.email}`.toLowerCase().includes(query);
     const matchesOwner =
-      filters.owner === ALL_OWNERS || ownerName === filters.owner;
+      filters.owner === ALL_OWNERS || owner.name === filters.owner;
 
     return matchesQuery && matchesOwner;
   });
 
   return filters.sort === "Owner A to Z"
-    ? [...matches].sort((a, b) =>
-        getDesignOwner(a).name.localeCompare(getDesignOwner(b).name),
-      )
+    ? [...matches].sort((a, b) => a.owner.name.localeCompare(b.owner.name))
     : matches;
 };

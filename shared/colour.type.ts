@@ -22,3 +22,6 @@ export interface Colour {
   finishes: ColourFinish[];
   status: ColourStatus;
 }
+
+// What an admin sends to add or change a colour.
+export type SaveColourRequest = Omit<Colour, "id">;

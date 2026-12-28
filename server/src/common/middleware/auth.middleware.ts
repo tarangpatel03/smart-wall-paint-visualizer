@@ -1,6 +1,7 @@
 import type { RequestHandler } from "express";
 
-import { findUserById } from "../../features/users/index.js";
+// By file, not the barrel: feature routes import this middleware, so a barrel would be circular.
+import { findUserById } from "../../features/users/user.repository.js";
 import { HttpError } from "../errors/index.js";
 import { AUTH_COOKIE_NAME, verifyToken } from "../utils/index.js";
 

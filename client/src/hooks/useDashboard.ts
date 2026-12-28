@@ -178,8 +178,10 @@ export const useDashboard = () => {
 
   // Null while colours load or fail, so the section stays hidden.
   const favouriteColours =
-    coloursQuery.data?.filter((colour) =>
-      user?.favouriteColourIds.includes(colour.id),
+    coloursQuery.data?.filter(
+      (colour) =>
+        colour.status === "Active" &&
+        user?.favouriteColourIds.includes(colour.id),
     ) ?? null;
 
   let subline: string = DASHBOARD_SUBLINES.default;

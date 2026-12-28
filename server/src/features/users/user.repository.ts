@@ -14,8 +14,12 @@ export const findUserWithPasswordByEmail = (email: string) =>
 export const findUserById = async (id: string) =>
   isValidObjectId(id) ? UserModel.findById(id).exec() : null;
 
-export const createUser = (data: Omit<User, "favouriteColourIds">) =>
-  UserModel.create(data);
+// Newest first.
+export const findUsers = () => UserModel.find().sort({ createdAt: -1 }).exec();
+
+export const createUser = (
+  data: Omit<User, "favouriteColourIds" | "createdAt">,
+) => UserModel.create(data);
 
 export const addFavouriteColour = (userId: string, colourId: string) =>
   UserModel.findByIdAndUpdate(

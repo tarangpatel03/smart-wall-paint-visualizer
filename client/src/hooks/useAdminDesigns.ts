@@ -1,34 +1,36 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-import {
-  ADMIN_DESIGNS,
-  ADMIN_DESIGNS_LOAD_MS,
-  EMPTY_ADMIN_DESIGN_FILTERS,
-} from "@/constants";
+import { useAllColours, useAllDesigns } from "@/api";
+import { EMPTY_ADMIN_DESIGN_FILTERS } from "@/constants";
 import type { AdminDesignFilters } from "@/types";
-import { filterAndSortAdminDesigns } from "@/utils";
+import { filterAndSortAdminDesigns, getOwnerOptions } from "@/utils";
 
-// Simulates a first load of the saved designs. Replace with an API call in Phase 7.
 export const useAdminDesigns = () => {
-  const [isLoading, setIsLoading] = useState(true);
+  const designsQuery = useAllDesigns();
+  const coloursQuery = useAllColours();
   const [filters, setFilters] = useState<AdminDesignFilters>(
     EMPTY_ADMIN_DESIGN_FILTERS,
   );
-  const [viewId, setViewId] = useState<number | null>(null);
+  const [viewId, setViewId] = useState<string | null>(null);
 
-  useEffect(() => {
-    const timer = window.setTimeout(
-      () => setIsLoading(false),
-      ADMIN_DESIGNS_LOAD_MS,
-    );
-    return () => window.clearTimeout(timer);
-  }, []);
+  const designs = designsQuery.data ?? [];
 
   return {
-    isLoading,
+    isLoading: designsQuery.isPending,
+    // A failed background refresh keeps showing the list already loaded.
+    isError: designsQuery.isError && !designsQuery.data,
+    retry: () => {
+      void designsQuery.refetch();
+      if (coloursQuery.isError) void coloursQuery.refetch();
+    },
+    isEmpty: designsQuery.data?.length === 0,
+    total: designs.length,
+    visibleDesigns: filterAndSortAdminDesigns(designs, filters),
+    viewedDesign: designs.find((design) => design.id === viewId) ?? null,
+    // Empty while colours load or fail: designs then show without them.
+    colours: coloursQuery.data ?? [],
+    ownerOptions: getOwnerOptions(designs),
     filters,
-    visibleDesigns: filterAndSortAdminDesigns(ADMIN_DESIGNS, filters),
-    viewedDesign: ADMIN_DESIGNS.find((design) => design.id === viewId) ?? null,
     updateFilters: (changes: Partial<AdminDesignFilters>) =>
       setFilters((current) => ({ ...current, ...changes })),
     // Keeps the chosen sort, only the search and owner are cleared.

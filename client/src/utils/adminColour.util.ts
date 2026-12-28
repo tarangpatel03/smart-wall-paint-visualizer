@@ -1,10 +1,29 @@
+import type { Colour } from "@shared";
+
 import { ALL_BRANDS, ALL_STATUSES } from "@/constants";
-import type { AdminColour, AdminColourFilters } from "@/types";
+import type {
+  AdminColourErrors,
+  AdminColourFilters,
+  AdminColourForm,
+} from "@/types";
 
 export const isValidHex = (hex: string) => /^#[0-9a-fA-F]{6}$/.test(hex);
 
+// Only the fields that are wrong have a key.
+export const getAdminColourErrors = (
+  form: AdminColourForm,
+): AdminColourErrors => ({
+  ...(!form.name.trim() && { name: "Give this colour a name." }),
+  ...(!isValidHex(form.hex) && { hex: "Use a HEX like #A9C7C0." }),
+  ...(!form.code.trim() && { code: "Enter the brand code." }),
+  ...(!form.family && { family: "Choose a colour family." }),
+  ...(form.finishes.length === 0 && {
+    finishes: "Choose at least one finish.",
+  }),
+});
+
 export const filterAdminColours = (
-  colours: AdminColour[],
+  colours: Colour[],
   filters: AdminColourFilters,
 ) => {
   const query = filters.query.trim().toLowerCase();
@@ -28,6 +47,3 @@ export const toggleListValue = <T>(list: T[], value: T) =>
   list.includes(value)
     ? list.filter((item) => item !== value)
     : [...list, value];
-
-export const getNextColourId = (colours: AdminColour[]) =>
-  Math.max(0, ...colours.map((colour) => colour.id)) + 1;

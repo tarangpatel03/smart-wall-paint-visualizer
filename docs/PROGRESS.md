@@ -153,6 +153,27 @@ Agreed:
 
 ### Phase 8: Admin
 
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 8.1 | Admin colours API | done |
+| 8.2 | Admin Colours page | done |
+| 8.3 | Users | done |
+| 8.4 | Saved designs | done |
+| 8.5 | Settings API and page | todo |
+| 8.6 | Settings applied in the app | todo |
+| 8.7 | Record activity and sessions | todo |
+| 8.8 | Overview | todo |
+
+Agreed:
+- This is Phase 6 (Admin) of PLAN.md.
+- Remove hides a colour that a saved design uses and deletes an unused one. `GET /api/colours` returns Active colours plus the non-active ones the user's own designs use; the library, picker and favourites show Active only.
+- The colour form gets colour family chips; brand code and at least one finish are required; tags are the library categories.
+- "Open design" becomes "Open picture" (new tab). Admins cannot open another user's project.
+- Uploads: JPG, PNG and WebP, 1 to 10 MB. Default finish starts as Matte.
+- Sessions are measured on the server from signed-in requests; a gap over 30 minutes starts a new one.
+- KPIs come from an activity log that starts empty. "Designs saved" counts the first save of each design.
+- Admin lists load in full and filter in the browser; no paging.
+
 ### Phase 9: Polish and release
 
 ## Progress log
@@ -215,3 +236,7 @@ Agreed:
 - Preview download (checkpoint 7.5): "Download image" saves the painted picture of the open trial as `<project>-<trial>.png`; a failure shows an error. Client type check passes. Not yet run by the owner.
 - Dashboard real designs (checkpoint 7.6): cards list saved projects with their painted picture, saved date and colour dots, and open the preview; search, filter and sort work on them; favourite and rename are saved. Error state added. Duplicate, download and delete are disabled until 7.7. Client type check passes. Not yet run by the owner.
 - Dashboard actions (checkpoint 7.7): duplicate, delete with Undo (sent when the message closes or the page is left) and PNG download of the saved picture work. Phase 7 complete. Client type check passes. Not yet run by the owner.
+- Admin colours API (checkpoint 8.1): `GET /api/colours/all`, `POST /api/colours`, `PUT /api/colours/:id`, `DELETE /api/colours/:id` (admin only; zod-checked, a taken brand code gives 409). Delete returns the hidden colour when a saved design uses it, or null when it was deleted. Library, picker and favourites filter to Active. `requireAuth`/`requireAdmin` import the user repository by file to avoid a circular import. Client and server type checks pass. Not yet run by the owner.
+- Admin Colours page (checkpoint 8.2): the page lists every colour from the API and adds, edits and removes them (`useAllColours`, `useSaveColour`, `useDeleteColour`; writes refresh the library and picker too). The form gained colour family chips, requires brand code, family and a finish, uses the library categories as tags, stays open while saving and shows the server's message when refused. Remove says whether the colour was removed or hidden. New shared `AdminLoadError` (load error with Try again) for the admin pages. Mock colours removed; the Saved designs mock keeps its own colour names until 8.4. Client type check passes. Not yet run by the owner.
+- Admin users (checkpoint 8.3): `GET /api/users` (admin only) returns every account, newest first, with the number of projects it owns (unsaved ones too; one grouped count). The Users page reads it through `useUsers`: real role, joined date and total, and the "We couldn't load the users" alert with Try again. No "No users yet" state, because the admin is always in the list. The mock owners moved to `ADMIN_DESIGN_OWNERS` until 8.4. Client and server type checks pass. Not yet run by the owner.
+- Admin saved designs (checkpoint 8.4): `GET /api/projects/all` (admin only, declared before `/:id`) returns every saved design, newest first, with the owner's id, name and email; a design whose owner is gone is left out. The page reads it through `useAllDesigns`, with colour names from `useAllColours`: real picture, date and dots, owner options from the list, search also by owner email, load error and "No saved designs yet". "Open picture" opens the saved picture in a new tab. `EmptyState` can go without a button and the open `AdminSelect` list scrolls. All mock designs, owners and colours removed. Client and server type checks pass. Not yet run by the owner.

@@ -7,4 +7,5 @@ export interface User {
   passwordHash: string;
   role: UserRole;
   favouriteColourIds: Types.ObjectId[];
+  createdAt: Date;
 }

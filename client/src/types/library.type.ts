@@ -26,9 +26,3 @@ export interface ActiveFilter {
   value: string;
   tag: TagFamily;
 }
-
-export interface NamedColour {
-  name: string;
-  code: string;
-  hex: string;
-}

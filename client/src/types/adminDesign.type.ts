@@ -1,21 +1,8 @@
-import type { RoomType } from "./landing.type";
-
 export type AdminDesignSort = "Newest first" | "Owner A to Z";
-
-export interface AdminDesign {
-  id: number;
-  title: string;
-  // Matches an AdminUser id.
-  ownerId: number;
-  date: string;
-  room: RoomType;
-  wallColour: string;
-}
-
-export type AdminDesignOwnerFilter = string;
 
 export interface AdminDesignFilters {
   query: string;
-  owner: AdminDesignOwnerFilter;
+  // An owner's name, or "All owners".
+  owner: string;
   sort: AdminDesignSort;
 }

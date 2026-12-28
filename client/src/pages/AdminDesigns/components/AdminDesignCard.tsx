@@ -1,41 +1,51 @@
 import { Eye } from "lucide-react";
+import type { AdminDesign, Colour } from "@shared";
 
 import { Button, ChipCard, ColourBlock } from "@/components/ui";
-import { RoomScene } from "@/components/ui/room";
-import { ADMIN_USER_TINTS } from "@/constants";
-import type { AdminDesign } from "@/types";
+import { DESIGN_MAX_DOTS } from "@/constants";
 import {
+  getCardTint,
   getDesignColours,
-  getDesignOwner,
   getInitials,
-  getOwnerIndex,
+  getSavedLabel,
+  getThumbnailUrl,
   TAG_FAMILY_CLASSES,
 } from "@/utils";
 
 export interface AdminDesignCardProps {
   design: AdminDesign;
-  onView: (id: number) => void;
+  colours: Colour[];
+  onView: (id: string) => void;
 }
 
-export const AdminDesignCard = ({ design, onView }: AdminDesignCardProps) => {
-  const owner = getDesignOwner(design);
-  const tint =
-    ADMIN_USER_TINTS[getOwnerIndex(design) % ADMIN_USER_TINTS.length];
+export const AdminDesignCard = ({
+  design,
+  colours,
+  onView,
+}: AdminDesignCardProps) => {
+  const { owner } = design;
+  // By owner, so one person's designs share a colour.
+  const tint = getCardTint(owner.id);
   const tintClasses = TAG_FAMILY_CLASSES[tint];
 
   return (
     <ChipCard family={tint} hole>
       <button
         type="button"
-        aria-label={`View ${design.title} by ${owner.name}`}
+        aria-label={`View ${design.name} by ${owner.name}`}
         onClick={() => onView(design.id)}
         className="relative ml-2.5 block h-[148px] w-[calc(100%-10px)] cursor-pointer focus-visible:shadow-ring focus-visible:outline-none"
       >
-        <RoomScene room={design.room} wallColour={design.wallColour} />
+        <img
+          src={getThumbnailUrl(design.previewUrl)}
+          alt=""
+          loading="lazy"
+          className="size-full object-cover"
+        />
       </button>
       <div className="flex flex-col gap-2 py-3.5 pr-4 pb-4 pl-6">
         <span className="font-display text-xl leading-[26px]">
-          {design.title}
+          {design.name}
         </span>
         <div className="flex items-center gap-2">
           <span
@@ -47,22 +57,26 @@ export const AdminDesignCard = ({ design, onView }: AdminDesignCardProps) => {
             {owner.name}
           </span>
         </div>
-        <span className="text-body-sm text-ink-muted">{design.date}</span>
+        <span className="text-body-sm text-ink-muted">
+          {getSavedLabel(design.savedAt)}
+        </span>
         <div className="mt-1.5 flex items-center justify-between">
           <div className="flex gap-1.5">
-            {getDesignColours(design).map((colour) => (
-              <ColourBlock
-                key={colour.hex}
-                hex={colour.hex}
-                className="size-[22px] rounded-full"
-              />
-            ))}
+            {getDesignColours(design, colours)
+              .slice(0, DESIGN_MAX_DOTS)
+              .map((colour) => (
+                <ColourBlock
+                  key={colour.id}
+                  hex={colour.hex}
+                  className="size-[22px] rounded-full"
+                />
+              ))}
           </div>
           <Button
             variant="outline"
             size="sm"
             iconOnly
-            aria-label={`View ${design.title}`}
+            aria-label={`View ${design.name}`}
             onClick={() => onView(design.id)}
           >
             <Eye />

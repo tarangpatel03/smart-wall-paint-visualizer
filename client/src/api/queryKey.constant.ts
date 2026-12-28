@@ -1,10 +1,15 @@
 import { createQueryKeys } from "./queryKeyFactory.util";
 
 const authKeys = createQueryKeys("auth");
+const colourKeys = createQueryKeys("colours");
+const projectKeys = createQueryKeys("projects");
 
 export const QUERY_KEYS = {
   auth: { ...authKeys, me: [...authKeys.all, "me"] as const },
-  colours: createQueryKeys("colours"),
-  projects: createQueryKeys("projects"),
+  // admin: every colour, whatever its status.
+  colours: { ...colourKeys, admin: [...colourKeys.all, "admin"] as const },
+  // admin: every user's saved designs.
+  projects: { ...projectKeys, admin: [...projectKeys.all, "admin"] as const },
   segments: createQueryKeys("segments"),
+  users: createQueryKeys("users"),
 };

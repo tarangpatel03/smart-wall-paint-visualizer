@@ -1,24 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 
+import { useAllColours, useDeleteColour, useSaveColour } from "@/api";
 import {
-  ADMIN_COLOURS,
-  ADMIN_COLOURS_LOAD_MS,
+  ADMIN_COLOUR_DELETE_ERROR,
   ADMIN_COLOURS_TOAST_MS,
   EMPTY_ADMIN_COLOUR_FILTERS,
   EMPTY_ADMIN_COLOUR_FORM,
 } from "@/constants";
 import type {
-  AdminColour,
   AdminColourDialog,
   AdminColourFilters,
   AdminColourForm,
 } from "@/types";
-import { filterAdminColours, getNextColourId, isValidHex } from "@/utils";
+import { filterAdminColours, getAdminColourErrors } from "@/utils";
 
 export const useAdminColours = () => {
-  const [isLoading, setIsLoading] = useState(true);
-  const [colours, setColours] = useState<AdminColour[]>(ADMIN_COLOURS);
+  const coloursQuery = useAllColours();
+  const saveMutation = useSaveColour();
+  const deleteMutation = useDeleteColour();
   const [filters, setFilters] = useState<AdminColourFilters>(
     EMPTY_ADMIN_COLOUR_FILTERS,
   );
@@ -28,16 +28,7 @@ export const useAdminColours = () => {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number>(0);
 
-  useEffect(() => {
-    const timer = window.setTimeout(
-      () => setIsLoading(false),
-      ADMIN_COLOURS_LOAD_MS,
-    );
-    return () => {
-      window.clearTimeout(timer);
-      window.clearTimeout(toastTimerRef.current);
-    };
-  }, []);
+  useEffect(() => () => window.clearTimeout(toastTimerRef.current), []);
 
   const showToast = (message: string) => {
     window.clearTimeout(toastTimerRef.current);
@@ -48,100 +39,89 @@ export const useAdminColours = () => {
     );
   };
 
-  const visibleColours = filterAdminColours(colours, filters);
-  const hasFilters =
-    filters.query.trim() !== "" ||
-    filters.brand !== EMPTY_ADMIN_COLOUR_FILTERS.brand ||
-    filters.status !== EMPTY_ADMIN_COLOUR_FILTERS.status;
+  const colours = coloursQuery.data ?? [];
   const editId = dialog?.editId ?? null;
   const targetColour = colours.find((colour) => colour.id === editId) ?? null;
 
-  const updateFilters = (changes: Partial<AdminColourFilters>) =>
-    setFilters((current) => ({ ...current, ...changes }));
-  const clearFilters = () => setFilters(EMPTY_ADMIN_COLOUR_FILTERS);
-
-  const updateForm = (changes: Partial<AdminColourForm>) =>
-    setForm((current) => ({ ...current, ...changes }));
-  const closeDialog = () => setDialog(null);
-
-  const openAdd = () => {
-    setForm(EMPTY_ADMIN_COLOUR_FORM);
-    setHasTried(false);
-    setDialog({ type: "form", editId: null });
-  };
-
-  const openEdit = (id: number) => {
-    const colour = colours.find((item) => item.id === id);
-    if (!colour) return;
-    setForm({
-      name: colour.name,
-      hex: colour.hex,
-      code: colour.code,
-      brand: colour.brand,
-      finishes: colour.finishes,
-      tags: colour.tags,
-      status: colour.status,
-    });
+  const openForm = (id: string | null, values: AdminColourForm) => {
+    saveMutation.reset();
+    setForm(values);
     setHasTried(false);
     setDialog({ type: "form", editId: id });
   };
 
-  const openDelete = (id: number) => setDialog({ type: "delete", editId: id });
+  const openEdit = (id: string) => {
+    const colour = colours.find((item) => item.id === id);
+    if (!colour) return;
+    const { id: _id, ...values } = colour;
+    openForm(id, values);
+  };
 
-  const nameError =
-    hasTried && !form.name.trim() ? "Give this colour a name." : undefined;
-  const hexError = !isValidHex(form.hex)
-    ? "Use a HEX like #A9C7C0."
-    : undefined;
+  // A running save keeps its dialog, so a refused colour can be corrected.
+  const closeDialog = () => {
+    if (!saveMutation.isPending) setDialog(null);
+  };
+
+  const errors = getAdminColourErrors(form);
 
   const saveColour = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!form.name.trim() || hexError) {
+    if (saveMutation.isPending) return;
+    const { family } = form;
+    if (family === null || Object.keys(errors).length > 0) {
       setHasTried(true);
       return;
     }
-    const values = { ...form, name: form.name.trim() };
-    if (editId === null) {
-      setColours((current) => [
-        ...current,
-        { id: getNextColourId(current), ...values },
-      ]);
-      showToast("Colour added");
-    } else {
-      setColours((current) =>
-        current.map((colour) =>
-          colour.id === editId ? { id: editId, ...values } : colour,
-        ),
-      );
-      showToast("Colour updated");
-    }
-    closeDialog();
+    saveMutation.mutate(
+      { id: editId, ...form, family },
+      {
+        onSuccess: () => {
+          setDialog(null);
+          showToast(editId === null ? "Colour added" : "Colour updated");
+        },
+      },
+    );
   };
 
   const removeColour = () => {
-    setColours((current) => current.filter((colour) => colour.id !== editId));
-    closeDialog();
-    showToast("Colour removed");
+    if (editId === null) return;
+    setDialog(null);
+    deleteMutation.mutate(editId, {
+      onSuccess: (hidden) =>
+        showToast(
+          hidden
+            ? "Colour hidden. Saved designs still use it."
+            : "Colour removed",
+        ),
+      onError: () => showToast(ADMIN_COLOUR_DELETE_ERROR),
+    });
   };
 
   return {
-    isLoading,
-    colours,
-    visibleColours,
+    isLoading: coloursQuery.isPending,
+    // A failed background refresh keeps showing the list already loaded.
+    isError: coloursQuery.isError && !coloursQuery.data,
+    retry: () => void coloursQuery.refetch(),
+    isEmpty: coloursQuery.data?.length === 0,
+    total: colours.length,
+    visibleColours: filterAdminColours(colours, filters),
     filters,
-    hasFilters,
     dialog,
     form,
     targetColour,
-    nameError,
-    hexError,
+    // The HEX is checked while typing, the rest once a save was tried.
+    errors: hasTried ? errors : { hex: errors.hex },
+    isSaving: saveMutation.isPending,
+    saveError: saveMutation.error?.message,
     toastMessage,
-    updateFilters,
-    clearFilters,
-    updateForm,
-    openAdd,
+    updateFilters: (changes: Partial<AdminColourFilters>) =>
+      setFilters((current) => ({ ...current, ...changes })),
+    clearFilters: () => setFilters(EMPTY_ADMIN_COLOUR_FILTERS),
+    updateForm: (changes: Partial<AdminColourForm>) =>
+      setForm((current) => ({ ...current, ...changes })),
+    openAdd: () => openForm(null, EMPTY_ADMIN_COLOUR_FORM),
     openEdit,
-    openDelete,
+    openDelete: (id: string) => setDialog({ type: "delete", editId: id }),
     closeDialog,
     saveColour,
     removeColour,

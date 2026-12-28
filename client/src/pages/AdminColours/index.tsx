@@ -1,6 +1,7 @@
 import { Palette, Plus, Search } from "lucide-react";
 
 import {
+  AdminLoadError,
   AdminPageHeader,
   Button,
   ConfirmModal,
@@ -9,15 +10,13 @@ import {
   SkeletonGroup,
   Toast,
 } from "@/components/ui";
-import { ADMIN_COLOURS_TOTAL } from "@/constants";
 import { useAdminColours } from "@/hooks";
 import { ColourFormModal, ColoursTable, ColoursToolbar } from "./components";
 
 const AdminColours = () => {
   const colourState = useAdminColours();
-  const { isLoading, colours, visibleColours, filters, dialog, targetColour } =
+  const { isLoading, isError, isEmpty, visibleColours, dialog, targetColour } =
     colourState;
-  const hasNone = colours.length === 0;
 
   return (
     <div className="flex flex-col gap-6">
@@ -30,9 +29,9 @@ const AdminColours = () => {
         </Button>
       </AdminPageHeader>
 
-      {!hasNone && (
+      {!isEmpty && !isError && (
         <ColoursToolbar
-          filters={filters}
+          filters={colourState.filters}
           onChange={colourState.updateFilters}
         />
       )}
@@ -45,7 +44,12 @@ const AdminColours = () => {
         >
           <Skeleton rounded="lg" className="h-16" />
         </SkeletonGroup>
-      ) : hasNone ? (
+      ) : isError ? (
+        <AdminLoadError
+          title="We couldn’t load the colours"
+          onRetry={colourState.retry}
+        />
+      ) : isEmpty ? (
         <EmptyState
           icon={Palette}
           family="peach"
@@ -75,7 +79,7 @@ const AdminColours = () => {
             onDelete={colourState.openDelete}
           />
           <p aria-live="polite" className="text-body-sm text-ink-muted">
-            Showing {visibleColours.length} of {ADMIN_COLOURS_TOTAL} colours
+            Showing {visibleColours.length} of {colourState.total} colours
           </p>
         </>
       )}
@@ -84,8 +88,9 @@ const AdminColours = () => {
         <ColourFormModal
           isEdit={dialog.editId !== null}
           form={colourState.form}
-          nameError={colourState.nameError}
-          hexError={colourState.hexError}
+          errors={colourState.errors}
+          saveError={colourState.saveError}
+          isSaving={colourState.isSaving}
           onChange={colourState.updateForm}
           onSubmit={colourState.saveColour}
           onClose={colourState.closeDialog}

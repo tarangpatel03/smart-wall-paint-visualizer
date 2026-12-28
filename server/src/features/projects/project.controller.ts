@@ -14,6 +14,7 @@ import {
   deleteProject,
   duplicateProject,
   getProject,
+  listAllDesigns,
   listProjects,
   saveDesign,
   saveWalls,
@@ -56,6 +57,10 @@ export const saveDesignHandler: RequestHandler = async (req, res) => {
 
 export const listProjectsHandler: RequestHandler = async (_req, res) => {
   sendResponse(res, 200, "OK", await listProjects(res.locals.userId as string));
+};
+
+export const listAllDesignsHandler: RequestHandler = async (_req, res) => {
+  sendResponse(res, 200, "OK", await listAllDesigns());
 };
 
 export const updateProjectHandler: RequestHandler = async (req, res) => {

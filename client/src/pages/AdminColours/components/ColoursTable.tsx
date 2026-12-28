@@ -1,11 +1,12 @@
+import type { Colour } from "@shared";
+
 import { ADMIN_COLOUR_GRID_CLASS } from "@/constants";
 import { ColourRow } from "./ColourRow";
-import type { AdminColour } from "@/types";
 
 export interface ColoursTableProps {
-  colours: AdminColour[];
-  onEdit: (id: number) => void;
-  onDelete: (id: number) => void;
+  colours: Colour[];
+  onEdit: (id: string) => void;
+  onDelete: (id: string) => void;
 }
 
 export const ColoursTable = ({

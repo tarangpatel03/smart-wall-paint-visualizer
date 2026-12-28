@@ -5,6 +5,7 @@ import {
   createProject,
   deleteProject,
   duplicateProject,
+  getAllDesigns,
   getProject,
   getProjects,
   saveDesign,
@@ -39,6 +40,9 @@ export const useProject = (id: string) =>
 
 export const useProjects = () =>
   useQuery({ queryKey: QUERY_KEYS.projects.lists(), queryFn: getProjects });
+
+export const useAllDesigns = () =>
+  useQuery({ queryKey: QUERY_KEYS.projects.admin, queryFn: getAllDesigns });
 
 // These writes return the project, so its detail cache is filled without a refetch.
 const useSetProjectCache = () => {

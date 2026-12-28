@@ -1,31 +1,32 @@
 import { ExternalLink, X } from "lucide-react";
+import type { AdminDesign, Colour } from "@shared";
 
 import { Button, ButtonLink, ColourBlock, Modal } from "@/components/ui";
-import { RoomScene } from "@/components/ui/room";
-import { ADMIN_USER_TINTS, ROUTE_PATHS } from "@/constants";
-import type { AdminDesign } from "@/types";
 import {
-  getDesignColoursUsed,
-  getDesignOwner,
+  getCardTint,
+  getDesignColours,
   getInitials,
-  getOwnerIndex,
+  getSavedLabel,
   TAG_FAMILY_CLASSES,
 } from "@/utils";
 
 export interface DesignViewModalProps {
   design: AdminDesign;
+  colours: Colour[];
   onClose: () => void;
 }
 
 const sectionLabelClassName =
   "text-caption font-bold tracking-[0.06em] text-ink-muted uppercase";
 
-export const DesignViewModal = ({ design, onClose }: DesignViewModalProps) => {
-  const owner = getDesignOwner(design);
-  const tint =
-    TAG_FAMILY_CLASSES[
-      ADMIN_USER_TINTS[getOwnerIndex(design) % ADMIN_USER_TINTS.length]
-    ];
+export const DesignViewModal = ({
+  design,
+  colours,
+  onClose,
+}: DesignViewModalProps) => {
+  const { owner } = design;
+  const tint = TAG_FAMILY_CLASSES[getCardTint(owner.id)];
+  const usedColours = getDesignColours(design, colours);
 
   return (
     <Modal
@@ -39,10 +40,10 @@ export const DesignViewModal = ({ design, onClose }: DesignViewModalProps) => {
             id="design-view-title"
             className="font-display text-[28px] leading-[34px]"
           >
-            {design.title}
+            {design.name}
           </h2>
           <span className="text-body-sm text-ink-soft">
-            Saved {design.date}
+            {getSavedLabel(design.savedAt)}
           </span>
         </div>
         <Button variant="ghost" iconOnly aria-label="Close" onClick={onClose}>
@@ -50,8 +51,12 @@ export const DesignViewModal = ({ design, onClose }: DesignViewModalProps) => {
         </Button>
       </div>
 
-      <div className="relative h-[300px] overflow-hidden rounded-2xl ring-1 ring-line">
-        <RoomScene room={design.room} wallColour={design.wallColour} />
+      <div className="h-[300px] overflow-hidden rounded-2xl bg-linen ring-1 ring-line">
+        <img
+          src={design.previewUrl}
+          alt={`${design.name}, painted`}
+          className="size-full object-contain"
+        />
       </div>
       <p className="text-body-sm text-ink-soft">
         Colours on screen are a guide only. Test a sample in your room first.
@@ -72,34 +77,36 @@ export const DesignViewModal = ({ design, onClose }: DesignViewModalProps) => {
             </div>
           </div>
         </div>
-        <div className="flex flex-col gap-1.5">
-          <span className={sectionLabelClassName}>Colours used</span>
-          <div className="flex flex-wrap gap-3">
-            {getDesignColoursUsed(design).map((colour) => (
-              <div key={colour.hex} className="flex items-center gap-2">
-                <ColourBlock
-                  hex={colour.hex}
-                  label={colour.name}
-                  className="size-7 rounded-full"
-                />
-                <div className="flex flex-col">
-                  <b className="text-body-sm font-bold">{colour.name}</b>
-                  <span className="font-mono text-caption text-ink-muted">
-                    {colour.code}
-                  </span>
+        {usedColours.length > 0 && (
+          <div className="flex flex-col gap-1.5">
+            <span className={sectionLabelClassName}>Colours used</span>
+            <div className="flex flex-wrap gap-3">
+              {usedColours.map((colour) => (
+                <div key={colour.id} className="flex items-center gap-2">
+                  <ColourBlock
+                    hex={colour.hex}
+                    label={colour.name}
+                    className="size-7 rounded-full"
+                  />
+                  <div className="flex flex-col">
+                    <b className="text-body-sm font-bold">{colour.name}</b>
+                    <span className="font-mono text-caption text-ink-muted">
+                      {colour.code}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <div className="flex flex-wrap justify-end gap-2.5">
         <Button variant="outline" onClick={onClose}>
           Close
         </Button>
-        <ButtonLink to={ROUTE_PATHS.colourPreview}>
-          <ExternalLink /> Open design
+        <ButtonLink to={design.previewUrl} target="_blank" rel="noreferrer">
+          <ExternalLink /> Open picture
         </ButtonLink>
       </div>
     </Modal>

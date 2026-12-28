@@ -1,27 +1,26 @@
-import type { ColourBrand } from "@shared";
+import type {
+  ColourBrand,
+  ColourFamily,
+  ColourStatus,
+  SaveColourRequest,
+} from "@shared";
 
-import type { FinishName } from "./landing.type";
-
-export type AdminColourStatus = "Active" | "Draft" | "Hidden";
-
-export type AdminColourTag = "Living Room" | "Bedroom" | "Kitchen" | "Accent";
-
-export interface AdminColour {
-  id: number;
-  name: string;
-  hex: string;
-  code: string;
-  brand: ColourBrand;
-  finishes: FinishName[];
-  tags: AdminColourTag[];
-  status: AdminColourStatus;
+export interface AdminColourForm extends Omit<SaveColourRequest, "family"> {
+  // Null until the admin picks one.
+  family: ColourFamily | null;
 }
 
-export type AdminColourForm = Omit<AdminColour, "id">;
+export interface AdminColourErrors {
+  name?: string;
+  hex?: string;
+  code?: string;
+  family?: string;
+  finishes?: string;
+}
 
 export type AdminColourBrandFilter = ColourBrand | "All brands";
 
-export type AdminColourStatusFilter = AdminColourStatus | "All statuses";
+export type AdminColourStatusFilter = ColourStatus | "All statuses";
 
 export interface AdminColourFilters {
   query: string;
@@ -31,6 +30,6 @@ export interface AdminColourFilters {
 
 // Which dialog is open. The form dialog edits the colour with editId, or adds one when editId is null.
 export type AdminColourDialog =
-  | { type: "form"; editId: number | null }
-  | { type: "delete"; editId: number }
+  | { type: "form"; editId: string | null }
+  | { type: "delete"; editId: string }
   | null;

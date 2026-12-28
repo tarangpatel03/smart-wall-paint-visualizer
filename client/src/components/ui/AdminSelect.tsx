@@ -47,7 +47,7 @@ export const AdminSelect = <T extends string>({
           <div
             role="listbox"
             aria-label={label}
-            className="absolute top-14 left-0 z-30 flex w-full min-w-[200px] flex-col gap-0.5 rounded-2xl bg-surface p-1.5 shadow-md ring-1 ring-line"
+            className="absolute top-14 left-0 z-30 flex max-h-80 w-full min-w-[200px] flex-col gap-0.5 overflow-y-auto rounded-2xl bg-surface p-1.5 shadow-md ring-1 ring-line"
           >
             {options.map((option) => (
               <button
@@ -56,7 +56,7 @@ export const AdminSelect = <T extends string>({
                 role="option"
                 aria-selected={option === value}
                 onClick={() => pick(option)}
-                className={`flex h-11 w-full cursor-pointer items-center gap-2 rounded-lg px-3 text-left text-[15px] hover:bg-linen focus-visible:shadow-ring focus-visible:outline-none ${
+                className={`flex h-11 w-full flex-none cursor-pointer items-center gap-2 rounded-lg px-3 text-left text-[15px] hover:bg-linen focus-visible:shadow-ring focus-visible:outline-none ${
                   option === value
                     ? "bg-brand-50 font-bold text-brand-800"
                     : "font-medium text-ink"

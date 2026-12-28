@@ -1,11 +1,13 @@
+import type { AdminUser } from "@shared";
+
 import { Tag } from "@/components/ui";
 import {
   ADMIN_USER_GRID_CLASS,
   ADMIN_USER_ROLE_FAMILY,
+  ADMIN_USER_ROLE_LABELS,
   ADMIN_USER_TINTS,
 } from "@/constants";
-import type { AdminUser } from "@/types";
-import { getInitials, TAG_FAMILY_CLASSES } from "@/utils";
+import { getInitials, getJoinedLabel, TAG_FAMILY_CLASSES } from "@/utils";
 
 export interface UserRowProps {
   user: AdminUser;
@@ -39,15 +41,17 @@ export const UserRow = ({ user, index }: UserRowProps) => {
       </div>
       <div className="flex items-center gap-2">
         <span className={cellLabelClassName}>Role</span>
-        <Tag family={ADMIN_USER_ROLE_FAMILY[user.role]}>{user.role}</Tag>
+        <Tag family={ADMIN_USER_ROLE_FAMILY[user.role]}>
+          {ADMIN_USER_ROLE_LABELS[user.role]}
+        </Tag>
       </div>
       <div className="flex items-center gap-2">
         <span className={cellLabelClassName}>Joined</span>
-        <span className="text-body-sm">{user.joined}</span>
+        <span className="text-body-sm">{getJoinedLabel(user.createdAt)}</span>
       </div>
       <div className="flex items-center gap-2 lg:hidden xl:flex">
         <span className={cellLabelClassName}>Projects</span>
-        <span className="font-mono text-body-sm">{user.projects}</span>
+        <span className="font-mono text-body-sm">{user.projectCount}</span>
       </div>
     </li>
   );

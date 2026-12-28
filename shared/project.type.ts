@@ -92,6 +92,11 @@ export interface ProjectSummary {
   savedAt: string;
 }
 
+// A saved design as the admin list shows it.
+export interface AdminDesign extends ProjectSummary {
+  owner: { id: string; name: string; email: string };
+}
+
 // At least one field is required.
 export interface UpdateProjectRequest {
   name?: string;
