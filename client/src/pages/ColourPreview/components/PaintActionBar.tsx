@@ -7,6 +7,8 @@ import { getPaintStatusText } from "@/utils";
 export interface PaintActionBarProps {
   status: PaintStatus;
   hasChanges: boolean;
+  // The photo is painted, so it can be saved or downloaded.
+  isReady: boolean;
   onBack: () => void;
   onDownload: () => void;
   onSave: () => void;
@@ -15,6 +17,7 @@ export interface PaintActionBarProps {
 export const PaintActionBar = ({
   status,
   hasChanges,
+  isReady,
   onBack,
   onDownload,
   onSave,
@@ -36,14 +39,14 @@ export const PaintActionBar = ({
       <Button
         variant="secondary"
         size="lg"
-        disabled={isBusy}
+        disabled={isBusy || !isReady}
         onClick={onDownload}
         className="max-sm:ml-auto"
       >
         <Download className="size-5" />
         Download image
       </Button>
-      <Button size="lg" disabled={isBusy} onClick={onSave}>
+      <Button size="lg" disabled={isBusy || !isReady} onClick={onSave}>
         <Save className="size-5" />
         {isBusy ? "Saving…" : "Save"}
       </Button>

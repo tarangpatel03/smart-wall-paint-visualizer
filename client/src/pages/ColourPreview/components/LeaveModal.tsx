@@ -3,12 +3,14 @@ import { TriangleAlert } from "lucide-react";
 import { Button, Modal } from "@/components/ui";
 
 export interface LeaveModalProps {
+  isReady: boolean;
   onLeave: () => void;
   onKeepEditing: () => void;
   onSaveAndLeave: () => void;
 }
 
 export const LeaveModal = ({
+  isReady,
   onLeave,
   onKeepEditing,
   onSaveAndLeave,
@@ -25,7 +27,11 @@ export const LeaveModal = ({
       they’ll be lost.
     </p>
     <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-      <Button onClick={onSaveAndLeave} className="sm:col-span-2">
+      <Button
+        onClick={onSaveAndLeave}
+        disabled={!isReady}
+        className="sm:col-span-2"
+      >
         Save and leave
       </Button>
       <Button variant="outline" onClick={onKeepEditing}>

@@ -1,7 +1,7 @@
-import type { Colour, Wall } from "@shared";
+import type { Colour, Wall, PaintTrial } from "@shared";
 
 import { BRAND_ALL, FINISHES } from "@/constants";
-import type { ColourListFilter, PaintStatus, PaintTrial } from "@/types";
+import type { ColourListFilter, PaintStatus } from "@/types";
 
 export interface ColourQuery {
   search: string;
@@ -83,4 +83,23 @@ export const getPaintStatusText = (
   if (status === "saving") return "Saving…";
   if (status === "saved") return "All changes saved";
   return hasChanges ? "Unsaved changes" : "No changes yet";
+};
+
+// Saved trials matched to the walls as they are now, which may have been edited since the save.
+export const restoreTrials = (trials: PaintTrial[], walls: Wall[]) => {
+  const visible = walls.filter((wall) => !wall.isHidden);
+  return trials.map((trial) => ({
+    ...trial,
+    wallColourIds: trial.isDualTone
+      ? Object.fromEntries(
+          walls.map((wall) => [
+            wall.id,
+            trial.wallColourIds[wall.id] ?? trial.colourId,
+          ]),
+        )
+      : {},
+    selectedWallId: visible.some((wall) => wall.id === trial.selectedWallId)
+      ? trial.selectedWallId
+      : (visible[0]?.id ?? ""),
+  }));
 };

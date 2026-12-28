@@ -1,11 +1,11 @@
 import { useRef } from "react";
-import type { CSSProperties, PointerEvent } from "react";
-import type { Colour, Wall } from "@shared";
+import type { CSSProperties, PointerEvent, RefObject } from "react";
+import type { Colour, Wall, PaintTrial } from "@shared";
 
 import { Button, Tag } from "@/components/ui";
 import { CompareIcon } from "@/components/ui/icons";
 import { useCompareSlider, usePaintRender } from "@/hooks";
-import type { CompareMode, PaintTrial, ViewState } from "@/types";
+import type { CompareMode, ViewState } from "@/types";
 import { getPhotoFrameStyle, pointsToPath } from "@/utils";
 
 export interface PaintCanvasProps {
@@ -19,6 +19,8 @@ export interface PaintCanvasProps {
   view: ViewState;
   isPanning: boolean;
   onPan: (dx: number, dy: number) => void;
+  canvasRef: RefObject<HTMLCanvasElement | null>;
+  onPainted: (isPainted: boolean) => void;
 }
 
 export const PaintCanvas = ({
@@ -32,21 +34,18 @@ export const PaintCanvas = ({
   view,
   isPanning,
   onPan,
+  canvasRef,
+  onPainted,
 }: PaintCanvasProps) => {
   const lastPanRef = useRef<{ x: number; y: number } | null>(null);
   const { position, handleChange } = useCompareSlider();
-  const {
-    canvasRef,
-    isLoading,
-    isError,
-    isSegmenting,
-    progress,
-    retry,
-  } = usePaintRender({
+  const { isLoading, isError, isSegmenting, progress, retry } = usePaintRender({
     imageUrl,
     walls,
     colours,
     trial,
+    canvasRef,
+    onPainted,
   });
   // The one runtime value Tailwind cannot know in advance. Everything else is a class.
   const positionStyle = {

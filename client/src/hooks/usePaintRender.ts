@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import type { Colour, Wall } from "@shared";
+import type { RefObject } from "react";
+import type { Colour, Wall, PaintTrial } from "@shared";
 
 import { useSegmentation } from "@/api";
 import { PAINT_MAX_SIDE } from "@/constants";
-import type { PaintTrial } from "@/types";
 import {
   getFinishSheen,
   getLuminance,
@@ -35,16 +35,20 @@ export interface PaintRenderOptions {
   walls: Wall[];
   colours: Colour[];
   trial: PaintTrial;
+  canvasRef: RefObject<HTMLCanvasElement | null>;
+  // Tells when the canvas holds the painted photo. Must be stable.
+  onPainted: (isPainted: boolean) => void;
 }
 
-// Paints the trial on the user's photo, in the browser. Returns the canvas to show.
+// Paints the trial on the user's photo, in the browser.
 export const usePaintRender = ({
   imageUrl,
   walls,
   colours,
   trial,
+  canvasRef,
+  onPainted,
 }: PaintRenderOptions) => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const preparedRef = useRef<PreparedPhoto | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
@@ -62,6 +66,7 @@ export const usePaintRender = ({
     preparedRef.current = null;
     setIsLoading(true);
     setIsError(false);
+    onPainted(false);
     // Masks wait for the analysis; a failed one leaves segments empty.
     if (isSegmenting) return;
 
@@ -118,7 +123,7 @@ export const usePaintRender = ({
     return () => {
       isCancelled = true;
     };
-  }, [imageUrl, walls, attempt, isSegmenting, segments]);
+  }, [imageUrl, walls, attempt, isSegmenting, segments, onPainted]);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
@@ -146,12 +151,12 @@ export const usePaintRender = ({
         0,
         0,
       );
+      onPainted(true);
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [readyKey, trial, colours]);
+  }, [readyKey, trial, colours, canvasRef, onPainted]);
 
   return {
-    canvasRef,
     isLoading,
     isError,
     isSegmenting,

@@ -1,7 +1,6 @@
 import { Link } from "react-router";
-import type { Colour, Wall } from "@shared";
+import type { Colour, Wall, PaintTrial } from "@shared";
 
-import type { PaintTrial } from "@/types";
 import { getWallColour } from "@/utils";
 
 export interface WallPickerProps {
@@ -78,7 +77,9 @@ export const WallPicker = ({
               <span className="flex min-w-0 flex-1 flex-col">
                 <b className="text-body-sm font-bold">{wall.name}</b>
                 <span className="truncate text-caption text-ink-soft">
-                  {colour ? `${colour.name} · ${colour.code}` : "Loading colour…"}
+                  {colour
+                    ? `${colour.name} · ${colour.code}`
+                    : "Loading colour…"}
                 </span>
               </span>
               <span

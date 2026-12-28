@@ -1,4 +1,6 @@
-import type { ColourListFilter, PaintStatus, PaintTrial } from "@/types";
+import type { PaintTrial } from "@shared";
+
+import type { ColourListFilter, PaintStatus } from "@/types";
 import { LIBRARY_BRANDS } from "./library.constant";
 
 export const MAX_TRIALS = 4;
@@ -14,10 +16,6 @@ export const BRIGHTNESS_MIN = -20;
 export const BRIGHTNESS_MAX = 20;
 
 export const BRIGHTNESS_DEFAULT = 0;
-
-export const SAVE_MS = 1200;
-
-export const DOWNLOAD_MS = 900;
 
 export const BRAND_ALL = "All brands";
 
@@ -59,7 +57,9 @@ export const PAINT_TOAST_MESSAGES: Record<
 > = {
   saving: "Saving your design…",
   saved: "Design saved to your dashboard",
+  saveFailed: "Couldn't save your design. Try again.",
   downloaded: "Image downloaded",
+  downloadFailed: "Couldn't download the image. Try again.",
 };
 
 export const LIGHTING_NOTE =

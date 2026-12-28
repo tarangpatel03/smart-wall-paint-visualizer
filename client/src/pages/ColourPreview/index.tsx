@@ -39,7 +39,7 @@ const ColourPreview = () => {
 
   const handleSaveAndLeave = () => {
     paint.setIsLeaveOpen(false);
-    paint.save(goBack);
+    void paint.save(goBack);
   };
 
   // Without a visible wall there is nothing to paint.
@@ -102,6 +102,8 @@ const ColourPreview = () => {
               view={paint.view}
               isPanning={paint.isPanning}
               onPan={paint.panBy}
+              canvasRef={paint.canvasRef}
+              onPainted={paint.setIsPainted}
             />
             <LightingNote />
             <div className="lg:hidden">
@@ -124,9 +126,10 @@ const ColourPreview = () => {
         <PaintActionBar
           status={paint.status}
           hasChanges={paint.hasChanges}
+          isReady={paint.isReady}
           onBack={handleBack}
           onDownload={paint.download}
-          onSave={() => paint.save()}
+          onSave={() => void paint.save()}
         />
       </>
     );
@@ -149,6 +152,7 @@ const ColourPreview = () => {
 
       {paint.isLeaveOpen && (
         <LeaveModal
+          isReady={paint.isReady}
           onLeave={goBack}
           onKeepEditing={() => paint.setIsLeaveOpen(false)}
           onSaveAndLeave={handleSaveAndLeave}

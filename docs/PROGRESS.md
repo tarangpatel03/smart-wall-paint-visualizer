@@ -139,8 +139,8 @@ Agreed:
 | 7.1 | Save design API | done |
 | 7.2 | List and manage API | done |
 | 7.3 | Client API layer | done |
-| 7.4 | Preview: save and reopen trials | todo |
-| 7.5 | Download PNG from the preview | todo |
+| 7.4 | Preview: save and reopen trials | done |
+| 7.5 | Download PNG from the preview | done |
 | 7.6 | Dashboard: real designs | todo |
 | 7.7 | Dashboard: duplicate, delete, download | todo |
 
@@ -211,3 +211,5 @@ Agreed:
 - Client API layer (checkpoint 7.3): `getProjects`, `saveDesign`, `updateProject`, `duplicateProject`, `deleteProject` and hooks `useProjects`, `useSaveDesign` (uploads the painted picture, then saves), `useUpdateProject`, `useDuplicateProject`, `useDeleteProject`; shared `UpdateProjectRequest`. No screen uses them yet. Client and server type checks pass.
 - Preview paint fix: overlapping walls get one coat (the later wall wins), and every wall is shaded against the average light of all walls, so polygon and brush areas match detected ones. Client type check passes. Not yet run by the owner.
 - Pixel eraser: an eraser drag rubs out just that area from every visible wall under it (detected, polygon, brush), with Undo. Walls keep the drags in `erased` (saved with the project); brushing again on a brush wall paints back. Client and server type checks pass. Not yet run by the owner.
+- Preview save (checkpoint 7.4): Save uploads the painted canvas as JPG and stores the trials; a project reopens with its saved trials (`restoreTrials` repairs them after wall edits). Save, Download and "Save and leave" wait until the photo is painted; a failed save shows an error. Download stays mock until 7.5. Client type check passes. Not yet run by the owner.
+- Preview download (checkpoint 7.5): "Download image" saves the painted picture of the open trial as `<project>-<trial>.png`; a failure shows an error. Client type check passes. Not yet run by the owner.

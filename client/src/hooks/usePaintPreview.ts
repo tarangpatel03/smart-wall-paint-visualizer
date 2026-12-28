@@ -1,42 +1,53 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import type { PaintTrial } from "@shared";
 import {
   useAuth,
   useColours,
   useProject,
+  useSaveDesign,
   useToggleFavouriteColour,
 } from "@/api";
 import {
   BRAND_ALL,
   createTrial,
-  DOWNLOAD_MS,
   MAX_TRIALS,
   PAINT_FAVOURITE_ERROR,
   PAINT_RECENT_MAX,
-  SAVE_MS,
 } from "@/constants";
 import type {
   ColourListFilter,
   CompareMode,
   FinishName,
   PaintStatus,
-  PaintTrial,
 } from "@/types";
-import { filterColours } from "@/utils";
+import {
+  canvasToFile,
+  downloadFile,
+  filterColours,
+  restoreTrials,
+  toFileName,
+} from "@/utils";
 import { useCanvasView } from "./useCanvasView";
 
-// Mock preview state. Everything lives in the browser and is lost on reload.
+// Preview state of one project: saved trials are loaded once, then edited here until Save.
 export const usePaintPreview = (projectId: string) => {
   const project = useProject(projectId);
   const coloursQuery = useColours();
   const { user } = useAuth();
   const toggleFavouriteMutation = useToggleFavouriteColour();
+  const saveDesign = useSaveDesign();
+  // Saving keeps the same walls array, so the photo is not analysed again.
+  const projectWalls = project.data?.walls;
   const walls = useMemo(
-    () => project.data?.walls.filter((wall) => !wall.isHidden) ?? [],
-    [project.data],
+    () => projectWalls?.filter((wall) => !wall.isHidden) ?? [],
+    [projectWalls],
   );
-  const [trials, setTrials] = useState<PaintTrial[]>([
-    createTrial(1, "", ""),
-  ]);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [isPainted, setIsPainted] = useState(false);
+  const [loadedId, setLoadedId] = useState<string | null>(null);
+  // Counts edits, so changes made while saving stay unsaved.
+  const revisionRef = useRef(0);
+  const [trials, setTrials] = useState<PaintTrial[]>([createTrial(1, "", "")]);
   const [activeId, setActiveId] = useState(trials[0].id);
   const [compareMode, setCompareMode] = useState<CompareMode>("after");
   const { view, zoomIn, zoomOut, fitView, panBy } = useCanvasView();
@@ -49,9 +60,15 @@ export const usePaintPreview = (projectId: string) => {
   const [status, setStatus] = useState<PaintStatus>("idle");
   const [hasChanges, setHasChanges] = useState(false);
   const [isLeaveOpen, setIsLeaveOpen] = useState(false);
-  const timerRef = useRef<number>(0);
 
-  useEffect(() => () => window.clearTimeout(timerRef.current), []);
+  // Start from the saved trials once; a save's refreshed project must not overwrite edits.
+  if (project.data && project.data.id !== loadedId) {
+    setLoadedId(project.data.id);
+    if (project.data.trials.length > 0) {
+      setTrials(restoreTrials(project.data.trials, project.data.walls));
+      setActiveId(project.data.activeTrialId);
+    }
+  }
 
   // Once the walls arrive, trials that have no wall yet start on the first one.
   if (walls.length > 0 && trials.some((item) => item.selectedWallId === "")) {
@@ -85,9 +102,14 @@ export const usePaintPreview = (projectId: string) => {
   });
   const hasFilters = search !== "" || brand !== BRAND_ALL || list !== "all";
 
+  // A running save keeps its status, so Save stays disabled.
+  const dismissStatus = () =>
+    setStatus((current) => (current === "saving" ? current : "idle"));
+
   const markChanged = () => {
+    revisionRef.current += 1;
     setHasChanges(true);
-    setStatus("idle");
+    dismissStatus();
   };
 
   const updateTrial = (changes: Partial<PaintTrial>) => {
@@ -131,7 +153,10 @@ export const usePaintPreview = (projectId: string) => {
       updateTrial({ colourId });
     }
     setRecentIds((current) =>
-      [colourId, ...current.filter((id) => id !== colourId)].slice(0, PAINT_RECENT_MAX),
+      [colourId, ...current.filter((id) => id !== colourId)].slice(
+        0,
+        PAINT_RECENT_MAX,
+      ),
     );
   };
 
@@ -164,30 +189,46 @@ export const usePaintPreview = (projectId: string) => {
     setList("all");
   };
 
-  const runMock = (
-    next: PaintStatus,
-    duration: number,
-    onDone?: () => void,
-  ) => {
-    window.clearTimeout(timerRef.current);
-    setStatus(next === "saved" ? "saving" : next);
-    timerRef.current = window.setTimeout(() => {
-      setStatus(next);
-      onDone?.();
-    }, duration);
+  const save = async (onDone?: () => void) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    setStatus("saving");
+    const revision = revisionRef.current;
+    try {
+      await saveDesign.mutateAsync({
+        id: projectId,
+        file: await canvasToFile(canvas, "design.jpg", "image/jpeg"),
+        trials,
+        activeTrialId: trial.id,
+      });
+    } catch {
+      setStatus("saveFailed");
+      return;
+    }
+    const isUpToDate = revision === revisionRef.current;
+    setHasChanges(!isUpToDate);
+    setStatus(isUpToDate ? "saved" : "idle");
+    onDone?.();
   };
 
-  const save = (onDone?: () => void) =>
-    runMock("saved", SAVE_MS, () => {
-      setHasChanges(false);
-      onDone?.();
-    });
-
-  const download = () => runMock("downloaded", DOWNLOAD_MS);
+  const download = async () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    try {
+      const name = `${toFileName(project.data?.name ?? "", trial.name)}.png`;
+      downloadFile(await canvasToFile(canvas, name, "image/png"));
+      setStatus("downloaded");
+    } catch {
+      setStatus("downloadFailed");
+    }
+  };
 
   return {
     project: project.data,
     walls,
+    canvasRef,
+    setIsPainted,
+    isReady: isPainted && allColours.length > 0,
     isProjectLoading: project.isPending,
     isProjectError: project.isError,
     retryProject: () => void project.refetch(),
@@ -234,7 +275,7 @@ export const usePaintPreview = (projectId: string) => {
     setOpacity: (opacity: number) => updateTrial({ opacity }),
     setBrightness: (brightness: number) => updateTrial({ brightness }),
     setFinish: (finish: FinishName) => updateTrial({ finish }),
-    dismissStatus: () => setStatus("idle"),
+    dismissStatus,
   };
 };
 

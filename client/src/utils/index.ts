@@ -6,6 +6,7 @@ export * from "./adminUser.util";
 export * from "./auth.util";
 export * from "./button.util";
 export * from "./dashboard.util";
+export * from "./download.util";
 export * from "./library.util";
 export * from "./paint.util";
 export * from "./paintEngine.util";

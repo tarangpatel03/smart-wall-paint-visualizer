@@ -5,7 +5,8 @@ import {
   OPACITY_MAX,
   OPACITY_MIN,
 } from "@/constants";
-import type { FinishName, PaintTrial } from "@/types";
+import type { PaintTrial } from "@shared";
+import type { FinishName } from "@/types";
 import { formatBrightness } from "@/utils";
 
 export interface AdjustControlsProps {
