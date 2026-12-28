@@ -1,7 +1,11 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
 
 import { Tag } from "@/components/ui";
-import { ADMIN_STATS_COMPARISON } from "@/constants";
+import {
+  ADMIN_STATS_COMPARISON,
+  ADMIN_STATS_NO_COMPARISON,
+  ADMIN_TREND_FAMILIES,
+} from "@/constants";
 import type { AdminStat } from "@/types";
 import { TAG_FAMILY_CLASSES } from "@/utils";
 
@@ -11,7 +15,6 @@ export interface StatCardProps {
 
 export const StatCard = ({ stat }: StatCardProps) => {
   const classes = TAG_FAMILY_CLASSES[stat.family];
-  const TrendIcon = stat.trendDirection === "up" ? ArrowUp : ArrowDown;
 
   return (
     <div
@@ -23,11 +26,18 @@ export const StatCard = ({ stat }: StatCardProps) => {
       </div>
       <span className="font-display text-h2 leading-none">{stat.value}</span>
       <div className="flex flex-wrap items-center gap-2">
-        <Tag family={stat.trendFamily}>
-          <TrendIcon className="size-3.5" />
-          {stat.trend}
-        </Tag>
-        <span className="text-caption">{ADMIN_STATS_COMPARISON}</span>
+        {stat.trend && (
+          <Tag family={ADMIN_TREND_FAMILIES[stat.trend.direction]}>
+            {stat.trend.direction === "up" && <ArrowUp className="size-3.5" />}
+            {stat.trend.direction === "down" && (
+              <ArrowDown className="size-3.5" />
+            )}
+            {stat.trend.text}
+          </Tag>
+        )}
+        <span className="text-caption">
+          {stat.trend ? ADMIN_STATS_COMPARISON : ADMIN_STATS_NO_COMPARISON}
+        </span>
       </div>
     </div>
   );

@@ -1,4 +1,13 @@
-import { AdminPageHeader, Skeleton, SkeletonGroup, Tag } from "@/components/ui";
+import { ChartColumn } from "lucide-react";
+
+import {
+  AdminLoadError,
+  AdminPageHeader,
+  EmptyState,
+  Skeleton,
+  SkeletonGroup,
+  Tag,
+} from "@/components/ui";
 import { useAdminOverview } from "@/hooks";
 import {
   ActivityList,
@@ -9,7 +18,7 @@ import {
 } from "./components";
 
 const Admin = () => {
-  const { overview, isLoading } = useAdminOverview();
+  const { overview, isLoading, isError, retry } = useAdminOverview();
 
   return (
     <div className="flex flex-col gap-6">
@@ -19,7 +28,7 @@ const Admin = () => {
       >
         <Tag family="oat">Last 30 days</Tag>
       </AdminPageHeader>
-      {isLoading || !overview ? (
+      {isLoading ? (
         <SkeletonGroup label="Loading overview" className="flex flex-col gap-6">
           <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
             {[0, 1, 2, 3].map((index) => (
@@ -33,6 +42,15 @@ const Admin = () => {
           </div>
           <Skeleton rounded="lg" className="h-[360px]" />
         </SkeletonGroup>
+      ) : isError || !overview ? (
+        <AdminLoadError title="We couldn’t load the overview" onRetry={retry} />
+      ) : overview.activity.length === 0 ? (
+        <EmptyState
+          icon={ChartColumn}
+          family="sky"
+          title="No activity yet"
+          description="Numbers and charts will appear here once people start uploading photos and saving designs."
+        />
       ) : (
         <>
           <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">

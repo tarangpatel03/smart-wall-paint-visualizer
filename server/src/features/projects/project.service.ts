@@ -10,6 +10,7 @@ import { Types, type HydratedDocument } from "mongoose";
 
 import { env } from "../../common/config/index.js";
 import { HttpError } from "../../common/errors/index.js";
+import { recordActivity } from "../activity/index.js";
 import { getSettings } from "../settings/index.js";
 import type {
   CreateProjectDto,
@@ -143,13 +144,13 @@ export const createProject = async (ownerId: string, dto: CreateProjectDto) => {
   if (!allowedTypes.some((allowed) => allowed === type)) {
     throw new HttpError(400, "This type of photo is not allowed");
   }
-  return toProject(
-    await insertProject({
-      ...dto,
-      owner: new Types.ObjectId(ownerId),
-      walls: [],
-    }),
-  );
+  const project = await insertProject({
+    ...dto,
+    owner: new Types.ObjectId(ownerId),
+    walls: [],
+  });
+  await recordActivity("upload", ownerId, project.name);
+  return toProject(project);
 };
 
 export const getProject = async (ownerId: string, id: string) =>
@@ -167,6 +168,8 @@ export const saveDesign = async (
   const project = toOwnedProject(
     await updateOwnedProject(id, ownerId, { ...dto, savedAt: new Date() }),
   );
+  // First save only. A duplicate already has a saved date, so it never counts.
+  if (!before.savedAt) await recordActivity("save", ownerId, project.name);
   if (before.previewPublicId !== dto.previewPublicId)
     await removeUnusedPictures([before.previewPublicId]);
   return project;

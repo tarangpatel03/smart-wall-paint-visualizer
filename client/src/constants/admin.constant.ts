@@ -1,3 +1,4 @@
+import type { ActivityKind } from "@shared";
 import {
   Bookmark,
   Clock,
@@ -11,11 +12,15 @@ import {
 } from "lucide-react";
 
 import { ROUTE_PATHS } from "./navigation.constant";
-import type { AdminNavItem, AdminOverview } from "@/types";
-import { buildDateLabels } from "@/utils";
+import type {
+  AdminActivityKind,
+  AdminNavItem,
+  AdminStatCard,
+  AdminTrendDirection,
+  TagFamily,
+} from "@/types";
 
 export const ADMIN_ROLE_LABEL = "Admin";
-export const ADMIN_LOAD_DELAY_MS = 900;
 
 export const ADMIN_NAV_LINKS: AdminNavItem[] = [
   { label: "Overview", to: ROUTE_PATHS.admin, icon: LayoutGrid, end: true },
@@ -33,131 +38,34 @@ export const ADMIN_BACK_LINK = {
 
 export const ADMIN_STATS_COMPARISON = "vs previous 30 days";
 
-export const ADMIN_OVERVIEW: AdminOverview = {
-  stats: [
-    {
-      id: "uploads",
-      label: "Images uploaded",
-      value: "1,284",
-      icon: Image,
-      family: "sky",
-      trend: "12%",
-      trendDirection: "up",
-      trendFamily: "aqua",
-    },
-    {
-      id: "saves",
-      label: "Designs saved",
-      value: "862",
-      icon: Bookmark,
-      family: "peach",
-      trend: "8%",
-      trendDirection: "up",
-      trendFamily: "aqua",
-    },
-    {
-      id: "users",
-      label: "Active users",
-      value: "341",
-      icon: Users,
-      family: "aqua",
-      trend: "5%",
-      trendDirection: "up",
-      trendFamily: "sky",
-    },
-    {
-      id: "session",
-      label: "Avg. session time",
-      value: "8m 42s",
-      icon: Clock,
-      family: "butter",
-      trend: "3%",
-      trendDirection: "down",
-      trendFamily: "rose",
-    },
-  ],
-  dailySaves: {
-    values: [
-      22, 28, 24, 31, 27, 35, 30, 38, 34, 29, 36, 42, 38, 45, 40, 37, 44, 48,
-      43, 50, 46, 41, 49, 53, 47, 52, 56, 50, 55, 58,
-    ],
-    labels: buildDateLabels(new Date(2026, 10, 19), 30, 1),
-    yLabels: ["60", "40", "20", "0"],
-    xLabels: ["Nov 19", "Nov 30", "Dec 9", "Dec 18"],
-    max: 60,
+export const ADMIN_STATS_NO_COMPARISON = "Nothing to compare yet";
+
+export const ADMIN_STAT_CARDS: AdminStatCard[] = [
+  { id: "uploads", label: "Images uploaded", icon: Image, family: "sky" },
+  { id: "saves", label: "Designs saved", icon: Bookmark, family: "peach" },
+  { id: "activeUsers", label: "Active users", icon: Users, family: "aqua" },
+  {
+    id: "sessionSeconds",
+    label: "Avg. session time",
+    icon: Clock,
+    family: "butter",
   },
-  weeklyUploads: {
-    values: [35, 47, 40, 55, 52, 64, 60, 75, 67, 87],
-    labels: buildDateLabels(new Date(2026, 9, 12), 10, 7),
-    yLabels: ["100", "60", "30", "0"],
-    xLabels: ["Oct 12", "Nov 16", "Dec 14"],
-    max: 100,
-  },
-  activity: [
-    {
-      id: "a1",
-      initials: "MC",
-      name: "Maya Chen",
-      action: "saved",
-      subject: "Living room refresh",
-      time: "2 min ago",
-      kind: "Saved",
-      kindFamily: "aqua",
-      tileFamily: "sky",
-    },
-    {
-      id: "a2",
-      initials: "LW",
-      name: "Liam Walker",
-      action: "uploaded a photo for",
-      subject: "Bedroom calm",
-      time: "18 min ago",
-      kind: "Upload",
-      kindFamily: "sky",
-      tileFamily: "lilac",
-    },
-    {
-      id: "a3",
-      initials: "PN",
-      name: "Priya Nair",
-      action: "saved",
-      subject: "Kitchen glow",
-      time: "1 hour ago",
-      kind: "Saved",
-      kindFamily: "aqua",
-      tileFamily: "butter",
-    },
-    {
-      id: "a4",
-      initials: "NK",
-      name: "Noah Kim",
-      action: "joined",
-      time: "3 hours ago",
-      kind: "New user",
-      kindFamily: "peach",
-      tileFamily: "rose",
-    },
-    {
-      id: "a5",
-      initials: "SR",
-      name: "Sofia Rossi",
-      action: "uploaded a photo for",
-      subject: "Nursery",
-      time: "5 hours ago",
-      kind: "Upload",
-      kindFamily: "sky",
-      tileFamily: "eucalyptus",
-    },
-    {
-      id: "a6",
-      initials: "GO",
-      name: "Grace Okafor",
-      action: "saved",
-      subject: "Dining room",
-      time: "Yesterday",
-      kind: "Saved",
-      kindFamily: "aqua",
-      tileFamily: "oat",
-    },
-  ],
+];
+
+export const ADMIN_TREND_FAMILIES: Record<AdminTrendDirection, TagFamily> = {
+  up: "aqua",
+  down: "rose",
+  same: "oat",
 };
+
+export const ADMIN_ACTIVITY_KINDS: Record<ActivityKind, AdminActivityKind> = {
+  upload: {
+    action: "uploaded a photo for",
+    kind: "Upload",
+    kindFamily: "sky",
+  },
+  save: { action: "saved", kind: "Saved", kindFamily: "aqua" },
+  join: { action: "joined", kind: "New user", kindFamily: "peach" },
+};
+
+export const DELETED_USER_NAME = "Deleted user";

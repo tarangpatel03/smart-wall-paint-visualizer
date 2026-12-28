@@ -3,6 +3,7 @@ import type { HydratedDocument } from "mongoose";
 
 import { HttpError } from "../../common/errors/index.js";
 import { signToken } from "../../common/utils/index.js";
+import { recordActivity } from "../activity/index.js";
 import {
   createUser,
   findUserByEmail,
@@ -23,9 +24,9 @@ export const register = async ({ name, email, password }: RegisterDto) => {
     throw new HttpError(409, "An account with this email already exists");
   }
   const passwordHash = await bcrypt.hash(password, 12);
-  return withToken(
-    await createUser({ name, email, passwordHash, role: "user" }),
-  );
+  const user = await createUser({ name, email, passwordHash, role: "user" });
+  await recordActivity("join", user.id);
+  return withToken(user);
 };
 
 export const login = async ({ email, password }: LoginDto) => {

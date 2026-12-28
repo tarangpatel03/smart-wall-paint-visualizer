@@ -11,6 +11,7 @@ import {
   requestId,
 } from "./common/middleware/index.js";
 import { sendResponse } from "./common/utils/index.js";
+import { overviewRouter } from "./features/activity/index.js";
 import { authRouter } from "./features/auth/index.js";
 import { colourRouter } from "./features/colours/index.js";
 import { projectRouter } from "./features/projects/index.js";
@@ -39,6 +40,7 @@ app.use(cookieParser());
 
 app.use("/api/auth", authRouter);
 app.use("/api/colours", colourRouter);
+app.use("/api/overview", overviewRouter);
 app.use("/api/projects", projectRouter);
 app.use("/api/settings", settingsRouter);
 app.use("/api/users", userRouter);

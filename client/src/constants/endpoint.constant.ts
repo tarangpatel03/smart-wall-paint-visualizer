@@ -21,6 +21,7 @@ export const API_ENDPOINTS = {
     duplicate: (id: string) => `/projects/${id}/duplicate`,
     uploadSignature: "/projects/upload-signature",
   },
+  overview: "/overview",
   settings: "/settings",
   users: {
     list: "/users",

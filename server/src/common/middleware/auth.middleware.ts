@@ -1,15 +1,18 @@
 import type { RequestHandler } from "express";
 
 // By file, not the barrel: feature routes import this middleware, so a barrel would be circular.
+import { trackSession } from "../../features/activity/activity.service.js";
 import { findUserById } from "../../features/users/user.repository.js";
 import { HttpError } from "../errors/index.js";
 import { AUTH_COOKIE_NAME, verifyToken } from "../utils/index.js";
 
 // Puts the signed-in user's id in res.locals.userId.
-export const requireAuth: RequestHandler = (req, res, next) => {
+export const requireAuth: RequestHandler = async (req, res, next) => {
   const token: unknown = req.cookies?.[AUTH_COOKIE_NAME];
   if (typeof token !== "string") throw new HttpError(401, "Not signed in");
-  res.locals.userId = verifyToken(token);
+  const userId = verifyToken(token);
+  res.locals.userId = userId;
+  await trackSession(userId);
   next();
 };
 

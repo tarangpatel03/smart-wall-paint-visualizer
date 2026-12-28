@@ -1,3 +1,4 @@
+import type { Overview } from "@shared";
 import type { LucideIcon } from "lucide-react";
 
 import type { TagFamily } from "./tag.type";
@@ -9,28 +10,43 @@ export interface AdminNavItem {
   end?: boolean;
 }
 
-export type AdminTrendDirection = "up" | "down";
+export type AdminTrendDirection = "up" | "down" | "same";
 
-export interface AdminStat {
-  id: string;
-  label: string;
-  value: string;
-  icon: LucideIcon;
-  family: TagFamily;
-  trend: string;
-  trendDirection: AdminTrendDirection;
-  trendFamily: TagFamily;
+export interface AdminTrend {
+  text: string;
+  direction: AdminTrendDirection;
 }
 
-export interface AdminActivity {
+export interface AdminStatCard {
+  id: keyof Pick<
+    Overview,
+    "uploads" | "saves" | "activeUsers" | "sessionSeconds"
+  >;
+  label: string;
+  icon: LucideIcon;
+  family: TagFamily;
+}
+
+export interface AdminStat extends AdminStatCard {
+  value: string;
+  // Null when there is nothing to compare with.
+  trend: AdminTrend | null;
+}
+
+// How each kind of activity reads in the list.
+export interface AdminActivityKind {
+  action: string;
+  kind: string;
+  kindFamily: TagFamily;
+}
+
+export interface AdminActivity extends AdminActivityKind {
   id: string;
   initials: string;
   name: string;
-  action: string;
-  subject?: string;
+  // Empty when someone joined.
+  subject: string;
   time: string;
-  kind: string;
-  kindFamily: TagFamily;
   tileFamily: TagFamily;
 }
 
