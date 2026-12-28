@@ -2,6 +2,8 @@
 
 **See a paint colour on your own wall before you buy the paint.**
 
+**Try it: https://tonal-paint.vercel.app**
+
 This website lets you take a photo of your room, choose a wall, and "paint" it on screen. You can try as many colours as you like, without opening a single tin.
 
 ## Why use it?
@@ -115,12 +117,12 @@ You need Node 22.22 or newer, a MongoDB Atlas database and a Cloudinary account 
 
 ### Deployment
 
-> Not tried yet. These steps may change after the first preview deployment.
+> The live site is deployed this way from `main`.
 
 The client and server go to one Vercel project with one address. Two separate addresses would stop the sign-in cookie from being sent. The root `vercel.json` sets this up with Vercel Services (beta).
 
 1. In Atlas, allow network access from `0.0.0.0/0`, because Vercel has no fixed address. The database is then protected only by its password, so use a strong one.
-2. Import the repository into Vercel with the repository root as the project root.
+2. Make sure `main` has `vercel.json`, then import the repository into Vercel. Keep the repository root as the root directory, choose the `Services` preset and leave the build settings alone. Without `vercel.json` on `main` there is no Deploy button.
 3. Set these environment variables for both Production and Preview:
 
    | Variable                                                               | Value                        |
@@ -133,7 +135,7 @@ The client and server go to one Vercel project with one address. Two separate ad
 
    Do not add `NODE_ENV`.
 
-4. The import builds `main`, which fails until `vercel.json` is on it. Check the preview of `development` first, then merge into `main`.
+4. Click Deploy. Later, a push to `development` makes a preview and a push to `main` updates the live site.
 5. For a new database, run the two seed commands from your machine against it.
 
 ### Known limits

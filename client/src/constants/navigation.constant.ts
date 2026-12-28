@@ -1,4 +1,4 @@
-import type { FooterColumnItem, NavLinkItem } from "@/types";
+import type { FooterColumnItem, NavLinkItem, PageTitle } from "@/types";
 
 export const ROUTE_PATHS = {
   landing: "/",
@@ -43,4 +43,20 @@ export const FOOTER_COLUMNS: FooterColumnItem[] = [
       { label: "Sign up", to: ROUTE_PATHS.register },
     ],
   },
+];
+
+// Browser tab names. Pages not listed (the landing page) use the app's full name.
+export const PAGE_TITLES: PageTitle[] = [
+  { path: ROUTE_PATHS.auth, title: "Log in", registerTitle: "Sign up" },
+  { path: ROUTE_PATHS.dashboard, title: "Dashboard" },
+  { path: ROUTE_PATHS.upload, title: "Upload a photo" },
+  { path: ROUTE_PATHS.wallSelection, title: "Select walls" },
+  { path: ROUTE_PATHS.colourPreview, title: "Paint preview" },
+  { path: ROUTE_PATHS.colourLibrary, title: "Colour Library" },
+  { path: ROUTE_PATHS.howToUse, title: "How to Use" },
+  { path: ROUTE_PATHS.admin, title: "Overview · Admin" },
+  { path: ROUTE_PATHS.adminColours, title: "Colours · Admin" },
+  { path: ROUTE_PATHS.adminUsers, title: "Users · Admin" },
+  { path: ROUTE_PATHS.adminDesigns, title: "Saved designs · Admin" },
+  { path: ROUTE_PATHS.adminSettings, title: "Settings · Admin" },
 ];

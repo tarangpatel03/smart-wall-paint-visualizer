@@ -174,7 +174,7 @@ Agreed:
 - KPIs come from an activity log that starts empty. "Designs saved" counts the first save of each design.
 - Admin lists load in full and filter in the browser; no paging.
 
-### Phase 9: Polish and release
+### Phase 9: Polish and release (done)
 
 | # | Checkpoint | Status |
 |---|------------|--------|
@@ -183,8 +183,8 @@ Agreed:
 | 9.3 | Server ready for production | done |
 | 9.4 | Responsive fixes | done |
 | 9.5 | README and API docs | done |
-| 9.6 | Vercel config and deployment | in progress |
-| 9.7 | Live check and close | todo |
+| 9.6 | Vercel config and deployment | done |
+| 9.7 | Live check and close | done |
 
 Agreed:
 - This is Phase 7 (Polish and release) of PLAN.md.
@@ -266,3 +266,5 @@ Agreed:
 - Responsive fixes (checkpoint 9.4): the 8 public and user pages were checked in the browser at 1440, 1024, 768 and 390 px and compared with the designs. Fixed: tight line height of large headings on Landing and Auth, the misplaced colour strip on their colour card, the cut-off logo in the signed-out header on phones, squeezed search on the Dashboard and Colour Library, full-width "New project", "Continue" and an icon-only Download on phones, stretched help cards on Upload at tablet size, and the Landing text "on the right" (now "in the preview"). The changed pages were checked again in the browser, phone fixes also at 360 px. The admin pages were not checked. Client type check, lint and Prettier pass. Not yet reviewed by the owner.
 - README and API docs (checkpoint 9.5): new root README (features, stack, setup, deployment steps not yet tried, known limits), `server/README.md` and `docs/API.md`; the Vite template in `client/README.md` is replaced. Written from the code; the 26 routes match the 26 rows of the API tables. Prettier passes. Not yet reviewed by the owner.
 - Vercel config (checkpoint 9.6): new root `vercel.json` (Vercel Services: `client` and `server` on one address, `/api` to the server, entrypoint `src/index.ts`); README deployment steps updated. Not deployed yet: the owner runs the preview.
+- Save step removed (owner request, after deployment): the progress bar has 3 steps (Upload, Select, Paint). Saving works as before; Landing and How to Use still describe it.
+- Live check (checkpoint 9.7): https://tonal-paint.vercel.app is deployed from `main` with Vercel Services. Passed in the browser: public pages and reloads, `/api/health`, settings, sign-in by the owner, reload on the Dashboard, sample room upload, area detection (9 areas), painting, save, download, delete, logout, and a `token` cookie with `HttpOnly`, `Secure` and `SameSite=Lax`. The test design was deleted. Found: `CLIENT_ORIGIN` in Vercel is `http://tonal.netlify.app`; the site works because the client and API share one address, but the owner should correct it. Not checked: admin pages and the login rate limit.

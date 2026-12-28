@@ -10,3 +10,10 @@ export interface FooterColumnItem {
 }
 
 export type LayoutVariant = "public" | "app";
+
+export interface PageTitle {
+  path: string;
+  title: string;
+  // Used instead on /auth?mode=register.
+  registerTitle?: string;
+}
