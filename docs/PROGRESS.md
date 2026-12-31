@@ -153,6 +153,43 @@ Suggestions from friends who tested the app. Discuss and agree each one before p
 | 10.12 | Dashboard: each project must have a unique name | done |
 | 10.13 | Wall selection: merge two areas into one, with Undo | done |
 
+### Phase 11: Pattern data and API
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 11.1 | Shared types: `Pattern` (motif or wallpaper, style, image, status), `WallPattern`, optional `wallPatterns` on a trial | pending |
+| 11.2 | Pattern model, about 12 starter SVG tiles and `seed:patterns` | pending |
+| 11.3 | Patterns API: active patterns, plus hidden ones the user's designs still use | pending |
+| 11.4 | Save design accepts patterns; motif colours count as used, so they are hidden and not deleted | pending |
+| 11.5 | Favourite patterns API: `favouritePatternIds` on the user, add and remove | pending |
+| 11.6 | Client pattern API layer: endpoints, query keys, `usePatterns`, favourite toggle | pending |
+
+### Phase 12: Pattern engine
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 12.1 | Pattern utils: load a tile, map it through 4 corners, smooth sampling for small or far tiles | pending |
+| 12.2 | Paint engine: motif over the paint, wallpaper instead of the paint, both keep light and shadow | pending |
+| 12.3 | `usePaintRender` draws patterns: tiles kept in memory, loading and error states, smooth while adjusting | pending |
+
+### Phase 13: Patterns on the wall painting page
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 13.1 | Pattern picker in the section card: style filter, favourites, apply and remove, kept in new trials and saved designs | pending |
+| 13.2 | Pattern controls: motif colour, size and rotation | pending |
+| 13.3 | 4 corner handles on the photo: drag, arrow keys, reset | pending |
+
+### Phase 14: Pattern library, admin and release
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 14.1 | Colour Library: Patterns tab with search, style filter and favourites | pending |
+| 14.2 | Admin patterns API: add, edit, hide or delete, image upload to its own Cloudinary folder | pending |
+| 14.3 | Admin Patterns page: sidebar link, list, search and filters | pending |
+| 14.4 | Admin Patterns: add and edit form with image upload and repeat preview, delete | pending |
+| 14.5 | Docs, the "preview shows flat colour" guide sentence, live seed and live check | pending |
+
 PLAN.md numbering differs: its Phase 6 (Admin) is Phase 8 here, its Phase 7 (Polish) is Phase 9.
 
 ## Decisions
@@ -164,7 +201,9 @@ PLAN.md numbering differs: its Phase 6 (Admin) is Phase 8 here, its Phase 7 (Pol
 - One card per project with up to 4 trials; the Dashboard lists saved designs only.
 - A colour used by a design is hidden instead of deleted. Admins cannot open another user's project.
 - Search, filters and admin lists work in the browser, without paging.
-- Not built: satisfaction feedback, patterns and wallpapers, custom domain, automated tests, CI.
+- Patterns: a motif is printed over the paint in any library colour; a wallpaper replaces the paint. Chosen per section and
+  per trial, placed by 4 corners. A pattern used by a design is hidden instead of deleted.
+- Not built: satisfaction feedback, custom domain, automated tests, CI.
 
 ## Progress log
 
