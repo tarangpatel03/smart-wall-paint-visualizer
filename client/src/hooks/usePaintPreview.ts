@@ -6,6 +6,7 @@ import {
   useProject,
   useSaveDesign,
   useSettings,
+  useSavingFavouriteIds,
   useToggleFavouriteColour,
 } from "@/api";
 import {
@@ -37,6 +38,7 @@ export const usePaintPreview = (projectId: string) => {
   const coloursQuery = useColours();
   const { user } = useAuth();
   const toggleFavouriteMutation = useToggleFavouriteColour();
+  const savingFavouriteIds = useSavingFavouriteIds();
   const saveDesign = useSaveDesign();
   // Saving keeps the same walls array, so the photo is not analysed again.
   const projectWalls = project.data?.walls;
@@ -261,6 +263,7 @@ export const usePaintPreview = (projectId: string) => {
     dismissFavouriteError: () => setFavouriteError(null),
     hasFilters,
     favouriteIds,
+    savingFavouriteIds,
     recentIds,
     status,
     hasChanges,

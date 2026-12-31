@@ -2,6 +2,7 @@ import { generatePath, Link } from "react-router";
 import type { ProjectSummary } from "@shared";
 
 import { Button, ChipCard, ColourBlock } from "@/components/ui";
+import { SpinnerIcon } from "@/components/ui/icons";
 import { Ellipsis, Heart } from "lucide-react";
 import { DESIGN_MAX_DOTS, ROUTE_PATHS } from "@/constants";
 import { DesignCardMenu } from "./DesignCardMenu";
@@ -12,6 +13,8 @@ export interface DesignCardProps {
   // Hex of each colour used in the saved trial.
   hexes: string[];
   isMenuOpen: boolean;
+  // The favourite change is being saved.
+  isSaving: boolean;
   onToggleFavourite: () => void;
   onToggleMenu: () => void;
   onCloseMenu: () => void;
@@ -25,6 +28,7 @@ export const DesignCard = ({
   design,
   hexes,
   isMenuOpen,
+  isSaving,
   onToggleFavourite,
   onToggleMenu,
   onCloseMenu,
@@ -56,6 +60,8 @@ export const DesignCard = ({
           type="button"
           aria-pressed={design.isFavourite}
           aria-label={`${design.isFavourite ? "Remove from favourites" : "Add to favourites"}: ${design.name}`}
+          disabled={isSaving}
+          aria-busy={isSaving}
           onClick={onToggleFavourite}
           className={`absolute top-2.5 right-9 z-[4] flex size-8 cursor-pointer items-center justify-center rounded-full bg-surface shadow-sm focus-visible:shadow-ring focus-visible:outline-none ${
             design.isFavourite
@@ -63,9 +69,13 @@ export const DesignCard = ({
               : "text-ink-soft hover:text-clay-600"
           }`}
         >
-          <Heart
-            className={`size-[18px] ${design.isFavourite ? "fill-current" : ""}`}
-          />
+          {isSaving ? (
+            <SpinnerIcon className="size-[18px]" />
+          ) : (
+            <Heart
+              className={`size-[18px] ${design.isFavourite ? "fill-current" : ""}`}
+            />
+          )}
         </button>
         <div className="flex flex-col gap-1 py-3.5 pr-4 pb-4 pl-6">
           <Link

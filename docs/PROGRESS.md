@@ -10,20 +10,147 @@ Goal: build the Smart Wall Paint Visualizer (see DOCUMENT.md and PLAN.md), one s
 - Do not commit, push or run the app unless asked. Reports are one line.
 - Client API code lives in `client/src/api/`; endpoints in `constants/endpoint.constant.ts`; query keys from `QUERY_KEYS`.
 
-## Phases (all done)
+## Phases
 
-| Phase | Checkpoints |
-|-------|-------------|
-| 0 Setup | 0.1 monorepo |
-| 1 App shell and pages (mock) | 1.0 to 1.8 shell and user pages, 1.9a to 1.9e admin pages |
-| 2 Auth and roles | 2.1 to 2.4 server, 2.5 to 2.7 client and route guards |
-| 3 Shared contract | 3.1 shared types, 3.2 response envelope |
-| 4 Colours | 4.1 to 4.4 model, seed, API, favourites; 4.5 to 4.7 client wiring |
-| 5 Upload and walls | 5.1 to 5.4 types, signed upload, project API; 5.5, 5.6 pages wired |
-| 6 Painting | 6.1 to 6.6 paint engine, preview, pan; 6.7 to 6.12 area detection |
-| 7 Projects | 7.1 to 7.3 APIs, 7.4, 7.5 save and download, 7.6, 7.7 Dashboard |
-| 8 Admin | 8.1 to 8.4 colours, users, designs; 8.5, 8.6 settings; 8.7, 8.8 activity, overview |
-| 9 Polish and release | 9.1 to 9.4 fixes, 9.5 docs, 9.6 Vercel, 9.7 live check |
+### Phase 0: Setup (done)
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 0.1 | Monorepo setup (client, server, Tailwind, Express, .gitignore) | done |
+
+### Phase 1: App shell and pages (done)
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 1.0 | App shell: layout, theme tokens, routing, 9 placeholder pages | done |
+| 1.1 | Landing page | done |
+| 1.2 | Auth page (login and register UI, mock only) | done |
+| 1.3 | Dashboard page | done |
+| 1.4 | Upload page | done |
+| 1.5 | WallSelection page | done |
+| 1.6 | ColourPreview page | done |
+| 1.7 | ColourLibrary page | done |
+| 1.8 | HowToUse page | done |
+| 1.9a | Admin shell and Overview | done |
+| 1.9b | Admin Colours | done |
+| 1.9c | Admin Users | done |
+| 1.9d | Admin Saved designs | done |
+| 1.9e | Admin Settings | done |
+
+### Phase 2: Auth and roles (done)
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 2.1 | Server base: env config, `.env.example`, central error middleware with one error shape, helmet, CORS for the client origin, rate limit | done |
+| 2.2 | Database: MongoDB Atlas connection (mongoose), User model and repository, seed admin account | done |
+| 2.3 | Auth API: zod DTOs, register and login with bcrypt and JWT in an httpOnly cookie, logout clears the cookie, `GET /api/auth/me`, CORS with credentials | done |
+| 2.4 | Auth middleware: read and verify the JWT cookie, admin role guard | done |
+| 2.5 | Client auth: `src/api` layer (axios instance with cookies, interceptor, query client, query keys), auth API calls, `useAuth` loading the user from `/api/auth/me` | done |
+| 2.6 | Auth page wired to the API: real login and register, server errors shown, redirect after login | done |
+| 2.7 | Route guards: protected user pages, admin-only `/admin/*`, logout, headers show the signed-in user, Admin link for admins | done |
+
+### Phase 3: Shared contract (done)
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 3.1 | Shared folder and user types: root `shared/` (type-only), `@shared` alias in client and server, `PublicUser`/`UserRole` moved there | done |
+| 3.2 | Response envelope on server and client, request id per request, logout returns 200 | done |
+
+### Phase 4: Colours (done)
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 4.1 | Shared colour types | done |
+| 4.2 | Colour model and seed | done |
+| 4.3 | Colours API | done |
+| 4.4 | Favourites API | done |
+| 4.5 | Client colour API layer | done |
+| 4.6 | Colour Library wired | done |
+| 4.7 | Dashboard favourite colours wired | done |
+
+### Phase 5: Upload and wall selection (done)
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 5.1 | Shared project types | done |
+| 5.2 | Upload signature API | done |
+| 5.3 | Project model and API | done |
+| 5.4 | Client project API layer | done |
+| 5.5 | Upload page wired | done |
+| 5.6 | Wall selection wired | done |
+
+### Phase 6: Painting engine (done)
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 6.1 | Brush size in percent | done |
+| 6.2 | Preview route and project load | done |
+| 6.3 | Colour picker wired to the API | done |
+| 6.4 | Paint engine utils | done |
+| 6.5 | Canvas preview on the photo | done |
+| 6.6 | Pan in preview | done |
+| 6.7 | Wall data: `segment` kind and class clip, shared and server | done |
+| 6.8 | Segmentation worker and `useSegmentation` hook | done |
+| 6.9 | Masks from segments in the paint engine and preview | done |
+| 6.10 | Wall page: detected areas panel, overlay, "Wall pixels only" | done |
+| 6.11 | Bigger model: SegFormer b2 (q8) | done |
+| 6.12 | Edge snap: guided filter on masks in the worker | done |
+
+### Phase 7: Projects
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 7.1 | Save design API | done |
+| 7.2 | List and manage API | done |
+| 7.3 | Client API layer | done |
+| 7.4 | Preview: save and reopen trials | done |
+| 7.5 | Download PNG from the preview | done |
+| 7.6 | Dashboard: real designs | done |
+| 7.7 | Dashboard: duplicate, delete, download | done |
+
+### Phase 8: Admin
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 8.1 | Admin colours API | done |
+| 8.2 | Admin Colours page | done |
+| 8.3 | Users | done |
+| 8.4 | Saved designs | done |
+| 8.5 | Settings API and page | done |
+| 8.6 | Settings applied in the app | done |
+| 8.7 | Record activity and sessions | done |
+| 8.8 | Overview | done |
+
+### Phase 9: Polish and release (done)
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 9.1 | Cleanup and guide text | done |
+| 9.2 | Signed-in visitors and logout | done |
+| 9.3 | Server ready for production | done |
+| 9.4 | Responsive fixes | done |
+| 9.5 | README and API docs | done |
+| 9.6 | Vercel config and deployment | done |
+| 9.7 | Live check and close | done |
+
+### Phase 10: Tester feedback (before patterned walls)
+
+Suggestions from friends who tested the app. Discuss and agree each one before planning it.
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 10.1 | How to Use: rename "Questions, answered" to "FAQ", only one popup open at a time | done |
+| 10.2 | Home page: real photos instead of 2D art in previews | done |
+| 10.3 | Colour Library: loading state when the heart is pressed | done |
+| 10.4 | Wall selection: do not select the same wall more than once (and remove "Wall pixels only") | done |
+| 10.5 | Wall painting: completely redesign the right panel | to discuss |
+| 10.6 | Wall selection: separate opacity, finish and brightness for each selected item | to discuss |
+| 10.7 | Wall painting: loader while saving | to discuss |
+| 10.8 | Toast: disappears after 3 seconds | to discuss |
+| 10.9 | Footer: remove Log in and Sign up buttons | to discuss |
+| 10.10 | Wall painting: remove the recently used section | to discuss |
+| 10.11 | Wall selection: name areas "Section 1" instead of "Wall 1" | to discuss |
+| 10.12 | Dashboard: each project must have a unique name | to discuss |
 
 PLAN.md numbering differs: its Phase 6 (Admin) is Phase 8 here, its Phase 7 (Polish) is Phase 9.
 

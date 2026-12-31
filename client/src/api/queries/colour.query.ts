@@ -1,4 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useMutationState,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import type { SaveColourRequest } from "@shared";
 
 import {
@@ -29,11 +34,23 @@ export const useColours = () =>
 export const useToggleFavouriteColour = () => {
   const queryClient = useQueryClient();
   return useMutation({
+    mutationKey: QUERY_KEYS.colours.favourite,
     mutationFn: ({ id, isFavourite }: ToggleFavouriteVariables) =>
       isFavourite ? removeFavouriteColour(id) : addFavouriteColour(id),
     onSuccess: (user) => queryClient.setQueryData(QUERY_KEYS.auth.me, user),
   });
 };
+
+// Every colour still saving, not only the last one pressed.
+export const useSavingFavouriteIds = () =>
+  useMutationState({
+    filters: {
+      mutationKey: QUERY_KEYS.colours.favourite,
+      status: "pending",
+    },
+    select: (mutation) =>
+      (mutation.state.variables as ToggleFavouriteVariables).id,
+  });
 
 export const useAllColours = () =>
   useQuery({ queryKey: QUERY_KEYS.colours.admin, queryFn: getAllColours });

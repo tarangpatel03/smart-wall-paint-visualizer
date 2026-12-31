@@ -28,13 +28,19 @@ export interface FinishOption {
 
 export type RoomType = "living" | "bedroom" | "kitchen";
 
-export interface RoomSceneProps {
-  wallColour: string;
-  sheen?: number;
+export interface RoomPhoto {
+  src: string;
+  width: number;
+  height: number;
+  walls: string;
+  cutouts: string;
 }
 
-export interface RoomProps extends RoomSceneProps {
+export interface RoomProps {
   room: RoomType;
+  // Leave out to show the photo unpainted.
+  wallColour?: string;
+  sheen?: number;
 }
 
 export interface BulletItem {

@@ -14,7 +14,7 @@ export const SAMPLE_ROOM_COLOUR = "#A9C7C0";
 
 export const SAMPLE_ROOM_URL = "/sample-room.jpg";
 
-export const SAMPLE_ROOM_FILE_NAME = "sample-living-room.jpg";
+export const SAMPLE_ROOM_FILE_NAME = "sample-bedroom.jpg";
 
 export const PROJECT_NAME_MAX_LENGTH = 60;
 

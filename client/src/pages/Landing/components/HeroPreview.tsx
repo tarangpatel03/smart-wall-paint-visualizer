@@ -21,7 +21,7 @@ export const HeroPreview = ({
 }: HeroPreviewProps) => (
   <div id="try" className="flex scroll-mt-6 flex-col gap-4">
     <BeforeAfterSlider
-      room="living"
+      room="bedroom"
       wallColour={colour.hex}
       sheen={finish.sheen}
       className="h-[300px] rounded-organic shadow-md md:h-[420px]"

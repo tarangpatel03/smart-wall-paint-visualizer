@@ -3,22 +3,18 @@ import type { KeyboardEvent } from "react";
 import { Eye, EyeOff, Pencil, Trash2 } from "lucide-react";
 import type { Wall } from "@shared";
 
-import { Switch } from "@/components/ui";
-import { WALL_CLIP_LABEL, WALL_NAME_MAX_LENGTH } from "@/constants";
+import { WALL_NAME_MAX_LENGTH } from "@/constants";
 import { getWallSubtitle } from "@/utils";
 
 export interface WallRowProps {
   wall: Wall;
   isSelected: boolean;
   isRenaming: boolean;
-  // The model found a wall, so drawn walls can keep only wall pixels.
-  canClip: boolean;
   onSelect: () => void;
   onToggleHidden: () => void;
   onStartRename: () => void;
   onFinishRename: (name: string) => void;
   onDelete: () => void;
-  onToggleClip: () => void;
 }
 
 const ACTION_CLASSES =
@@ -28,13 +24,11 @@ export const WallRow = ({
   wall,
   isSelected,
   isRenaming,
-  canClip,
   onSelect,
   onToggleHidden,
   onStartRename,
   onFinishRename,
   onDelete,
-  onToggleClip,
 }: WallRowProps) => {
   const [draftName, setDraftName] = useState(wall.name);
 
@@ -111,15 +105,6 @@ export const WallRow = ({
       >
         <Trash2 className="size-5" />
       </button>
-      {canClip && wall.kind !== "segment" && (
-        <Switch
-          checked={wall.label === WALL_CLIP_LABEL}
-          onChange={onToggleClip}
-          className="h-9! basis-full pl-11"
-        >
-          Wall pixels only
-        </Switch>
-      )}
     </li>
   );
 };

@@ -1,14 +1,10 @@
 import { useState } from "react";
 
-export const useFaqAccordion = (initialOpenIds: string[]) => {
-  const [openIds, setOpenIds] = useState(initialOpenIds);
+export const useFaqAccordion = (initialOpenId: string) => {
+  const [openId, setOpenId] = useState<string | null>(initialOpenId);
 
   const toggle = (id: string) =>
-    setOpenIds((current) =>
-      current.includes(id)
-        ? current.filter((openId) => openId !== id)
-        : [...current, id],
-    );
+    setOpenId((current) => (current === id ? null : id));
 
-  return { openIds, toggle };
+  return { openId, toggle };
 };

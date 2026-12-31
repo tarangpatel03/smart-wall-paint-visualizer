@@ -12,10 +12,10 @@ export const SampleRoomCard = ({ onUseSample }: SampleRoomCardProps) => (
     <h2 className="text-h5">No photo handy?</h2>
     <div className="flex items-center gap-4">
       <div className="relative h-[76px] w-28 flex-none overflow-hidden rounded-xl shadow-sm">
-        <RoomScene room="living" wallColour={SAMPLE_ROOM_COLOUR} />
+        <RoomScene room="bedroom" wallColour={SAMPLE_ROOM_COLOUR} />
       </div>
       <p className="text-body-sm text-ink-soft">
-        Try the tool with a sample living room.
+        Try the tool with a sample bedroom.
       </p>
     </div>
     <Button variant="outline" onClick={onUseSample}>

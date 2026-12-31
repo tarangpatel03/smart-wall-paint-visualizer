@@ -1,13 +1,13 @@
 import { RoomScene } from "@/components/ui/room";
-import { ORIGINAL_WALL_COLOUR, SAMPLE_COLOURS } from "@/constants";
+import { SAMPLE_COLOURS } from "@/constants";
 
 const SWATCHES = SAMPLE_COLOURS.slice(0, 4);
 
 export const ColourIllustration = () => (
   <>
-    <RoomScene room="living" wallColour={SWATCHES[0].hex} />
+    <RoomScene room="bedroom" wallColour={SWATCHES[0].hex} />
     <div className="absolute inset-0 [clip-path:inset(0_50%_0_0)]">
-      <RoomScene room="living" wallColour={ORIGINAL_WALL_COLOUR} />
+      <RoomScene room="bedroom" />
     </div>
     <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2.5 rounded-2xl bg-surface/95 px-3 py-2 shadow-md">
       {SWATCHES.map(({ id, hex }, index) => (

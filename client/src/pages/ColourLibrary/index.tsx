@@ -94,6 +94,7 @@ const ColourLibrary = () => {
       <ColourGrid
         colours={library.visibleColours}
         favouriteIds={library.favouriteIds}
+        savingFavouriteIds={library.savingFavouriteIds}
         remainingCount={library.remainingCount}
         onOpen={library.selectColour}
         onToggleFavourite={library.toggleFavourite}
@@ -155,6 +156,9 @@ const ColourLibrary = () => {
         <ColourDetail
           colour={library.selectedColour}
           isFavourite={library.favouriteIds.includes(library.selectedColour.id)}
+          isSaving={library.savingFavouriteIds.includes(
+            library.selectedColour.id,
+          )}
           onToggleFavourite={library.toggleFavourite}
           onClose={() => library.selectColour(null)}
         />

@@ -2,8 +2,7 @@ import type { Point, Wall } from "@shared";
 
 import { SEGMENT_AREA_COLOURS, SEGMENT_NAMES } from "@/constants";
 import type { Segment } from "@/types";
-import { getWallMask } from "./paintEngine.util";
-import { isErased } from "./wall.util";
+import { getWallMask, separateMasks } from "./paintEngine.util";
 
 const OVERLAY_OPACITY = 0.4;
 
@@ -58,8 +57,7 @@ interface SegmentOverlayOptions {
   showAreas: boolean;
 }
 
-// Wall page overlay: every detected class (when shown), then the real area of segment, clipped
-// and erased walls.
+// Wall page overlay: every detected class (when shown), then each visible wall's own area.
 export const drawSegmentOverlay = (
   canvas: HTMLCanvasElement,
   { segments, walls, selectedId, showAreas }: SegmentOverlayOptions,
@@ -82,22 +80,21 @@ export const drawSegmentOverlay = (
     );
 
   const styles = getComputedStyle(canvas);
-  walls
-    .filter(
-      (wall) =>
-        !wall.isHidden &&
-        (wall.kind === "segment" || wall.label || isErased(wall)),
-    )
-    .forEach((wall) =>
-      tintMask(
-        context,
-        getWallMask(wall, width, height, segments),
-        width,
-        height,
-        styles.getPropertyValue(
-          wall.id === selectedId ? "--color-brand-500" : "--color-clay-400",
-        ),
+  const visible = walls.filter((wall) => !wall.isHidden);
+  const { separated } = separateMasks(
+    visible.map((wall) => getWallMask(wall, width, height, segments)),
+    width * height,
+  );
+  visible.forEach((wall, index) =>
+    tintMask(
+      context,
+      separated[index],
+      width,
+      height,
+      styles.getPropertyValue(
+        wall.id === selectedId ? "--color-brand-500" : "--color-clay-400",
       ),
-    );
+    ),
+  );
   context.globalAlpha = 1;
 };

@@ -215,6 +215,10 @@ export const useDashboard = () => {
     setSort,
     toggleFavouritesOnly: () => setFavouritesOnly((current) => !current),
     toggleFavourite,
+    savingFavouriteId:
+      update.isPending && update.variables.isFavourite !== undefined
+        ? update.variables.id
+        : null,
     toggleMenu,
     openRename: (id: string) => {
       setMenuDesignId(null);

@@ -55,8 +55,8 @@ export const usePaintRender = ({
   const [attempt, setAttempt] = useState(0);
   // Changes when the photo is ready, so the paint effect runs.
   const [readyKey, setReadyKey] = useState(0);
-  // Only walls that use a detected class need the room analysed.
-  const needsSegments = walls.some((wall) => wall.label !== null);
+  // Only detected-area walls need the room analysed.
+  const needsSegments = walls.some((wall) => wall.kind === "segment");
   const segmentation = useSegmentation(needsSegments ? imageUrl : undefined);
   const isSegmenting = needsSegments && segmentation.isPending;
   const segments = segmentation.data;

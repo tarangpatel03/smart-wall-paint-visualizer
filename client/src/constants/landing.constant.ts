@@ -17,9 +17,6 @@ import type {
   StepItem,
 } from "@/types";
 
-// Wall colour of the "before" photo in every preview.
-export const ORIGINAL_WALL_COLOUR = "#CFC8BC";
-
 export const SAMPLE_COLOURS: ColourSample[] = [
   {
     id: 0,

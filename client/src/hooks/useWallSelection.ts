@@ -5,11 +5,16 @@ import { useProject, useSaveProjectWalls, useSegmentation } from "@/api";
 import {
   BRUSH_SIZE_DEFAULT,
   MIN_POLYGON_POINTS,
-  WALL_CLIP_LABEL,
+  WALL_COVERED_MESSAGE,
   WALL_NAME_MAX_LENGTH,
 } from "@/constants";
 import type { Segment, WallTool } from "@/types";
-import { eraseWalls, getNextWallNo, getSegmentName } from "@/utils";
+import {
+  eraseWalls,
+  getNextWallNo,
+  getSegmentName,
+  isAreaCovered,
+} from "@/utils";
 import { useCanvasView } from "./useCanvasView";
 
 interface UndoState {
@@ -39,9 +44,7 @@ export const useWallSelection = (projectId: string) => {
   const segmentation = useSegmentation(project.data?.imageUrl);
   const segments = segmentation.data ?? NO_SEGMENTS;
   const [showAreas, setShowAreas] = useState(false);
-  // New outlines keep only wall pixels when the model found a wall.
-  const canClip = segments.some((segment) => segment.label === WALL_CLIP_LABEL);
-  const newWallLabel = canClip ? WALL_CLIP_LABEL : null;
+  const [notice, setNotice] = useState<string | null>(null);
 
   // Start from the saved walls once; later refetches must not overwrite edits.
   if (project.data && project.data.id !== loadedId) {
@@ -70,13 +73,24 @@ export const useWallSelection = (projectId: string) => {
       name,
       isHidden: false,
     };
+    const aspect = project.data
+      ? project.data.imageHeight / project.data.imageWidth
+      : 1;
+    if (isAreaCovered(created, walls, aspect, segments)) {
+      setUndoState(null);
+      setNotice(WALL_COVERED_MESSAGE);
+      return;
+    }
+    setNotice(null);
     setWalls((current) => [...current, created]);
     setSelectedId(created.id);
     setShowWarning(false);
   };
 
-  const rememberForUndo = (message: string) =>
+  const rememberForUndo = (message: string) => {
+    setNotice(null);
     setUndoState({ message, walls, selectedId });
+  };
 
   const chooseTool = (next: WallTool) => {
     setTool(next);
@@ -104,10 +118,7 @@ export const useWallSelection = (projectId: string) => {
 
   const closeDraft = () => {
     if (draft.length < MIN_POLYGON_POINTS) return;
-    addWall(
-      { kind: "polygon", points: draft, strokes: [], brushSize },
-      newWallLabel,
-    );
+    addWall({ kind: "polygon", points: draft, strokes: [], brushSize });
     setDraft([]);
   };
 
@@ -120,10 +131,12 @@ export const useWallSelection = (projectId: string) => {
       updateWall(selected.id, { strokes: [...selected.strokes, stroke] });
       return;
     }
-    addWall(
-      { kind: "brush", points: [], strokes: [stroke], brushSize: sizePercent },
-      newWallLabel,
-    );
+    addWall({
+      kind: "brush",
+      points: [],
+      strokes: [stroke],
+      brushSize: sizePercent,
+    });
   };
 
   // Rubs the dragged area out of every visible wall under it.
@@ -199,9 +212,6 @@ export const useWallSelection = (projectId: string) => {
     );
   };
 
-  const setWallClip = (id: string, label: string | null) =>
-    updateWall(id, { label });
-
   const toggleShowAreas = () => setShowAreas((current) => !current);
 
   const openClear = () => setIsClearOpen(true);
@@ -246,7 +256,8 @@ export const useWallSelection = (projectId: string) => {
     segmentProgress: segmentation.progress,
     retrySegments: () => void segmentation.refetch(),
     showAreas,
-    canClip,
+    notice,
+    dismissNotice: () => setNotice(null),
     walls,
     selectedId,
     tool,
@@ -275,7 +286,6 @@ export const useWallSelection = (projectId: string) => {
     finishRename,
     deleteWall,
     toggleSegmentWall,
-    setWallClip,
     toggleShowAreas,
     openClear,
     closeClear,

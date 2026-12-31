@@ -11,7 +11,7 @@ import {
   StepProgress,
   Toast,
 } from "@/components/ui";
-import { PROJECT_STEPS, ROUTE_PATHS, WALL_CLIP_LABEL } from "@/constants";
+import { PROJECT_STEPS, ROUTE_PATHS } from "@/constants";
 import { useWallSelection } from "@/hooks";
 import {
   BrushSizeControl,
@@ -73,17 +73,12 @@ const WallSelection = () => {
           walls={selection.walls}
           selectedId={selection.selectedId}
           renamingId={selection.renamingId}
-          canClip={selection.canClip}
           onAddWall={selection.startNewWall}
           onSelect={selection.selectWall}
           onToggleHidden={selection.toggleHidden}
           onStartRename={selection.startRename}
           onFinishRename={selection.finishRename}
           onDelete={selection.deleteWall}
-          onToggleClip={(id) => {
-            const wall = selection.walls.find((item) => item.id === id);
-            selection.setWallClip(id, wall?.label ? null : WALL_CLIP_LABEL);
-          }}
           onClearAll={selection.openClear}
         />
       </div>
@@ -198,6 +193,9 @@ const WallSelection = () => {
           onUndo={selection.undo}
           onDismiss={selection.dismissUndo}
         />
+      )}
+      {selection.notice && (
+        <Toast message={selection.notice} onDismiss={selection.dismissNotice} />
       )}
     </div>
   );

@@ -1,21 +1,24 @@
 import { RoomScene } from "@/components/ui/room";
-import { ORIGINAL_WALL_COLOUR } from "@/constants";
+import { ROOM_PHOTOS } from "@/constants";
 
-const WALL_POINTS = "M10 8 L200 8 L200 128 L10 128z";
+const { width, height } = ROOM_PHOTOS.bedroom;
+
+// The bedroom's main wall, traced in the photo's own units.
+const WALL_POINTS = "M270 614L1125 647L1128 900L1145 1030L1111 1032L270 992Z";
 
 const CORNERS = [
-  { x: 10, y: 8 },
-  { x: 200, y: 8 },
-  { x: 200, y: 128 },
-  { x: 10, y: 128 },
+  { x: 270, y: 614 },
+  { x: 1125, y: 647 },
+  { x: 1111, y: 1032 },
+  { x: 270, y: 992 },
 ];
 
 export const SelectIllustration = () => (
   <>
-    <RoomScene room="living" wallColour={ORIGINAL_WALL_COLOUR} />
+    <RoomScene room="bedroom" />
     <svg
-      viewBox="0 0 320 200"
-      preserveAspectRatio="none"
+      viewBox={`0 0 ${width} ${height}`}
+      preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
       className="absolute inset-0 size-full"
     >
@@ -32,8 +35,8 @@ export const SelectIllustration = () => (
           key={`${x}-${y}`}
           cx={x}
           cy={y}
-          r="5"
-          className="fill-white stroke-brand-600 stroke-2"
+          r="30"
+          className="fill-white stroke-brand-600 stroke-2 [vector-effect:non-scaling-stroke]"
         />
       ))}
     </svg>

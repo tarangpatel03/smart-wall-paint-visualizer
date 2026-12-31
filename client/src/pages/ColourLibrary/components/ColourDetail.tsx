@@ -4,12 +4,14 @@ import { Heart, X } from "lucide-react";
 import type { Colour } from "@shared";
 
 import { Button, ButtonLink, ColourBlock } from "@/components/ui";
+import { SpinnerIcon } from "@/components/ui/icons";
 import { LIGHTING_NOTE, ROUTE_PATHS } from "@/constants";
 import { hexToRgb } from "@/utils";
 
 export interface ColourDetailProps {
   colour: Colour;
   isFavourite: boolean;
+  isSaving: boolean;
   onToggleFavourite: (id: string) => void;
   onClose: () => void;
 }
@@ -18,6 +20,7 @@ export interface ColourDetailProps {
 export const ColourDetail = ({
   colour,
   isFavourite,
+  isSaving,
   onToggleFavourite,
   onClose,
 }: ColourDetailProps) => {
@@ -129,11 +132,17 @@ export const ColourDetail = ({
               variant="outline"
               size="lg"
               aria-pressed={isFavourite}
+              disabled={isSaving}
+              aria-busy={isSaving}
               onClick={() => onToggleFavourite(colour.id)}
             >
-              <Heart
-                className={`size-5 ${isFavourite ? "fill-current" : ""}`}
-              />
+              {isSaving ? (
+                <SpinnerIcon />
+              ) : (
+                <Heart
+                  className={`size-5 ${isFavourite ? "fill-current" : ""}`}
+                />
+              )}
               {isFavourite ? "Saved" : "Save"}
             </Button>
           </div>

@@ -1,10 +1,10 @@
 import { HighlightWord } from "@/components/ui";
-import { HOW_TO_FAQS, HOW_TO_OPEN_FAQ_IDS } from "@/constants";
+import { HOW_TO_FAQS, HOW_TO_OPEN_FAQ_ID } from "@/constants";
 import { useFaqAccordion } from "@/hooks";
 import { FaqItem } from "./FaqItem";
 
 export const FaqSection = () => {
-  const { openIds, toggle } = useFaqAccordion(HOW_TO_OPEN_FAQ_IDS);
+  const { openId, toggle } = useFaqAccordion(HOW_TO_OPEN_FAQ_ID);
 
   return (
     <section
@@ -14,7 +14,7 @@ export const FaqSection = () => {
     >
       <div className="flex flex-col gap-2.5">
         <h2 id="faq-title" className="font-display text-h3">
-          Questions, <HighlightWord tone="aqua">answered</HighlightWord>
+          <HighlightWord tone="aqua">FAQ</HighlightWord>
         </h2>
         <p className="text-body text-ink-soft">
           The quick answers to what people ask most.
@@ -25,7 +25,7 @@ export const FaqSection = () => {
           <FaqItem
             key={entry.id}
             entry={entry}
-            isOpen={openIds.includes(entry.id)}
+            isOpen={openId === entry.id}
             onToggle={toggle}
           />
         ))}

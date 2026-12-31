@@ -16,6 +16,7 @@ export interface ColourPickerProps {
   brand: string;
   list: ColourListFilter;
   favouriteIds: string[];
+  savingFavouriteIds: string[];
   hasFilters: boolean;
   onSearchChange: (search: string) => void;
   onBrandChange: (brand: string) => void;
@@ -38,6 +39,7 @@ export const ColourPicker = ({
   brand,
   list,
   favouriteIds,
+  savingFavouriteIds,
   hasFilters,
   onSearchChange,
   onBrandChange,
@@ -187,6 +189,7 @@ export const ColourPicker = ({
               colour={colour}
               isSelected={colour.id === selectedId}
               isFavourite={favouriteIds.includes(colour.id)}
+              isSaving={savingFavouriteIds.includes(colour.id)}
               onSelect={onSelect}
               onToggleFavourite={onToggleFavourite}
             />

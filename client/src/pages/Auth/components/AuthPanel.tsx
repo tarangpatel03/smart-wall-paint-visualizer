@@ -28,7 +28,7 @@ export const AuthPanel = ({ mode }: AuthPanelProps) => {
       </div>
       <div className="flex flex-col gap-3.5 md:flex-1 lg:flex-none">
         <div className="relative h-[150px] overflow-hidden rounded-organic bg-white shadow-md md:h-60 lg:h-[300px] xl:h-[340px]">
-          <RoomScene room="living" wallColour={colour.hex} />
+          <RoomScene room="bedroom" wallColour={colour.hex} />
           <div className="absolute bottom-[18px] left-[18px] w-[200px]">
             <ChipCard family="oat" hole>
               <ColourBlock

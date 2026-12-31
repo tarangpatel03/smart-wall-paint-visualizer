@@ -2,7 +2,12 @@ import { useEffect, useRef, useState } from "react";
 
 import type { ColourBrand, ColourCategory, ColourFamily } from "@shared";
 
-import { useAuth, useColours, useToggleFavouriteColour } from "@/api";
+import {
+  useAuth,
+  useColours,
+  useSavingFavouriteIds,
+  useToggleFavouriteColour,
+} from "@/api";
 import {
   EMPTY_FILTERS,
   LIBRARY_PAGE_SIZE,
@@ -22,6 +27,7 @@ export const useColourLibrary = () => {
   const coloursQuery = useColours();
   const { user } = useAuth();
   const toggleFavouriteMutation = useToggleFavouriteColour();
+  const savingFavouriteIds = useSavingFavouriteIds();
   const [tab, setTab] = useState<LibraryTab>("all");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<LibrarySort>("name");
@@ -110,6 +116,7 @@ export const useColourLibrary = () => {
     sort,
     filters,
     favouriteIds,
+    savingFavouriteIds,
     isLoading: coloursQuery.isLoading,
     isError: coloursQuery.isError,
     isFilterSheetOpen,

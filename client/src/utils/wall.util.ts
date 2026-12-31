@@ -1,6 +1,11 @@
 import type { EraseStroke, Point, Wall } from "@shared";
 
-import { ERASE_TEST_WIDTH, ZOOM_MAX, ZOOM_MIN } from "@/constants";
+import {
+  ERASE_TEST_WIDTH,
+  WALL_MIN_NEW_SHARE,
+  ZOOM_MAX,
+  ZOOM_MIN,
+} from "@/constants";
 import type { Segment } from "@/types";
 import { getWallMask } from "./paintEngine.util";
 
@@ -44,7 +49,27 @@ export const isWallEmpty = (wall: Wall) =>
     ? wall.points.length === 0
     : wall.strokes.length === 0;
 
-export const isErased = (wall: Wall) => (wall.erased?.length ?? 0) > 0;
+// True when the visible walls already hold (nearly) everything `wall` would cover.
+export const isAreaCovered = (
+  wall: Wall,
+  walls: Wall[],
+  aspect: number,
+  segments: Segment[],
+) => {
+  const width = ERASE_TEST_WIDTH;
+  const height = Math.round(width * aspect);
+  const taken = walls
+    .filter((item) => !item.isHidden)
+    .map((item) => getWallMask(item, width, height, segments));
+  let total = 0;
+  let fresh = 0;
+  getWallMask(wall, width, height, segments).forEach((value, i) => {
+    if (value <= 127) return;
+    total += 1;
+    if (!taken.some((mask) => mask[i] > 127)) fresh += 1;
+  });
+  return total > 0 && fresh / total <= WALL_MIN_NEW_SHARE;
+};
 
 // Adds an eraser drag to every visible wall it touches; the others come back unchanged.
 // `aspect` is the photo's height divided by its width.

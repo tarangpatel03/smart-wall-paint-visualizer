@@ -3,10 +3,12 @@ import { Heart } from "lucide-react";
 import type { Colour } from "@shared";
 
 import { ColourBlock } from "@/components/ui";
+import { SpinnerIcon } from "@/components/ui/icons";
 
 export interface LibraryColourCardProps {
   colour: Colour;
   isFavourite: boolean;
+  isSaving: boolean;
   onOpen: (id: string) => void;
   onToggleFavourite: (id: string) => void;
 }
@@ -14,6 +16,7 @@ export interface LibraryColourCardProps {
 export const LibraryColourCard = ({
   colour,
   isFavourite,
+  isSaving,
   onOpen,
   onToggleFavourite,
 }: LibraryColourCardProps) => (
@@ -53,11 +56,17 @@ export const LibraryColourCard = ({
           ? `Remove ${colour.name} from favourites`
           : `Add ${colour.name} to favourites`
       }
+      disabled={isSaving}
+      aria-busy={isSaving}
       onClick={() => onToggleFavourite(colour.id)}
       className="absolute top-1 right-1 flex size-11 cursor-pointer items-center justify-center focus-visible:outline-none"
     >
       <span className="flex size-9 items-center justify-center rounded-full bg-white/90 text-clay-600 shadow-xs">
-        <Heart className={`size-4 ${isFavourite ? "fill-current" : ""}`} />
+        {isSaving ? (
+          <SpinnerIcon className="size-4" />
+        ) : (
+          <Heart className={`size-4 ${isFavourite ? "fill-current" : ""}`} />
+        )}
       </span>
     </button>
   </div>

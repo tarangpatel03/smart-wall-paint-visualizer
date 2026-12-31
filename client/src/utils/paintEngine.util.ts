@@ -45,8 +45,8 @@ const drawSegment = (context: CanvasRenderingContext2D, segment: Segment) => {
 };
 
 // Coverage of one wall, 0 to 255 per pixel. The canvas antialiases, so edges are soft.
-// A segment wall covers its detected class; a polygon or brush wall with a label keeps only that class's pixels.
-// A class the model did not find paints nothing for a segment wall and leaves other walls unclipped.
+// A segment wall covers its detected class; a class the model did not find paints nothing.
+// Polygon and brush walls cover exactly what was drawn.
 export const getWallMask = (
   wall: Wall,
   width: number,
@@ -86,8 +86,8 @@ export const getWallMask = (
     context.globalCompositeOperation = "source-over";
   };
 
-  const segment = segments.find((item) => item.label === wall.label);
   if (wall.kind === "segment") {
+    const segment = segments.find((item) => item.label === wall.label);
     if (segment) drawSegment(context, segment);
     erase(() => true);
   } else if (wall.kind === "polygon") {
@@ -108,23 +108,18 @@ export const getWallMask = (
     });
     erase((item) => item.strokeCount >= wall.strokes.length);
   }
-  if (wall.kind !== "segment" && segment) {
-    context.globalCompositeOperation = "destination-in";
-    drawSegment(context, segment);
-  }
-
   const rgba = context.getImageData(0, 0, width, height).data;
   const mask = new Uint8ClampedArray(width * height);
   for (let i = 0; i < mask.length; i++) mask[i] = rgba[i * 4 + 3];
   return mask;
 };
 
-// Gives every pixel to the top-most (last added) wall, so overlapping walls get one coat of paint.
+// Gives every pixel to the first wall that covers it, so a later wall only gets what is new.
 // `coverage` is all the walls together.
 export const separateMasks = (masks: Uint8ClampedArray[], size: number) => {
   const coverage = new Uint8ClampedArray(size);
   const separated = new Array<Uint8ClampedArray>(masks.length);
-  for (let wall = masks.length - 1; wall >= 0; wall--) {
+  for (let wall = 0; wall < masks.length; wall++) {
     const own = new Uint8ClampedArray(size);
     for (let i = 0; i < size; i++) {
       // A negative difference is clamped to 0 by the array.

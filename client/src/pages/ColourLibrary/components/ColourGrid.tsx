@@ -9,6 +9,7 @@ export const COLOUR_GRID_CLASSES =
 export interface ColourGridProps {
   colours: Colour[];
   favouriteIds: string[];
+  savingFavouriteIds: string[];
   remainingCount: number;
   onOpen: (id: string) => void;
   onToggleFavourite: (id: string) => void;
@@ -18,6 +19,7 @@ export interface ColourGridProps {
 export const ColourGrid = ({
   colours,
   favouriteIds,
+  savingFavouriteIds,
   remainingCount,
   onOpen,
   onToggleFavourite,
@@ -30,6 +32,7 @@ export const ColourGrid = ({
           key={colour.id}
           colour={colour}
           isFavourite={favouriteIds.includes(colour.id)}
+          isSaving={savingFavouriteIds.includes(colour.id)}
           onOpen={onOpen}
           onToggleFavourite={onToggleFavourite}
         />

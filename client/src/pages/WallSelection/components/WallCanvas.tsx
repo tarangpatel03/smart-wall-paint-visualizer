@@ -14,7 +14,6 @@ import {
   getPhotoFrameStyle,
   getSegmentCentre,
   getWallCentre,
-  isErased,
   pointsToPath,
 } from "@/utils";
 
@@ -95,7 +94,7 @@ export const WallCanvas = ({
     [segments],
   );
 
-  // Detected areas and the real area of segment and clipped walls.
+  // Detected areas and the fill of every wall.
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
       if (overlayRef.current)
@@ -223,27 +222,6 @@ export const WallCanvas = ({
           aria-hidden
           className="pointer-events-none absolute inset-0 size-full"
         >
-          {walls
-            // Clipped and erased brush walls are shown by the overlay instead.
-            .filter(
-              (wall) =>
-                !wall.isHidden &&
-                wall.kind === "brush" &&
-                !wall.label &&
-                !isErased(wall),
-            )
-            .map((wall) =>
-              wall.strokes.map((stroke, index) => (
-                <path
-                  key={`${wall.id}-${index}`}
-                  d={toBrushPath(stroke)}
-                  strokeWidth={wall.brushSize}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className={`fill-none ${wall.id === selectedId ? "stroke-brand-500/40" : "stroke-clay-400/35"}`}
-                />
-              )),
-            )}
           {liveStroke && (
             <path
               d={toBrushPath(liveStroke.points)}
@@ -268,11 +246,11 @@ export const WallCanvas = ({
                 d={pointsToPath(wall.points, true)}
                 vectorEffect="non-scaling-stroke"
                 strokeWidth={2}
-                className={`${
+                className={`fill-transparent ${
                   wall.id === selectedId
-                    ? "fill-brand-500/35 stroke-brand-600 text-brand-600"
-                    : "fill-clay-400/30 stroke-clay-600 text-clay-600"
-                } ${wall.label || isErased(wall) ? "fill-transparent!" : ""}`}
+                    ? "stroke-brand-600"
+                    : "stroke-clay-600"
+                }`}
               />
             ))}
           {draft.length > 1 && (

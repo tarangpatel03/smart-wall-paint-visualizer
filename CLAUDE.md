@@ -15,6 +15,7 @@ A web app where users upload a room photo, select wall areas, and preview paint 
 
 ## Working rules
 - Work happens on the `development` branch. Never commit, push, branch or open a PR.
+- Never create, edit, move or delete files with terminal commands. Use the edit tools only, so every change is shown to me to check and approve.
 - Do only what is asked. Do not add features, files or setup beyond the request.
 - Keep these untouched unless told otherwise: `.claude/`, `docs/`, `.mcp.json`, `.gitignore`.
 - Do not run or verify the app. After making changes, say the changes are made and list what the owner should check. Test app only when asked to check.
@@ -23,7 +24,7 @@ A web app where users upload a room photo, select wall areas, and preview paint 
 - Shared components: a component used by more than one page lives in `src/components/` (`ui/` or `layout/`). Pages never import from another page's `components/`; move the component instead.
 - Reuse code where it stays simple. Do not force reuse that makes code complex.
 - Remove unused code and files in the same change that makes them unused.
-- Ask the owner when a decision is unclear. Prefer a short question over a guess.
+- Never assume anything. If you have any question or a decision is unclear, ask the owner right away.
 
 ## Working process (strict)
 1. When asked to plan, only plan. Do not edit any file in plan mode.

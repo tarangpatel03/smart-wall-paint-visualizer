@@ -5,6 +5,7 @@ export interface DesignGridProps {
   designs: ProjectSummary[];
   colours: Colour[];
   menuDesignId: string | null;
+  savingFavouriteId: string | null;
   onToggleFavourite: (id: string) => void;
   onToggleMenu: (id: string) => void;
   onCloseMenu: () => void;
@@ -21,6 +22,7 @@ export const DesignGrid = ({
   designs,
   colours,
   menuDesignId,
+  savingFavouriteId,
   onToggleFavourite,
   onToggleMenu,
   onCloseMenu,
@@ -38,6 +40,7 @@ export const DesignGrid = ({
           (id) => colours.find((colour) => colour.id === id)?.hex ?? [],
         )}
         isMenuOpen={menuDesignId === design.id}
+        isSaving={savingFavouriteId === design.id}
         onToggleFavourite={() => onToggleFavourite(design.id)}
         onToggleMenu={() => onToggleMenu(design.id)}
         onCloseMenu={onCloseMenu}

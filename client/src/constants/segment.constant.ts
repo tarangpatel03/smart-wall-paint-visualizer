@@ -1,6 +1,3 @@
-// Class used by "Wall pixels only".
-export const WALL_CLIP_LABEL = "wall";
-
 // Friendly names for common ADE20K classes; others show their label capitalised.
 export const SEGMENT_NAMES: Record<string, string> = {
   wall: "Wall",

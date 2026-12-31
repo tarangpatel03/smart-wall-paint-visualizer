@@ -92,12 +92,12 @@ export const HOW_TO_FAQS: FaqEntry[] = [
   },
 ];
 
-export const HOW_TO_OPEN_FAQ_IDS = ["file"];
+export const HOW_TO_OPEN_FAQ_ID = "file";
 
 export const HOW_TO_JUMP_LINKS: JumpLink[] = [
   { label: "Steps", targetId: "steps", family: "sky" },
   { label: "Tips", targetId: "tips", family: "butter" },
-  { label: "Questions", targetId: "faq", family: "aqua" },
+  { label: "FAQ", targetId: "faq", family: "aqua" },
   { label: "Disclaimer", targetId: "disclaimer", family: "rose" },
 ];
 

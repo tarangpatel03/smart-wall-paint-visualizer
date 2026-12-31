@@ -100,6 +100,7 @@ const Dashboard = () => {
               designs={dashboard.visibleDesigns}
               colours={dashboard.colours}
               menuDesignId={dashboard.menuDesignId}
+              savingFavouriteId={dashboard.savingFavouriteId}
               onToggleFavourite={dashboard.toggleFavourite}
               onToggleMenu={dashboard.toggleMenu}
               onCloseMenu={dashboard.closeOverlays}

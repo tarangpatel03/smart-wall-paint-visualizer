@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 
 import { CompareIcon } from "@/components/ui/icons";
 import { Tag } from "@/components/ui";
-import { ORIGINAL_WALL_COLOUR } from "@/constants";
 import { useCompareSlider } from "@/hooks";
 import { RoomScene } from "@/components/ui/room";
 import type { RoomType } from "@/types";
@@ -37,7 +36,7 @@ export const BeforeAfterSlider = ({
     >
       <RoomScene room={room} wallColour={wallColour} sheen={sheen} />
       <div className="absolute inset-0 [clip-path:inset(0_calc(100%_-_100%_*_var(--slider-position))_0_0)]">
-        <RoomScene room={room} wallColour={ORIGINAL_WALL_COLOUR} />
+        <RoomScene room={room} />
       </div>
       <div
         aria-hidden="true"

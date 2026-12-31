@@ -45,6 +45,7 @@ export const PaintPanel = ({
           brand={paint.brand}
           list={paint.list}
           favouriteIds={paint.favouriteIds}
+          savingFavouriteIds={paint.savingFavouriteIds}
           hasFilters={paint.hasFilters}
           onSearchChange={paint.setSearch}
           onBrandChange={paint.setBrand}

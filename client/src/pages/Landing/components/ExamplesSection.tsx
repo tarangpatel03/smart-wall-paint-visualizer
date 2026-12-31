@@ -16,7 +16,7 @@ export const ExamplesSection = () => (
           <HighlightWord tone="rose">colour</HighlightWord>
         </>
       }
-      description="Drag each slider to compare. Rooms are drawn illustrations."
+      description="Drag each slider to compare."
     />
     <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3 md:[&>:last-child]:col-span-2 xl:[&>:last-child]:col-span-1">
       {EXAMPLES.map((example) => (
