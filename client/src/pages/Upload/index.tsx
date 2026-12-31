@@ -42,7 +42,7 @@ const Upload = () => {
             onRetry={upload.canRetry ? upload.retry : undefined}
             onContinue={upload.continueToWalls}
             isContinuing={upload.isContinuing}
-            hasContinueError={upload.hasContinueError}
+            continueError={upload.continueError}
           />
           <ProjectNameField
             value={upload.projectName}

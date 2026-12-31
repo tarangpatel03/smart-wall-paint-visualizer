@@ -2,17 +2,23 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 
 import { Button, Modal, TextField } from "@/components/ui";
+import { SpinnerIcon } from "@/components/ui/icons";
 
 export interface RenameDesignModalProps {
   title: string;
   onSave: (title: string) => void;
   onClose: () => void;
+  // Why the server refused the name.
+  error?: string;
+  isSaving: boolean;
 }
 
 export const RenameDesignModal = ({
   title,
   onSave,
   onClose,
+  error,
+  isSaving,
 }: RenameDesignModalProps) => {
   const [value, setValue] = useState(title);
 
@@ -37,6 +43,7 @@ export const RenameDesignModal = ({
         id="design-name"
         label="Design name"
         value={value}
+        error={error}
         maxLength={60}
         autoFocus
         onChange={(event) => setValue(event.target.value)}
@@ -45,7 +52,8 @@ export const RenameDesignModal = ({
         <Button variant="outline" onClick={onClose}>
           Cancel
         </Button>
-        <Button type="submit" disabled={!value.trim()}>
+        <Button type="submit" disabled={isSaving || !value.trim()}>
+          {isSaving && <SpinnerIcon />}
           Save name
         </Button>
       </div>

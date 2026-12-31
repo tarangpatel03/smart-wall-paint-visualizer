@@ -184,7 +184,7 @@ export const useImageUpload = () => {
     projectName,
     canRetry: errorKind === "fail" && lastFile !== null,
     isContinuing: createProject.isPending,
-    hasContinueError: createProject.isError,
+    continueError: createProject.error?.message,
     setProjectName,
     selectFile,
     dragOver,

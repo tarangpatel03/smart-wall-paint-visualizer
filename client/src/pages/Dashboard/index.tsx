@@ -141,6 +141,8 @@ const Dashboard = () => {
             dashboard.submitRename(dashboard.renameDesign!.id, title)
           }
           onClose={dashboard.closeOverlays}
+          error={dashboard.renameError}
+          isSaving={dashboard.isRenaming}
         />
       )}
       {dashboard.toast && (

@@ -150,7 +150,7 @@ Suggestions from friends who tested the app. Discuss and agree each one before p
 | 10.9 | Footer: remove Log in and Sign up buttons | done |
 | 10.10 | Wall painting: remove the recently used section | done |
 | 10.11 | Wall selection: name areas "Section 1" instead of "Wall 1" | done |
-| 10.12 | Dashboard: each project must have a unique name | to discuss |
+| 10.12 | Dashboard: each project must have a unique name | done |
 | 10.13 | Wall selection: merge two areas into one, with Undo | done |
 
 PLAN.md numbering differs: its Phase 6 (Admin) is Phase 8 here, its Phase 7 (Polish) is Phase 9.

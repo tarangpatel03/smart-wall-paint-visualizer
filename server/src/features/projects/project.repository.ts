@@ -30,6 +30,21 @@ export const updateOwnedProject = (
     returnDocument: "after",
   }).exec();
 
+// Among the owner's saved designs, ignoring capitals. `exceptId` leaves out the one being renamed.
+export const isNameTaken = async (
+  ownerId: string,
+  name: string,
+  exceptId?: string,
+) =>
+  (await ProjectModel.exists({
+    owner: ownerId,
+    savedAt: { $ne: null },
+    name,
+    ...(exceptId && { _id: { $ne: exceptId } }),
+  })
+    .collation({ locale: "en", strength: 2 })
+    .exec()) !== null;
+
 // Saved designs only, newest save first. Walls are left out: they can be large.
 export const findSavedProjects = (ownerId: string) =>
   ProjectModel.find({ owner: ownerId, savedAt: { $ne: null } })

@@ -23,6 +23,7 @@ import {
   findOwnedProject,
   findSavedProjects,
   insertProject,
+  isNameTaken,
   isPictureUsed,
   updateOwnedProject,
 } from "./project.repository.js";
@@ -137,6 +138,26 @@ const removeUnusedPictures = async (publicIds: string[]) => {
   );
 };
 
+const DEFAULT_NAME = "Untitled room";
+
+// `base`, or `base 2`, `base 3`… until no saved design has it.
+// shortcut: two saves at the same moment can still pick one name; add a unique index if it matters.
+const getFreeName = async (ownerId: string, base: string) => {
+  let name = base;
+  for (let n = 2; await isNameTaken(ownerId, name); n++) name = `${base} ${n}`;
+  return name;
+};
+
+// For a name the user typed: refused, not changed.
+const requireFreeName = async (
+  ownerId: string,
+  name: string,
+  exceptId?: string,
+) => {
+  if (await isNameTaken(ownerId, name, exceptId))
+    throw new HttpError(409, "You already have a design with this name");
+};
+
 export const createProject = async (ownerId: string, dto: CreateProjectDto) => {
   const { allowedTypes } = await getSettings();
   // Cloudinary ends the URL with the type it detected.
@@ -144,8 +165,10 @@ export const createProject = async (ownerId: string, dto: CreateProjectDto) => {
   if (!allowedTypes.some((allowed) => allowed === type)) {
     throw new HttpError(400, "This type of photo is not allowed");
   }
+  if (dto.name) await requireFreeName(ownerId, dto.name);
   const project = await insertProject({
     ...dto,
+    name: dto.name || (await getFreeName(ownerId, DEFAULT_NAME)),
     owner: new Types.ObjectId(ownerId),
     walls: [],
   });
@@ -165,8 +188,19 @@ export const saveDesign = async (
   dto: SaveDesignDto,
 ) => {
   const before = requireFound(await findOwnedProject(id, ownerId));
+  // An unfinished upload can share a name with a design saved since; it is numbered now.
+  const name = before.savedAt
+    ? before.name
+    : await getFreeName(
+        ownerId,
+        before.name.replace(/^Untitled room \d+$/, DEFAULT_NAME),
+      );
   const project = toOwnedProject(
-    await updateOwnedProject(id, ownerId, { ...dto, savedAt: new Date() }),
+    await updateOwnedProject(id, ownerId, {
+      ...dto,
+      name,
+      savedAt: new Date(),
+    }),
   );
   // First save only. A duplicate already has a saved date, so it never counts.
   if (!before.savedAt) await recordActivity("save", ownerId, project.name);
@@ -192,7 +226,10 @@ export const updateProject = async (
   ownerId: string,
   id: string,
   dto: UpdateProjectDto,
-) => toSummary(requireFound(await updateOwnedProject(id, ownerId, dto)));
+) => {
+  if (dto.name) await requireFreeName(ownerId, dto.name, id);
+  return toSummary(requireFound(await updateOwnedProject(id, ownerId, dto)));
+};
 
 // The copy shares the source's pictures.
 export const duplicateProject = async (ownerId: string, id: string) => {
@@ -200,7 +237,8 @@ export const duplicateProject = async (ownerId: string, id: string) => {
   return toSummary(
     await insertProject({
       owner: source.owner,
-      name: `${source.name.slice(0, 55)} copy`,
+      // Leaves room for " copy 99" within the 60 characters a name may have.
+      name: await getFreeName(ownerId, `${source.name.slice(0, 52)} copy`),
       imageUrl: source.imageUrl,
       imagePublicId: source.imagePublicId,
       imageWidth: source.imageWidth,

@@ -25,7 +25,7 @@ export interface UploadDropZoneProps {
   onRetry?: () => void;
   onContinue: () => void;
   isContinuing: boolean;
-  hasContinueError: boolean;
+  continueError?: string;
 }
 
 const ZONE_CLASSES: Record<UploadPhase, string> = {
@@ -51,7 +51,7 @@ export const UploadDropZone = ({
   onRetry,
   onContinue,
   isContinuing,
-  hasContinueError,
+  continueError,
 }: UploadDropZoneProps) => {
   const accept = settings.allowedTypes
     .map((type) => IMAGE_MIME_TYPES[type])
@@ -116,7 +116,7 @@ export const UploadDropZone = ({
           onReset={onReset}
           onContinue={onContinue}
           isContinuing={isContinuing}
-          hasContinueError={hasContinueError}
+          continueError={continueError}
         />
       )}
       {phase === "error" && file && errorKind && (

@@ -20,8 +20,7 @@ export const createProjectDto = z
       .string()
       .trim()
       .max(60, "Project name can be up to 60 characters")
-      .optional()
-      .transform((name) => name || "Untitled room"),
+      .optional(),
     imageUrl: imageUrlDto,
     imagePublicId: imagePublicIdDto,
     imageWidth: z.number().int().positive(),

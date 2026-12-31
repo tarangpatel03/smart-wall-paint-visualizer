@@ -10,7 +10,7 @@ export interface UploadSuccessProps {
   onReset: () => void;
   onContinue: () => void;
   isContinuing: boolean;
-  hasContinueError: boolean;
+  continueError?: string;
 }
 
 export const UploadSuccess = ({
@@ -18,7 +18,7 @@ export const UploadSuccess = ({
   onReset,
   onContinue,
   isContinuing,
-  hasContinueError,
+  continueError,
 }: UploadSuccessProps) => (
   <div className="flex w-full flex-col gap-[18px] text-left">
     <div className="relative h-[200px] overflow-hidden rounded-[14px] bg-linen shadow-sm md:h-[300px]">
@@ -51,9 +51,9 @@ export const UploadSuccess = ({
         {isContinuing ? <SpinnerIcon /> : <ArrowRight />}
       </Button>
     </div>
-    {hasContinueError && (
+    {continueError && (
       <Alert variant="error" title="We couldn't create your project">
-        Try again.
+        {continueError}
       </Alert>
     )}
   </div>

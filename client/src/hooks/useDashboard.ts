@@ -34,6 +34,8 @@ interface ToastState {
 export const useDashboard = () => {
   const projects = useProjects();
   const update = useUpdateProject();
+  // Its own mutation: the popup waits for it and shows why it was refused.
+  const rename = useUpdateProject();
   const duplicate = useDuplicateProject();
   const remove = useDeleteProject();
   const coloursQuery = useColours();
@@ -115,9 +117,14 @@ export const useDashboard = () => {
   const renameDesign = (id: string, name: string) => {
     const trimmed = name.trim();
     const design = designs.find((item) => item.id === id);
-    if (trimmed && design && trimmed !== design.name)
-      saveChange({ id, name: trimmed });
-    setRenameDesignId(null);
+    if (!trimmed || !design || trimmed === design.name) {
+      setRenameDesignId(null);
+      return;
+    }
+    rename.mutate(
+      { id, name: trimmed },
+      { onSuccess: () => setRenameDesignId(null) },
+    );
   };
 
   const duplicateDesign = (id: string) => {
@@ -222,9 +229,12 @@ export const useDashboard = () => {
     toggleMenu,
     openRename: (id: string) => {
       setMenuDesignId(null);
+      rename.reset();
       setRenameDesignId(id);
     },
     submitRename: renameDesign,
+    renameError: rename.error?.message,
+    isRenaming: rename.isPending,
     openDelete: (id: string) => {
       setMenuDesignId(null);
       setDeleteDesignId(id);
