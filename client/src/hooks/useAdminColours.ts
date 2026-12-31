@@ -4,9 +4,9 @@ import type { FormEvent } from "react";
 import { useAllColours, useDeleteColour, useSaveColour } from "@/api";
 import {
   ADMIN_COLOUR_DELETE_ERROR,
-  ADMIN_COLOURS_TOAST_MS,
   EMPTY_ADMIN_COLOUR_FILTERS,
   EMPTY_ADMIN_COLOUR_FORM,
+  TOAST_DURATION_MS,
 } from "@/constants";
 import type {
   AdminColourDialog,
@@ -35,7 +35,7 @@ export const useAdminColours = () => {
     setToastMessage(message);
     toastTimerRef.current = window.setTimeout(
       () => setToastMessage(null),
-      ADMIN_COLOURS_TOAST_MS,
+      TOAST_DURATION_MS,
     );
   };
 

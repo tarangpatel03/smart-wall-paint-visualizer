@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Point, Wall } from "@shared";
 
 import { useProject, useSaveProjectWalls, useSegmentation } from "@/api";
 import {
   BRUSH_SIZE_DEFAULT,
   MIN_POLYGON_POINTS,
+  TOAST_DURATION_MS,
   WALL_COVERED_MESSAGE,
   WALL_NAME_MAX_LENGTH,
 } from "@/constants";
@@ -50,6 +51,21 @@ export const useWallSelection = (projectId: string) => {
   // The area waiting for a second one to be merged into it.
   const [mergingId, setMergingId] = useState<string | null>(null);
   const mergingWall = walls.find((wall) => wall.id === mergingId);
+
+  useEffect(() => {
+    if (!undoState) return;
+    const timer = window.setTimeout(
+      () => setUndoState(null),
+      TOAST_DURATION_MS,
+    );
+    return () => window.clearTimeout(timer);
+  }, [undoState]);
+
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(null), TOAST_DURATION_MS);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
 
   // Start from the saved walls once; later refetches must not overwrite edits.
   if (project.data && project.data.id !== loadedId) {

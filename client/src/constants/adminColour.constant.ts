@@ -9,7 +9,6 @@ import type {
   TagFamily,
 } from "@/types";
 
-export const ADMIN_COLOURS_TOAST_MS = 2600;
 export const ADMIN_COLOUR_DELETE_ERROR =
   "Couldn't remove the colour. Try again.";
 

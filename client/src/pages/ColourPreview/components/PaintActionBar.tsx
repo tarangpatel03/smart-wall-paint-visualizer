@@ -1,6 +1,7 @@
 import { ArrowLeft, Download, Save } from "lucide-react";
 
 import { Button } from "@/components/ui";
+import { SpinnerIcon } from "@/components/ui/icons";
 import type { PaintStatus } from "@/types";
 import { getPaintStatusText } from "@/utils";
 
@@ -47,7 +48,7 @@ export const PaintActionBar = ({
         <span className="max-sm:sr-only">Download image</span>
       </Button>
       <Button size="lg" disabled={isBusy || !isReady} onClick={onSave}>
-        <Save className="size-5" />
+        {isBusy ? <SpinnerIcon /> : <Save className="size-5" />}
         {isBusy ? "Saving…" : "Save"}
       </Button>
     </div>

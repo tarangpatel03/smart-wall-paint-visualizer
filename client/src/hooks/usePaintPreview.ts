@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { PaintTrial, WallSettings } from "@shared";
 import {
   useAuth,
@@ -15,6 +15,7 @@ import {
   MAX_TRIALS,
   PAINT_FAVOURITE_ERROR,
   PAINT_RECENT_MAX,
+  TOAST_DURATION_MS,
 } from "@/constants";
 import type { ColourListFilter, CompareMode, PaintStatus } from "@/types";
 import {
@@ -60,6 +61,22 @@ export const usePaintPreview = (projectId: string) => {
   const [status, setStatus] = useState<PaintStatus>("idle");
   const [hasChanges, setHasChanges] = useState(false);
   const [isLeaveOpen, setIsLeaveOpen] = useState(false);
+
+  // "Saving…" stays until the save ends.
+  useEffect(() => {
+    if (status === "idle" || status === "saving") return;
+    const timer = window.setTimeout(() => setStatus("idle"), TOAST_DURATION_MS);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
+  useEffect(() => {
+    if (!favouriteError) return;
+    const timer = window.setTimeout(
+      () => setFavouriteError(null),
+      TOAST_DURATION_MS,
+    );
+    return () => window.clearTimeout(timer);
+  }, [favouriteError]);
 
   // Start from the saved trials once; a save's refreshed project must not overwrite edits.
   // Waits for the settings, which hold the finish of a new design.

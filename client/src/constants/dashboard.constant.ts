@@ -28,8 +28,6 @@ export const DESIGN_SORT_OPTIONS: DesignSortOption[] = [
   { value: "name", label: "Name A to Z" },
 ];
 
-export const TOAST_DURATION_MS = 4500;
-
 export const DASHBOARD_SUBLINES = {
   loading: "Getting your designs ready…",
   empty: "Let us paint your first room. It only takes a few minutes.",

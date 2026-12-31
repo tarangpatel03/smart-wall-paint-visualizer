@@ -11,7 +11,7 @@ import {
 import {
   EMPTY_FILTERS,
   LIBRARY_PAGE_SIZE,
-  LIBRARY_TOAST_MS,
+  TOAST_DURATION_MS,
 } from "@/constants";
 import type {
   ActiveFilter,
@@ -72,7 +72,7 @@ export const useColourLibrary = () => {
     setToastMessage(message);
     toastTimerRef.current = window.setTimeout(
       () => setToastMessage(null),
-      LIBRARY_TOAST_MS,
+      TOAST_DURATION_MS,
     );
   };
 

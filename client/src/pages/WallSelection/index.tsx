@@ -74,6 +74,7 @@ const WallSelection = () => {
           walls={selection.walls}
           selectedId={selection.selectedId}
           renamingId={selection.renamingId}
+          mergingId={selection.mergingWall?.id ?? null}
           onAddWall={selection.startNewWall}
           onSelect={selection.selectWall}
           onMerge={selection.startMerge}

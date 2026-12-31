@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { KeyboardEvent } from "react";
-import { Combine, Eye, EyeOff, Pencil, Trash2 } from "lucide-react";
+import { Combine, Eye, EyeOff, Pencil, Plus, Trash2 } from "lucide-react";
 import type { Wall } from "@shared";
 
 import { WALL_NAME_MAX_LENGTH } from "@/constants";
@@ -13,6 +13,8 @@ export interface WallRowProps {
   onSelect: () => void;
   // Missing when there is nothing to merge with.
   onMerge?: () => void;
+  // Set on the other rows while one area waits to be merged into; shows in place of Merge.
+  onAdd?: () => void;
   onToggleHidden: () => void;
   onStartRename: () => void;
   onFinishRename: (name: string) => void;
@@ -28,6 +30,7 @@ export const WallRow = ({
   isRenaming,
   onSelect,
   onMerge,
+  onAdd,
   onToggleHidden,
   onStartRename,
   onFinishRename,
@@ -77,7 +80,17 @@ export const WallRow = ({
           </span>
         </button>
       )}
-      {onMerge && (
+      {onAdd ? (
+        <button
+          type="button"
+          aria-label={`Add ${wall.name} to the area being merged`}
+          title="Add"
+          onClick={onAdd}
+          className="inline-flex size-8 flex-none cursor-pointer items-center justify-center rounded-lg bg-brand-600 text-white focus-visible:shadow-ring focus-visible:outline-none"
+        >
+          <Plus className="size-5" />
+        </button>
+      ) : onMerge ? (
         <button
           type="button"
           aria-label={`Merge another area into ${wall.name}`}
@@ -87,7 +100,7 @@ export const WallRow = ({
         >
           <Combine className="size-5" />
         </button>
-      )}
+      ) : null}
       <button
         type="button"
         aria-label={wall.isHidden ? `Show ${wall.name}` : `Hide ${wall.name}`}

@@ -3,8 +3,6 @@ import type { AppSettings } from "@shared";
 import { APP_NAME } from "./app.constant";
 import type { ImageFileTypeOption } from "@/types";
 
-export const ADMIN_SETTINGS_TOAST_MS = 2600;
-
 export const APP_NAME_MAX = 40;
 
 export const MIN_UPLOAD_MB = 1;

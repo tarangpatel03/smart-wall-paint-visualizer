@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 import type { ImageFileType } from "@shared";
 
 import { useSaveSettings, useSettings } from "@/api";
-import { ADMIN_SETTINGS_TOAST_MS, DEFAULT_APP_SETTINGS } from "@/constants";
+import { DEFAULT_APP_SETTINGS, TOAST_DURATION_MS } from "@/constants";
 import type { AdminSettingsForm } from "@/types";
 import {
   getAdminSettingsErrors,
@@ -53,7 +53,7 @@ export const useAdminSettings = () => {
           setToastMessage("Settings saved");
           toastTimerRef.current = window.setTimeout(
             () => setToastMessage(null),
-            ADMIN_SETTINGS_TOAST_MS,
+            TOAST_DURATION_MS,
           );
         },
       },

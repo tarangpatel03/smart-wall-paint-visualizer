@@ -10,8 +10,6 @@ import type {
 
 export const LIBRARY_PAGE_SIZE = 12;
 
-export const LIBRARY_TOAST_MS = 2600;
-
 export const LIBRARY_BRANDS: ColourBrand[] = [
   "Sherwin-Williams",
   "Behr",
