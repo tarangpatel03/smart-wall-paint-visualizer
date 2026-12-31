@@ -1,4 +1,4 @@
-import type { EraseStroke, Point, Wall } from "@shared";
+import type { EraseStroke, Point, Wall, WallShape } from "@shared";
 
 import {
   ERASE_TEST_WIDTH,
@@ -7,7 +7,7 @@ import {
   ZOOM_MIN,
 } from "@/constants";
 import type { Segment } from "@/types";
-import { getWallMask } from "./paintEngine.util";
+import { getWallMask, getWallShapes } from "./paintEngine.util";
 
 const pluralise = (count: number, word: string) =>
   `${count} ${word}${count === 1 ? "" : "s"}`;
@@ -21,8 +21,9 @@ export const pointsToPath = (points: Point[], isClosed: boolean) => {
 };
 
 export const getWallSubtitle = (wall: Wall) => {
-  const base =
-    wall.kind === "segment"
+  const base = wall.parts?.length
+    ? `Merged · ${pluralise(wall.parts.length + 1, "shape")}`
+    : wall.kind === "segment"
       ? "Detected area"
       : wall.kind === "polygon"
         ? pluralise(wall.points.length, "point")
@@ -48,6 +49,24 @@ export const isWallEmpty = (wall: Wall) =>
   wall.kind === "polygon"
     ? wall.points.length === 0
     : wall.strokes.length === 0;
+
+// `target` with every shape of `source` added to it.
+export const mergeWalls = (target: Wall, source: Wall): Wall => ({
+  ...target,
+  parts: [
+    ...(target.parts ?? []),
+    ...getWallShapes(source).map(
+      ({ kind, points, strokes, brushSize, label, erased }) => ({
+        kind,
+        points,
+        strokes,
+        brushSize,
+        label,
+        erased,
+      }),
+    ),
+  ],
+});
 
 // True when the visible walls already hold (nearly) everything `wall` would cover.
 export const isAreaCovered = (
@@ -96,16 +115,19 @@ export const eraseWalls = (
     width,
     height,
   );
+  // shortcut: the server takes 200 drags per shape; merge strokes if anyone gets there.
+  const addDrag = <T extends WallShape>(shape: T): T => ({
+    ...shape,
+    erased: [
+      ...(shape.erased ?? []),
+      { ...stroke, strokeCount: shape.strokes.length },
+    ],
+  });
   return walls.map((wall) => {
     if (wall.isHidden) return wall;
     const mask = getWallMask(wall, width, height, segments);
     if (!mask.some((value, i) => value > 0 && area[i] > 0)) return wall;
-    // shortcut: the server takes 200 drags per wall; merge strokes if anyone gets there.
-    const erased = [
-      ...(wall.erased ?? []),
-      { ...stroke, strokeCount: wall.strokes.length },
-    ];
-    return { ...wall, erased };
+    return { ...addDrag(wall), parts: wall.parts?.map(addDrag) };
   });
 };
 

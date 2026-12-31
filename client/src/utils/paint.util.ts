@@ -1,7 +1,7 @@
-import type { Colour, Wall, PaintTrial } from "@shared";
+import type { Colour, Wall, PaintTrial, WallSettings } from "@shared";
 
-import { BRAND_ALL, FINISHES } from "@/constants";
-import type { ColourListFilter, PaintStatus } from "@/types";
+import { BRAND_ALL, FINISHES, PAINT_QUICK_COLOURS } from "@/constants";
+import type { ColourListFilter, FinishName, PaintStatus } from "@/types";
 
 export interface ColourQuery {
   search: string;
@@ -29,8 +29,33 @@ export const getWallColour = (
   return colours.find((colour) => colour.id === id);
 };
 
-export const getFinishSheen = (trial: PaintTrial) =>
-  FINISHES.find((finish) => finish.name === trial.finish)?.sheen ?? 0;
+export const getWallSettings = (
+  trial: PaintTrial,
+  wallId: string,
+): WallSettings =>
+  trial.wallSettings?.[wallId] ?? {
+    opacity: trial.opacity,
+    brightness: trial.brightness,
+    finish: trial.finish,
+  };
+
+export const getFinishSheen = (name: FinishName) =>
+  FINISHES.find((finish) => finish.name === name)?.sheen ?? 0;
+
+// The current colour, then favourites, then the first colours. Hidden ones are never offered.
+export const getQuickColours = (
+  colours: Colour[],
+  current: Colour | undefined,
+  favouriteIds: string[],
+) => {
+  const active = colours.filter((colour) => colour.status === "Active");
+  const ordered = [
+    ...active.filter((colour) => colour.id === current?.id),
+    ...active.filter((colour) => favouriteIds.includes(colour.id)),
+    ...active,
+  ];
+  return [...new Set(ordered)].slice(0, PAINT_QUICK_COLOURS);
+};
 
 export const formatBrightness = (brightness: number) =>
   `${brightness > 0 ? "+" : ""}${brightness}`;
@@ -90,14 +115,15 @@ export const restoreTrials = (trials: PaintTrial[], walls: Wall[]) => {
   const visible = walls.filter((wall) => !wall.isHidden);
   return trials.map((trial) => ({
     ...trial,
-    wallColourIds: trial.isDualTone
-      ? Object.fromEntries(
-          walls.map((wall) => [
-            wall.id,
-            trial.wallColourIds[wall.id] ?? trial.colourId,
-          ]),
-        )
-      : {},
+    // Older one-colour designs become a colour per wall.
+    isDualTone: true,
+    wallColourIds: Object.fromEntries(
+      walls.map((wall) => [
+        wall.id,
+        (trial.isDualTone ? trial.wallColourIds[wall.id] : undefined) ??
+          trial.colourId,
+      ]),
+    ),
     selectedWallId: visible.some((wall) => wall.id === trial.selectedWallId)
       ? trial.selectedWallId
       : (visible[0]?.id ?? ""),

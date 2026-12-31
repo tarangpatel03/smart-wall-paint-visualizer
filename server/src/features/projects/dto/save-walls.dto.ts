@@ -6,17 +6,13 @@ const pointDto = z.object({
   y: z.number().min(0).max(100),
 });
 
-const wallDto = z.object({
-  id: z.string().min(1).max(64),
-  no: z.number().int().positive(),
-  name: z.string().trim().min(1).max(30),
+const wallShapeDto = z.object({
   kind: z.enum(["polygon", "brush", "segment"]),
   points: z.array(pointDto).max(200),
   strokes: z.array(z.array(pointDto).max(2000)).max(100),
   // Percent of the photo width.
   brushSize: z.number().positive().max(100),
   label: z.string().trim().min(1).max(40).nullable().default(null),
-  isHidden: z.boolean(),
   erased: z
     .array(
       z.object({
@@ -27,6 +23,14 @@ const wallDto = z.object({
     )
     .max(200)
     .optional(),
+});
+
+const wallDto = wallShapeDto.extend({
+  id: z.string().min(1).max(64),
+  no: z.number().int().positive(),
+  name: z.string().trim().min(1).max(30),
+  isHidden: z.boolean(),
+  parts: z.array(wallShapeDto).max(30).optional(),
 });
 
 export const saveWallsDto = z.object({

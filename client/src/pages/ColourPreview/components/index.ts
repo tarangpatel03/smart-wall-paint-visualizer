@@ -1,5 +1,4 @@
 export * from "./AdjustControls";
-export * from "./AppliedColours";
 export * from "./ColourPicker";
 export * from "./ColourSwatchCard";
 export * from "./CompareToggle";
@@ -9,6 +8,5 @@ export * from "./PaintActionBar";
 export * from "./PaintCanvas";
 export * from "./PaintPanel";
 export * from "./PaintSheet";
-export * from "./SelectedColourInfo";
+export * from "./SectionCard";
 export * from "./TrialTabs";
-export * from "./WallPicker";

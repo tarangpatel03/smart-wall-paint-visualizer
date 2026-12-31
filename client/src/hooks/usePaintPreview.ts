@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import type { PaintTrial } from "@shared";
+import type { PaintTrial, WallSettings } from "@shared";
 import {
   useAuth,
   useColours,
@@ -16,16 +16,12 @@ import {
   PAINT_FAVOURITE_ERROR,
   PAINT_RECENT_MAX,
 } from "@/constants";
-import type {
-  ColourListFilter,
-  CompareMode,
-  FinishName,
-  PaintStatus,
-} from "@/types";
+import type { ColourListFilter, CompareMode, PaintStatus } from "@/types";
 import {
   canvasToFile,
   downloadFile,
   filterColours,
+  getWallSettings,
   restoreTrials,
   toFileName,
 } from "@/utils";
@@ -149,6 +145,8 @@ export const usePaintPreview = (projectId: string) => {
         finish: trial.finish,
         opacity: trial.opacity,
         brightness: trial.brightness,
+        wallColourIds: trial.wallColourIds,
+        wallSettings: trial.wallSettings,
       },
     ]);
     setActiveId(created.id);
@@ -156,16 +154,14 @@ export const usePaintPreview = (projectId: string) => {
   };
 
   const chooseColour = (colourId: string) => {
-    if (trial.isDualTone) {
-      updateTrial({
-        wallColourIds: {
-          ...trial.wallColourIds,
-          [trial.selectedWallId]: colourId,
-        },
-      });
-    } else {
-      updateTrial({ colourId });
-    }
+    // Every wall gets an entry, so the Dashboard lists all the colours in use.
+    updateTrial({
+      wallColourIds: {
+        ...Object.fromEntries(walls.map((wall) => [wall.id, trial.colourId])),
+        ...trial.wallColourIds,
+        [trial.selectedWallId]: colourId,
+      },
+    });
     setRecentIds((current) =>
       [colourId, ...current.filter((id) => id !== colourId)].slice(
         0,
@@ -174,20 +170,17 @@ export const usePaintPreview = (projectId: string) => {
     );
   };
 
-  const toggleDualTone = () => {
-    const isDualTone = !trial.isDualTone;
+  // Opacity, finish and brightness of the open wall only.
+  const changeWallSettings = (changes: Partial<WallSettings>) =>
     updateTrial({
-      isDualTone,
-      wallColourIds: isDualTone
-        ? Object.fromEntries(
-            walls.map((wall) => [
-              wall.id,
-              trial.wallColourIds[wall.id] ?? trial.colourId,
-            ]),
-          )
-        : {},
+      wallSettings: {
+        ...trial.wallSettings,
+        [trial.selectedWallId]: {
+          ...getWallSettings(trial, trial.selectedWallId),
+          ...changes,
+        },
+      },
     });
-  };
 
   const toggleFavourite = (id: string) => {
     setFavouriteError(null);
@@ -276,7 +269,7 @@ export const usePaintPreview = (projectId: string) => {
     setIsLeaveOpen,
     addTrial,
     chooseColour,
-    toggleDualTone,
+    changeWallSettings,
     toggleFavourite,
     clearFilters,
     save,
@@ -287,9 +280,6 @@ export const usePaintPreview = (projectId: string) => {
     panBy,
     togglePan: () => setIsPanning((current) => !current),
     selectWall: (selectedWallId: string) => updateTrial({ selectedWallId }),
-    setOpacity: (opacity: number) => updateTrial({ opacity }),
-    setBrightness: (brightness: number) => updateTrial({ brightness }),
-    setFinish: (finish: FinishName) => updateTrial({ finish }),
     dismissStatus,
   };
 };

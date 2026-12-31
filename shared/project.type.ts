@@ -33,6 +33,21 @@ export interface Wall {
   label: string | null;
   isHidden: boolean;
   erased?: EraseStroke[];
+  // Shapes of areas merged into this one.
+  parts?: WallShape[];
+}
+
+// The drawn shape of a wall, without its identity.
+export type WallShape = Pick<
+  Wall,
+  "kind" | "points" | "strokes" | "brushSize" | "label" | "erased"
+>;
+
+// How one wall's paint looks.
+export interface WallSettings {
+  opacity: number;
+  brightness: number;
+  finish: ColourFinish;
 }
 
 // One colour try-out of a room.
@@ -45,9 +60,11 @@ export interface PaintTrial {
   wallColourIds: Record<string, string>;
   isDualTone: boolean;
   selectedWallId: string;
+  // Used by walls without their own entry in wallSettings.
   opacity: number;
   brightness: number;
   finish: ColourFinish;
+  wallSettings?: Record<string, WallSettings>;
 }
 
 // A room photo with its walls, as the API sends it.

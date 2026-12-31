@@ -1,41 +1,48 @@
+import { useState } from "react";
+import { Link } from "react-router";
+import { ArrowLeft } from "lucide-react";
 import type { Wall } from "@shared";
 
+import { Button } from "@/components/ui";
 import type { PaintController } from "@/hooks";
-import { FINISHES } from "@/constants";
-import { AdjustControls } from "./AdjustControls";
-import { AppliedColours } from "./AppliedColours";
 import { ColourPicker } from "./ColourPicker";
-import { SelectedColourInfo } from "./SelectedColourInfo";
-import { WallPicker } from "./WallPicker";
-import type { PaintSheetTab } from "@/types";
-import { getAppliedColours, getWallColour } from "@/utils";
+import { SectionCard } from "./SectionCard";
+import { getQuickColours, getWallColour, getWallSettings } from "@/utils";
 
 export interface PaintPanelProps {
   walls: Wall[];
   paint: PaintController;
   // Where "Edit walls" goes.
   editWallsPath: string;
-  // When set, only that tab's parts show. The desktop panel shows every part.
-  tab?: PaintSheetTab;
 }
 
 export const PaintPanel = ({
   walls,
   paint,
   editWallsPath,
-  tab,
 }: PaintPanelProps) => {
   const { trial } = paint;
+  const [isBrowsing, setIsBrowsing] = useState(false);
+  const selectedWall = walls.find((wall) => wall.id === trial.selectedWallId);
   const selected = getWallColour(paint.allColours, trial, trial.selectedWallId);
-  const applied = getAppliedColours(paint.allColours, trial, walls);
-  const appliedTo = trial.isDualTone
-    ? (walls.find((wall) => wall.id === trial.selectedWallId)?.name ?? "")
-    : "All walls";
-  const show = (name: PaintSheetTab) => tab === undefined || tab === name;
 
-  return (
-    <div className="flex flex-col gap-6">
-      {show("colours") && (
+  // The picker also shows a colour loading error, with its retry button.
+  if (isBrowsing || paint.isColoursError)
+    return (
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setIsBrowsing(false)}
+          >
+            <ArrowLeft className="size-4" />
+            Back
+          </Button>
+          <span className="truncate text-body-sm text-ink-soft">
+            Choosing for <b>{selectedWall?.name}</b>
+          </span>
+        </div>
         <ColourPicker
           colours={paint.colours}
           isLoading={paint.isColoursLoading}
@@ -55,40 +62,39 @@ export const PaintPanel = ({
           onClearFilters={paint.clearFilters}
           onRetry={paint.retryColours}
         />
-      )}
-      {show("controls") && (
-        <>
-          {selected && (
-            <SelectedColourInfo
-              colour={selected}
-              trial={trial}
-              appliedTo={appliedTo}
-            />
-          )}
-          <AdjustControls
-            trial={trial}
-            availableFinishes={
-              selected?.finishes ?? FINISHES.map((finish) => finish.name)
-            }
-            onOpacityChange={paint.setOpacity}
-            onFinishChange={paint.setFinish}
-            onBrightnessChange={paint.setBrightness}
+      </div>
+    );
+
+  const quickColours = getQuickColours(
+    paint.allColours,
+    selected,
+    paint.favouriteIds,
+  );
+
+  return (
+    <div className="flex flex-col gap-3">
+      <ul className="flex flex-col gap-3">
+        {walls.map((wall) => (
+          <SectionCard
+            key={wall.id}
+            wall={wall}
+            colour={getWallColour(paint.allColours, trial, wall.id)}
+            settings={getWallSettings(trial, wall.id)}
+            quickColours={quickColours}
+            isOpen={wall.id === trial.selectedWallId}
+            onOpen={() => paint.selectWall(wall.id)}
+            onChooseColour={paint.chooseColour}
+            onBrowse={() => setIsBrowsing(true)}
+            onChange={paint.changeWallSettings}
           />
-        </>
-      )}
-      {show("walls") && (
-        <>
-          <WallPicker
-            walls={walls}
-            colours={paint.allColours}
-            trial={trial}
-            editWallsPath={editWallsPath}
-            onToggleDualTone={paint.toggleDualTone}
-            onSelectWall={paint.selectWall}
-          />
-          <AppliedColours items={applied} />
-        </>
-      )}
+        ))}
+      </ul>
+      <Link
+        to={editWallsPath}
+        className="self-center text-body-sm font-bold text-brand-700 underline underline-offset-[3px] focus-visible:shadow-ring focus-visible:outline-none"
+      >
+        Edit walls
+      </Link>
     </div>
   );
 };

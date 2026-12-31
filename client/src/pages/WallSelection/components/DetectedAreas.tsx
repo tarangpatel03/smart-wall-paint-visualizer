@@ -3,7 +3,7 @@ import type { Wall } from "@shared";
 import { Alert, Button, Switch } from "@/components/ui";
 import { SEGMENT_AREA_COLOURS } from "@/constants";
 import type { Segment } from "@/types";
-import { getSegmentName } from "@/utils";
+import { getSegmentName, getWallShapes } from "@/utils";
 
 export interface DetectedAreasProps {
   segments: Segment[];
@@ -58,8 +58,11 @@ export const DetectedAreas = ({
         </p>
         <ul className="flex flex-wrap gap-2">
           {segments.map((segment, index) => {
-            const isAdded = walls.some(
-              (wall) => wall.kind === "segment" && wall.label === segment.label,
+            const isAdded = walls.some((wall) =>
+              getWallShapes(wall).some(
+                (shape) =>
+                  shape.kind === "segment" && shape.label === segment.label,
+              ),
             );
             return (
               <li key={segment.label}>

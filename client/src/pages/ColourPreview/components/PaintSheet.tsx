@@ -1,16 +1,9 @@
 import { useState } from "react";
-import {
-  ChevronDown,
-  ChevronUp,
-  Layers,
-  Palette,
-  SlidersHorizontal,
-} from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import type { Wall } from "@shared";
 
 import type { PaintController } from "@/hooks";
 import { PaintPanel } from "./PaintPanel";
-import type { PaintSheetTab } from "@/types";
 
 export interface PaintSheetProps {
   walls: Wall[];
@@ -18,20 +11,13 @@ export interface PaintSheetProps {
   editWallsPath: string;
 }
 
-const TABS = [
-  { value: "colours", label: "Colours", icon: Palette },
-  { value: "controls", label: "Controls", icon: SlidersHorizontal },
-  { value: "walls", label: "Walls", icon: Layers },
-] as const;
-
-// Bottom sheet for tablet portrait and mobile. Holds the same parts as the desktop panel in three tabs.
+// Bottom sheet for tablet portrait and mobile. Holds the same panel as desktop.
 export const PaintSheet = ({
   walls,
   paint,
   editWallsPath,
 }: PaintSheetProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [tab, setTab] = useState<PaintSheetTab>("colours");
 
   return (
     <div className="flex flex-col rounded-t-2xl bg-surface shadow-[inset_0_0_0_1.5px_var(--color-line)]">
@@ -57,38 +43,12 @@ export const PaintSheet = ({
         </span>
       </button>
       {isOpen && (
-        <div className="flex flex-col gap-4 px-4 pb-4">
-          <div
-            role="tablist"
-            aria-label="Paint options"
-            className="grid grid-cols-3 gap-1 rounded-xl bg-linen p-1"
-          >
-            {TABS.map((item) => (
-              <button
-                key={item.value}
-                type="button"
-                role="tab"
-                aria-selected={item.value === tab}
-                onClick={() => setTab(item.value)}
-                className={`flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg text-body-sm font-bold focus-visible:shadow-ring focus-visible:outline-none ${
-                  item.value === tab
-                    ? "bg-brand-600 text-white"
-                    : "text-ink-soft hover:text-ink"
-                }`}
-              >
-                <item.icon className="size-4" />
-                {item.label}
-              </button>
-            ))}
-          </div>
-          <div className="max-h-[55vh] overflow-y-auto">
-            <PaintPanel
-              walls={walls}
-              paint={paint}
-              editWallsPath={editWallsPath}
-              tab={tab}
-            />
-          </div>
+        <div className="max-h-[55vh] overflow-y-auto px-4 pb-4">
+          <PaintPanel
+            walls={walls}
+            paint={paint}
+            editWallsPath={editWallsPath}
+          />
         </div>
       )}
     </div>

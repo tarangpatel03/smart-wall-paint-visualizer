@@ -5,17 +5,24 @@ import { imagePublicIdDto, imageUrlDto } from "./create-project.dto.js";
 
 const colourIdDto = z.string().refine(isValidObjectId, "Invalid colour id");
 
+const wallIdDto = z.string().regex(/^[\w-]{1,64}$/);
+
+const wallSettingsDto = z.object({
+  opacity: z.number().int().min(20).max(100),
+  brightness: z.number().int().min(-20).max(20),
+  finish: z.enum(["Matte", "Satin", "Gloss"]),
+});
+
 const trialDto = z.object({
   id: z.string().min(1).max(64),
   name: z.string().trim().min(1).max(30),
   colourId: colourIdDto,
   // Keys are wall ids.
-  wallColourIds: z.record(z.string().regex(/^[\w-]{1,64}$/), colourIdDto),
+  wallColourIds: z.record(wallIdDto, colourIdDto),
   isDualTone: z.boolean(),
   selectedWallId: z.string().max(64),
-  opacity: z.number().int().min(20).max(100),
-  brightness: z.number().int().min(-20).max(20),
-  finish: z.enum(["Matte", "Satin", "Gloss"]),
+  ...wallSettingsDto.shape,
+  wallSettings: z.record(wallIdDto, wallSettingsDto).optional(),
 });
 
 export const saveDesignDto = z

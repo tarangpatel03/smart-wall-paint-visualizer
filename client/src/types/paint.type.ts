@@ -1,7 +1,5 @@
 export type CompareMode = "before" | "compare" | "after";
 
-export type PaintSheetTab = "colours" | "controls" | "walls";
-
 export type PaintStatus =
   "idle" | "saving" | "saved" | "saveFailed" | "downloaded" | "downloadFailed";
 

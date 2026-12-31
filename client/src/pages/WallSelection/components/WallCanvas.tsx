@@ -14,6 +14,7 @@ import {
   getPhotoFrameStyle,
   getSegmentCentre,
   getWallCentre,
+  getWallShapes,
   pointsToPath,
 } from "@/utils";
 
@@ -183,6 +184,7 @@ export const WallCanvas = ({
     tool === "polygon" &&
     draft.length === 0 &&
     selectedWall?.kind === "polygon" &&
+    !selectedWall.parts &&
     !selectedWall.isHidden;
 
   return (
@@ -239,20 +241,24 @@ export const WallCanvas = ({
           className="pointer-events-none absolute inset-0 size-full"
         >
           {walls
-            .filter((wall) => !wall.isHidden && wall.kind === "polygon")
-            .map((wall) => (
-              <path
-                key={wall.id}
-                d={pointsToPath(wall.points, true)}
-                vectorEffect="non-scaling-stroke"
-                strokeWidth={2}
-                className={`fill-transparent ${
-                  wall.id === selectedId
-                    ? "stroke-brand-600"
-                    : "stroke-clay-600"
-                }`}
-              />
-            ))}
+            .filter((wall) => !wall.isHidden)
+            .flatMap((wall) =>
+              getWallShapes(wall)
+                .filter((shape) => shape.kind === "polygon")
+                .map((shape, index) => (
+                  <path
+                    key={`${wall.id}-${index}`}
+                    d={pointsToPath(shape.points, true)}
+                    vectorEffect="non-scaling-stroke"
+                    strokeWidth={2}
+                    className={`fill-transparent ${
+                      wall.id === selectedId
+                        ? "stroke-brand-600"
+                        : "stroke-clay-600"
+                    }`}
+                  />
+                )),
+            )}
           {draft.length > 1 && (
             <path
               d={pointsToPath(draft, false)}

@@ -2,6 +2,7 @@ export * from "./BrushSizeControl";
 export * from "./CanvasHint";
 export * from "./DetectedAreas";
 export * from "./DraftBar";
+export * from "./MergeBar";
 export * from "./WallActionBar";
 export * from "./WallCanvas";
 export * from "./WallList";

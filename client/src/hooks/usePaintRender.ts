@@ -6,12 +6,14 @@ import { useSegmentation } from "@/api";
 import { PAINT_MAX_SIDE } from "@/constants";
 import {
   getFinishSheen,
+  getWallSettings,
   getLuminance,
   getMeanLuminance,
   getWallColour,
   getWallMask,
   paintWall,
   separateMasks,
+  getWallShapes,
 } from "@/utils";
 
 interface PreparedWall {
@@ -56,7 +58,9 @@ export const usePaintRender = ({
   // Changes when the photo is ready, so the paint effect runs.
   const [readyKey, setReadyKey] = useState(0);
   // Only detected-area walls need the room analysed.
-  const needsSegments = walls.some((wall) => wall.kind === "segment");
+  const needsSegments = walls.some((wall) =>
+    getWallShapes(wall).some((shape) => shape.kind === "segment"),
+  );
   const segmentation = useSegmentation(needsSegments ? imageUrl : undefined);
   const isSegmenting = needsSegments && segmentation.isPending;
   const segments = segmentation.data;
@@ -135,15 +139,15 @@ export const usePaintRender = ({
       canvas.width = prepared.width;
       canvas.height = prepared.height;
       const out = new Uint8ClampedArray(prepared.base);
-      const sheen = getFinishSheen(trial);
       prepared.walls.forEach(({ id, mask }) => {
         const colour = getWallColour(colours, trial, id);
         if (!colour) return;
+        const { opacity, brightness, finish } = getWallSettings(trial, id);
         paintWall(out, prepared.lum, mask, prepared.mean, {
           hex: colour.hex,
-          opacity: trial.opacity,
-          brightness: trial.brightness,
-          sheen,
+          opacity,
+          brightness,
+          sheen: getFinishSheen(finish),
         });
       });
       context.putImageData(

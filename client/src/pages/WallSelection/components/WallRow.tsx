@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { KeyboardEvent } from "react";
-import { Eye, EyeOff, Pencil, Trash2 } from "lucide-react";
+import { Combine, Eye, EyeOff, Pencil, Trash2 } from "lucide-react";
 import type { Wall } from "@shared";
 
 import { WALL_NAME_MAX_LENGTH } from "@/constants";
@@ -11,6 +11,8 @@ export interface WallRowProps {
   isSelected: boolean;
   isRenaming: boolean;
   onSelect: () => void;
+  // Missing when there is nothing to merge with.
+  onMerge?: () => void;
   onToggleHidden: () => void;
   onStartRename: () => void;
   onFinishRename: (name: string) => void;
@@ -18,13 +20,14 @@ export interface WallRowProps {
 }
 
 const ACTION_CLASSES =
-  "inline-flex size-9 flex-none cursor-pointer items-center justify-center rounded-lg text-ink-soft hover:bg-linen focus-visible:shadow-ring focus-visible:outline-none";
+  "inline-flex size-8 flex-none cursor-pointer items-center justify-center rounded-lg text-ink-soft hover:bg-linen focus-visible:shadow-ring focus-visible:outline-none";
 
 export const WallRow = ({
   wall,
   isSelected,
   isRenaming,
   onSelect,
+  onMerge,
   onToggleHidden,
   onStartRename,
   onFinishRename,
@@ -39,7 +42,7 @@ export const WallRow = ({
 
   return (
     <li
-      className={`flex flex-wrap items-center gap-2 rounded-xl p-2 ${
+      className={`flex flex-wrap items-center gap-1.5 rounded-xl p-2 ${
         isSelected
           ? "bg-brand-50 shadow-[inset_4px_0_0_var(--color-brand-600)]"
           : "bg-surface hover:bg-linen"
@@ -72,6 +75,17 @@ export const WallRow = ({
           <span className="truncate text-body-sm text-ink-muted">
             {getWallSubtitle(wall)}
           </span>
+        </button>
+      )}
+      {onMerge && (
+        <button
+          type="button"
+          aria-label={`Merge another area into ${wall.name}`}
+          title="Merge"
+          onClick={onMerge}
+          className={ACTION_CLASSES}
+        >
+          <Combine className="size-5" />
         </button>
       )}
       <button

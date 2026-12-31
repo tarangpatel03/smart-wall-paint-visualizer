@@ -10,6 +10,7 @@ export interface WallListProps {
   renamingId: string | null;
   onAddWall: () => void;
   onSelect: (id: string) => void;
+  onMerge: (id: string) => void;
   onToggleHidden: (id: string) => void;
   onStartRename: (id: string) => void;
   onFinishRename: (id: string, name: string) => void;
@@ -23,6 +24,7 @@ export const WallList = ({
   renamingId,
   onAddWall,
   onSelect,
+  onMerge,
   onToggleHidden,
   onStartRename,
   onFinishRename,
@@ -62,6 +64,7 @@ export const WallList = ({
               isSelected={wall.id === selectedId}
               isRenaming={wall.id === renamingId}
               onSelect={() => onSelect(wall.id)}
+              onMerge={walls.length > 1 ? () => onMerge(wall.id) : undefined}
               onToggleHidden={() => onToggleHidden(wall.id)}
               onStartRename={() => onStartRename(wall.id)}
               onFinishRename={(name) => onFinishRename(wall.id, name)}

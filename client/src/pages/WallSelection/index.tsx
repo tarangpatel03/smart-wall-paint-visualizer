@@ -18,6 +18,7 @@ import {
   CanvasHint,
   DetectedAreas,
   DraftBar,
+  MergeBar,
   WallActionBar,
   WallCanvas,
   WallList,
@@ -75,6 +76,7 @@ const WallSelection = () => {
           renamingId={selection.renamingId}
           onAddWall={selection.startNewWall}
           onSelect={selection.selectWall}
+          onMerge={selection.startMerge}
           onToggleHidden={selection.toggleHidden}
           onStartRename={selection.startRename}
           onFinishRename={selection.finishRename}
@@ -123,7 +125,12 @@ const WallSelection = () => {
               onSelectWall={selection.selectWall}
               onPan={selection.panBy}
             />
-            {selection.draft.length > 0 ? (
+            {selection.mergingWall ? (
+              <MergeBar
+                wallName={selection.mergingWall.name}
+                onCancel={selection.cancelMerge}
+              />
+            ) : selection.draft.length > 0 ? (
               <DraftBar
                 pointCount={selection.draft.length}
                 onCancel={selection.cancelDraft}

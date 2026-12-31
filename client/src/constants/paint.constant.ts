@@ -25,6 +25,9 @@ export const PAINT_FAVOURITE_ERROR = "Couldn't update favourites. Try again.";
 
 export const PAINT_RECENT_MAX = 8;
 
+// Swatches shown on an open wall card.
+export const PAINT_QUICK_COLOURS = 6;
+
 // The photo is painted at this size on its longest side.
 export const PAINT_MAX_SIDE = 1600;
 
@@ -44,7 +47,7 @@ export const createTrial = (
   name: `Trial ${number}`,
   colourId,
   wallColourIds: {},
-  isDualTone: false,
+  isDualTone: true,
   selectedWallId,
   opacity: OPACITY_DEFAULT,
   brightness: BRIGHTNESS_DEFAULT,

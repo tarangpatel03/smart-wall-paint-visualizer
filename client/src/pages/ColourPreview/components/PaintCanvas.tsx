@@ -6,7 +6,7 @@ import { Button, Tag } from "@/components/ui";
 import { CompareIcon } from "@/components/ui/icons";
 import { useCompareSlider, usePaintRender } from "@/hooks";
 import type { CompareMode, ViewState } from "@/types";
-import { getPhotoFrameStyle, pointsToPath } from "@/utils";
+import { getPhotoFrameStyle, getWallShapes, pointsToPath } from "@/utils";
 
 export interface PaintCanvasProps {
   imageUrl: string;
@@ -52,11 +52,10 @@ export const PaintCanvas = ({
     "--slider-position": position / 100,
   } as CSSProperties;
   const isCompare = compareMode === "compare";
-  const outlinedWall = trial.isDualTone
-    ? walls.find(
-        (wall) => wall.id === trial.selectedWallId && wall.kind === "polygon",
-      )
-    : undefined;
+  const selectedWall = walls.find((wall) => wall.id === trial.selectedWallId);
+  const outlines = selectedWall
+    ? getWallShapes(selectedWall).filter((shape) => shape.kind === "polygon")
+    : [];
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (!isPanning) return;
@@ -113,19 +112,22 @@ export const PaintCanvas = ({
           aria-label="Your room photo with the paint applied"
           className="absolute inset-0 size-full"
         />
-        {outlinedWall && (
+        {outlines.length > 0 && (
           <svg
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
             aria-hidden
             className="pointer-events-none absolute inset-0 size-full"
           >
-            <path
-              d={pointsToPath(outlinedWall.points, true)}
-              vectorEffect="non-scaling-stroke"
-              strokeWidth={3}
-              className="fill-none stroke-brand-600"
-            />
+            {outlines.map((shape, index) => (
+              <path
+                key={index}
+                d={pointsToPath(shape.points, true)}
+                vectorEffect="non-scaling-stroke"
+                strokeWidth={3}
+                className="fill-none stroke-brand-600"
+              />
+            ))}
           </svg>
         )}
         {compareMode === "before" && before}

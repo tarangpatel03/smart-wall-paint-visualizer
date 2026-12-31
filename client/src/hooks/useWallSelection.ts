@@ -13,7 +13,9 @@ import {
   eraseWalls,
   getNextWallNo,
   getSegmentName,
+  getWallShapes,
   isAreaCovered,
+  mergeWalls,
 } from "@/utils";
 import { useCanvasView } from "./useCanvasView";
 
@@ -45,6 +47,9 @@ export const useWallSelection = (projectId: string) => {
   const segments = segmentation.data ?? NO_SEGMENTS;
   const [showAreas, setShowAreas] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  // The area waiting for a second one to be merged into it.
+  const [mergingId, setMergingId] = useState<string | null>(null);
+  const mergingWall = walls.find((wall) => wall.id === mergingId);
 
   // Start from the saved walls once; later refetches must not overwrite edits.
   if (project.data && project.data.id !== loadedId) {
@@ -82,6 +87,7 @@ export const useWallSelection = (projectId: string) => {
       return;
     }
     setNotice(null);
+    setMergingId(null);
     setWalls((current) => [...current, created]);
     setSelectedId(created.id);
     setShowWarning(false);
@@ -89,16 +95,19 @@ export const useWallSelection = (projectId: string) => {
 
   const rememberForUndo = (message: string) => {
     setNotice(null);
+    setMergingId(null);
     setUndoState({ message, walls, selectedId });
   };
 
   const chooseTool = (next: WallTool) => {
+    setMergingId(null);
     setTool(next);
     setDraft([]);
   };
 
   // Next drawing starts a new wall instead of adding to the selected one.
   const startNewWall = () => {
+    setMergingId(null);
     setSelectedId(null);
     setDraft([]);
     setTool((current) =>
@@ -106,13 +115,38 @@ export const useWallSelection = (projectId: string) => {
     );
   };
 
+  // While merging, choosing another area adds it to the waiting one.
   const selectWall = (id: string) => {
+    const source = walls.find((wall) => wall.id === id);
+    setDraft([]);
+    if (mergingWall && source && source.id !== mergingWall.id) {
+      rememberForUndo(`${source.name} merged into ${mergingWall.name}`);
+      setWalls((current) =>
+        current
+          .filter((wall) => wall.id !== source.id)
+          .map((wall) =>
+            wall.id === mergingWall.id ? mergeWalls(wall, source) : wall,
+          ),
+      );
+      setSelectedId(mergingWall.id);
+      return;
+    }
+    setMergingId(null);
+    setSelectedId(id);
+  };
+
+  const startMerge = (id: string) => {
+    setMergingId(id);
     setSelectedId(id);
     setDraft([]);
   };
 
-  const addDraftPoint = (point: Point) =>
+  const cancelMerge = () => setMergingId(null);
+
+  const addDraftPoint = (point: Point) => {
+    setMergingId(null);
     setDraft((current) => [...current, point]);
+  };
 
   const cancelDraft = () => setDraft([]);
 
@@ -126,6 +160,7 @@ export const useWallSelection = (projectId: string) => {
   // with the given width in percent of the photo width.
   const addStroke = (stroke: Point[], sizePercent: number) => {
     if (stroke.length === 0) return;
+    setMergingId(null);
     const selected = walls.find((wall) => wall.id === selectedId);
     if (selected && selected.kind === "brush") {
       updateWall(selected.id, { strokes: [...selected.strokes, stroke] });
@@ -198,8 +233,10 @@ export const useWallSelection = (projectId: string) => {
 
   // Adds the whole detected area of a class as a wall, or removes it (with Undo).
   const toggleSegmentWall = (label: string) => {
-    const existing = walls.find(
-      (wall) => wall.kind === "segment" && wall.label === label,
+    const existing = walls.find((wall) =>
+      getWallShapes(wall).some(
+        (shape) => shape.kind === "segment" && shape.label === label,
+      ),
     );
     if (existing) {
       deleteWall(existing.id);
@@ -274,6 +311,9 @@ export const useWallSelection = (projectId: string) => {
     setBrushSize,
     startNewWall,
     selectWall,
+    mergingWall,
+    startMerge,
+    cancelMerge,
     addDraftPoint,
     cancelDraft,
     closeDraft,

@@ -44,10 +44,21 @@ const drawSegment = (context: CanvasRenderingContext2D, segment: Segment) => {
   context.drawImage(source, 0, 0, context.canvas.width, context.canvas.height);
 };
 
-// Coverage of one wall, 0 to 255 per pixel. The canvas antialiases, so edges are soft.
-// A segment wall covers its detected class; a class the model did not find paints nothing.
-// Polygon and brush walls cover exactly what was drawn.
-export const getWallMask = (
+// The wall's own shape followed by the shapes merged into it, each as a wall of its own.
+export const getWallShapes = (wall: Wall): Wall[] => [
+  { ...wall, parts: undefined },
+  ...(wall.parts ?? []).map((part) => ({
+    ...wall,
+    ...part,
+    erased: part.erased,
+    parts: undefined,
+  })),
+];
+
+// Coverage of one shape, 0 to 255 per pixel. The canvas antialiases, so edges are soft.
+// A segment shape covers its detected class; a class the model did not find paints nothing.
+// Polygon and brush shapes cover exactly what was drawn.
+const getShapeMask = (
   wall: Wall,
   width: number,
   height: number,
@@ -112,6 +123,24 @@ export const getWallMask = (
   const mask = new Uint8ClampedArray(width * height);
   for (let i = 0; i < mask.length; i++) mask[i] = rgba[i * 4 + 3];
   return mask;
+};
+
+// Coverage of one wall: all of its shapes together.
+export const getWallMask = (
+  wall: Wall,
+  width: number,
+  height: number,
+  segments: Segment[] = [],
+) => {
+  const [first, ...rest] = getWallShapes(wall).map((shape) =>
+    getShapeMask(shape, width, height, segments),
+  );
+  rest.forEach((mask) =>
+    mask.forEach((value, i) => {
+      first[i] = Math.max(first[i], value);
+    }),
+  );
+  return first;
 };
 
 // Gives every pixel to the first wall that covers it, so a later wall only gets what is new.
