@@ -183,13 +183,13 @@ const WallSelection = () => {
       {selection.isClearOpen && (
         <ConfirmModal
           titleId="clear-walls-title"
-          title="Clear all walls?"
+          title="Clear all sections?"
           description={
             selection.walls.length === 1
-              ? "The wall and its points will be removed. You can undo this straight after."
-              : `All ${selection.walls.length} walls and their points will be removed. You can undo this straight after.`
+              ? "The section and its points will be removed. You can undo this straight after."
+              : `All ${selection.walls.length} sections and their points will be removed. You can undo this straight after.`
           }
-          cancelLabel="Keep walls"
+          cancelLabel="Keep sections"
           confirmLabel="Clear all"
           onConfirm={selection.clearAll}
           onClose={selection.closeClear}

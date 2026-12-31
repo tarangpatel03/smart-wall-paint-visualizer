@@ -3,7 +3,7 @@ export type CompareMode = "before" | "compare" | "after";
 export type PaintStatus =
   "idle" | "saving" | "saved" | "saveFailed" | "downloaded" | "downloadFailed";
 
-export type ColourListFilter = "all" | "favourites" | "recent";
+export type ColourListFilter = "all" | "favourites";
 
 // What the paint engine needs to paint one wall.
 export interface PaintSettings {

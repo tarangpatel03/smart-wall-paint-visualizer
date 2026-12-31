@@ -147,9 +147,9 @@ Suggestions from friends who tested the app. Discuss and agree each one before p
 | 10.6 | Wall selection: separate opacity, finish and brightness for each selected item | done |
 | 10.7 | Wall painting: loader while saving | done |
 | 10.8 | Toast: disappears after 3 seconds | done |
-| 10.9 | Footer: remove Log in and Sign up buttons | to discuss |
-| 10.10 | Wall painting: remove the recently used section | to discuss |
-| 10.11 | Wall selection: name areas "Section 1" instead of "Wall 1" | to discuss |
+| 10.9 | Footer: remove Log in and Sign up buttons | done |
+| 10.10 | Wall painting: remove the recently used section | done |
+| 10.11 | Wall selection: name areas "Section 1" instead of "Wall 1" | done |
 | 10.12 | Dashboard: each project must have a unique name | to discuss |
 | 10.13 | Wall selection: merge two areas into one, with Undo | done |
 

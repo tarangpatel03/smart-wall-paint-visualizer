@@ -14,7 +14,6 @@ import {
   createTrial,
   MAX_TRIALS,
   PAINT_FAVOURITE_ERROR,
-  PAINT_RECENT_MAX,
   TOAST_DURATION_MS,
 } from "@/constants";
 import type { ColourListFilter, CompareMode, PaintStatus } from "@/types";
@@ -56,7 +55,6 @@ export const usePaintPreview = (projectId: string) => {
   const [search, setSearch] = useState("");
   const [brand, setBrand] = useState(BRAND_ALL);
   const [list, setList] = useState<ColourListFilter>("all");
-  const [recentIds, setRecentIds] = useState<string[]>([]);
   const [favouriteError, setFavouriteError] = useState<string | null>(null);
   const [status, setStatus] = useState<PaintStatus>("idle");
   const [hasChanges, setHasChanges] = useState(false);
@@ -125,7 +123,6 @@ export const usePaintPreview = (projectId: string) => {
     brand,
     list,
     favouriteIds,
-    recentIds,
   });
   const hasFilters = search !== "" || brand !== BRAND_ALL || list !== "all";
 
@@ -179,12 +176,6 @@ export const usePaintPreview = (projectId: string) => {
         [trial.selectedWallId]: colourId,
       },
     });
-    setRecentIds((current) =>
-      [colourId, ...current.filter((id) => id !== colourId)].slice(
-        0,
-        PAINT_RECENT_MAX,
-      ),
-    );
   };
 
   // Opacity, finish and brightness of the open wall only.
@@ -274,7 +265,6 @@ export const usePaintPreview = (projectId: string) => {
     hasFilters,
     favouriteIds,
     savingFavouriteIds,
-    recentIds,
     status,
     hasChanges,
     isLeaveOpen,

@@ -22,7 +22,7 @@ export const WallActionBar = ({
   <div className="flex flex-col gap-3">
     {showWarning && <Alert variant="error" title={CONTINUE_WARNING} />}
     {hasSaveError && (
-      <Alert variant="error" title="We couldn't save your walls">
+      <Alert variant="error" title="We couldn't save your sections">
         Try again.
       </Alert>
     )}
@@ -34,7 +34,7 @@ export const WallActionBar = ({
       <span className="ml-auto hidden text-body-sm text-ink-soft sm:inline">
         {wallCount === 0
           ? CONTINUE_WARNING
-          : `${wallCount} ${wallCount === 1 ? "wall" : "walls"} selected`}
+          : `${wallCount} ${wallCount === 1 ? "section" : "sections"} selected`}
       </span>
       <Button
         size="lg"

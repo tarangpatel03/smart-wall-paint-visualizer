@@ -33,9 +33,9 @@ export const WallList = ({
   onDelete,
   onClearAll,
 }: WallListProps) => (
-  <section aria-label="Walls" className="flex flex-col gap-3">
+  <section aria-label="Sections" className="flex flex-col gap-3">
     <header className="flex items-center gap-2">
-      <h2 className="font-display text-h5">Walls</h2>
+      <h2 className="font-display text-h5">Sections</h2>
       <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-linen px-2 text-body-sm font-bold text-ink-soft">
         {walls.length}
       </span>
@@ -46,12 +46,12 @@ export const WallList = ({
         onClick={onAddWall}
       >
         <Plus className="size-4" />
-        Add wall
+        Add section
       </Button>
     </header>
     {walls.length === 0 ? (
       <div className="flex flex-col gap-1 rounded-xl bg-linen px-4 py-6 text-center">
-        <b className="text-[15px] text-ink">No walls yet</b>
+        <b className="text-[15px] text-ink">No sections yet</b>
         <p className="text-body-sm text-ink-soft">
           Outline the wall you want to paint with the polygon or brush tool.
         </p>
@@ -85,7 +85,7 @@ export const WallList = ({
           className="self-start"
           onClick={onClearAll}
         >
-          Clear all walls
+          Clear all sections
         </Button>
       </>
     )}

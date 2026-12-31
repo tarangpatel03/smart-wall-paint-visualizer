@@ -59,7 +59,7 @@ export const WallRow = ({
           autoFocus
           value={draftName}
           maxLength={WALL_NAME_MAX_LENGTH}
-          aria-label="Wall name"
+          aria-label="Section name"
           onChange={(event) => setDraftName(event.target.value)}
           onKeyDown={handleKeyDown}
           onBlur={() => onFinishRename(draftName)}

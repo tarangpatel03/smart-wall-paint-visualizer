@@ -84,7 +84,7 @@ export const useWallSelection = (projectId: string) => {
   const addWall = (
     wall: Omit<Wall, "id" | "no" | "name" | "label" | "isHidden">,
     label: string | null = null,
-    name = `Wall ${nextWallNo}`,
+    name = `Section ${nextWallNo}`,
   ) => {
     const created: Wall = {
       ...wall,
@@ -272,7 +272,7 @@ export const useWallSelection = (projectId: string) => {
   const closeClear = () => setIsClearOpen(false);
 
   const clearAll = () => {
-    rememberForUndo("All walls cleared");
+    rememberForUndo("All sections cleared");
     setWalls([]);
     setSelectedId(null);
     setDraft([]);

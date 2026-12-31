@@ -36,13 +36,6 @@ export const FOOTER_COLUMNS: FooterColumnItem[] = [
       { label: "How to Use", to: ROUTE_PATHS.howToUse },
     ],
   },
-  {
-    title: "Account",
-    links: [
-      { label: "Log in", to: ROUTE_PATHS.auth },
-      { label: "Sign up", to: ROUTE_PATHS.register },
-    ],
-  },
 ];
 
 // Browser tab names. Pages not listed (the landing page) use the app's full name.

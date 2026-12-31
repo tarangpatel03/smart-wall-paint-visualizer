@@ -23,8 +23,6 @@ export const PAINT_BRANDS = [BRAND_ALL, ...LIBRARY_BRANDS];
 
 export const PAINT_FAVOURITE_ERROR = "Couldn't update favourites. Try again.";
 
-export const PAINT_RECENT_MAX = 8;
-
 // Swatches shown on an open wall card.
 export const PAINT_QUICK_COLOURS = 6;
 
@@ -35,7 +33,6 @@ export const COLOUR_LIST_FILTERS: { value: ColourListFilter; label: string }[] =
   [
     { value: "all", label: "Colours" },
     { value: "favourites", label: "Favourites" },
-    { value: "recent", label: "Recently used" },
   ];
 
 export const createTrial = (

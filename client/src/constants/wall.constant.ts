@@ -61,4 +61,4 @@ export const WALL_COVERED_MESSAGE = "That area is already selected.";
 // A new shape with this share of new pixels or less counts as already selected.
 export const WALL_MIN_NEW_SHARE = 0.05;
 
-export const CONTINUE_WARNING = "Select at least one wall to continue";
+export const CONTINUE_WARNING = "Select at least one section to continue";

@@ -8,7 +8,6 @@ export interface ColourQuery {
   brand: string;
   list: ColourListFilter;
   favouriteIds: string[];
-  recentIds: string[];
 }
 
 export interface AppliedColour {
@@ -65,11 +64,7 @@ export const filterColours = (colours: Colour[], query: ColourQuery) => {
   const source =
     query.list === "favourites"
       ? colours.filter((colour) => query.favouriteIds.includes(colour.id))
-      : query.list === "recent"
-        ? query.recentIds.flatMap((id) =>
-            colours.filter((colour) => colour.id === id),
-          )
-        : colours;
+      : colours;
   return source.filter(
     (colour) =>
       (query.brand === BRAND_ALL || colour.brand === query.brand) &&

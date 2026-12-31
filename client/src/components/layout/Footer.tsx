@@ -1,4 +1,3 @@
-import { useAuth } from "@/api";
 import { FooterColumn } from "./FooterColumn";
 import { Logo } from "./Logo";
 import { APP_TAGLINE, FOOTER_COLUMNS, FOOTER_DISCLAIMER } from "@/constants";
@@ -6,11 +5,6 @@ import { useAppName } from "@/hooks";
 
 export const Footer = () => {
   const appName = useAppName();
-  const { user } = useAuth();
-  // Log in and sign up mean nothing to someone already signed in.
-  const columns = user
-    ? FOOTER_COLUMNS.filter((column) => column.title !== "Account")
-    : FOOTER_COLUMNS;
 
   return (
     <footer className="border-t-[1.5px] border-line bg-surface">
@@ -21,7 +15,7 @@ export const Footer = () => {
             <p className="text-body-sm text-ink-soft">{APP_TAGLINE}</p>
           </div>
           <div className="flex flex-col gap-4 md:flex-row md:gap-16">
-            {columns.map((column) => (
+            {FOOTER_COLUMNS.map((column) => (
               <FooterColumn key={column.title} {...column} />
             ))}
           </div>

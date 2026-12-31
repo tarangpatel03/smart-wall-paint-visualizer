@@ -21,7 +21,7 @@ export const WallListSheet = ({ wallCount, children }: WallListSheetProps) => {
       >
         <span aria-hidden className="h-1.5 w-10 rounded-full bg-line" />
         <span className="flex w-full items-center gap-2">
-          <b className="font-display text-h5 font-normal">Walls</b>
+          <b className="font-display text-h5 font-normal">Sections</b>
           <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-linen px-2 text-body-sm font-bold text-ink-soft">
             {wallCount}
           </span>
