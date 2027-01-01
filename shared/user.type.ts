@@ -7,6 +7,7 @@ export interface PublicUser {
   email: string;
   role: UserRole;
   favouriteColourIds: string[];
+  favouritePatternIds: string[];
 }
 
 // One row of the admin user list.

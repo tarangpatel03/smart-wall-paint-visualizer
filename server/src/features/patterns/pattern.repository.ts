@@ -9,5 +9,8 @@ export const findActivePatternsOr = (ids: string[]) =>
     .sort({ name: 1 })
     .exec();
 
+export const activePatternExists = async (id: string) =>
+  (await PatternModel.exists({ _id: id, status: "Active" }).exec()) !== null;
+
 export const insertPatterns = (data: PatternData[]) =>
   PatternModel.insertMany(data);

@@ -19,6 +19,10 @@ const userSchema = new Schema<User>(
       type: [{ type: Schema.Types.ObjectId, ref: "Colour" }],
       default: [],
     },
+    favouritePatternIds: {
+      type: [{ type: Schema.Types.ObjectId, ref: "Pattern" }],
+      default: [],
+    },
   },
   { timestamps: true },
 );

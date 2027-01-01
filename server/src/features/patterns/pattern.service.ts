@@ -1,8 +1,17 @@
 import type { Pattern } from "@shared";
 import type { HydratedDocument } from "mongoose";
 
+import { HttpError } from "../../common/errors/index.js";
 import { findOwnerTrials } from "../projects/index.js";
-import { findActivePatternsOr } from "./pattern.repository.js";
+import {
+  addFavouritePattern,
+  removeFavouritePattern,
+  toSignedInUser,
+} from "../users/index.js";
+import {
+  activePatternExists,
+  findActivePatternsOr,
+} from "./pattern.repository.js";
 import type { PatternData } from "./pattern.type.js";
 
 const toPattern = (pattern: HydratedDocument<PatternData>): Pattern => ({
@@ -23,3 +32,14 @@ export const listPatterns = async (userId: string) => {
   );
   return (await findActivePatternsOr([...new Set(usedIds)])).map(toPattern);
 };
+
+export const addFavourite = async (userId: string, patternId: string) => {
+  if (!(await activePatternExists(patternId))) {
+    throw new HttpError(404, "Pattern not found");
+  }
+  return toSignedInUser(await addFavouritePattern(userId, patternId));
+};
+
+// No pattern check, so ids of removed or hidden patterns can still be cleared.
+export const removeFavourite = async (userId: string, patternId: string) =>
+  toSignedInUser(await removeFavouritePattern(userId, patternId));

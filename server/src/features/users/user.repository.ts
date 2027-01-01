@@ -18,8 +18,22 @@ export const findUserById = async (id: string) =>
 export const findUsers = () => UserModel.find().sort({ createdAt: -1 }).exec();
 
 export const createUser = (
-  data: Omit<User, "favouriteColourIds" | "createdAt">,
+  data: Omit<User, "favouriteColourIds" | "favouritePatternIds" | "createdAt">,
 ) => UserModel.create(data);
+
+export const addFavouritePattern = (userId: string, patternId: string) =>
+  UserModel.findByIdAndUpdate(
+    userId,
+    { $addToSet: { favouritePatternIds: patternId } },
+    { returnDocument: "after" },
+  ).exec();
+
+export const removeFavouritePattern = (userId: string, patternId: string) =>
+  UserModel.findByIdAndUpdate(
+    userId,
+    { $pull: { favouritePatternIds: patternId } },
+    { returnDocument: "after" },
+  ).exec();
 
 export const addFavouriteColour = (userId: string, colourId: string) =>
   UserModel.findByIdAndUpdate(

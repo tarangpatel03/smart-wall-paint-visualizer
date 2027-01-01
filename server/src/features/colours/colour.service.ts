@@ -6,8 +6,7 @@ import { findOwnerTrials, isColourUsed } from "../projects/index.js";
 import {
   addFavouriteColour,
   removeFavouriteColour,
-  toPublicUser,
-  type User,
+  toSignedInUser,
 } from "../users/index.js";
 import {
   activeColourExists,
@@ -31,11 +30,6 @@ const toColour = (colour: HydratedDocument<ColourData>): Colour => ({
   finishes: colour.finishes,
   status: colour.status,
 });
-
-const toSignedInUser = (user: HydratedDocument<User> | null) => {
-  if (!user) throw new HttpError(401, "Not signed in");
-  return toPublicUser(user);
-};
 
 const requireColour = (colour: HydratedDocument<ColourData> | null) => {
   if (!colour) throw new HttpError(404, "Colour not found");

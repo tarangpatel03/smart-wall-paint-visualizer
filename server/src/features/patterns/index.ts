@@ -1,3 +1,4 @@
+export * from "./dto/index.js";
 export * from "./pattern.controller.js";
 export * from "./pattern.model.js";
 export * from "./pattern.repository.js";
