@@ -162,7 +162,7 @@ Suggestions from friends who tested the app. Discuss and agree each one before p
 | 11.3 | Patterns API: active patterns, plus hidden ones the user's designs still use | done |
 | 11.4 | Save design accepts patterns; motif colours count as used, so they are hidden and not deleted | done |
 | 11.5 | Favourite patterns API: `favouritePatternIds` on the user, add and remove | done |
-| 11.6 | Client pattern API layer: endpoints, query keys, `usePatterns`, favourite toggle | pending |
+| 11.6 | Client pattern API layer: endpoints, query keys, `usePatterns`, favourite toggle | done |
 
 ### Phase 12: Pattern engine
 

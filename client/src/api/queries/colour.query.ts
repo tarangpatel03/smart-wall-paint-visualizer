@@ -17,7 +17,7 @@ import {
 } from "../apiCalls";
 import { QUERY_KEYS } from "../queryKey.constant";
 
-interface ToggleFavouriteVariables {
+export interface ToggleFavouriteVariables {
   id: string;
   isFavourite: boolean;
 }

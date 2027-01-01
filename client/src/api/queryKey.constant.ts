@@ -2,6 +2,7 @@ import { createQueryKeys } from "./queryKeyFactory.util";
 
 const authKeys = createQueryKeys("auth");
 const colourKeys = createQueryKeys("colours");
+const patternKeys = createQueryKeys("patterns");
 const projectKeys = createQueryKeys("projects");
 
 export const QUERY_KEYS = {
@@ -17,6 +18,10 @@ export const QUERY_KEYS = {
     favourite: [...colourKeys.all, "favourite"] as const,
   },
   overview: createQueryKeys("overview"),
+  patterns: {
+    ...patternKeys,
+    favourite: [...patternKeys.all, "favourite"] as const,
+  },
   // admin: every user's saved designs.
   projects: { ...projectKeys, admin: [...projectKeys.all, "admin"] as const },
   segments: createQueryKeys("segments"),
