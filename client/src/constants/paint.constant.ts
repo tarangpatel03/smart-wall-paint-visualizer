@@ -1,4 +1,4 @@
-import type { PaintTrial } from "@shared";
+import type { PaintTrial, PatternStyle } from "@shared";
 
 import type { ColourListFilter, PaintStatus } from "@/types";
 import { LIBRARY_BRANDS } from "./library.constant";
@@ -46,6 +46,45 @@ export const COLOUR_LIST_FILTERS: { value: ColourListFilter; label: string }[] =
     { value: "all", label: "Colours" },
     { value: "favourites", label: "Favourites" },
   ];
+
+export const PATTERN_STYLE_ALL = "All styles";
+
+export const PATTERN_STYLE_OPTIONS: (
+  typeof PATTERN_STYLE_ALL | PatternStyle
+)[] = [
+  PATTERN_STYLE_ALL,
+  "Floral",
+  "Geometric",
+  "Stripes",
+  "Texture",
+  "Damask",
+  "Kids",
+];
+
+export const PATTERN_LIST_FILTERS: {
+  value: ColourListFilter;
+  label: string;
+}[] = [
+  { value: "all", label: "All" },
+  { value: "favourites", label: "Favourites" },
+];
+
+// Arrow key moves of a pattern corner, in percent of the photo. The large one is with Shift.
+export const CORNER_STEP = 0.5;
+
+export const CORNER_STEP_LARGE = 5;
+
+export const PATTERN_SIZE_MIN = 50;
+
+export const PATTERN_SIZE_MAX = 200;
+
+export const PATTERN_ROTATION_MIN = -180;
+
+export const PATTERN_ROTATION_MAX = 180;
+
+export const PATTERN_SIZE_DEFAULT = 100;
+
+export const PATTERN_ROTATION_DEFAULT = 0;
 
 export const createTrial = (
   number: number,

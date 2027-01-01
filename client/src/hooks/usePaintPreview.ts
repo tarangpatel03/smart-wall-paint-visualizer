@@ -1,26 +1,34 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { PaintTrial, WallSettings } from "@shared";
+import type { PaintTrial, WallPattern, WallSettings } from "@shared";
 import {
   useAuth,
   useColours,
+  usePatterns,
   useProject,
   useSaveDesign,
   useSettings,
   useSavingFavouriteIds,
+  useSavingFavouritePatternIds,
   useToggleFavouriteColour,
+  useToggleFavouritePattern,
 } from "@/api";
 import {
   BRAND_ALL,
   createTrial,
   MAX_TRIALS,
   PAINT_FAVOURITE_ERROR,
+  PATTERN_STYLE_ALL,
   TOAST_DURATION_MS,
 } from "@/constants";
 import type { ColourListFilter, CompareMode, PaintStatus } from "@/types";
 import {
   canvasToFile,
+  createWallPattern,
   downloadFile,
   filterColours,
+  filterPatterns,
+  getDefaultCorners,
+  getWallColour,
   getWallSettings,
   restoreTrials,
   toFileName,
@@ -35,6 +43,11 @@ export const usePaintPreview = (projectId: string) => {
   const { user } = useAuth();
   const toggleFavouriteMutation = useToggleFavouriteColour();
   const savingFavouriteIds = useSavingFavouriteIds();
+  const patternsQuery = usePatterns();
+  const toggleFavouritePatternMutation = useToggleFavouritePattern();
+  const savingFavouritePatternIds = useSavingFavouritePatternIds();
+  const [patternStyle, setPatternStyle] = useState<string>(PATTERN_STYLE_ALL);
+  const [patternList, setPatternList] = useState<ColourListFilter>("all");
   const saveDesign = useSaveDesign();
   // Saving keeps the same walls array, so the photo is not analysed again.
   const projectWalls = project.data?.walls;
@@ -125,6 +138,13 @@ export const usePaintPreview = (projectId: string) => {
     favouriteIds,
   });
   const hasFilters = search !== "" || brand !== BRAND_ALL || list !== "all";
+  const allPatterns = patternsQuery.data ?? [];
+  const favouritePatternIds = user?.favouritePatternIds ?? [];
+  const patterns = filterPatterns(allPatterns, {
+    style: patternStyle,
+    list: patternList,
+    favouriteIds: favouritePatternIds,
+  });
 
   // A running save keeps its status, so Save stays disabled.
   const dismissStatus = () =>
@@ -161,6 +181,7 @@ export const usePaintPreview = (projectId: string) => {
         brightness: trial.brightness,
         wallColourIds: trial.wallColourIds,
         wallSettings: trial.wallSettings,
+        wallPatterns: trial.wallPatterns,
       },
     ]);
     setActiveId(created.id);
@@ -196,6 +217,62 @@ export const usePaintPreview = (projectId: string) => {
       { id, isFavourite: favouriteIds.includes(id) },
       { onError: () => setFavouriteError(PAINT_FAVOURITE_ERROR) },
     );
+  };
+
+  const choosePattern = (patternId: string) => {
+    const pattern = allPatterns.find((item) => item.id === patternId);
+    const wall = walls.find((item) => item.id === trial.selectedWallId);
+    const colour = getWallColour(allColours, trial, trial.selectedWallId);
+    // A motif needs the colours to pick its print colour.
+    if (!pattern || !wall || !colour) return;
+    updateTrial({
+      wallPatterns: {
+        ...trial.wallPatterns,
+        [wall.id]: createWallPattern(
+          pattern,
+          wall,
+          trial.wallPatterns?.[wall.id],
+          activeColours,
+          colour.hex,
+        ),
+      },
+    });
+  };
+
+  const removePattern = () => {
+    const { [trial.selectedWallId]: _removed, ...wallPatterns } =
+      trial.wallPatterns ?? {};
+    updateTrial({ wallPatterns });
+  };
+
+  // Colour, size or rotation of the open wall's pattern.
+  const changePattern = (changes: Partial<WallPattern>) => {
+    const current = trial.wallPatterns?.[trial.selectedWallId];
+    if (!current) return;
+    updateTrial({
+      wallPatterns: {
+        ...trial.wallPatterns,
+        [trial.selectedWallId]: { ...current, ...changes },
+      },
+    });
+  };
+
+  const resetCorners = () => {
+    const wall = walls.find((item) => item.id === trial.selectedWallId);
+    if (wall) changePattern({ corners: getDefaultCorners(wall) });
+  };
+
+  const toggleFavouritePattern = (id: string) => {
+    setFavouriteError(null);
+    toggleFavouritePatternMutation.mutate(
+      { id, isFavourite: favouritePatternIds.includes(id) },
+      { onError: () => setFavouriteError(PAINT_FAVOURITE_ERROR) },
+    );
+  };
+
+  const clearPatternFilters = () => {
+    setPatternStyle(PATTERN_STYLE_ALL);
+    setPatternList("all");
   };
 
   const clearFilters = () => {
@@ -265,6 +342,25 @@ export const usePaintPreview = (projectId: string) => {
     hasFilters,
     favouriteIds,
     savingFavouriteIds,
+    allPatterns,
+    patterns,
+    isPatternsLoading: patternsQuery.isPending,
+    isPatternsError: patternsQuery.isLoadingError,
+    retryPatterns: () => void patternsQuery.refetch(),
+    patternStyle,
+    patternList,
+    hasPatternFilters:
+      patternStyle !== PATTERN_STYLE_ALL || patternList !== "all",
+    favouritePatternIds,
+    savingFavouritePatternIds,
+    setPatternStyle,
+    setPatternList,
+    choosePattern,
+    removePattern,
+    changePattern,
+    resetCorners,
+    toggleFavouritePattern,
+    clearPatternFilters,
     status,
     hasChanges,
     isLeaveOpen,

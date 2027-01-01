@@ -104,6 +104,7 @@ const ColourPreview = () => {
               onPan={paint.panBy}
               canvasRef={paint.canvasRef}
               onPainted={paint.setIsPainted}
+              onChangeCorners={(corners) => paint.changePattern({ corners })}
             />
             <LightingNote />
             <div className="lg:hidden">

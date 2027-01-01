@@ -1,12 +1,13 @@
 import { useRef } from "react";
 import type { CSSProperties, PointerEvent, RefObject } from "react";
-import type { Colour, Wall, PaintTrial } from "@shared";
+import type { Colour, Wall, PaintTrial, WallPattern } from "@shared";
 
 import { Button, Tag } from "@/components/ui";
 import { CompareIcon } from "@/components/ui/icons";
 import { useCompareSlider, usePaintRender } from "@/hooks";
 import type { CompareMode, ViewState } from "@/types";
 import { getPhotoFrameStyle, getWallShapes, pointsToPath } from "@/utils";
+import { CornerHandles } from "./CornerHandles";
 
 export interface PaintCanvasProps {
   imageUrl: string;
@@ -21,6 +22,7 @@ export interface PaintCanvasProps {
   onPan: (dx: number, dy: number) => void;
   canvasRef: RefObject<HTMLCanvasElement | null>;
   onPainted: (isPainted: boolean) => void;
+  onChangeCorners: (corners: WallPattern["corners"]) => void;
 }
 
 export const PaintCanvas = ({
@@ -36,6 +38,7 @@ export const PaintCanvas = ({
   onPan,
   canvasRef,
   onPainted,
+  onChangeCorners,
 }: PaintCanvasProps) => {
   const lastPanRef = useRef<{ x: number; y: number } | null>(null);
   const { position, handleChange } = useCompareSlider();
@@ -65,6 +68,11 @@ export const PaintCanvas = ({
   const outlines = selectedWall
     ? getWallShapes(selectedWall).filter((shape) => shape.kind === "polygon")
     : [];
+  // Handles show only on the painted picture, and would get in the way of panning.
+  const corners =
+    compareMode === "after" && !isPanning && !isLoading && !isError
+      ? selectedWall && trial.wallPatterns?.[selectedWall.id]?.corners
+      : undefined;
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (!isPanning) return;
@@ -138,6 +146,13 @@ export const PaintCanvas = ({
               />
             ))}
           </svg>
+        )}
+        {corners && (
+          <CornerHandles
+            corners={corners}
+            zoom={view.zoom}
+            onChange={onChangeCorners}
+          />
         )}
         {compareMode === "before" && before}
         {isCompare && (

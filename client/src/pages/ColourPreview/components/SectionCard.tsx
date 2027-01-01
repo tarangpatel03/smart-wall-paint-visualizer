@@ -1,9 +1,11 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
-import type { Colour, Wall, WallSettings } from "@shared";
+import type { Colour, Pattern, Wall, WallPattern, WallSettings } from "@shared";
 
 import { Button } from "@/components/ui";
 import { FINISHES } from "@/constants";
 import { AdjustControls } from "./AdjustControls";
+import { PatternControls } from "./PatternControls";
+import { SwatchRow } from "./SwatchRow";
 
 export interface SectionCardProps {
   wall: Wall;
@@ -16,6 +18,16 @@ export interface SectionCardProps {
   onChooseColour: (id: string) => void;
   onBrowse: () => void;
   onChange: (changes: Partial<WallSettings>) => void;
+  // Undefined when the wall is plain paint.
+  wallPattern: WallPattern | undefined;
+  // Undefined until the patterns load.
+  pattern: Pattern | undefined;
+  quickPatternColours: Colour[];
+  onBrowsePatterns: () => void;
+  onRemovePattern: () => void;
+  onChangePattern: (changes: Partial<WallPattern>) => void;
+  onBrowsePatternColours: () => void;
+  onResetCorners: () => void;
 }
 
 export const SectionCard = ({
@@ -28,6 +40,14 @@ export const SectionCard = ({
   onChooseColour,
   onBrowse,
   onChange,
+  wallPattern,
+  pattern,
+  quickPatternColours,
+  onBrowsePatterns,
+  onRemovePattern,
+  onChangePattern,
+  onBrowsePatternColours,
+  onResetCorners,
 }: SectionCardProps) => {
   const subtitle = !colour
     ? "Loading colour…"
@@ -66,27 +86,41 @@ export const SectionCard = ({
 
       {isOpen && (
         <>
-          <div className="grid grid-cols-6 gap-2">
-            {quickColours.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                title={item.name}
-                aria-label={`${item.name}, ${item.code}`}
-                aria-pressed={item.id === colour?.id}
-                onClick={() => onChooseColour(item.id)}
-                style={{ backgroundColor: item.hex }}
-                className={`h-11 cursor-pointer rounded-[10px] shadow-[inset_0_0_0_1.5px_rgb(0_0_0/0.1)] focus-visible:shadow-ring focus-visible:outline-none ${
-                  item.id === colour?.id
-                    ? "ring-2 ring-brand-600 ring-offset-2 ring-offset-surface"
-                    : ""
-                }`}
-              />
-            ))}
-          </div>
+          <SwatchRow
+            colours={quickColours}
+            selectedId={colour?.id}
+            onSelect={onChooseColour}
+          />
           <Button variant="outline" size="sm" onClick={onBrowse}>
             Browse all colours
           </Button>
+          {!wallPattern ? (
+            <Button variant="outline" size="sm" onClick={onBrowsePatterns}>
+              Add pattern
+            </Button>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="min-w-0 flex-1 truncate text-body-sm">
+                Pattern: <b>{pattern?.name ?? "…"}</b>
+              </span>
+              <Button variant="outline" size="sm" onClick={onBrowsePatterns}>
+                Change
+              </Button>
+              <Button variant="ghost" size="sm" onClick={onRemovePattern}>
+                Remove
+              </Button>
+            </div>
+          )}
+          {wallPattern && (
+            <PatternControls
+              wallPattern={wallPattern}
+              isMotif={pattern?.kind === "motif"}
+              quickColours={quickPatternColours}
+              onChange={onChangePattern}
+              onBrowseColours={onBrowsePatternColours}
+              onResetCorners={onResetCorners}
+            />
+          )}
           <AdjustControls
             settings={settings}
             availableFinishes={

@@ -176,9 +176,9 @@ Suggestions from friends who tested the app. Discuss and agree each one before p
 
 | # | Checkpoint | Status |
 |---|------------|--------|
-| 13.1 | Pattern picker in the section card: style filter, favourites, apply and remove, kept in new trials and saved designs | pending |
-| 13.2 | Pattern controls: motif colour, size and rotation | pending |
-| 13.3 | 4 corner handles on the photo: drag, arrow keys, reset | pending |
+| 13.1 | Pattern picker in the section card: style filter, favourites, apply and remove, kept in new trials and saved designs | done |
+| 13.2 | Pattern controls: motif colour, size and rotation | done |
+| 13.3 | 4 corner handles on the photo: drag, arrow keys, reset | done |
 
 ### Phase 14: Pattern library, admin and release
 
