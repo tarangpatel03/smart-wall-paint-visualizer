@@ -11,6 +11,11 @@ export const API_ENDPOINTS = {
     detail: (id: string) => `/colours/${id}`,
     favourite: (id: string) => `/colours/${id}/favourite`,
   },
+  options: {
+    list: "/options",
+    create: "/options",
+    detail: (id: string) => `/options/${id}`,
+  },
   patterns: {
     list: "/patterns",
     all: "/patterns/all",

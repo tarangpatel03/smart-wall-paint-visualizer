@@ -52,7 +52,7 @@ export const ColourRow = ({ colour, onEdit, onDelete }: ColourRowProps) => (
     <div className="flex flex-wrap items-center gap-1.5 lg:hidden xl:flex">
       <span className={cellLabelClassName}>Tags</span>
       {colour.categories.map((tag) => (
-        <Tag key={tag} family={ADMIN_COLOUR_TAG_FAMILY[tag]}>
+        <Tag key={tag} family={ADMIN_COLOUR_TAG_FAMILY[tag] ?? "oat"}>
           {tag}
         </Tag>
       ))}

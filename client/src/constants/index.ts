@@ -12,6 +12,7 @@ export * from "./howToUse.constant";
 export * from "./landing.constant";
 export * from "./library.constant";
 export * from "./navigation.constant";
+export * from "./option.constant";
 export * from "./paint.constant";
 export * from "./room.constant";
 export * from "./segment.constant";

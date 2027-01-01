@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 
-import { PATTERN_STYLE_OPTIONS } from "@/constants";
+import { PATTERN_STYLE_ALL } from "@/constants";
+import { useOptionLists } from "@/hooks";
 import { DropdownPanel } from "./DropdownPanel";
 
 export interface PatternStyleSelectProps {
@@ -17,6 +18,7 @@ export const PatternStyleSelect = ({
   className = "h-11 w-full",
 }: PatternStyleSelectProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const { styles } = useOptionLists();
 
   return (
     <div className="relative">
@@ -36,7 +38,7 @@ export const PatternStyleSelect = ({
           onClose={() => setIsOpen(false)}
           widthClassName="w-[200px]"
         >
-          {PATTERN_STYLE_OPTIONS.map((name) => (
+          {[PATTERN_STYLE_ALL, ...styles].map((name) => (
             <button
               key={name}
               type="button"

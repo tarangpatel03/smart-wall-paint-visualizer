@@ -6,6 +6,7 @@ import {
   createSignedUpload,
   destroyPicture,
 } from "../../common/utils/index.js";
+import { requireOptions } from "../options/index.js";
 import { findOwnerTrials, isPatternUsed } from "../projects/index.js";
 import {
   addFavouritePattern,
@@ -62,6 +63,7 @@ export const listAllPatterns = async () =>
 
 export const createPattern = async (dto: SavePatternDto) => {
   if (!dto.imagePublicId) throw new HttpError(400, "Upload an image");
+  await requireOptions([{ type: "style", name: dto.style }]);
   return toPattern(await insertPattern(dto).catch(rejectTakenName));
 };
 
@@ -70,6 +72,7 @@ export const updatePattern = async (id: string, dto: SavePatternDto) => {
   if (!dto.imagePublicId && dto.imageUrl !== current.imageUrl) {
     throw new HttpError(400, "Invalid image");
   }
+  await requireOptions([{ type: "style", name: dto.style }]);
   // Saved designs keep a print colour for motifs only.
   if (dto.kind !== current.kind && (await isPatternUsed(id))) {
     throw new HttpError(409, "A saved design uses this pattern's current kind");

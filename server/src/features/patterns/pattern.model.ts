@@ -7,11 +7,8 @@ const patternSchema = new Schema<PatternData>(
     name: { type: String, required: true, unique: true, trim: true },
     description: { type: String, required: true, trim: true },
     kind: { type: String, required: true, enum: ["motif", "wallpaper"] },
-    style: {
-      type: String,
-      required: true,
-      enum: ["Floral", "Geometric", "Stripes", "Texture", "Damask", "Kids"],
-    },
+    // A name from the options collection.
+    style: { type: String, required: true },
     imageUrl: { type: String, required: true, trim: true },
     imagePublicId: { type: String },
     status: {

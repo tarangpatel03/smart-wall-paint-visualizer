@@ -39,7 +39,7 @@ With this website you can:
 - Keep up to 4 versions of the same room side by side
 - Rename, copy, delete or mark your saved designs as favourites
 
-The website also has a private area for its administrator, who manages the colours, patterns and settings and can see users and their saved designs.
+The website also has a private area for its administrator, who manages the colours, patterns, settings and the lists of brands, colour families, category tags and pattern styles, and can see users and their saved designs.
 
 ## Tips for a good result
 
@@ -95,10 +95,11 @@ You need Node 22.22 or newer, a MongoDB Atlas database and a Cloudinary account 
 
 2. In both `server/` and `client/`, copy `.env.example` to `.env` and fill in the values. The variables are listed in the two READMEs.
 
-3. In `server/`, add the first admin account, the 34 starter colours and the 12 starter patterns. The commands change nothing if the data already exists.
+3. In `server/`, add the first admin account, the starter lists (brands, colour families, category tags, pattern styles), the 34 starter colours and the 12 starter patterns. The commands change nothing if the data already exists.
 
    ```sh
    npm run seed:admin
+   npm run seed:options
    npm run seed:colours
    npm run seed:patterns
    ```
@@ -138,7 +139,7 @@ The client and server go to one Vercel project with one address. Two separate ad
    Do not add `NODE_ENV`.
 
 4. Click Deploy. Later, a push to `development` makes a preview and a push to `main` updates the live site.
-5. For a new database, run the three seed commands from your machine against it.
+5. For a new database, run the four seed commands from your machine against it.
 
 ### Known limits
 

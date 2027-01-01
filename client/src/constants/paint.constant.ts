@@ -1,7 +1,6 @@
-import type { PaintTrial, PatternStyle } from "@shared";
+import type { PaintTrial } from "@shared";
 
 import type { ColourListFilter, PaintStatus } from "@/types";
-import { LIBRARY_BRANDS } from "./library.constant";
 
 export const MAX_TRIALS = 4;
 
@@ -18,8 +17,6 @@ export const BRIGHTNESS_MAX = 20;
 export const BRIGHTNESS_DEFAULT = 0;
 
 export const BRAND_ALL = "All brands";
-
-export const PAINT_BRANDS = [BRAND_ALL, ...LIBRARY_BRANDS];
 
 export const PAINT_FAVOURITE_ERROR = "Couldn't update favourites. Try again.";
 
@@ -48,18 +45,6 @@ export const COLOUR_LIST_FILTERS: { value: ColourListFilter; label: string }[] =
   ];
 
 export const PATTERN_STYLE_ALL = "All styles";
-
-export const PATTERN_STYLE_OPTIONS: (
-  typeof PATTERN_STYLE_ALL | PatternStyle
-)[] = [
-  PATTERN_STYLE_ALL,
-  "Floral",
-  "Geometric",
-  "Stripes",
-  "Texture",
-  "Damask",
-  "Kids",
-];
 
 export const PATTERN_LIST_FILTERS: {
   value: ColourListFilter;

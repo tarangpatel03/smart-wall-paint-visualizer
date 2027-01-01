@@ -1,7 +1,7 @@
-import type { ImageFileType, PatternKind, PatternStyle } from "@shared";
+import type { ImageFileType, PatternKind } from "@shared";
 
 import { ALL_STATUSES } from "./adminColour.constant";
-import { PATTERN_STYLE_ALL, PATTERN_STYLE_OPTIONS } from "./paint.constant";
+import { PATTERN_STYLE_ALL } from "./paint.constant";
 import type {
   AdminPatternFilters,
   AdminPatternForm,
@@ -24,10 +24,6 @@ export const ADMIN_PATTERN_KIND_FILTERS: AdminPatternKindFilter[] = [
 
 export const PATTERN_KINDS: PatternKind[] = ["motif", "wallpaper"];
 
-export const PATTERN_STYLES = PATTERN_STYLE_OPTIONS.filter(
-  (style): style is PatternStyle => style !== PATTERN_STYLE_ALL,
-);
-
 export const EMPTY_ADMIN_PATTERN_FILTERS: AdminPatternFilters = {
   query: "",
   kind: ALL_KINDS,
@@ -39,7 +35,7 @@ export const EMPTY_ADMIN_PATTERN_FORM: AdminPatternForm = {
   name: "",
   description: "",
   kind: "motif",
-  style: "Floral",
+  style: "",
   status: "Active",
   imageUrl: "",
   file: null,

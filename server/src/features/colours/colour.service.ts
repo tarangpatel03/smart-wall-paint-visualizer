@@ -2,6 +2,7 @@ import type { Colour } from "@shared";
 import type { HydratedDocument } from "mongoose";
 
 import { HttpError } from "../../common/errors/index.js";
+import { requireOptions } from "../options/index.js";
 import { findOwnerTrials, isColourUsed } from "../projects/index.js";
 import {
   addFavouriteColour,
@@ -60,13 +61,24 @@ export const listColours = async (userId: string) => {
 export const listAllColours = async () =>
   (await findAllColours()).map(toColour);
 
-export const createColour = async (dto: SaveColourDto) =>
-  toColour(await insertColour(dto).catch(rejectTakenCode));
+const requireListedValues = (dto: SaveColourDto) =>
+  requireOptions([
+    { type: "brand", name: dto.brand },
+    { type: "family", name: dto.family },
+    ...dto.categories.map((name) => ({ type: "category" as const, name })),
+  ]);
 
-export const updateColour = async (id: string, dto: SaveColourDto) =>
-  toColour(
+export const createColour = async (dto: SaveColourDto) => {
+  await requireListedValues(dto);
+  return toColour(await insertColour(dto).catch(rejectTakenCode));
+};
+
+export const updateColour = async (id: string, dto: SaveColourDto) => {
+  await requireListedValues(dto);
+  return toColour(
     requireColour(await updateColourById(id, dto).catch(rejectTakenCode)),
   );
+};
 
 // A colour used by a saved design is hidden and returned; an unused one is deleted (null).
 export const removeColour = async (id: string) => {

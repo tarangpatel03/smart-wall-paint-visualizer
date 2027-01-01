@@ -12,6 +12,7 @@ The API of the Smart Wall Paint Visualizer: Express 5, TypeScript, Mongoose. End
 | `npm run seed:admin`    | Create the admin account from the env      |
 | `npm run seed:colours`  | Add the starter colours to an empty table  |
 | `npm run seed:patterns` | Add the starter patterns to an empty table |
+| `npm run seed:options`  | Add the starter lists to an empty table    |
 
 ## Environment
 
@@ -41,7 +42,7 @@ Read from `server/.env` when the file exists, otherwise from the real environmen
 | `src/features/<name>` | One folder per feature                             |
 | `src/scripts/`        | Seed scripts                                       |
 
-Features: `auth`, `users`, `colours`, `patterns`, `projects`, `settings`, `activity`.
+Features: `auth`, `users`, `colours`, `patterns`, `options`, `projects`, `settings`, `activity`.
 
 ## Layers
 
@@ -62,6 +63,7 @@ Services throw `HttpError`; `errorHandler` turns it, and any Zod error, into the
 | `users`      | Name, email, password hash, role, favourite colour and pattern ids                      |
 | `patterns`   | Name (unique), description, kind, style, image, status                                  |
 | `colours`    | Name, brand code (unique), hex, brand, family, rooms, finishes, status                  |
+| `options`    | The admin's lists: brands, colour families (with dot colour), category tags, styles     |
 | `projects`   | Owner, photo, walls, trials, preview picture, favourite, saved date (empty until saved) |
 | `settings`   | One document: app name, upload limit, allowed file types, default finish                |
 | `activities` | Uploads, first saves and new accounts, for the admin overview                           |

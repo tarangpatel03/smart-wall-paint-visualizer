@@ -17,6 +17,7 @@ export const QUERY_KEYS = {
     admin: [...colourKeys.all, "admin"] as const,
     favourite: [...colourKeys.all, "favourite"] as const,
   },
+  options: createQueryKeys("options"),
   overview: createQueryKeys("overview"),
   patterns: {
     ...patternKeys,

@@ -23,6 +23,7 @@ export interface AdminPatternErrors {
   name?: string;
   description?: string;
   image?: string;
+  style?: string;
 }
 
 // Which dialog is open. The form dialog edits the pattern with editId, or adds one when editId is null.

@@ -14,11 +14,13 @@ import type {
   AdminColourForm,
 } from "@/types";
 import { filterAdminColours, getAdminColourErrors } from "@/utils";
+import { useOptionLists } from "./useOptionLists";
 
 export const useAdminColours = () => {
   const coloursQuery = useAllColours();
   const saveMutation = useSaveColour();
   const deleteMutation = useDeleteColour();
+  const { brands } = useOptionLists();
   const [filters, setFilters] = useState<AdminColourFilters>(
     EMPTY_ADMIN_COLOUR_FILTERS,
   );
@@ -119,7 +121,8 @@ export const useAdminColours = () => {
     clearFilters: () => setFilters(EMPTY_ADMIN_COLOUR_FILTERS),
     updateForm: (changes: Partial<AdminColourForm>) =>
       setForm((current) => ({ ...current, ...changes })),
-    openAdd: () => openForm(null, EMPTY_ADMIN_COLOUR_FORM),
+    openAdd: () =>
+      openForm(null, { ...EMPTY_ADMIN_COLOUR_FORM, brand: brands[0] ?? "" }),
     openEdit,
     openDelete: (id: string) => setDialog({ type: "delete", editId: id }),
     closeDialog,

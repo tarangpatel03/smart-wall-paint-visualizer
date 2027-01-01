@@ -196,11 +196,11 @@ Pattern types (motif, wallpaper) stay fixed. An option that is still in use cann
 
 | # | Checkpoint | Status |
 |---|------------|--------|
-| 15.1 | Data and API: brands, colour families, category tags and pattern styles stored; seed current ones; add, rename, delete (rename updates items using it) | pending |
-| 15.2 | "Manage options" popup on Admin Colours and Admin Patterns; a colour family has a dot colour | pending |
-| 15.3 | Admin colour and pattern forms and filters use the stored options | pending |
-| 15.4 | User side: Library filters and paint page style filter use the stored options | pending |
-| 15.5 | Docs, live seed steps and owner check list | pending |
+| 15.1 | Data and API: brands, colour families, category tags and pattern styles stored; seed current ones; add, rename, delete (rename updates items using it) | done |
+| 15.2 | "Manage options" popup on Admin Colours and Admin Patterns; a colour family has a dot colour | done |
+| 15.3 | Admin colour and pattern forms and filters use the stored options | done |
+| 15.4 | User side: Library filters and paint page style filter use the stored options | done |
+| 15.5 | Docs, live seed steps and owner check list | done |
 
 PLAN.md numbering differs: its Phase 6 (Admin) is Phase 8 here, its Phase 7 (Polish) is Phase 9.
 
@@ -240,7 +240,12 @@ PLAN.md numbering differs: its Phase 6 (Admin) is Phase 8 here, its Phase 7 (Pol
 - **10 to 14:** tester feedback fixes; patterns and wallpapers (data, API, paint engine, wall painting page, library
   tab, admin page) and READMEs.
 
+- **15:** admin-managed brands, colour families, category tags and pattern styles (`seed:options`), used by the admin
+  forms, filters, Library and paint page.
+
 ## Open items
+
+- Options: live seed (`seed:options`) before the merge to `main`, then the owner's live check.
 
 - Patterns: live seed (`seed:patterns`) and live check by the owner, after the merge to `main`.
 

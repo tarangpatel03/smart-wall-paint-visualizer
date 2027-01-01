@@ -27,5 +27,11 @@ export const updatePatternById = (id: string, changes: Partial<PatternData>) =>
     returnDocument: "after",
   }).exec();
 
+export const countPatternsWithStyle = (style: string) =>
+  PatternModel.countDocuments({ style }).exec();
+
+export const renamePatternStyle = (from: string, to: string) =>
+  PatternModel.updateMany({ style: from }, { style: to }).exec();
+
 export const deletePatternById = (id: string) =>
   PatternModel.findByIdAndDelete(id).exec();

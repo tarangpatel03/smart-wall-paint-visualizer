@@ -14,6 +14,7 @@ export interface AdminColourErrors {
   name?: string;
   hex?: string;
   code?: string;
+  brand?: string;
   family?: string;
   finishes?: string;
 }

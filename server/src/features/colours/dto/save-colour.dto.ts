@@ -17,19 +17,10 @@ export const saveColourDto = z.object({
     .trim()
     .toUpperCase()
     .regex(/^#[0-9A-F]{6}$/, "Use a HEX like #A9C7C0"),
-  brand: z.enum(["Sherwin-Williams", "Behr", "Benjamin Moore"]),
-  family: z.enum([
-    "Reds",
-    "Oranges",
-    "Yellows",
-    "Greens",
-    "Blues",
-    "Purples",
-    "Neutrals",
-  ]),
-  categories: z
-    .array(z.enum(["Living room", "Bedroom", "Kitchen", "Bathroom"]))
-    .max(4),
+  // The service checks these against the stored lists.
+  brand: z.string().min(1, "Brand is required"),
+  family: z.string().min(1, "Colour family is required"),
+  categories: z.array(z.string().min(1)).max(50),
   finishes: z
     .array(z.enum(["Matte", "Satin", "Gloss"]))
     .min(1, "Choose at least one finish")

@@ -19,14 +19,8 @@ export const savePatternDto = z
       .min(1, "Description is required")
       .max(200, "Description can be up to 200 characters"),
     kind: z.enum(["motif", "wallpaper"]),
-    style: z.enum([
-      "Floral",
-      "Geometric",
-      "Stripes",
-      "Texture",
-      "Damask",
-      "Kids",
-    ]),
+    // The service checks it against the stored list.
+    style: z.string().min(1, "Style is required"),
     // The service only keeps a URL without an id when it is the stored one.
     imageUrl: z.string().min(1, "Image is required").max(500),
     imagePublicId: z

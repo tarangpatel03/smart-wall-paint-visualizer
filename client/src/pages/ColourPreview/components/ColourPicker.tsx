@@ -3,7 +3,8 @@ import { Check, ChevronDown, Search } from "lucide-react";
 import type { Colour } from "@shared";
 
 import { Alert, Button, DropdownPanel, Skeleton } from "@/components/ui";
-import { COLOUR_LIST_FILTERS, PAINT_BRANDS } from "@/constants";
+import { BRAND_ALL, COLOUR_LIST_FILTERS } from "@/constants";
+import { useOptionLists } from "@/hooks";
 import { ColourSwatchCard } from "./ColourSwatchCard";
 import type { ColourListFilter } from "@/types";
 
@@ -50,6 +51,7 @@ export const ColourPicker = ({
   onRetry,
 }: ColourPickerProps) => {
   const [isBrandOpen, setIsBrandOpen] = useState(false);
+  const { brands } = useOptionLists();
 
   return (
     <div className="flex flex-col gap-3">
@@ -81,7 +83,7 @@ export const ColourPicker = ({
               onClose={() => setIsBrandOpen(false)}
               widthClassName="w-[200px]"
             >
-              {PAINT_BRANDS.map((name) => (
+              {[BRAND_ALL, ...brands].map((name) => (
                 <button
                   key={name}
                   type="button"

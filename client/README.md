@@ -33,6 +33,8 @@ In `client/.env`:
 | `src/workers/`           | Wall area detection                                   |
 | `src/types/`             | Client types; API types are in [`shared/`](../shared) |
 
+Brands, colour families, category tags and pattern styles come from the server (`useOptionLists`), not from constants.
+
 Every folder has an `index.ts`; import from the folder. `@` means `src/`. Theme tokens are in `src/index.css`.
 
 ## Area detection

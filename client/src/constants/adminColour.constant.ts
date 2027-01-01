@@ -1,6 +1,5 @@
 import type { ColourCategory, ColourStatus } from "@shared";
 
-import { LIBRARY_BRANDS } from "./library.constant";
 import type {
   AdminColourBrandFilter,
   AdminColourFilters,
@@ -32,10 +31,6 @@ export const ADMIN_COLOUR_STATUS_FAMILY: Record<ColourStatus, TagFamily> = {
 export const ALL_BRANDS: AdminColourBrandFilter = "All brands";
 export const ALL_STATUSES: AdminColourStatusFilter = "All statuses";
 
-export const ADMIN_COLOUR_BRAND_FILTERS: AdminColourBrandFilter[] = [
-  ALL_BRANDS,
-  ...LIBRARY_BRANDS,
-];
 export const ADMIN_COLOUR_STATUS_FILTERS: AdminColourStatusFilter[] = [
   ALL_STATUSES,
   "Active",
@@ -62,7 +57,7 @@ export const EMPTY_ADMIN_COLOUR_FORM: AdminColourForm = {
   name: "",
   hex: "#A9C7C0",
   code: "",
-  brand: "Sherwin-Williams",
+  brand: "",
   family: null,
   finishes: ["Matte", "Satin"],
   categories: [],

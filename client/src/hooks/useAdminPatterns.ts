@@ -26,12 +26,14 @@ import {
   getAdminPatternErrors,
   getPatternFileError,
 } from "@/utils";
+import { useOptionLists } from "./useOptionLists";
 
 export const useAdminPatterns = () => {
   const patternsQuery = useAllPatterns();
   const uploadMutation = useUploadPatternImage();
   const saveMutation = useSavePattern();
   const deleteMutation = useDeletePattern();
+  const { styles } = useOptionLists();
   const settings = useSettings().data ?? DEFAULT_APP_SETTINGS;
   const [filters, setFilters] = useState<AdminPatternFilters>(
     EMPTY_ADMIN_PATTERN_FILTERS,
@@ -169,7 +171,8 @@ export const useAdminPatterns = () => {
     updateForm: (changes: Partial<AdminPatternForm>) =>
       setForm((current) => ({ ...current, ...changes })),
     pickFile,
-    openAdd: () => openForm(null, EMPTY_ADMIN_PATTERN_FORM),
+    openAdd: () =>
+      openForm(null, { ...EMPTY_ADMIN_PATTERN_FORM, style: styles[0] ?? "" }),
     openEdit,
     openDelete: (id: string) => setDialog({ type: "delete", editId: id }),
     closeDialog,

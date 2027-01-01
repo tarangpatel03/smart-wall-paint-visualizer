@@ -1,4 +1,6 @@
-import { Palette, Plus, Search } from "lucide-react";
+import { useState } from "react";
+
+import { Palette, Plus, Search, Settings2 } from "lucide-react";
 
 import {
   AdminLoadError,
@@ -6,10 +8,12 @@ import {
   Button,
   ConfirmModal,
   EmptyState,
+  ManageOptionsModal,
   Skeleton,
   SkeletonGroup,
   Toast,
 } from "@/components/ui";
+import { COLOUR_OPTION_TYPES } from "@/constants";
 import { useAdminColours } from "@/hooks";
 import { ColourFormModal, ColoursTable, ColoursToolbar } from "./components";
 
@@ -17,6 +21,7 @@ const AdminColours = () => {
   const colourState = useAdminColours();
   const { isLoading, isError, isEmpty, visibleColours, dialog, targetColour } =
     colourState;
+  const [isManaging, setIsManaging] = useState(false);
 
   return (
     <div className="flex flex-col gap-6">
@@ -24,9 +29,18 @@ const AdminColours = () => {
         title="Colours"
         description="Manage the colours people can choose from."
       >
-        <Button size="lg" onClick={colourState.openAdd}>
-          <Plus /> Add colour
-        </Button>
+        <div className="flex flex-wrap gap-2.5">
+          <Button
+            size="lg"
+            variant="outline"
+            onClick={() => setIsManaging(true)}
+          >
+            <Settings2 /> Manage options
+          </Button>
+          <Button size="lg" onClick={colourState.openAdd}>
+            <Plus /> Add colour
+          </Button>
+        </div>
       </AdminPageHeader>
 
       {!isEmpty && !isError && (
@@ -105,6 +119,12 @@ const AdminColours = () => {
           confirmLabel="Remove colour"
           onConfirm={colourState.removeColour}
           onClose={colourState.closeDialog}
+        />
+      )}
+      {isManaging && (
+        <ManageOptionsModal
+          types={COLOUR_OPTION_TYPES}
+          onClose={() => setIsManaging(false)}
         />
       )}
       {colourState.toastMessage && (

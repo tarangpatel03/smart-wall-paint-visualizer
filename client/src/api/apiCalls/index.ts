@@ -1,5 +1,6 @@
 export * from "./auth.service";
 export * from "./colour.service";
+export * from "./option.service";
 export * from "./overview.service";
 export * from "./pattern.service";
 export * from "./project.service";

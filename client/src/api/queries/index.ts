@@ -1,5 +1,6 @@
 export * from "./auth.query";
 export * from "./colour.query";
+export * from "./option.query";
 export * from "./overview.query";
 export * from "./pattern.query";
 export * from "./project.query";

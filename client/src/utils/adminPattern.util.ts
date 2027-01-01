@@ -49,6 +49,7 @@ export const getAdminPatternErrors = (
 ): AdminPatternErrors => ({
   ...(!form.name.trim() && { name: "Give this pattern a name." }),
   ...(!form.description.trim() && { description: "Add a short description." }),
+  ...(!form.style && { style: "Choose a style." }),
   ...(!form.previewUrl && { image: "Choose an image." }),
   // A motif is printed from its transparency, which a JPG does not have.
   ...(form.kind === "motif" &&

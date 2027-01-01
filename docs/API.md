@@ -32,7 +32,7 @@ Access in the tables: **public** needs no cookie, **user** needs a valid cookie,
 | 401    | Not signed in, or wrong email or password                   |
 | 403    | Admins only                                                 |
 | 404    | Unknown route or record. Another user's project is also 404 |
-| 409    | Email, brand code or pattern name already used              |
+| 409    | Email, brand code or name already used, or option in use    |
 | 413    | Body larger than 1 MB                                       |
 | 429    | Too many requests                                           |
 | 500    | `Internal server error`                                     |
@@ -80,9 +80,9 @@ Access in the tables: **public** needs no cookie, **user** needs a valid cookie,
 | `name`       | 1 to 60 characters                                                     |
 | `code`       | 1 to 20 characters, unique                                             |
 | `hex`        | Like `#A9C7C0`                                                         |
-| `brand`      | `Sherwin-Williams`, `Behr`, `Benjamin Moore`                           |
-| `family`     | `Reds`, `Oranges`, `Yellows`, `Greens`, `Blues`, `Purples`, `Neutrals` |
-| `categories` | Any of `Living room`, `Bedroom`, `Kitchen`, `Bathroom`; may be empty   |
+| `brand`      | A name from the brand list                                             |
+| `family`     | A name from the colour family list                                     |
+| `categories` | Names from the category tag list; may be empty                         |
 | `finishes`   | At least one of `Matte`, `Satin`, `Gloss`                              |
 | `status`     | `Active`, `Draft`, `Hidden`                                            |
 
@@ -111,12 +111,30 @@ Access in the tables: **public** needs no cookie, **user** needs a valid cookie,
 | `name`          | 1 to 60 characters, unique                                        |
 | `description`   | 1 to 200 characters                                               |
 | `kind`          | `motif`, `wallpaper`                                              |
-| `style`         | `Floral`, `Geometric`, `Stripes`, `Texture`, `Damask`, `Kids`     |
+| `style`         | A name from the style list                                        |
 | `imageUrl`      | A new upload from the patterns folder, or the current image's URL |
 | `imagePublicId` | Required with a new upload, left out otherwise                    |
 | `status`        | `Active`, `Draft`, `Hidden`                                       |
 
 Upload the image as for a photo below, with the signature from `/patterns/upload-signature`: PNG, WebP or JPG, shrunk to 1024 px.
+
+## Options
+
+The admin's lists, used by colours and patterns.
+
+| Method | Path           | Access | Body                | Payload           |
+| ------ | -------------- | ------ | ------------------- | ----------------- |
+| GET    | `/options`     | user   |                     | `ListOption[]`    |
+| POST   | `/options`     | admin  | `SaveOptionRequest` | `ListOption`, 201 |
+| PUT    | `/options/:id` | admin  | `SaveOptionRequest` | `ListOption`      |
+| DELETE | `/options/:id` | admin  |                     | `null`            |
+
+- `type` is `brand`, `family`, `category` or `style`, and cannot change.
+- `name` is 1 to 30 characters, unique in its list ignoring case.
+- `dotHex`, like `#A9C7C0`, is required for a `family` and not allowed otherwise.
+- A rename updates every colour or pattern that uses the old name.
+- An option that any colour or pattern uses, hidden ones included, cannot be deleted (409).
+- Saving a colour or pattern with a name that is not in its list is 400.
 
 ## Projects
 

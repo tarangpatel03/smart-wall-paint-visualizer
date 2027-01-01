@@ -1,4 +1,6 @@
-import { Plus, Search, Shapes } from "lucide-react";
+import { useState } from "react";
+
+import { Plus, Search, Settings2, Shapes } from "lucide-react";
 
 import {
   AdminLoadError,
@@ -6,10 +8,12 @@ import {
   Button,
   ConfirmModal,
   EmptyState,
+  ManageOptionsModal,
   Skeleton,
   SkeletonGroup,
   Toast,
 } from "@/components/ui";
+import { PATTERN_OPTION_TYPES } from "@/constants";
 import { useAdminPatterns } from "@/hooks";
 import { PatternFormModal, PatternsTable, PatternsToolbar } from "./components";
 
@@ -23,6 +27,7 @@ const AdminPatterns = () => {
     dialog,
     targetPattern,
   } = patternState;
+  const [isManaging, setIsManaging] = useState(false);
 
   const renderList = () => {
     if (isLoading)
@@ -88,9 +93,18 @@ const AdminPatterns = () => {
         title="Patterns"
         description="Manage the patterns people can choose from."
       >
-        <Button size="lg" onClick={patternState.openAdd}>
-          <Plus /> Add pattern
-        </Button>
+        <div className="flex flex-wrap gap-2.5">
+          <Button
+            size="lg"
+            variant="outline"
+            onClick={() => setIsManaging(true)}
+          >
+            <Settings2 /> Manage styles
+          </Button>
+          <Button size="lg" onClick={patternState.openAdd}>
+            <Plus /> Add pattern
+          </Button>
+        </div>
       </AdminPageHeader>
 
       {!isEmpty && !isError && (
@@ -124,6 +138,12 @@ const AdminPatterns = () => {
           confirmLabel="Remove pattern"
           onConfirm={patternState.removePattern}
           onClose={patternState.closeDialog}
+        />
+      )}
+      {isManaging && (
+        <ManageOptionsModal
+          types={PATTERN_OPTION_TYPES}
+          onClose={() => setIsManaging(false)}
         />
       )}
       {patternState.toastMessage && (

@@ -16,6 +16,7 @@ export const getAdminColourErrors = (
   ...(!form.name.trim() && { name: "Give this colour a name." }),
   ...(!isValidHex(form.hex) && { hex: "Use a HEX like #A9C7C0." }),
   ...(!form.code.trim() && { code: "Enter the brand code." }),
+  ...(!form.brand && { brand: "Choose a brand." }),
   ...(!form.family && { family: "Choose a colour family." }),
   ...(form.finishes.length === 0 && {
     finishes: "Choose at least one finish.",

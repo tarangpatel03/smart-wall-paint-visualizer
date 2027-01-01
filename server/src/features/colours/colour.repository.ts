@@ -24,5 +24,21 @@ export const updateColourById = (id: string, changes: Partial<ColourData>) =>
     returnDocument: "after",
   }).exec();
 
+type ListedColourField = "brand" | "family" | "categories";
+
+export const countColoursWith = (field: ListedColourField, name: string) =>
+  ColourModel.countDocuments({ [field]: name }).exec();
+
+export const renameColourValue = (
+  field: ListedColourField,
+  from: string,
+  to: string,
+) =>
+  ColourModel.updateMany(
+    { [field]: from },
+    // categories is an array: change only the matching entry.
+    { $set: { [field === "categories" ? "categories.$" : field]: to } },
+  ).exec();
+
 export const deleteColourById = (id: string) =>
   ColourModel.findByIdAndDelete(id).exec();

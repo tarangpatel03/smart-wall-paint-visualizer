@@ -18,6 +18,8 @@ export * from "./useFaqAccordion";
 export * from "./useImageUpload";
 export * from "./useLandingPreview";
 export * from "./useLoginForm";
+export * from "./useManageOptions";
+export * from "./useOptionLists";
 export * from "./usePaintPreview";
 export * from "./usePaintRender";
 export * from "./usePatternLibrary";

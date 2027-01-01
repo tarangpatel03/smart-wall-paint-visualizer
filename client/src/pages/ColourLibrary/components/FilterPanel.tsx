@@ -2,13 +2,8 @@ import { useState } from "react";
 import { Check, ChevronDown, X } from "lucide-react";
 
 import { Button, DropdownPanel } from "@/components/ui";
-import {
-  FAMILY_DOT_HEX,
-  LIBRARY_BRANDS,
-  LIBRARY_CATEGORIES,
-  LIBRARY_FAMILIES,
-  LIBRARY_FINISHES,
-} from "@/constants";
+import { LIBRARY_FINISHES } from "@/constants";
+import { useOptionLists } from "@/hooks";
 import type { ColourBrand, ColourCategory, ColourFamily } from "@shared";
 
 import type { FinishName, LibraryFilters } from "@/types";
@@ -46,6 +41,7 @@ export const FilterPanel = ({
   onClose,
 }: FilterPanelProps) => {
   const [isBrandOpen, setIsBrandOpen] = useState(false);
+  const { brands, families, categories } = useOptionLists();
 
   const content = (
     <div className="flex flex-col gap-5">
@@ -99,7 +95,7 @@ export const FilterPanel = ({
               onClose={() => setIsBrandOpen(false)}
               widthClassName="w-full"
             >
-              {[null, ...LIBRARY_BRANDS].map((brand) => (
+              {[null, ...brands].map((brand) => (
                 <button
                   key={brand ?? "all"}
                   type="button"
@@ -126,22 +122,24 @@ export const FilterPanel = ({
         </div>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <span className="text-body-sm font-bold">Category</span>
-        <div className="flex flex-wrap gap-2">
-          {LIBRARY_CATEGORIES.map((category) => (
-            <button
-              key={category}
-              type="button"
-              aria-pressed={filters.categories.includes(category)}
-              onClick={() => onToggleCategory(category)}
-              className={`${CHIP_CLASSES} ${chipTone(filters.categories.includes(category))}`}
-            >
-              {category}
-            </button>
-          ))}
+      {categories.length > 0 && (
+        <div className="flex flex-col gap-2">
+          <span className="text-body-sm font-bold">Category</span>
+          <div className="flex flex-wrap gap-2">
+            {categories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={filters.categories.includes(category)}
+                onClick={() => onToggleCategory(category)}
+                className={`${CHIP_CLASSES} ${chipTone(filters.categories.includes(category))}`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="flex flex-col gap-2">
         <span className="text-body-sm font-bold">Finish</span>
@@ -160,27 +158,29 @@ export const FilterPanel = ({
         </div>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <span className="text-body-sm font-bold">Colour family</span>
-        <div className="flex flex-wrap gap-2">
-          {LIBRARY_FAMILIES.map((family) => (
-            <button
-              key={family}
-              type="button"
-              aria-pressed={filters.families.includes(family)}
-              onClick={() => onToggleFamily(family)}
-              className={`${CHIP_CLASSES} ${chipTone(filters.families.includes(family))}`}
-            >
-              <span
-                aria-hidden
-                className="size-3.5 rounded-full shadow-[0_0_0_1.5px_rgb(0_0_0/0.15)]"
-                style={{ backgroundColor: FAMILY_DOT_HEX[family] }}
-              />
-              {family}
-            </button>
-          ))}
+      {families.length > 0 && (
+        <div className="flex flex-col gap-2">
+          <span className="text-body-sm font-bold">Colour family</span>
+          <div className="flex flex-wrap gap-2">
+            {families.map(({ name: family, dotHex }) => (
+              <button
+                key={family}
+                type="button"
+                aria-pressed={filters.families.includes(family)}
+                onClick={() => onToggleFamily(family)}
+                className={`${CHIP_CLASSES} ${chipTone(filters.families.includes(family))}`}
+              >
+                <span
+                  aria-hidden
+                  className="size-3.5 rounded-full shadow-[0_0_0_1.5px_rgb(0_0_0/0.15)]"
+                  style={{ backgroundColor: dotHex }}
+                />
+                {family}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 

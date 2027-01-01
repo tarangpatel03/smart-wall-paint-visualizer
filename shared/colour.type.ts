@@ -1,10 +1,10 @@
-export type ColourBrand = "Sherwin-Williams" | "Behr" | "Benjamin Moore";
+// Brand, family and category are names from the admin's lists.
+export type ColourBrand = string;
 
-export type ColourFamily =
-  "Reds" | "Oranges" | "Yellows" | "Greens" | "Blues" | "Purples" | "Neutrals";
+export type ColourFamily = string;
 
 // Rooms the colour works well in. Also used for the Category filter.
-export type ColourCategory = "Living room" | "Bedroom" | "Kitchen" | "Bathroom";
+export type ColourCategory = string;
 
 export type ColourFinish = "Matte" | "Satin" | "Gloss";
 

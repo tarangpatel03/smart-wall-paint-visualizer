@@ -3,8 +3,8 @@ import type { ColourStatus } from "./colour.type.js";
 // A motif is printed over the paint; a wallpaper replaces it.
 export type PatternKind = "motif" | "wallpaper";
 
-export type PatternStyle =
-  "Floral" | "Geometric" | "Stripes" | "Texture" | "Damask" | "Kids";
+// A name from the admin's list of styles.
+export type PatternStyle = string;
 
 export type PatternStatus = ColourStatus;
 
