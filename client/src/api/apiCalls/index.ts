@@ -5,4 +5,5 @@ export * from "./pattern.service";
 export * from "./project.service";
 export * from "./segment.service";
 export * from "./settings.service";
+export * from "./upload.service";
 export * from "./user.service";

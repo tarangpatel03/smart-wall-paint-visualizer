@@ -119,7 +119,7 @@ export const DISCLAIMER_POINTS: IconItem[] = [
   {
     title: "Wall texture",
     description:
-      "Texture, old paint and finish change the result. The preview shows flat colour.",
+      "Texture, old paint and finish change the result. The preview cannot show how your wall feels or shines.",
     family: "oat",
     icon: Layers,
   },

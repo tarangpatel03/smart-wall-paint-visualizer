@@ -14,6 +14,9 @@ export const API_ENDPOINTS = {
   patterns: {
     list: "/patterns",
     all: "/patterns/all",
+    create: "/patterns",
+    detail: (id: string) => `/patterns/${id}`,
+    uploadSignature: "/patterns/upload-signature",
     favourite: (id: string) => `/patterns/${id}/favourite`,
   },
   projects: {

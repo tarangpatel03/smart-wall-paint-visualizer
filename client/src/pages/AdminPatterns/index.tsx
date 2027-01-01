@@ -1,19 +1,28 @@
-import { Search, Shapes } from "lucide-react";
+import { Plus, Search, Shapes } from "lucide-react";
 
 import {
   AdminLoadError,
   AdminPageHeader,
   Button,
+  ConfirmModal,
   EmptyState,
   Skeleton,
   SkeletonGroup,
+  Toast,
 } from "@/components/ui";
 import { useAdminPatterns } from "@/hooks";
-import { PatternsTable, PatternsToolbar } from "./components";
+import { PatternFormModal, PatternsTable, PatternsToolbar } from "./components";
 
 const AdminPatterns = () => {
   const patternState = useAdminPatterns();
-  const { isLoading, isError, isEmpty, visiblePatterns } = patternState;
+  const {
+    isLoading,
+    isError,
+    isEmpty,
+    visiblePatterns,
+    dialog,
+    targetPattern,
+  } = patternState;
 
   const renderList = () => {
     if (isLoading)
@@ -39,8 +48,12 @@ const AdminPatterns = () => {
           icon={Shapes}
           family="peach"
           title="No patterns yet"
-          description="Patterns people can put on their walls will show here."
-        />
+          description="Add your first pattern so people can try it on their walls."
+        >
+          <Button onClick={patternState.openAdd}>
+            <Plus /> Add pattern
+          </Button>
+        </EmptyState>
       );
     if (visiblePatterns.length === 0)
       return (
@@ -57,7 +70,11 @@ const AdminPatterns = () => {
       );
     return (
       <>
-        <PatternsTable patterns={visiblePatterns} />
+        <PatternsTable
+          patterns={visiblePatterns}
+          onEdit={patternState.openEdit}
+          onDelete={patternState.openDelete}
+        />
         <p aria-live="polite" className="text-body-sm text-ink-muted">
           Showing {visiblePatterns.length} of {patternState.total} patterns
         </p>
@@ -70,7 +87,11 @@ const AdminPatterns = () => {
       <AdminPageHeader
         title="Patterns"
         description="Manage the patterns people can choose from."
-      />
+      >
+        <Button size="lg" onClick={patternState.openAdd}>
+          <Plus /> Add pattern
+        </Button>
+      </AdminPageHeader>
 
       {!isEmpty && !isError && (
         <PatternsToolbar
@@ -80,6 +101,37 @@ const AdminPatterns = () => {
       )}
 
       {renderList()}
+
+      {dialog?.type === "form" && (
+        <PatternFormModal
+          isEdit={dialog.editId !== null}
+          form={patternState.form}
+          errors={patternState.errors}
+          saveError={patternState.saveError}
+          isSaving={patternState.isSaving}
+          onChange={patternState.updateForm}
+          onPickFile={patternState.pickFile}
+          onSubmit={(event) => void patternState.savePattern(event)}
+          onClose={patternState.closeDialog}
+        />
+      )}
+      {dialog?.type === "delete" && targetPattern && (
+        <ConfirmModal
+          titleId="delete-pattern-title"
+          title={`Remove “${targetPattern.name}”?`}
+          description="It will disappear from the pattern library. Saved designs that already use it keep their look."
+          cancelLabel="Keep pattern"
+          confirmLabel="Remove pattern"
+          onConfirm={patternState.removePattern}
+          onClose={patternState.closeDialog}
+        />
+      )}
+      {patternState.toastMessage && (
+        <Toast
+          message={patternState.toastMessage}
+          onDismiss={patternState.dismissToast}
+        />
+      )}
     </div>
   );
 };

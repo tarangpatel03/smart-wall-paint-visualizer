@@ -42,3 +42,5 @@ A web worker (`src/workers/segment.worker.ts`) runs the `Xenova/segformer-b2-fin
 ## Painting
 
 Walls are stored as shapes in percent of the photo: a detected area, a polygon or brush strokes, with erased spots. `src/utils/paintEngine.util.ts` turns them into masks on a canvas, at most 1600 px on the longest side. Where walls overlap, the last one added gets the pixel. Each painted pixel is scaled by how light it is compared with the average of all walls, so shadows and highlights stay.
+
+A wall can also have a pattern, placed by 4 corners in percent of the photo so it follows the wall's perspective. A motif is printed over the paint in a chosen colour, using the image's transparency. A wallpaper replaces the paint. Both keep the same light and shadow.

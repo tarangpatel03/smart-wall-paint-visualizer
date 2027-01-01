@@ -1,6 +1,7 @@
+import { Pencil, Trash2 } from "lucide-react";
 import type { Pattern } from "@shared";
 
-import { Tag } from "@/components/ui";
+import { Button, Tag } from "@/components/ui";
 import {
   ADMIN_COLOUR_STATUS_FAMILY,
   ADMIN_PATTERN_GRID_CLASS,
@@ -9,11 +10,13 @@ import {
 
 export interface PatternRowProps {
   pattern: Pattern;
+  onEdit: (id: string) => void;
+  onDelete: (id: string) => void;
 }
 
 const cellLabelClassName = "text-caption text-ink-muted lg:hidden";
 
-export const PatternRow = ({ pattern }: PatternRowProps) => (
+export const PatternRow = ({ pattern, onEdit, onDelete }: PatternRowProps) => (
   <li
     className={`flex flex-col gap-3 rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-line lg:rounded-none lg:bg-transparent lg:px-5 lg:py-3.5 lg:shadow-none lg:ring-0 ${ADMIN_PATTERN_GRID_CLASS}`}
   >
@@ -43,6 +46,27 @@ export const PatternRow = ({ pattern }: PatternRowProps) => (
       <Tag family={ADMIN_COLOUR_STATUS_FAMILY[pattern.status]}>
         {pattern.status}
       </Tag>
+    </div>
+    <div className="flex justify-end gap-1.5">
+      <Button
+        variant="ghost"
+        size="sm"
+        iconOnly
+        aria-label={`Edit ${pattern.name}`}
+        onClick={() => onEdit(pattern.id)}
+      >
+        <Pencil />
+      </Button>
+      <Button
+        variant="ghost"
+        size="sm"
+        iconOnly
+        aria-label={`Remove ${pattern.name}`}
+        className="text-error"
+        onClick={() => onDelete(pattern.id)}
+      >
+        <Trash2 />
+      </Button>
     </div>
   </li>
 );

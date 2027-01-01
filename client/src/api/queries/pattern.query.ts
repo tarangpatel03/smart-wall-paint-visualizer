@@ -6,14 +6,19 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import type { UseQueryResult } from "@tanstack/react-query";
+import type { SavePatternRequest } from "@shared";
 
 import type { PatternTile } from "@/types";
 import { loadPatternTile } from "@/utils";
 import {
   addFavouritePattern,
+  createPattern,
+  deletePattern,
   getAllPatterns,
   getPatterns,
   removeFavouritePattern,
+  updatePattern,
+  uploadPatternImage,
 } from "../apiCalls";
 import { QUERY_KEYS } from "../queryKey.constant";
 import type { ToggleFavouriteVariables } from "./colour.query";
@@ -23,6 +28,35 @@ export const usePatterns = () =>
 
 export const useAllPatterns = () =>
   useQuery({ queryKey: QUERY_KEYS.patterns.admin, queryFn: getAllPatterns });
+
+interface SavePatternVariables extends SavePatternRequest {
+  // Null adds a new pattern.
+  id: string | null;
+}
+
+// Admin list, library and picker all show patterns.
+const useRefreshPatterns = () => {
+  const queryClient = useQueryClient();
+  return () =>
+    queryClient.invalidateQueries({ queryKey: QUERY_KEYS.patterns.all });
+};
+
+export const useUploadPatternImage = () =>
+  useMutation({ mutationFn: uploadPatternImage });
+
+export const useSavePattern = () => {
+  const refreshPatterns = useRefreshPatterns();
+  return useMutation({
+    mutationFn: ({ id, ...body }: SavePatternVariables) =>
+      id === null ? createPattern(body) : updatePattern(id, body),
+    onSuccess: refreshPatterns,
+  });
+};
+
+export const useDeletePattern = () => {
+  const refreshPatterns = useRefreshPatterns();
+  return useMutation({ mutationFn: deletePattern, onSuccess: refreshPatterns });
+};
 
 // Outside the hook, so the combined result only changes when a tile does.
 const combineTiles = (

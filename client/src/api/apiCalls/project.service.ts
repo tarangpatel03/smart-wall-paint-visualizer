@@ -1,4 +1,3 @@
-import axios from "axios";
 import type {
   AdminDesign,
   ApiResponse,
@@ -15,13 +14,7 @@ import { API_ENDPOINTS } from "@/constants";
 import type { UploadedPhoto } from "@/types";
 
 import { api } from "../axios.config";
-
-interface CloudinaryUploadResponse {
-  secure_url: string;
-  public_id: string;
-  width: number;
-  height: number;
-}
+import { uploadToCloudinary } from "./upload.service";
 
 export const getUploadSignature = async (
   signal?: AbortSignal,
@@ -34,29 +27,16 @@ export const getUploadSignature = async (
     )
   ).data.payload;
 
-// Sends the photo straight to Cloudinary (plain axios: other host, no cookies, no envelope).
 export const uploadRoomPhoto = async (
   file: File,
   onProgress?: (percent: number) => void,
   signal?: AbortSignal,
 ): Promise<UploadedPhoto> => {
-  const { cloudName, apiKey, signature, params } =
-    await getUploadSignature(signal);
-  const form = new FormData();
-  form.append("file", file);
-  form.append("api_key", apiKey);
-  form.append("signature", signature);
-  Object.entries(params).forEach(([key, value]) => form.append(key, value));
-
-  const { data } = await axios.post<CloudinaryUploadResponse>(
-    API_ENDPOINTS.cloudinaryUpload(cloudName),
-    form,
-    {
-      signal,
-      onUploadProgress: ({ loaded, total }) => {
-        if (total) onProgress?.(Math.round((loaded / total) * 100));
-      },
-    },
+  const data = await uploadToCloudinary(
+    file,
+    await getUploadSignature(signal),
+    onProgress,
+    signal,
   );
   return {
     imageUrl: data.secure_url,

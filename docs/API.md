@@ -32,7 +32,7 @@ Access in the tables: **public** needs no cookie, **user** needs a valid cookie,
 | 401    | Not signed in, or wrong email or password                   |
 | 403    | Admins only                                                 |
 | 404    | Unknown route or record. Another user's project is also 404 |
-| 409    | Email or brand code already used                            |
+| 409    | Email, brand code or pattern name already used              |
 | 413    | Body larger than 1 MB                                       |
 | 429    | Too many requests                                           |
 | 500    | `Internal server error`                                     |
@@ -150,6 +150,7 @@ Rules:
 - The photo type must be allowed by the settings.
 - `walls`: up to 30. Points are in percent of the photo. A wall has up to 200 points, 100 brush strokes of 2000 points and 200 eraser strokes.
 - `trials`: 1 to 4. `activeTrialId` must be one of them. `opacity` 20 to 100, `brightness` -20 to 20.
+- A trial's optional `wallPatterns` maps a wall id to `patternId`, optional `colourId`, `size` 50 to 200, `rotation` -180 to 180 (whole numbers) and 4 `corners` in percent of the photo.
 
 ## Settings
 

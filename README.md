@@ -34,11 +34,12 @@ With this website you can:
 
 - Browse a library of paint colours from Sherwin-Williams, Behr and Benjamin Moore, and keep your favourites
 - Give each wall its own colour
+- Add a pattern or wallpaper to a wall, then change its size, angle and fit (and the colour of a printed pattern)
 - Choose a matte, satin or gloss finish, and make the colour stronger or lighter
 - Keep up to 4 versions of the same room side by side
 - Rename, copy, delete or mark your saved designs as favourites
 
-The website also has a private area for its administrator, who manages the colour list and settings and can see users and their saved designs.
+The website also has a private area for its administrator, who manages the colours, patterns and settings and can see users and their saved designs.
 
 ## Tips for a good result
 
@@ -137,14 +138,14 @@ The client and server go to one Vercel project with one address. Two separate ad
    Do not add `NODE_ENV`.
 
 4. Click Deploy. Later, a push to `development` makes a preview and a push to `main` updates the live site.
-5. For a new database, run the two seed commands from your machine against it.
+5. For a new database, run the three seed commands from your machine against it.
 
 ### Known limits
 
 - Rate limit counts are kept in memory: they reset on restart, and each server instance counts on its own.
 - People behind one network address share the 10 failed sign-in tries.
 - There is no password reset.
-- Paint patterns, wallpapers and satisfaction feedback from the requirements are not built.
+- Satisfaction feedback from the requirements is not built.
 - The admin lists load everything at once, without pages.
 - The admin's saved designs filter treats owners with the same name as one.
 - A photo that is uploaded but never becomes a project stays in Cloudinary.
