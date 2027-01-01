@@ -6,6 +6,7 @@ import { ROUTE_PATHS } from "@/constants";
 import Admin from "@/pages/Admin";
 import AdminColours from "@/pages/AdminColours";
 import AdminDesigns from "@/pages/AdminDesigns";
+import AdminPatterns from "@/pages/AdminPatterns";
 import AdminSettings from "@/pages/AdminSettings";
 import AdminUsers from "@/pages/AdminUsers";
 import Auth from "@/pages/Auth";
@@ -52,6 +53,10 @@ const App = () => {
           <Route element={<AdminLayout />}>
             <Route path={ROUTE_PATHS.admin} element={<Admin />} />
             <Route path={ROUTE_PATHS.adminColours} element={<AdminColours />} />
+            <Route
+              path={ROUTE_PATHS.adminPatterns}
+              element={<AdminPatterns />}
+            />
             <Route path={ROUTE_PATHS.adminUsers} element={<AdminUsers />} />
             <Route path={ROUTE_PATHS.adminDesigns} element={<AdminDesigns />} />
             <Route

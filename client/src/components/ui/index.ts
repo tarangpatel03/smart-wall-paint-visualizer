@@ -17,6 +17,7 @@ export * from "./HighlightWord";
 export * from "./MenuLink";
 export * from "./Modal";
 export * from "./PasswordField";
+export * from "./PatternStyleSelect";
 export * from "./SectionHeading";
 export * from "./Skeleton";
 export * from "./SkeletonCard";

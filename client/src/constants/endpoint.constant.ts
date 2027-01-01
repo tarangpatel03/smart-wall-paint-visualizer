@@ -13,6 +13,7 @@ export const API_ENDPOINTS = {
   },
   patterns: {
     list: "/patterns",
+    all: "/patterns/all",
     favourite: (id: string) => `/patterns/${id}/favourite`,
   },
   projects: {

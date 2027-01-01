@@ -1,8 +1,5 @@
-import { useState } from "react";
-import { Check, ChevronDown } from "lucide-react";
-
-import { Alert, Button, DropdownPanel, Skeleton } from "@/components/ui";
-import { PATTERN_LIST_FILTERS, PATTERN_STYLE_OPTIONS } from "@/constants";
+import { Alert, Button, PatternStyleSelect, Skeleton } from "@/components/ui";
+import { PATTERN_LIST_FILTERS } from "@/constants";
 import type { PaintController } from "@/hooks";
 import { PatternSwatchCard } from "./PatternSwatchCard";
 
@@ -11,7 +8,6 @@ export interface PatternPickerProps {
 }
 
 export const PatternPicker = ({ paint }: PatternPickerProps) => {
-  const [isStyleOpen, setIsStyleOpen] = useState(false);
   const {
     patterns,
     patternStyle,
@@ -24,49 +20,10 @@ export const PatternPicker = ({ paint }: PatternPickerProps) => {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative">
-        <button
-          type="button"
-          aria-haspopup="menu"
-          aria-expanded={isStyleOpen}
-          onClick={() => setIsStyleOpen((current) => !current)}
-          className="flex h-11 w-full cursor-pointer items-center gap-1 rounded-xl bg-surface px-3 shadow-[inset_0_0_0_1.5px_var(--color-field)] focus-visible:shadow-ring focus-visible:outline-none"
-        >
-          <span className="truncate text-body-sm font-medium">
-            {patternStyle}
-          </span>
-          <ChevronDown className="ml-auto size-4 flex-none text-ink-muted" />
-        </button>
-        {isStyleOpen && (
-          <DropdownPanel
-            onClose={() => setIsStyleOpen(false)}
-            widthClassName="w-[200px]"
-          >
-            {PATTERN_STYLE_OPTIONS.map((name) => (
-              <button
-                key={name}
-                type="button"
-                role="menuitemradio"
-                aria-checked={name === patternStyle}
-                onClick={() => {
-                  paint.setPatternStyle(name);
-                  setIsStyleOpen(false);
-                }}
-                className={`flex h-11 w-full cursor-pointer items-center gap-3 rounded-lg px-3 text-left text-[15px] hover:bg-linen focus-visible:shadow-ring focus-visible:outline-none ${
-                  name === patternStyle
-                    ? "bg-brand-50 font-bold text-brand-800"
-                    : "font-medium"
-                }`}
-              >
-                {name}
-                {name === patternStyle && (
-                  <Check className="ml-auto size-4 stroke-3" />
-                )}
-              </button>
-            ))}
-          </DropdownPanel>
-        )}
-      </div>
+      <PatternStyleSelect
+        value={patternStyle}
+        onChange={paint.setPatternStyle}
+      />
 
       <div
         role="group"

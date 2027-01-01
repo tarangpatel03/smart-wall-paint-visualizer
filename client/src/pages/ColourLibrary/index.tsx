@@ -18,14 +18,33 @@ import {
   LibraryHero,
   LibraryTabs,
   LibraryToolbar,
+  PatternResults,
+  PatternToolbar,
 } from "./components";
 import { formatColourCount } from "@/utils";
 
 const ColourLibrary = () => {
   const library = useColourLibrary();
+  const { patterns } = library;
   const filterCount = library.activeFilters.length;
+  const isFavouritesTab = library.tab === "favourites";
+  // Loading or a failed load still shows the section, with its own state.
+  const hasFavouritePatterns =
+    patterns.isLoading || patterns.isError || patterns.favouriteCount > 0;
   const isFavouritesEmpty =
-    library.tab === "favourites" && library.favouriteIds.length === 0;
+    isFavouritesTab &&
+    library.favouriteIds.length === 0 &&
+    !hasFavouritePatterns;
+  const showColours = !isFavouritesTab || library.favouriteIds.length > 0;
+
+  const patternProps = {
+    isLoading: patterns.isLoading,
+    isError: patterns.isError,
+    favouriteIds: patterns.favouriteIds,
+    savingIds: patterns.savingIds,
+    onToggleFavourite: patterns.toggleFavourite,
+    onRetry: patterns.retry,
+  };
 
   const filterProps = {
     filters: library.filters,
@@ -70,7 +89,7 @@ const ColourLibrary = () => {
           icon={Heart}
           family="rose"
           title="No favourites yet"
-          description="Tap the heart on any colour to keep it here. Your favourites are easy to find when you start a project."
+          description="Tap the heart on any colour or pattern to keep it here. Your favourites are easy to find when you start a project."
         >
           <Button variant="outline" onClick={() => library.changeTab("all")}>
             Browse all colours
@@ -108,40 +127,71 @@ const ColourLibrary = () => {
       <LibraryHero />
       <LibraryTabs
         tab={library.tab}
-        favouriteCount={library.favouriteIds.length}
+        favouriteCount={library.favouriteIds.length + patterns.favouriteCount}
         onChange={library.changeTab}
       />
-      <LibraryToolbar
-        search={library.search}
-        sort={library.sort}
-        filterCount={filterCount}
-        disabled={library.isLoading}
-        onSearchChange={library.changeSearch}
-        onSortChange={library.setSort}
-        onOpenFilters={library.openFilterSheet}
-      />
+      {library.tab === "patterns" ? (
+        <>
+          <PatternToolbar
+            search={patterns.search}
+            style={patterns.style}
+            onSearchChange={patterns.setSearch}
+            onStyleChange={patterns.setStyle}
+          />
+          <PatternResults
+            {...patternProps}
+            patterns={patterns.results}
+            onClear={patterns.clearFilters}
+          />
+        </>
+      ) : (
+        <>
+          <LibraryToolbar
+            search={library.search}
+            sort={library.sort}
+            filterCount={filterCount}
+            disabled={library.isLoading}
+            onSearchChange={library.changeSearch}
+            onSortChange={library.setSort}
+            onOpenFilters={library.openFilterSheet}
+          />
 
-      <div className="grid items-start gap-6 lg:grid-cols-[280px_1fr]">
-        <FilterPanel variant="sidebar" {...filterProps} />
-        <div className="flex min-w-0 flex-col gap-4">
-          {filterCount > 0 && (
-            <ActiveFilters
-              filters={library.activeFilters}
-              onRemove={library.removeFilter}
-              onClearAll={library.clearFilters}
-            />
-          )}
-          {!library.isLoading && !library.isError && !isFavouritesEmpty && (
-            <span aria-live="polite" className="text-body-sm text-ink-soft">
-              {formatColourCount(
-                library.visibleColours.length,
-                library.results.length,
+          <div className="grid items-start gap-6 lg:grid-cols-[280px_1fr]">
+            <FilterPanel variant="sidebar" {...filterProps} />
+            <div className="flex min-w-0 flex-col gap-4">
+              {filterCount > 0 && (
+                <ActiveFilters
+                  filters={library.activeFilters}
+                  onRemove={library.removeFilter}
+                  onClearAll={library.clearFilters}
+                />
               )}
-            </span>
-          )}
-          {renderResults()}
-        </div>
-      </div>
+              {isFavouritesTab && showColours && (
+                <h2 className="font-display text-h5">Colours</h2>
+              )}
+              {showColours && !library.isLoading && !library.isError && (
+                <span aria-live="polite" className="text-body-sm text-ink-soft">
+                  {formatColourCount(
+                    library.visibleColours.length,
+                    library.results.length,
+                  )}
+                </span>
+              )}
+              {(showColours || isFavouritesEmpty) && renderResults()}
+              {isFavouritesTab && hasFavouritePatterns && (
+                <>
+                  <h2 className="font-display text-h5">Patterns</h2>
+                  <PatternResults
+                    {...patternProps}
+                    patterns={patterns.favouriteResults}
+                    onClear={() => library.changeSearch("")}
+                  />
+                </>
+              )}
+            </div>
+          </div>
+        </>
+      )}
 
       <p className="text-body-sm text-ink-muted">{LIBRARY_DISCLAIMER}</p>
 

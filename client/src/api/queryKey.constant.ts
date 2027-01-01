@@ -20,6 +20,7 @@ export const QUERY_KEYS = {
   overview: createQueryKeys("overview"),
   patterns: {
     ...patternKeys,
+    admin: [...patternKeys.all, "admin"] as const,
     favourite: [...patternKeys.all, "favourite"] as const,
     tile: (url: string) => [...patternKeys.all, "tile", url] as const,
   },

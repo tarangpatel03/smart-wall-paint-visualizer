@@ -1,6 +1,7 @@
 export * from "./admin.constant";
 export * from "./adminColour.constant";
 export * from "./adminDesign.constant";
+export * from "./adminPattern.constant";
 export * from "./adminSettings.constant";
 export * from "./adminUser.constant";
 export * from "./app.constant";

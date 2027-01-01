@@ -82,6 +82,23 @@ export const isPictureUsed = async (publicId: string) =>
     $or: [{ imagePublicId: publicId }, { previewPublicId: publicId }],
   }).exec()) !== null;
 
+// Any owner, any trial, any wall.
+export const isPatternUsed = async (patternId: string) => {
+  const patternIds = {
+    $map: {
+      input: { $objectToArray: { $ifNull: ["$trials.wallPatterns", {}] } },
+      in: "$$this.v.patternId",
+    },
+  };
+  const found = await ProjectModel.aggregate([
+    { $unwind: "$trials" },
+    { $match: { $expr: { $in: [patternId, patternIds] } } },
+    { $limit: 1 },
+    { $project: { _id: 1 } },
+  ]).exec();
+  return found.length > 0;
+};
+
 // Any owner, any trial: the shared colour, one wall's colour or a motif's colour.
 export const isColourUsed = async (colourId: string) => {
   const wallColourIds = {

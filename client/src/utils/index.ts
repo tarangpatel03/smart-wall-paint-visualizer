@@ -1,6 +1,7 @@
 export * from "./admin.util";
 export * from "./adminColour.util";
 export * from "./adminDesign.util";
+export * from "./adminPattern.util";
 export * from "./adminSettings.util";
 export * from "./adminUser.util";
 export * from "./auth.util";

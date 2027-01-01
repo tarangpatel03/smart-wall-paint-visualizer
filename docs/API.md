@@ -86,6 +86,38 @@ Access in the tables: **public** needs no cookie, **user** needs a valid cookie,
 | `finishes`   | At least one of `Matte`, `Satin`, `Gloss`                              |
 | `status`     | `Active`, `Draft`, `Hidden`                                            |
 
+## Patterns
+
+| Method | Path                         | Access | Body                 | Payload                         |
+| ------ | ---------------------------- | ------ | -------------------- | ------------------------------- |
+| GET    | `/patterns`                  | user   |                      | `Pattern[]`                     |
+| GET    | `/patterns/all`              | admin  |                      | `Pattern[]`                     |
+| POST   | `/patterns/upload-signature` | admin  |                      | `UploadSignature`               |
+| POST   | `/patterns`                  | admin  | `SavePatternRequest` | `Pattern`, 201                  |
+| PUT    | `/patterns/:id`              | admin  | `SavePatternRequest` | `Pattern`                       |
+| DELETE | `/patterns/:id`              | admin  |                      | `null`, or the hidden `Pattern` |
+| PUT    | `/patterns/:id/favourite`    | user   |                      | `PublicUser`                    |
+| DELETE | `/patterns/:id/favourite`    | user   |                      | `PublicUser`                    |
+
+- `GET /patterns` returns active patterns, plus others the user's own projects still use.
+- Deleting a pattern that a project uses hides it instead. An unused one is deleted with its uploaded image.
+- The kind of a pattern that a project uses cannot change (409).
+- Only an active pattern can be made a favourite.
+
+`SavePatternRequest`:
+
+| Field           | Rule                                                              |
+| --------------- | ----------------------------------------------------------------- |
+| `name`          | 1 to 60 characters, unique                                        |
+| `description`   | 1 to 200 characters                                               |
+| `kind`          | `motif`, `wallpaper`                                              |
+| `style`         | `Floral`, `Geometric`, `Stripes`, `Texture`, `Damask`, `Kids`     |
+| `imageUrl`      | A new upload from the patterns folder, or the current image's URL |
+| `imagePublicId` | Required with a new upload, left out otherwise                    |
+| `status`        | `Active`, `Draft`, `Hidden`                                       |
+
+Upload the image as for a photo below, with the signature from `/patterns/upload-signature`: PNG, WebP or JPG, shrunk to 1024 px.
+
 ## Projects
 
 | Method | Path                         | Access | Body                        | Payload               |

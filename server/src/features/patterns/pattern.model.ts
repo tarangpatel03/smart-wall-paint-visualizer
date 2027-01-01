@@ -13,6 +13,7 @@ const patternSchema = new Schema<PatternData>(
       enum: ["Floral", "Geometric", "Stripes", "Texture", "Damask", "Kids"],
     },
     imageUrl: { type: String, required: true, trim: true },
+    imagePublicId: { type: String },
     status: {
       type: String,
       enum: ["Active", "Draft", "Hidden"],

@@ -11,6 +11,7 @@ import type { PatternTile } from "@/types";
 import { loadPatternTile } from "@/utils";
 import {
   addFavouritePattern,
+  getAllPatterns,
   getPatterns,
   removeFavouritePattern,
 } from "../apiCalls";
@@ -19,6 +20,9 @@ import type { ToggleFavouriteVariables } from "./colour.query";
 
 export const usePatterns = () =>
   useQuery({ queryKey: QUERY_KEYS.patterns.lists(), queryFn: getPatterns });
+
+export const useAllPatterns = () =>
+  useQuery({ queryKey: QUERY_KEYS.patterns.admin, queryFn: getAllPatterns });
 
 // Outside the hook, so the combined result only changes when a tile does.
 const combineTiles = (

@@ -49,11 +49,11 @@ export const LibraryTabs = ({
     <button
       type="button"
       role="tab"
-      aria-selected={false}
-      disabled
-      className={`${TAB_CLASSES} cursor-not-allowed bg-linen text-ink-muted opacity-60`}
+      aria-selected={tab === "patterns"}
+      onClick={() => onChange("patterns")}
+      className={`${TAB_CLASSES} cursor-pointer ${tab === "patterns" ? "bg-brand-600 text-white" : "bg-linen text-ink-soft hover:text-ink"}`}
     >
-      Patterns · Later
+      Patterns
     </button>
   </div>
 );

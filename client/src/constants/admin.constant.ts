@@ -7,6 +7,7 @@ import {
   Layers,
   LayoutGrid,
   Palette,
+  Shapes,
   SlidersHorizontal,
   Users,
 } from "lucide-react";
@@ -25,6 +26,7 @@ export const ADMIN_ROLE_LABEL = "Admin";
 export const ADMIN_NAV_LINKS: AdminNavItem[] = [
   { label: "Overview", to: ROUTE_PATHS.admin, icon: LayoutGrid, end: true },
   { label: "Colours", to: ROUTE_PATHS.adminColours, icon: Palette },
+  { label: "Patterns", to: ROUTE_PATHS.adminPatterns, icon: Shapes },
   { label: "Users", to: ROUTE_PATHS.adminUsers, icon: Users },
   { label: "Saved designs", to: ROUTE_PATHS.adminDesigns, icon: Layers },
   { label: "Settings", to: ROUTE_PATHS.adminSettings, icon: SlidersHorizontal },

@@ -18,3 +18,9 @@ export interface Pattern {
   imageUrl: string;
   status: PatternStatus;
 }
+
+// What an admin sends to add or change a pattern.
+export type SavePatternRequest = Omit<Pattern, "id"> & {
+  // Sent with a newly uploaded image only.
+  imagePublicId?: string;
+};

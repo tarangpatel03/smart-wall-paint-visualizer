@@ -21,6 +21,7 @@ import type {
   LibraryTab,
 } from "@/types";
 import { getActiveFilters, queryColours, toggleValue } from "@/utils";
+import { usePatternLibrary } from "./usePatternLibrary";
 
 // Colours come from the API; favourites live on the signed-in user.
 export const useColourLibrary = () => {
@@ -76,6 +77,8 @@ export const useColourLibrary = () => {
     );
   };
 
+  const patterns = usePatternLibrary(search, showToast);
+
   const toggleFavourite = (id: string) => {
     const colour = colours.find((item) => item.id === id);
     if (!colour) return;
@@ -111,6 +114,7 @@ export const useColourLibrary = () => {
   };
 
   return {
+    patterns,
     tab,
     search,
     sort,

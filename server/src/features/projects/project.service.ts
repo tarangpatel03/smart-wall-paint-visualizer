@@ -1,15 +1,11 @@
-import { createHash } from "node:crypto";
-import type {
-  AdminDesign,
-  Project,
-  ProjectSummary,
-  UploadSignature,
-  Wall,
-} from "@shared";
+import type { AdminDesign, Project, ProjectSummary, Wall } from "@shared";
 import { Types, type HydratedDocument } from "mongoose";
 
-import { env } from "../../common/config/index.js";
 import { HttpError } from "../../common/errors/index.js";
+import {
+  createSignedUpload,
+  destroyPicture,
+} from "../../common/utils/index.js";
 import { recordActivity } from "../activity/index.js";
 import { getSettings } from "../settings/index.js";
 import type {
@@ -31,32 +27,9 @@ import type { ProjectData } from "./project.type.js";
 
 export const UPLOAD_FOLDER = "wall-paint/rooms";
 
-// Cloudinary signature: params sorted by name as `name=value&...`, then the secret, SHA-1 hex.
-const signParams = (params: Record<string, string>) => {
-  const toSign = Object.keys(params)
-    .sort()
-    .map((key) => `${key}=${params[key]}`)
-    .join("&");
-  return createHash("sha1")
-    .update(toSign + env.CLOUDINARY_API_SECRET)
-    .digest("hex");
-};
-
-export const createUploadSignature = (): UploadSignature => {
-  const params: Record<string, string> = {
-    // Every type, whatever the settings: saved design pictures are JPG and use this too.
-    allowed_formats: "jpg,png,webp",
-    folder: UPLOAD_FOLDER,
-    timestamp: String(Math.floor(Date.now() / 1000)),
-    transformation: "c_limit,w_2000,h_2000",
-  };
-  return {
-    cloudName: env.CLOUDINARY_CLOUD_NAME,
-    apiKey: env.CLOUDINARY_API_KEY,
-    signature: signParams(params),
-    params,
-  };
-};
+// Every type, whatever the settings: saved design pictures are JPG and use this too.
+export const createUploadSignature = () =>
+  createSignedUpload(UPLOAD_FOLDER, 2000);
 
 const toProject = (project: HydratedDocument<ProjectData>): Project => ({
   id: project.id,
@@ -103,27 +76,6 @@ const requireFound = (project: HydratedDocument<ProjectData> | null) => {
 
 const toOwnedProject = (project: HydratedDocument<ProjectData> | null) =>
   toProject(requireFound(project));
-
-const destroyPicture = async (publicId: string) => {
-  const params: Record<string, string> = {
-    invalidate: "true",
-    public_id: publicId,
-    timestamp: String(Math.floor(Date.now() / 1000)),
-  };
-  const response = await fetch(
-    `https://api.cloudinary.com/v1_1/${env.CLOUDINARY_CLOUD_NAME}/image/destroy`,
-    {
-      method: "POST",
-      body: new URLSearchParams({
-        ...params,
-        api_key: env.CLOUDINARY_API_KEY,
-        signature: signParams(params),
-      }),
-      signal: AbortSignal.timeout(5000),
-    },
-  );
-  if (!response.ok) throw new Error(`Cloudinary destroy: ${response.status}`);
-};
 
 // Never fails the request: at worst a picture stays in Cloudinary.
 const removeUnusedPictures = async (publicIds: string[]) => {

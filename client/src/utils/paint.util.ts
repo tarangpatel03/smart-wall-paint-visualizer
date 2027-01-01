@@ -23,6 +23,8 @@ export interface PatternQuery {
   style: string;
   list: ColourListFilter;
   favouriteIds: string[];
+  // Matches the name.
+  search?: string;
 }
 
 export interface ColourQuery {
@@ -97,13 +99,16 @@ export const filterColours = (colours: Colour[], query: ColourQuery) => {
 };
 
 // Hidden patterns still paint designs that use them, but cannot be picked.
-export const filterPatterns = (patterns: Pattern[], query: PatternQuery) =>
-  patterns.filter(
+export const filterPatterns = (patterns: Pattern[], query: PatternQuery) => {
+  const search = query.search?.trim().toLowerCase() ?? "";
+  return patterns.filter(
     (pattern) =>
       pattern.status === "Active" &&
       (query.list === "all" || query.favouriteIds.includes(pattern.id)) &&
-      (query.style === PATTERN_STYLE_ALL || pattern.style === query.style),
+      (query.style === PATTERN_STYLE_ALL || pattern.style === query.style) &&
+      pattern.name.toLowerCase().includes(search),
   );
+};
 
 const getLightness = (hex: string) => {
   const value = Number.parseInt(hex.slice(1), 16);

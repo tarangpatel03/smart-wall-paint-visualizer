@@ -184,9 +184,9 @@ Suggestions from friends who tested the app. Discuss and agree each one before p
 
 | # | Checkpoint | Status |
 |---|------------|--------|
-| 14.1 | Colour Library: Patterns tab with search, style filter and favourites | pending |
-| 14.2 | Admin patterns API: add, edit, hide or delete, image upload to its own Cloudinary folder | pending |
-| 14.3 | Admin Patterns page: sidebar link, list, search and filters | pending |
+| 14.1 | Colour Library: Patterns tab with search, style filter and favourites | done |
+| 14.2 | Admin patterns API: add, edit, hide or delete, image upload to its own Cloudinary folder | done |
+| 14.3 | Admin Patterns page: sidebar link, list, search and filters | done |
 | 14.4 | Admin Patterns: add and edit form with image upload and repeat preview, delete | pending |
 | 14.5 | Docs, the "preview shows flat colour" guide sentence, live seed and live check | pending |
 

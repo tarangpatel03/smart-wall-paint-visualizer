@@ -14,3 +14,18 @@ export const activePatternExists = async (id: string) =>
 
 export const insertPatterns = (data: PatternData[]) =>
   PatternModel.insertMany(data);
+
+export const findAllPatterns = () =>
+  PatternModel.find().sort({ name: 1 }).exec();
+
+export const findPatternById = (id: string) => PatternModel.findById(id).exec();
+
+export const insertPattern = (data: PatternData) => PatternModel.create(data);
+
+export const updatePatternById = (id: string, changes: Partial<PatternData>) =>
+  PatternModel.findByIdAndUpdate(id, changes, {
+    returnDocument: "after",
+  }).exec();
+
+export const deletePatternById = (id: string) =>
+  PatternModel.findByIdAndDelete(id).exec();
