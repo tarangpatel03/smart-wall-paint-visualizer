@@ -29,6 +29,18 @@ export const PAINT_QUICK_COLOURS = 6;
 // The photo is painted at this size on its longest side.
 export const PAINT_MAX_SIDE = 1600;
 
+// With a pattern, a smaller picture is painted first while settings are changing.
+export const PAINT_DRAFT_SIDE = 800;
+
+// Quiet time before the full-size picture is painted.
+export const PAINT_SETTLE_MS = 200;
+
+// A pattern tile is read at this size on its longest side.
+export const PATTERN_TILE_PIXELS = 256;
+
+// Tile width at size 100, in percent of the photo width.
+export const PATTERN_TILE_PERCENT = 12;
+
 export const COLOUR_LIST_FILTERS: { value: ColourListFilter; label: string }[] =
   [
     { value: "all", label: "Colours" },

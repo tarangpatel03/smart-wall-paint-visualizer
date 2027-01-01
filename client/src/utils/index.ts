@@ -10,6 +10,8 @@ export * from "./download.util";
 export * from "./library.util";
 export * from "./paint.util";
 export * from "./paintEngine.util";
+export * from "./paintRender.util";
+export * from "./patternEngine.util";
 export * from "./segment.util";
 export * from "./tag.util";
 export * from "./upload.util";

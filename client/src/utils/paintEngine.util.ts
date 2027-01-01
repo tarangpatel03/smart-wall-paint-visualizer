@@ -1,6 +1,6 @@
 import type { EraseStroke, Point, Wall } from "@shared";
 
-import type { PaintSettings, Segment } from "@/types";
+import type { PaintPattern, PaintSettings, Segment } from "@/types";
 
 // Paint may darken or lighten a pixel by this much of the wall's average light.
 const SHADE_MIN = 0.4;
@@ -177,14 +177,19 @@ export const getMeanLuminance = (
 // Paints one wall into `out` (RGBA, starts as a copy of the photo). Each pixel keeps its
 // light and shadow: the colour is scaled by how bright the pixel is next to `mean`, the average
 // of all walls, so a small wall in shadow stays shaded like its surroundings.
+// A pattern is mixed into the colour first, so it is shaded the same way.
 export const paintWall = (
   out: Uint8ClampedArray,
   lum: Float32Array,
   mask: Uint8ClampedArray,
   mean: number,
   settings: PaintSettings,
+  pattern?: PaintPattern,
 ) => {
-  const [r, g, b] = hexToChannels(settings.hex);
+  const paint = hexToChannels(settings.hex);
+  const print = pattern?.printHex ? hexToChannels(pattern.printHex) : null;
+  const tile = [0, 0, 0, 0];
+  const colour: number[] = [...paint];
   const target = settings.brightness >= 0 ? 255 : 0;
   const mix = Math.abs(settings.brightness) / 100;
   const opacity = settings.opacity / 100;
@@ -198,7 +203,14 @@ export const paintWall = (
         : 0;
     const amount = opacity * (mask[i] / 255);
     const offset = i * 4;
-    [r, g, b].forEach((channel, index) => {
+    if (pattern) {
+      pattern.sample(i % pattern.width, Math.floor(i / pattern.width), tile);
+      // Where the tile is transparent the paint shows.
+      for (let c = 0; c < 3; c++)
+        colour[c] =
+          paint[c] + (((print ?? tile)[c] - paint[c]) * tile[3]) / 255;
+    }
+    colour.forEach((channel, index) => {
       const painted = channel * shade * (1 - mix) + target * mix + highlight;
       out[offset + index] += (painted - out[offset + index]) * amount;
     });

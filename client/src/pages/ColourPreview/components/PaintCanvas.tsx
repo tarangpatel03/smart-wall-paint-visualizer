@@ -39,7 +39,16 @@ export const PaintCanvas = ({
 }: PaintCanvasProps) => {
   const lastPanRef = useRef<{ x: number; y: number } | null>(null);
   const { position, handleChange } = useCompareSlider();
-  const { isLoading, isError, isSegmenting, progress, retry } = usePaintRender({
+  const {
+    isLoading,
+    isError,
+    isSegmenting,
+    progress,
+    retry,
+    isPatternLoading,
+    isPatternError,
+    retryPatterns,
+  } = usePaintRender({
     imageUrl,
     walls,
     colours,
@@ -171,6 +180,19 @@ export const PaintCanvas = ({
             ? "After"
             : "Before | After"}
       </Tag>
+      {(isPatternLoading || isPatternError) && (
+        <div
+          role={isPatternError ? "alert" : "status"}
+          className="absolute bottom-3.5 left-1/2 flex w-max max-w-[calc(100%_-_28px)] -translate-x-1/2 items-center gap-3 rounded-full bg-surface/95 px-4 py-2 text-body-sm shadow-md"
+        >
+          {isPatternError ? "Couldn’t load the pattern" : "Loading pattern…"}
+          {isPatternError && (
+            <Button variant="outline" size="sm" onClick={retryPatterns}>
+              Try again
+            </Button>
+          )}
+        </div>
+      )}
       {isLoading && (
         <div
           role="status"

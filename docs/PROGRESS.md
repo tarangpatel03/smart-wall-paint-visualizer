@@ -168,9 +168,9 @@ Suggestions from friends who tested the app. Discuss and agree each one before p
 
 | # | Checkpoint | Status |
 |---|------------|--------|
-| 12.1 | Pattern utils: load a tile, map it through 4 corners, smooth sampling for small or far tiles | pending |
-| 12.2 | Paint engine: motif over the paint, wallpaper instead of the paint, both keep light and shadow | pending |
-| 12.3 | `usePaintRender` draws patterns: tiles kept in memory, loading and error states, smooth while adjusting | pending |
+| 12.1 | Pattern utils: load a tile, map it through 4 corners, smooth sampling for small or far tiles | done |
+| 12.2 | Paint engine: motif over the paint, wallpaper instead of the paint, both keep light and shadow | done |
+| 12.3 | `usePaintRender` draws patterns: tiles kept in memory, loading and error states, smooth while adjusting | done |
 
 ### Phase 13: Patterns on the wall painting page
 

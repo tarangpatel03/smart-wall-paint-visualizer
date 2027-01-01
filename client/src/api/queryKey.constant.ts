@@ -21,6 +21,7 @@ export const QUERY_KEYS = {
   patterns: {
     ...patternKeys,
     favourite: [...patternKeys.all, "favourite"] as const,
+    tile: (url: string) => [...patternKeys.all, "tile", url] as const,
   },
   // admin: every user's saved designs.
   projects: { ...projectKeys, admin: [...projectKeys.all, "admin"] as const },

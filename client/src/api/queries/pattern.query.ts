@@ -1,10 +1,14 @@
 import {
   useMutation,
   useMutationState,
+  useQueries,
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import type { UseQueryResult } from "@tanstack/react-query";
 
+import type { PatternTile } from "@/types";
+import { loadPatternTile } from "@/utils";
 import {
   addFavouritePattern,
   getPatterns,
@@ -15,6 +19,32 @@ import type { ToggleFavouriteVariables } from "./colour.query";
 
 export const usePatterns = () =>
   useQuery({ queryKey: QUERY_KEYS.patterns.lists(), queryFn: getPatterns });
+
+// Outside the hook, so the combined result only changes when a tile does.
+const combineTiles = (
+  results: UseQueryResult<readonly [string, PatternTile]>[],
+) => ({
+  // Each loaded tile with its address.
+  tiles: results.flatMap((result) => (result.data ? [result.data] : [])),
+  isPending: results.some((result) => result.isPending),
+  isError: results.some((result) => result.isError),
+  retry: () =>
+    results.forEach((result) => {
+      if (result.isError) void result.refetch();
+    }),
+});
+
+// Tile pixels, read once and kept in memory.
+export const usePatternTiles = (urls: string[]) =>
+  useQueries({
+    queries: urls.map((url) => ({
+      queryKey: QUERY_KEYS.patterns.tile(url),
+      queryFn: async () => [url, await loadPatternTile(url)] as const,
+      staleTime: Infinity,
+      gcTime: Infinity,
+    })),
+    combine: combineTiles,
+  });
 
 // The server returns the updated user, so favourites stay in the auth.me cache.
 export const useToggleFavouritePattern = () => {

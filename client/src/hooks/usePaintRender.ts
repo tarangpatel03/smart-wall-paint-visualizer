@@ -2,35 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import type { Colour, Wall, PaintTrial } from "@shared";
 
-import { useSegmentation } from "@/api";
-import { PAINT_MAX_SIDE } from "@/constants";
-import {
-  getFinishSheen,
-  getWallSettings,
-  getLuminance,
-  getMeanLuminance,
-  getWallColour,
-  getWallMask,
-  paintWall,
-  separateMasks,
-  getWallShapes,
-} from "@/utils";
-
-interface PreparedWall {
-  id: string;
-  mask: Uint8ClampedArray;
-}
-
-// The photo's pixels and what the engine needs per wall. Built once per photo.
-interface PreparedPhoto {
-  width: number;
-  height: number;
-  base: Uint8ClampedArray;
-  lum: Float32Array;
-  // Average light of all walls together.
-  mean: number;
-  walls: PreparedWall[];
-}
+import { usePatterns, usePatternTiles, useSegmentation } from "@/api";
+import { PAINT_DRAFT_SIDE, PAINT_MAX_SIDE, PAINT_SETTLE_MS } from "@/constants";
+import type { PreparedPhoto } from "@/types";
+import { drawTrial, getWallShapes, preparePhoto } from "@/utils";
 
 export interface PaintRenderOptions {
   imageUrl: string;
@@ -38,7 +13,7 @@ export interface PaintRenderOptions {
   colours: Colour[];
   trial: PaintTrial;
   canvasRef: RefObject<HTMLCanvasElement | null>;
-  // Tells when the canvas holds the painted photo. Must be stable.
+  // Tells when the canvas holds the finished picture. Must be stable.
   onPainted: (isPainted: boolean) => void;
 }
 
@@ -51,7 +26,11 @@ export const usePaintRender = ({
   canvasRef,
   onPainted,
 }: PaintRenderOptions) => {
-  const preparedRef = useRef<PreparedPhoto | null>(null);
+  const preparedRef = useRef<{
+    full: PreparedPhoto;
+    // Built the first time a pattern needs it.
+    getDraft: () => PreparedPhoto;
+  } | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -64,6 +43,31 @@ export const usePaintRender = ({
   const segmentation = useSegmentation(needsSegments ? imageUrl : undefined);
   const isSegmenting = needsSegments && segmentation.isPending;
   const segments = segmentation.data;
+
+  const patternsQuery = usePatterns();
+  const patterns = patternsQuery.data;
+  const patternIds = walls.flatMap(
+    (wall) => trial.wallPatterns?.[wall.id]?.patternId ?? [],
+  );
+  const hasPatterns = patternIds.length > 0;
+  const {
+    tiles,
+    isPending: isTilePending,
+    isError: isTileError,
+    retry: retryTiles,
+  } = usePatternTiles([
+    ...new Set(
+      patterns
+        ?.filter((pattern) => patternIds.includes(pattern.id))
+        .map((pattern) => pattern.imageUrl),
+    ),
+  ]);
+  const isPatternError =
+    hasPatterns && (patternsQuery.isLoadingError || isTileError);
+  const isPatternLoading =
+    hasPatterns &&
+    !isPatternError &&
+    (patternsQuery.isPending || isTilePending);
 
   useEffect(() => {
     let isCancelled = false;
@@ -80,34 +84,11 @@ export const usePaintRender = ({
     image.onload = () => {
       if (isCancelled) return;
       try {
-        const scale = Math.min(
-          1,
-          PAINT_MAX_SIDE / Math.max(image.naturalWidth, image.naturalHeight),
-        );
-        const width = Math.round(image.naturalWidth * scale);
-        const height = Math.round(image.naturalHeight * scale);
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        const context = canvas.getContext("2d");
-        if (!context) throw new Error("No canvas");
-        context.drawImage(image, 0, 0, width, height);
-        const base = context.getImageData(0, 0, width, height).data;
-        const lum = getLuminance(base);
-        const { separated, coverage } = separateMasks(
-          walls.map((wall) => getWallMask(wall, width, height, segments)),
-          width * height,
-        );
+        let draft: PreparedPhoto | undefined;
         preparedRef.current = {
-          width,
-          height,
-          base,
-          lum,
-          mean: getMeanLuminance(lum, coverage),
-          walls: walls.map((wall, index) => ({
-            id: wall.id,
-            mask: separated[index],
-          })),
+          full: preparePhoto(image, walls, segments, PAINT_MAX_SIDE),
+          getDraft: () =>
+            (draft ??= preparePhoto(image, walls, segments, PAINT_DRAFT_SIDE)),
         };
         setIsLoading(false);
         setReadyKey((current) => current + 1);
@@ -130,35 +111,47 @@ export const usePaintRender = ({
   }, [imageUrl, walls, attempt, isSegmenting, segments, onPainted]);
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      const prepared = preparedRef.current;
+    let timer: number | undefined;
+    const paint = (prepared: PreparedPhoto, isFull: boolean) => {
       const canvas = canvasRef.current;
       const context = canvas?.getContext("2d");
-      if (!prepared || !canvas || !context) return;
-
+      if (!canvas || !context) return;
       canvas.width = prepared.width;
       canvas.height = prepared.height;
-      const out = new Uint8ClampedArray(prepared.base);
-      prepared.walls.forEach(({ id, mask }) => {
-        const colour = getWallColour(colours, trial, id);
-        if (!colour) return;
-        const { opacity, brightness, finish } = getWallSettings(trial, id);
-        paintWall(out, prepared.lum, mask, prepared.mean, {
-          hex: colour.hex,
-          opacity,
-          brightness,
-          sheen: getFinishSheen(finish),
-        });
-      });
       context.putImageData(
-        new ImageData(out, prepared.width, prepared.height),
+        drawTrial(prepared, trial, colours, patterns ?? [], new Map(tiles)),
         0,
         0,
       );
-      onPainted(true);
+      // A picture that is small or missing a pattern must not be saved.
+      onPainted(isFull && !isPatternLoading && !isPatternError);
+    };
+    const frame = window.requestAnimationFrame(() => {
+      const source = preparedRef.current;
+      if (!source) return;
+      if (!hasPatterns) return paint(source.full, true);
+      paint(source.getDraft(), false);
+      timer = window.setTimeout(
+        () => paint(source.full, true),
+        PAINT_SETTLE_MS,
+      );
     });
-    return () => window.cancelAnimationFrame(frame);
-  }, [readyKey, trial, colours, canvasRef, onPainted]);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+  }, [
+    readyKey,
+    trial,
+    colours,
+    patterns,
+    tiles,
+    hasPatterns,
+    isPatternLoading,
+    isPatternError,
+    canvasRef,
+    onPainted,
+  ]);
 
   return {
     isLoading,
@@ -166,5 +159,11 @@ export const usePaintRender = ({
     isSegmenting,
     progress: segmentation.progress,
     retry: () => setAttempt((current) => current + 1),
+    isPatternLoading,
+    isPatternError,
+    retryPatterns: () => {
+      if (patternsQuery.isError) void patternsQuery.refetch();
+      retryTiles();
+    },
   };
 };
