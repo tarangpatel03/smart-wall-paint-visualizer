@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#BFD9EA" />
+  <defs>
+    <path id="cloud" d="M-34 14C-50 14-50-8-32-8C-32-28-2-32 6-14C18-26 40-16 34-2C50-2 50 14 34 14Z" />
+  </defs>
+  <g fill="#FFFFFF">
+    <use href="#cloud" transform="translate(60 55)" />
+    <use href="#cloud" transform="translate(145 140) scale(0.8)" />
+    <use href="#cloud" transform="translate(48 160) scale(0.45)" />
+    <use href="#cloud" transform="translate(160 40) scale(0.4)" />
+  </g>
+</svg>

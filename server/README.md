@@ -11,6 +11,7 @@ The API of the Smart Wall Paint Visualizer: Express 5, TypeScript, Mongoose. End
 | `npm start`            | Run the compiled server                   |
 | `npm run seed:admin`   | Create the admin account from the env     |
 | `npm run seed:colours` | Add the starter colours to an empty table |
+| `npm run seed:patterns` | Add the starter patterns to an empty table |
 
 ## Environment
 

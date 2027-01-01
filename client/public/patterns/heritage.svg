@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#2F3E55" />
+  <defs>
+    <path
+      id="half"
+      d="M0 -46C10 -34 10 -22 0 -14C-10 -22 -10 -34 0 -46ZM3 -8C18 -28 40 -20 35 -4C32 6 20 4 22 -4C16 2 20 12 32 12C44 14 40 32 24 32C12 32 6 22 3 12ZM3 22C8 34 20 38 28 36C22 52 10 50 3 42Z"
+    />
+    <g id="motif">
+      <use href="#half" />
+      <use href="#half" transform="scale(-1 1)" />
+      <path d="M-2.5 -12h5v60h-5z" />
+    </g>
+  </defs>
+  <g fill="#C9AD74">
+    <use href="#motif" transform="translate(100 100)" />
+    <use href="#motif" />
+    <use href="#motif" transform="translate(200 0)" />
+    <use href="#motif" transform="translate(0 200)" />
+    <use href="#motif" transform="translate(200 200)" />
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <pattern id="weave" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path fill="#FFFFFF" opacity="0.5" d="M0 2h20v3H0zM3 0h2v20H3z" />
+      <path fill="#A89878" opacity="0.35" d="M0 11h20v2H0zM13 0h3v20h-3z" />
+    </pattern>
+  </defs>
+  <rect width="200" height="200" fill="#DDD2BE" />
+  <rect width="200" height="200" fill="url(#weave)" />
+</svg>

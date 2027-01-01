@@ -50,6 +50,19 @@ export interface WallSettings {
   finish: ColourFinish;
 }
 
+// The pattern on one wall.
+export interface WallPattern {
+  patternId: string;
+  // Print colour, for motifs only.
+  colourId?: string;
+  // Percent of the default tile size.
+  size: number;
+  // Degrees.
+  rotation: number;
+  // Top-left, top-right, bottom-right, bottom-left, in percent of the photo.
+  corners: [Point, Point, Point, Point];
+}
+
 // One colour try-out of a room.
 export interface PaintTrial {
   id: string;
@@ -65,6 +78,8 @@ export interface PaintTrial {
   brightness: number;
   finish: ColourFinish;
   wallSettings?: Record<string, WallSettings>;
+  // Pattern per wall id; walls without an entry are plain paint.
+  wallPatterns?: Record<string, WallPattern>;
 }
 
 // A room photo with its walls, as the API sends it.

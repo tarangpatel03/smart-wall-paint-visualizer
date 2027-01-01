@@ -94,11 +94,12 @@ You need Node 22.22 or newer, a MongoDB Atlas database and a Cloudinary account 
 
 2. In both `server/` and `client/`, copy `.env.example` to `.env` and fill in the values. The variables are listed in the two READMEs.
 
-3. In `server/`, add the first admin account and the 34 starter colours. Both commands change nothing if the data already exists.
+3. In `server/`, add the first admin account, the 34 starter colours and the 12 starter patterns. The commands change nothing if the data already exists.
 
    ```sh
    npm run seed:admin
    npm run seed:colours
+   npm run seed:patterns
    ```
 
 4. Start the server and the client, each in its own terminal:
