@@ -56,6 +56,9 @@ export const listColours = async (userId: string) => {
   const usedIds = trials.flatMap((trial) => [
     trial.colourId,
     ...Object.values(trial.wallColourIds),
+    ...Object.values(trial.wallPatterns ?? {}).flatMap(
+      (wall) => wall.colourId ?? [],
+    ),
   ]);
   return (await findActiveColoursOr([...new Set(usedIds)])).map(toColour);
 };

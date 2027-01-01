@@ -159,8 +159,8 @@ Suggestions from friends who tested the app. Discuss and agree each one before p
 |---|------------|--------|
 | 11.1 | Shared types: `Pattern` (motif or wallpaper, style, image, status), `WallPattern`, optional `wallPatterns` on a trial | done |
 | 11.2 | Pattern model, about 12 starter SVG tiles and `seed:patterns` | done |
-| 11.3 | Patterns API: active patterns, plus hidden ones the user's designs still use | pending |
-| 11.4 | Save design accepts patterns; motif colours count as used, so they are hidden and not deleted | pending |
+| 11.3 | Patterns API: active patterns, plus hidden ones the user's designs still use | done |
+| 11.4 | Save design accepts patterns; motif colours count as used, so they are hidden and not deleted | done |
 | 11.5 | Favourite patterns API: `favouritePatternIds` on the user, add and remove | pending |
 | 11.6 | Client pattern API layer: endpoints, query keys, `usePatterns`, favourite toggle | pending |
 

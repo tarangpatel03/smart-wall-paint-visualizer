@@ -82,12 +82,19 @@ export const isPictureUsed = async (publicId: string) =>
     $or: [{ imagePublicId: publicId }, { previewPublicId: publicId }],
   }).exec()) !== null;
 
-// Any owner, any trial: the shared colour or one wall's colour.
+// Any owner, any trial: the shared colour, one wall's colour or a motif's colour.
 export const isColourUsed = async (colourId: string) => {
   const wallColourIds = {
     $map: {
       input: { $objectToArray: "$trials.wallColourIds" },
       in: "$$this.v",
+    },
+  };
+  // Trials saved before patterns have no wallPatterns.
+  const motifColourIds = {
+    $map: {
+      input: { $objectToArray: { $ifNull: ["$trials.wallPatterns", {}] } },
+      in: "$$this.v.colourId",
     },
   };
   const found = await ProjectModel.aggregate([
@@ -98,6 +105,7 @@ export const isColourUsed = async (colourId: string) => {
           $or: [
             { $eq: ["$trials.colourId", colourId] },
             { $in: [colourId, wallColourIds] },
+            { $in: [colourId, motifColourIds] },
           ],
         },
       },

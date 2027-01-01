@@ -2,6 +2,7 @@ import { isValidObjectId } from "mongoose";
 import { z } from "zod";
 
 import { imagePublicIdDto, imageUrlDto } from "./create-project.dto.js";
+import { pointDto } from "./save-walls.dto.js";
 
 const colourIdDto = z.string().refine(isValidObjectId, "Invalid colour id");
 
@@ -11,6 +12,14 @@ const wallSettingsDto = z.object({
   opacity: z.number().int().min(20).max(100),
   brightness: z.number().int().min(-20).max(20),
   finish: z.enum(["Matte", "Satin", "Gloss"]),
+});
+
+const wallPatternDto = z.object({
+  patternId: z.string().refine(isValidObjectId, "Invalid pattern id"),
+  colourId: colourIdDto.optional(),
+  size: z.number().int().min(50).max(200),
+  rotation: z.number().int().min(-180).max(180),
+  corners: z.tuple([pointDto, pointDto, pointDto, pointDto]),
 });
 
 const trialDto = z.object({
@@ -23,6 +32,7 @@ const trialDto = z.object({
   selectedWallId: z.string().max(64),
   ...wallSettingsDto.shape,
   wallSettings: z.record(wallIdDto, wallSettingsDto).optional(),
+  wallPatterns: z.record(wallIdDto, wallPatternDto).optional(),
 });
 
 export const saveDesignDto = z
