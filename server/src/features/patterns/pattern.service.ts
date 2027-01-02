@@ -13,6 +13,7 @@ import {
   removeFavouritePattern,
   toSignedInUser,
 } from "../users/index.js";
+import { PATTERN_FOLDER } from "./pattern.constant.js";
 import {
   activePatternExists,
   deletePatternById,
@@ -34,8 +35,6 @@ const toPattern = (pattern: HydratedDocument<PatternData>): Pattern => ({
   imageUrl: pattern.imageUrl,
   status: pattern.status,
 });
-
-export const PATTERN_FOLDER = "wall-paint/patterns";
 
 const requirePattern = (pattern: HydratedDocument<PatternData> | null) => {
   if (!pattern) throw new HttpError(404, "Pattern not found");

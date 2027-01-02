@@ -2,7 +2,7 @@ import type { SavePatternRequest } from "@shared";
 import { z } from "zod";
 
 import { env } from "../../../common/config/index.js";
-import { PATTERN_FOLDER } from "../pattern.service.js";
+import { PATTERN_FOLDER } from "../pattern.constant.js";
 
 const CLOUDINARY_IMAGE_PREFIX = `https://res.cloudinary.com/${env.CLOUDINARY_CLOUD_NAME}/image/upload/`;
 

@@ -1,4 +1,5 @@
 export * from "./dto/index.js";
+export * from "./project.constant.js";
 export * from "./project.controller.js";
 export * from "./project.model.js";
 export * from "./project.repository.js";

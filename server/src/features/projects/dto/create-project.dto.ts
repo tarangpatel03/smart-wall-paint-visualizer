@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { env } from "../../../common/config/index.js";
-import { UPLOAD_FOLDER } from "../project.service.js";
+import { UPLOAD_FOLDER } from "../project.constant.js";
 
 const CLOUDINARY_IMAGE_PREFIX = `https://res.cloudinary.com/${env.CLOUDINARY_CLOUD_NAME}/image/upload/`;
 

@@ -13,6 +13,7 @@ import type {
   SaveDesignDto,
   UpdateProjectDto,
 } from "./dto/index.js";
+import { UPLOAD_FOLDER } from "./project.constant.js";
 import {
   deleteOwnedProject,
   findAllSavedProjects,
@@ -24,8 +25,6 @@ import {
   updateOwnedProject,
 } from "./project.repository.js";
 import type { ProjectData } from "./project.type.js";
-
-export const UPLOAD_FOLDER = "wall-paint/rooms";
 
 // Every type, whatever the settings: saved design pictures are JPG and use this too.
 export const createUploadSignature = () =>
