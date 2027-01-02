@@ -1,3 +1,4 @@
+export * from "./AnalysisStatus";
 export * from "./BrushSizeControl";
 export * from "./CanvasHint";
 export * from "./DetectedAreas";

@@ -14,6 +14,7 @@ export * from "./useColourLibrary";
 export * from "./useCompareSlider";
 export * from "./useDashboard";
 export * from "./useDocumentTitle";
+export * from "./useScrollToTop";
 export * from "./useFaqAccordion";
 export * from "./useImageUpload";
 export * from "./useLandingPreview";

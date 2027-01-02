@@ -202,6 +202,61 @@ Pattern types (motif, wallpaper) stay fixed. An option that is still in use cann
 | 15.4 | User side: Library filters and paint page style filter use the stored options | done |
 | 15.5 | Docs, live seed steps and owner check list | done |
 
+### Phases 16 to 20: Production readiness
+
+### Phase 16: Launch blockers
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 16.1 | Pages scroll to the top on navigation | done |
+| 16.2 | Analysis: cache the result (no rerun on reopen), show progress next to the photo | done |
+| 16.3 | Missing photo: Paint and Select say it may be gone and offer a new upload; block "Continue to painting" when it fails to load | pending |
+| 16.4 | Dashboard and admin designs: fallback image for broken thumbnails | pending |
+| 16.5 | Paint: "Leave without saving?" also on header links, browser Back, refresh and tab close | pending |
+| 16.6 | Terms and Privacy page, signup text and footer link to it, footer contact link | pending |
+
+### Phase 17: Selection and painting editor
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 17.1 | Sections start unpainted, or the first colour is marked as a sample | pending |
+| 17.2 | Select: disable "Continue to painting" with no sections; drop a brush section once fully erased | pending |
+| 17.3 | Select: consistent default section names; make erasing the wood panel tint easy, or mention the eraser | pending |
+| 17.4 | Patterns: corners of a detected area match the wall; no handle hidden under the "After" label | pending |
+| 17.5 | Paint: after saving show "All changes saved" | pending |
+
+### Phase 18: Pages and dashboard UX
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 18.1 | 404 page for unknown URLs | pending |
+| 18.2 | Paint and Select: compact heading and stepper so the canvas shows without scrolling | pending |
+| 18.3 | Paint: no nested scroll in the side panel, Save and Download always visible | pending |
+| 18.4 | Upload: "Project name" above the Continue button; file types text does not change on load | pending |
+| 18.5 | Dashboard: colour dot tooltips, swatches or a button in empty "Favourite colours", one disclaimer only | pending |
+| 18.6 | Library: collapsible filter groups, active filter chips with "Clear all", fewer finish tags on cards | pending |
+| 18.7 | Guest header shows "Colour Library" like the footer | pending |
+| 18.8 | Empty name messages: admin "Manage options" Add and Dashboard rename | pending |
+| 18.9 | Admin Settings: "Reset" keeps WebP (defaults include it, or return to saved settings) | pending |
+
+### Phase 19: Mobile
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 19.1 | Select: labels on tool buttons; section labels on the photo at least 44px tap area | pending |
+| 19.2 | Library: tabs fit "Patterns", no grey scrollbar | pending |
+| 19.3 | Paint: less space above the photo (heading, trials, toolbar) | pending |
+
+### Phase 20: Landing, SEO and cleanup
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 20.1 | Landing: demo higher, shorter page, 44px filter chips | pending |
+| 20.2 | Landing: remove "Try it" buttons, real library colours instead of sample ones | pending |
+| 20.3 | Meta description, Open Graph tags, social share image, `robots.txt`, sitemap | pending |
+| 20.4 | Preload the font; no 401 console error for logged-out visitors | pending |
+| 20.5 | Remove the "forgot password" line from `README.md` | pending |
+
 PLAN.md numbering differs: its Phase 6 (Admin) is Phase 8 here, its Phase 7 (Polish) is Phase 9.
 
 ## Decisions

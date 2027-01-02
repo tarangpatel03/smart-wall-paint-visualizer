@@ -14,6 +14,7 @@ import {
 import { PROJECT_STEPS, ROUTE_PATHS } from "@/constants";
 import { useWallSelection } from "@/hooks";
 import {
+  AnalysisStatus,
   BrushSizeControl,
   CanvasHint,
   DetectedAreas,
@@ -105,27 +106,32 @@ const WallSelection = () => {
                 onChange={selection.setBrushSize}
               />
             )}
-            <WallCanvas
-              imageUrl={project.imageUrl}
-              imageWidth={project.imageWidth}
-              imageHeight={project.imageHeight}
-              walls={selection.walls}
-              segments={selection.segments}
-              showAreas={selection.showAreas}
-              selectedId={selection.selectedId}
-              tool={selection.tool}
-              draft={selection.draft}
-              brushSize={selection.brushSize}
-              view={selection.view}
-              onAddDraftPoint={selection.addDraftPoint}
-              onCloseDraft={selection.closeDraft}
-              onStroke={selection.addStroke}
-              onErase={selection.eraseStroke}
-              onMovePoint={selection.movePoint}
-              onInsertPoint={selection.insertPoint}
-              onSelectWall={selection.selectWall}
-              onPan={selection.panBy}
-            />
+            <div className="relative">
+              <WallCanvas
+                imageUrl={project.imageUrl}
+                imageWidth={project.imageWidth}
+                imageHeight={project.imageHeight}
+                walls={selection.walls}
+                segments={selection.segments}
+                showAreas={selection.showAreas}
+                selectedId={selection.selectedId}
+                tool={selection.tool}
+                draft={selection.draft}
+                brushSize={selection.brushSize}
+                view={selection.view}
+                onAddDraftPoint={selection.addDraftPoint}
+                onCloseDraft={selection.closeDraft}
+                onStroke={selection.addStroke}
+                onErase={selection.eraseStroke}
+                onMovePoint={selection.movePoint}
+                onInsertPoint={selection.insertPoint}
+                onSelectWall={selection.selectWall}
+                onPan={selection.panBy}
+              />
+              {selection.isSegmenting && (
+                <AnalysisStatus progress={selection.segmentProgress} />
+              )}
+            </div>
             {selection.mergingWall ? (
               <MergeBar
                 wallName={selection.mergingWall.name}

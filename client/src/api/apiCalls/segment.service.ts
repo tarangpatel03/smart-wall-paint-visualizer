@@ -1,15 +1,12 @@
 import type { Segment, SegmentRequest, SegmentResponse } from "@/types";
+import { readSegments, writeSegments } from "@/utils";
 import { createSegmentWorker } from "@/workers";
 
 // One worker for the session, so the model loads once.
 let worker: Worker | undefined;
 let nextId = 0;
 
-// Splits the photo into detected classes in the worker; onProgress gets the model download percent.
-export const segmentPhoto = (
-  imageUrl: string,
-  onProgress: (progress: number) => void,
-) =>
+const runWorker = (imageUrl: string, onProgress: (progress: number) => void) =>
   new Promise<Segment[]>((resolve, reject) => {
     worker ??= createSegmentWorker();
     const current = worker;
@@ -44,3 +41,16 @@ export const segmentPhoto = (
     current.addEventListener("error", onError);
     current.postMessage({ id, imageUrl } satisfies SegmentRequest);
   });
+
+// Splits the photo into detected classes, once per photo in this browser;
+// onProgress gets the model download percent.
+export const segmentPhoto = async (
+  imageUrl: string,
+  onProgress: (progress: number) => void,
+) => {
+  const saved = await readSegments(imageUrl);
+  if (saved) return saved;
+  const segments = await runWorker(imageUrl, onProgress);
+  void writeSegments(imageUrl, segments);
+  return segments;
+};

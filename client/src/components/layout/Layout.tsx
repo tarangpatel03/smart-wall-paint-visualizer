@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
 
-import { useDocumentTitle } from "@/hooks";
+import { useDocumentTitle, useScrollToTop } from "@/hooks";
 import { AppHeader } from "./AppHeader";
 import { Footer } from "./Footer";
 import { PublicHeader } from "./PublicHeader";
@@ -12,6 +12,7 @@ export interface LayoutProps {
 
 export const Layout = ({ variant }: LayoutProps) => {
   useDocumentTitle();
+  useScrollToTop();
 
   return (
     <div className="flex min-h-screen flex-col">

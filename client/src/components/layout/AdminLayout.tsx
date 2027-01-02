@@ -1,11 +1,12 @@
 import { Outlet } from "react-router";
 
-import { useDocumentTitle } from "@/hooks";
+import { useDocumentTitle, useScrollToTop } from "@/hooks";
 import { AdminHeader } from "./AdminHeader";
 import { AdminSidebar } from "./AdminSidebar";
 
 export const AdminLayout = () => {
   useDocumentTitle();
+  useScrollToTop();
 
   return (
     <div className="flex min-h-screen bg-canvas">

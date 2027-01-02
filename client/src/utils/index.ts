@@ -14,6 +14,7 @@ export * from "./paintEngine.util";
 export * from "./paintRender.util";
 export * from "./patternEngine.util";
 export * from "./segment.util";
+export * from "./segmentCache.util";
 export * from "./tag.util";
 export * from "./upload.util";
 export * from "./wall.util";

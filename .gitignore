@@ -29,3 +29,5 @@ Thumbs.db
 .claude/settings.local.json
 
 docs/design/*
+
+CHECKLIST.md
