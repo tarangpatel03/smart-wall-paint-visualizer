@@ -210,8 +210,8 @@ Pattern types (motif, wallpaper) stay fixed. An option that is still in use cann
 |---|------------|--------|
 | 16.1 | Pages scroll to the top on navigation | done |
 | 16.2 | Analysis: cache the result (no rerun on reopen), show progress next to the photo | done |
-| 16.3 | Missing photo: Paint and Select say it may be gone and offer a new upload; block "Continue to painting" when it fails to load | pending |
-| 16.4 | Dashboard and admin designs: fallback image for broken thumbnails | pending |
+| 16.3 | Missing photo: Paint and Select say it may be gone and offer a new upload; block "Continue to painting" when it fails to load | done |
+| 16.4 | Dashboard and admin designs: fallback image for broken thumbnails | done |
 | 16.5 | Paint: "Leave without saving?" also on header links, browser Back, refresh and tab close | pending |
 | 16.6 | Terms and Privacy page, signup text and footer link to it, footer contact link | pending |
 

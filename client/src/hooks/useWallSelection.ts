@@ -47,6 +47,7 @@ export const useWallSelection = (projectId: string) => {
   const segmentation = useSegmentation(project.data?.imageUrl);
   const segments = segmentation.data ?? NO_SEGMENTS;
   const [showAreas, setShowAreas] = useState(false);
+  const [isPhotoMissing, setIsPhotoMissing] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   // The area waiting for a second one to be merged into it.
   const [mergingId, setMergingId] = useState<string | null>(null);
@@ -308,6 +309,12 @@ export const useWallSelection = (projectId: string) => {
     isSegmentError: segmentation.isError,
     segmentProgress: segmentation.progress,
     retrySegments: () => void segmentation.refetch(),
+    isPhotoMissing,
+    markPhotoMissing: () => setIsPhotoMissing(true),
+    retryPhoto: () => {
+      setIsPhotoMissing(false);
+      if (segmentation.isError) void segmentation.refetch();
+    },
     showAreas,
     notice,
     dismissNotice: () => setNotice(null),

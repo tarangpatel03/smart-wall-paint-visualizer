@@ -38,6 +38,7 @@ export interface WallCanvasProps {
   onInsertPoint: (id: string, afterIndex: number, point: Point) => void;
   onSelectWall: (id: string) => void;
   onPan: (dx: number, dy: number) => void;
+  onImageError: () => void;
 }
 
 const CURSORS: Record<WallTool, string> = {
@@ -77,6 +78,7 @@ export const WallCanvas = ({
   onInsertPoint,
   onSelectWall,
   onPan,
+  onImageError,
 }: WallCanvasProps) => {
   const frameRef = useRef<HTMLDivElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
@@ -209,6 +211,7 @@ export const WallCanvas = ({
           alt="Your room photo"
           crossOrigin="anonymous"
           draggable={false}
+          onError={onImageError}
           className="absolute inset-0 size-full object-fill"
         />
         <canvas

@@ -2,8 +2,9 @@ import { useRef } from "react";
 import type { CSSProperties, PointerEvent, RefObject } from "react";
 import type { Colour, Wall, PaintTrial, WallPattern } from "@shared";
 
-import { Button, Tag } from "@/components/ui";
+import { Button, ButtonLink, Tag } from "@/components/ui";
 import { CompareIcon } from "@/components/ui/icons";
+import { MISSING_PHOTO, ROUTE_PATHS } from "@/constants";
 import { useCompareSlider, usePaintRender } from "@/hooks";
 import type { CompareMode, ViewState } from "@/types";
 import { getPhotoFrameStyle, getWallShapes, pointsToPath } from "@/utils";
@@ -231,14 +232,19 @@ export const PaintCanvas = ({
           className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-surface/90 p-4 text-center"
         >
           <b className="font-display text-h5 font-normal">
-            We couldn’t load your photo
+            {MISSING_PHOTO.title}
           </b>
           <span className="text-body-sm text-ink-soft">
-            Check your connection and try again.
+            {MISSING_PHOTO.description}
           </span>
-          <Button variant="outline" size="sm" onClick={retry}>
-            Try again
-          </Button>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Button variant="outline" size="sm" onClick={retry}>
+              Try again
+            </Button>
+            <ButtonLink to={ROUTE_PATHS.upload} size="sm">
+              Upload a new photo
+            </ButtonLink>
+          </div>
         </div>
       )}
     </div>

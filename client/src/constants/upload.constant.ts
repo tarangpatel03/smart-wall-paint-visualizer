@@ -38,6 +38,12 @@ export const UPLOAD_ERRORS: Record<UploadErrorKind, UploadErrorCopy> = {
   },
 };
 
+// A failed image load cannot tell a deleted photo from a dropped connection.
+export const MISSING_PHOTO = {
+  title: "We couldn’t load your photo",
+  description: "It may have been deleted, or your connection dropped.",
+};
+
 export const PHOTO_TIPS: IconItem[] = [
   {
     title: "Clear and well lit",

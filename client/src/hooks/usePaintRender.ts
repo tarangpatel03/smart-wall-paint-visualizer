@@ -158,7 +158,10 @@ export const usePaintRender = ({
     isError,
     isSegmenting,
     progress: segmentation.progress,
-    retry: () => setAttempt((current) => current + 1),
+    retry: () => {
+      setAttempt((current) => current + 1);
+      if (segmentation.isError) void segmentation.refetch();
+    },
     isPatternLoading,
     isPatternError,
     retryPatterns: () => {

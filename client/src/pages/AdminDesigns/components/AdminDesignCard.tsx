@@ -1,7 +1,7 @@
 import { Eye } from "lucide-react";
 import type { AdminDesign, Colour } from "@shared";
 
-import { Button, ChipCard, ColourBlock } from "@/components/ui";
+import { Button, ChipCard, ColourBlock, FallbackImage } from "@/components/ui";
 import { DESIGN_MAX_DOTS } from "@/constants";
 import {
   getCardTint,
@@ -36,7 +36,7 @@ export const AdminDesignCard = ({
         onClick={() => onView(design.id)}
         className="relative ml-2.5 block h-[148px] w-[calc(100%-10px)] cursor-pointer focus-visible:shadow-ring focus-visible:outline-none"
       >
-        <img
+        <FallbackImage
           src={getThumbnailUrl(design.previewUrl)}
           alt=""
           loading="lazy"

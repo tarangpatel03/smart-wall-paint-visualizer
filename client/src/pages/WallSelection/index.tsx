@@ -1,4 +1,4 @@
-import { CloudOff } from "lucide-react";
+import { CloudOff, ImageOff } from "lucide-react";
 import { generatePath, useNavigate, useParams } from "react-router";
 
 import {
@@ -11,7 +11,7 @@ import {
   StepProgress,
   Toast,
 } from "@/components/ui";
-import { PROJECT_STEPS, ROUTE_PATHS } from "@/constants";
+import { MISSING_PHOTO, PROJECT_STEPS, ROUTE_PATHS } from "@/constants";
 import { useWallSelection } from "@/hooks";
 import {
   AnalysisStatus,
@@ -51,6 +51,18 @@ const WallSelection = () => {
         >
           <div className="flex flex-wrap justify-center gap-3">
             <Button variant="outline" onClick={selection.retry}>
+              Try again
+            </Button>
+            <ButtonLink to={ROUTE_PATHS.upload}>Upload a new photo</ButtonLink>
+          </div>
+        </EmptyState>
+      );
+
+    if (selection.isPhotoMissing)
+      return (
+        <EmptyState icon={ImageOff} family="rose" {...MISSING_PHOTO}>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Button variant="outline" onClick={selection.retryPhoto}>
               Try again
             </Button>
             <ButtonLink to={ROUTE_PATHS.upload}>Upload a new photo</ButtonLink>
@@ -127,6 +139,7 @@ const WallSelection = () => {
                 onInsertPoint={selection.insertPoint}
                 onSelectWall={selection.selectWall}
                 onPan={selection.panBy}
+                onImageError={selection.markPhotoMissing}
               />
               {selection.isSegmenting && (
                 <AnalysisStatus progress={selection.segmentProgress} />

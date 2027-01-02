@@ -1,7 +1,7 @@
 import { generatePath, Link } from "react-router";
 import type { ProjectSummary } from "@shared";
 
-import { Button, ChipCard, ColourBlock } from "@/components/ui";
+import { Button, ChipCard, ColourBlock, FallbackImage } from "@/components/ui";
 import { SpinnerIcon } from "@/components/ui/icons";
 import { Ellipsis, Heart } from "lucide-react";
 import { DESIGN_MAX_DOTS, ROUTE_PATHS } from "@/constants";
@@ -49,7 +49,7 @@ export const DesignCard = ({
           aria-label={`Open ${design.name}`}
           className="relative ml-2.5 block h-[148px] focus-visible:shadow-ring focus-visible:outline-none"
         >
-          <img
+          <FallbackImage
             src={getThumbnailUrl(design.previewUrl)}
             alt=""
             loading="lazy"

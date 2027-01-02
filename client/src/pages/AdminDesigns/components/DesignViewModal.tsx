@@ -1,7 +1,13 @@
 import { ExternalLink, X } from "lucide-react";
 import type { AdminDesign, Colour } from "@shared";
 
-import { Button, ButtonLink, ColourBlock, Modal } from "@/components/ui";
+import {
+  Button,
+  ButtonLink,
+  ColourBlock,
+  FallbackImage,
+  Modal,
+} from "@/components/ui";
 import {
   getCardTint,
   getDesignColours,
@@ -52,7 +58,7 @@ export const DesignViewModal = ({
       </div>
 
       <div className="h-[300px] overflow-hidden rounded-2xl bg-linen ring-1 ring-line">
-        <img
+        <FallbackImage
           src={design.previewUrl}
           alt={`${design.name}, painted`}
           className="size-full object-contain"
