@@ -33,7 +33,7 @@ export interface UploadDropZoneProps {
 
 const ZONE_CLASSES: Record<UploadPhase, string> = {
   idle: "border-dashed border-brand-300 bg-surface",
-  over: "border-solid border-brand-600 bg-brand-50",
+  over: "border-solid border-brand-600 bg-brand-50 motion-safe:scale-[1.02]",
   error: "border-dashed border-error bg-error-tint",
   uploading: "border-solid border-line bg-surface",
   success: "border-solid border-line bg-surface",
@@ -91,7 +91,7 @@ export const UploadDropZone = ({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`relative flex min-h-[300px] flex-col items-center justify-center gap-2.5 rounded-[26px_26px_26px_8px] border-2 px-5 py-6 text-center md:min-h-[360px] md:p-9 ${ZONE_CLASSES[phase]}`}
+      className={`relative flex min-h-[300px] flex-col items-center justify-center gap-2.5 rounded-[26px_26px_26px_8px] border-2 px-5 py-6 text-center md:min-h-[360px] md:p-9 motion-safe:transition-[scale,background-color,border-color] ${ZONE_CLASSES[phase]}`}
     >
       <input
         id="upload-file"

@@ -1,10 +1,14 @@
 import { useEffect } from "react";
-import { Heart, X } from "lucide-react";
+import { X } from "lucide-react";
 
 import type { Colour } from "@shared";
 
-import { Button, ButtonLink, ColourBlock } from "@/components/ui";
-import { SpinnerIcon } from "@/components/ui/icons";
+import {
+  Button,
+  ButtonLink,
+  ColourBlock,
+  FavouriteIcon,
+} from "@/components/ui";
 import { LIGHTING_NOTE, ROUTE_PATHS } from "@/constants";
 import { hexToRgb } from "@/utils";
 
@@ -136,13 +140,11 @@ export const ColourDetail = ({
               aria-busy={isSaving}
               onClick={() => onToggleFavourite(colour.id)}
             >
-              {isSaving ? (
-                <SpinnerIcon />
-              ) : (
-                <Heart
-                  className={`size-5 ${isFavourite ? "fill-current" : ""}`}
-                />
-              )}
+              <FavouriteIcon
+                isFavourite={isFavourite}
+                isSaving={isSaving}
+                className="size-5"
+              />
               {isFavourite ? "Saved" : "Save"}
             </Button>
           </div>

@@ -30,11 +30,18 @@ export const FaqItem = ({ entry, isOpen, onToggle }: FaqItemProps) => {
           />
         </button>
       </h3>
-      {isOpen && (
-        <div id={panelId} role="region" className="px-5 pb-5 md:pr-14">
-          <p className="text-body text-ink-soft">{entry.answer}</p>
+      {/* Always rendered: the row goes 0fr to 1fr so it can slide; invisible hides it when closed. */}
+      <div
+        id={panelId}
+        role="region"
+        className={`grid ease-out motion-safe:transition-[grid-template-rows,visibility] motion-safe:duration-250 ${isOpen ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}
+      >
+        <div className="overflow-hidden">
+          <p className="px-5 pb-5 text-body text-ink-soft md:pr-14">
+            {entry.answer}
+          </p>
         </div>
-      )}
+      </div>
     </div>
   );
 };

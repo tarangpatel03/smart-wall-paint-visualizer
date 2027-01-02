@@ -10,11 +10,16 @@ export interface StepProgressProps {
   isCompact?: boolean;
 }
 
+// The filled part is a sized gradient over the line, so its width can animate. Each page
+// mounts its own bar, so the fill plays on arrival: behind the current step, then ahead.
 const getConnectorClasses = (index: number, currentIndex: number) => {
-  if (index < currentIndex) return "bg-aqua-strip";
+  const filled = "bg-linear-to-r from-aqua-strip to-aqua-strip";
+  if (index < currentIndex - 1) return filled;
+  if (index === currentIndex - 1)
+    return `${filled} [--fill-from:50%] motion-safe:animate-step-fill`;
   if (index === currentIndex)
-    return "bg-[linear-gradient(90deg,var(--color-aqua-strip)_50%,var(--color-line)_50%)]";
-  return "bg-line";
+    return `${filled} bg-size-[50%_100%] [--fill-from:0%] motion-safe:animate-step-fill [animation-delay:400ms]`;
+  return "";
 };
 
 const getStepClasses = (index: number, currentIndex: number) => {
@@ -57,7 +62,7 @@ export const StepProgress = ({
           </span>
           {index < steps.length - 1 && (
             <span
-              className={`mx-[-2px] rounded-full ${isCompact ? "h-1.5 w-5" : "h-2 min-w-5 flex-1"} ${getConnectorClasses(index, currentIndex)}`}
+              className={`mx-[-2px] rounded-full bg-line bg-no-repeat ${isCompact ? "h-1.5 w-5" : "h-2 min-w-5 flex-1"} ${getConnectorClasses(index, currentIndex)}`}
             />
           )}
         </Fragment>
@@ -74,7 +79,7 @@ export const StepProgress = ({
         {steps.map((step, index) => (
           <span
             key={step}
-            className={`h-2 flex-1 rounded-full ${index <= currentIndex ? "bg-brand-600" : "bg-line"}`}
+            className={`h-2 flex-1 rounded-full bg-no-repeat ${index < currentIndex ? "bg-brand-600" : "bg-line"} ${index === currentIndex ? "bg-linear-to-r from-brand-600 to-brand-600 [--fill-from:0%] motion-safe:animate-step-fill" : ""}`}
           />
         ))}
       </div>

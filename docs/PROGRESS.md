@@ -269,15 +269,15 @@ Pattern types (motif, wallpaper) stay fixed. An option that is still in use cann
 | 21.4 | Toast slide-up | done |
 | 21.5 | Skeleton shimmer and paint-drop loader | done |
 
-### Phase 22: Feedback
+### Phase 22: Feedback (done)
 
 | # | Checkpoint | Status |
 |---|------------|--------|
-| 22.1 | Favourite heart pop | |
-| 22.2 | Step bar fill | |
-| 22.3 | Upload drop zone on drag-over | |
-| 22.4 | Field shake on error | |
-| 22.5 | FAQ slide open | |
+| 22.1 | Favourite heart pop | done |
+| 22.2 | Step bar fill | done |
+| 22.3 | Upload drop zone on drag-over | done |
+| 22.4 | Field shake on error | done |
+| 22.5 | FAQ slide open | done |
 
 ### Phase 23: Delight
 

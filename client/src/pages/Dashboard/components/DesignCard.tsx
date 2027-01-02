@@ -1,9 +1,14 @@
 import { generatePath, Link } from "react-router";
 import type { Colour, ProjectSummary } from "@shared";
 
-import { Button, ChipCard, ColourBlock, FallbackImage } from "@/components/ui";
-import { SpinnerIcon } from "@/components/ui/icons";
-import { Ellipsis, Heart } from "lucide-react";
+import {
+  Button,
+  ChipCard,
+  ColourBlock,
+  FallbackImage,
+  FavouriteIcon,
+} from "@/components/ui";
+import { Ellipsis } from "lucide-react";
 import { DESIGN_MAX_DOTS, ROUTE_PATHS } from "@/constants";
 import { DesignCardMenu } from "./DesignCardMenu";
 import { getCardTint, getSavedLabel, getThumbnailUrl } from "@/utils";
@@ -69,13 +74,11 @@ export const DesignCard = ({
               : "text-ink-soft hover:text-clay-600"
           }`}
         >
-          {isSaving ? (
-            <SpinnerIcon className="size-[18px]" />
-          ) : (
-            <Heart
-              className={`size-[18px] ${design.isFavourite ? "fill-current" : ""}`}
-            />
-          )}
+          <FavouriteIcon
+            isFavourite={design.isFavourite}
+            isSaving={isSaving}
+            className="size-[18px]"
+          />
         </button>
         <div className="flex flex-col gap-1 py-3.5 pr-4 pb-4 pl-6">
           <Link

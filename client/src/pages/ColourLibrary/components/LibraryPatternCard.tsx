@@ -1,7 +1,6 @@
-import { Heart } from "lucide-react";
 import type { Pattern } from "@shared";
 
-import { SpinnerIcon } from "@/components/ui/icons";
+import { FavouriteIcon } from "@/components/ui";
 
 export interface LibraryPatternCardProps {
   pattern: Pattern;
@@ -45,11 +44,11 @@ export const LibraryPatternCard = ({
       className="absolute top-1 right-1 flex size-11 cursor-pointer items-center justify-center focus-visible:outline-none"
     >
       <span className="flex size-9 items-center justify-center rounded-full bg-white/90 text-clay-600 shadow-xs">
-        {isSaving ? (
-          <SpinnerIcon className="size-4" />
-        ) : (
-          <Heart className={`size-4 ${isFavourite ? "fill-current" : ""}`} />
-        )}
+        <FavouriteIcon
+          isFavourite={isFavourite}
+          isSaving={isSaving}
+          className="size-4"
+        />
       </span>
     </button>
   </div>

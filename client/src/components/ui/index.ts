@@ -12,6 +12,7 @@ export * from "./ConfirmModal";
 export * from "./DropdownPanel";
 export * from "./EmptyState";
 export * from "./FallbackImage";
+export * from "./FavouriteIcon";
 export * from "./FinishBall";
 export * from "./FinishButton";
 export * from "./HighlightWord";

@@ -134,6 +134,59 @@
   --shadow-ring:
     0 0 0 2px var(--color-canvas), 0 0 0 4px var(--color-brand-400);
 
+  /* Favourite heart: pops, with a ring bursting out */
+  --animate-heart-pop: heart-pop 350ms ease-out;
+  --animate-burst: burst 450ms ease-out;
+
+  @keyframes heart-pop {
+    40% {
+      scale: 1.35;
+    }
+  }
+
+  @keyframes burst {
+    from {
+      scale: 0.5;
+      opacity: 1;
+    }
+    to {
+      scale: 1.8;
+      opacity: 0;
+    }
+  }
+
+  /* Step bar: the line fills from `--fill-from` up to its own width */
+  --animate-step-fill: step-fill 400ms ease-out backwards;
+
+  @keyframes step-fill {
+    from {
+      background-size: var(--fill-from) 100%;
+    }
+  }
+
+  /* Upload icon while a file is held over the drop zone */
+  --animate-bob: bob 800ms ease-in-out infinite;
+
+  @keyframes bob {
+    50% {
+      translate: 0 -6px;
+    }
+  }
+
+  /* Field that just became invalid */
+  --animate-shake: shake 350ms ease-in-out;
+
+  @keyframes shake {
+    20%,
+    60% {
+      translate: -6px 0;
+    }
+    40%,
+    80% {
+      translate: 6px 0;
+    }
+  }
+
   /* Paint-drop loader */
   --animate-drop: drop 1.1s ease-in-out infinite;
 

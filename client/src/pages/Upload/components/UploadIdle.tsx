@@ -17,7 +17,7 @@ export const UploadIdle = ({
   if (isOver) {
     return (
       <>
-        <span className="flex size-[72px] -rotate-6 items-center justify-center rounded-[20px] bg-brand-600 text-white">
+        <span className="flex size-[72px] -rotate-6 items-center justify-center rounded-[20px] bg-brand-600 text-white motion-safe:animate-bob">
           <Upload className="size-8" />
         </span>
         <h2 className="mt-1.5 text-h4 text-brand-800">Drop to upload</h2>

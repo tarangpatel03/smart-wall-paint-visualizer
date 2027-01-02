@@ -20,7 +20,7 @@ const BOX_DEFAULT =
   "shadow-[inset_0_0_0_1.5px_var(--color-field)] before:bg-line hover:shadow-[inset_0_0_0_1.5px_var(--color-ink-soft)] focus-within:shadow-[inset_0_0_0_2px_var(--color-brand-600),0_0_0_3px_rgb(95_120_203/0.35)] focus-within:before:bg-brand-600";
 
 const BOX_INVALID =
-  "shadow-[inset_0_0_0_2px_var(--color-error)] before:bg-error";
+  "shadow-[inset_0_0_0_2px_var(--color-error)] before:bg-error motion-safe:animate-shake";
 
 export const TextField = ({
   id,

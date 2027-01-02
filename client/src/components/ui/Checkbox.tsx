@@ -9,7 +9,9 @@ export interface CheckboxProps extends Omit<ComponentProps<"input">, "type"> {
 
 export const Checkbox = ({ children, error, ...inputProps }: CheckboxProps) => (
   <div className="flex flex-col gap-1.5">
-    <label className="flex cursor-pointer items-start gap-3">
+    <label
+      className={`flex cursor-pointer items-start gap-3 ${error ? "motion-safe:animate-shake" : ""}`}
+    >
       <input
         type="checkbox"
         aria-invalid={Boolean(error)}
