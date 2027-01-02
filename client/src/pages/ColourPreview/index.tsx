@@ -78,7 +78,7 @@ const ColourPreview = () => {
     return (
       <>
         <div className="grid items-start gap-6 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_400px]">
-          <div className="flex min-w-0 flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-3 md:gap-4">
             <TrialTabs
               trials={paint.trials}
               colours={paint.allColours}
@@ -112,13 +112,16 @@ const ColourPreview = () => {
               onPainted={paint.setIsPainted}
               onChangeCorners={(corners) => paint.changePattern({ corners })}
             />
-            <LightingNote />
-            <div className="lg:hidden">
-              <PaintSheet
-                walls={walls}
-                paint={paint}
-                editWallsPath={editWallsPath}
-              />
+            {/* Ordered after the zoom row, which moves below the photo on phones. */}
+            <div className="flex flex-col gap-3 max-sm:order-2 md:gap-4">
+              <LightingNote />
+              <div className="lg:hidden">
+                <PaintSheet
+                  walls={walls}
+                  paint={paint}
+                  editWallsPath={editWallsPath}
+                />
+              </div>
             </div>
           </div>
           <aside className="hidden max-h-[calc(100vh-11rem)] flex-col rounded-2xl bg-surface shadow-[inset_0_0_0_1.5px_var(--color-line)] lg:sticky lg:top-4 lg:flex">
@@ -139,8 +142,9 @@ const ColourPreview = () => {
   };
 
   return (
-    <div className="page-container flex flex-col gap-6 pt-6 pb-16 md:gap-4 md:pt-5 md:pb-[72px]">
+    <div className="page-container flex flex-col gap-3 pt-4 pb-16 md:gap-4 md:pt-5 md:pb-[72px]">
       <ProjectHeader
+        isTightOnPhones
         currentIndex={2}
         title={
           <>

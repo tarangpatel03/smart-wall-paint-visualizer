@@ -243,9 +243,9 @@ Pattern types (motif, wallpaper) stay fixed. An option that is still in use cann
 
 | # | Checkpoint | Status |
 |---|------------|--------|
-| 19.1 | Select: labels on tool buttons; section labels on the photo at least 44px tap area | pending |
-| 19.2 | Library: tabs fit "Patterns", no grey scrollbar | pending |
-| 19.3 | Paint: less space above the photo (heading, trials, toolbar) | pending |
+| 19.1 | Select: labels on tool buttons; section labels on the photo at least 44px tap area | done |
+| 19.2 | Library: tabs fit "Patterns", no grey scrollbar | done |
+| 19.3 | Paint: less space above the photo (heading, trials, toolbar) | done |
 
 ### Phase 20: Landing, SEO and cleanup
 

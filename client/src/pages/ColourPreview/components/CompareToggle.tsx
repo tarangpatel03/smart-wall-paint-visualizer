@@ -24,7 +24,8 @@ const MODES: { value: CompareMode; label: string }[] = [
 const ICON_BUTTON_CLASSES =
   "flex size-11 flex-none cursor-pointer items-center justify-center rounded-xl bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field),inset_0_-3px_0_var(--color-line)] hover:bg-linen focus-visible:shadow-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50";
 
-// Before, compare and after switch plus the zoom controls, shown above the photo.
+// Before, compare and after switch plus the zoom controls. Above the photo, except on phones,
+// where `contents` lets the parent column place the zoom row below it.
 export const CompareToggle = ({
   mode,
   zoom,
@@ -35,7 +36,7 @@ export const CompareToggle = ({
   onFit,
   onTogglePan,
 }: CompareToggleProps) => (
-  <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+  <div className="contents sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6 sm:gap-y-3">
     <div
       role="group"
       aria-label="Compare view"
@@ -47,7 +48,7 @@ export const CompareToggle = ({
           type="button"
           aria-pressed={option.value === mode}
           onClick={() => onChangeMode(option.value)}
-          className={`h-9 cursor-pointer rounded-lg px-4 text-[15px] font-bold focus-visible:shadow-ring focus-visible:outline-none ${
+          className={`h-9 flex-1 cursor-pointer rounded-lg px-4 sm:flex-nonetext-[15px] font-bold focus-visible:shadow-ring focus-visible:outline-none ${
             option.value === mode
               ? "bg-brand-600 text-white"
               : "text-ink-soft hover:text-ink"
@@ -57,7 +58,11 @@ export const CompareToggle = ({
         </button>
       ))}
     </div>
-    <div role="group" aria-label="Zoom" className="flex items-center gap-2">
+    <div
+      role="group"
+      aria-label="Zoom"
+      className="flex items-center justify-center gap-2 max-sm:order-1"
+    >
       <button
         type="button"
         aria-label="Zoom out"

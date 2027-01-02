@@ -290,7 +290,7 @@ export const WallCanvas = ({
                   top: `${centre.y}%`,
                   transform: `translate(-50%, -50%) scale(${1 / view.zoom})`,
                 }}
-                className={`absolute cursor-pointer rounded-lg px-2.5 py-1 text-body-sm font-bold focus-visible:shadow-ring focus-visible:outline-none ${
+                className={`absolute min-w-11 cursor-pointer rounded-lg px-2.5 py-1 text-body-sm font-bold after:absolute after:inset-x-0 after:-inset-y-2 focus-visible:shadow-ring focus-visible:outline-none ${
                   wall.id === selectedId
                     ? "bg-brand-600 text-white"
                     : "bg-butter text-butter-ink"

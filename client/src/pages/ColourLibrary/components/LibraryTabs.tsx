@@ -7,7 +7,7 @@ export interface LibraryTabsProps {
 }
 
 const TAB_CLASSES =
-  "flex h-11 flex-none items-center gap-2 rounded-xl px-4 text-[15px] font-bold focus-visible:shadow-ring focus-visible:outline-none";
+  "flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl px-1 text-[13px] font-bold focus-visible:shadow-ring focus-visible:outline-none sm:flex-none sm:gap-2 sm:px-4 sm:text-[15px]";
 
 export const LibraryTabs = ({
   tab,
@@ -17,7 +17,7 @@ export const LibraryTabs = ({
   <div
     role="tablist"
     aria-label="Library views"
-    className="flex items-center gap-2 overflow-x-auto pb-1"
+    className="flex flex-wrap items-center gap-1 sm:gap-2"
   >
     <button
       type="button"

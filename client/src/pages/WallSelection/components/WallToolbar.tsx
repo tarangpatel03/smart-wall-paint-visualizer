@@ -14,7 +14,13 @@ export interface WallToolbarProps {
 }
 
 const BUTTON_CLASSES =
-  "inline-flex h-11 flex-none cursor-pointer items-center justify-center gap-2 rounded-xl text-[15px] font-bold focus-visible:shadow-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex cursor-pointer items-center justify-center rounded-xl font-bold focus-visible:shadow-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50";
+
+// Icon over label on phones, side by side from sm up.
+const TOOL_CLASSES =
+  "h-14 flex-1 flex-col gap-1 text-caption sm:h-11 sm:flex-none sm:flex-row sm:gap-2 sm:px-4 sm:text-[15px]";
+
+const ZOOM_CLASSES = "size-11 flex-none";
 
 const IDLE_CLASSES =
   "bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field),inset_0_-3px_0_var(--color-line)] hover:bg-linen";
@@ -34,19 +40,18 @@ export const WallToolbar = ({
     <div
       role="group"
       aria-label="Selection tools"
-      className="flex items-center gap-2"
+      className="flex w-full items-center gap-2 sm:w-auto"
     >
       {WALL_TOOLS.map((option) => (
         <button
           key={option.tool}
           type="button"
           aria-pressed={option.tool === tool}
-          aria-label={option.label}
           onClick={() => onChooseTool(option.tool)}
-          className={`${BUTTON_CLASSES} size-11 sm:w-auto sm:px-4 ${option.tool === tool ? ACTIVE_CLASSES : IDLE_CLASSES}`}
+          className={`${BUTTON_CLASSES} ${TOOL_CLASSES} ${option.tool === tool ? ACTIVE_CLASSES : IDLE_CLASSES}`}
         >
           <option.icon className="size-5" />
-          <span className="hidden sm:inline">{option.label}</span>
+          <span>{option.label}</span>
         </button>
       ))}
     </div>
@@ -56,7 +61,7 @@ export const WallToolbar = ({
         aria-label="Zoom out"
         disabled={zoom <= ZOOM_MIN}
         onClick={onZoomOut}
-        className={`${BUTTON_CLASSES} size-11 ${IDLE_CLASSES}`}
+        className={`${BUTTON_CLASSES} ${ZOOM_CLASSES} ${IDLE_CLASSES}`}
       >
         <ZoomOut className="size-5" />
       </button>
@@ -71,7 +76,7 @@ export const WallToolbar = ({
         aria-label="Zoom in"
         disabled={zoom >= ZOOM_MAX}
         onClick={onZoomIn}
-        className={`${BUTTON_CLASSES} size-11 ${IDLE_CLASSES}`}
+        className={`${BUTTON_CLASSES} ${ZOOM_CLASSES} ${IDLE_CLASSES}`}
       >
         <ZoomIn className="size-5" />
       </button>
@@ -80,7 +85,7 @@ export const WallToolbar = ({
         aria-label="Fit to screen"
         disabled={zoom === ZOOM_MIN}
         onClick={onFit}
-        className={`${BUTTON_CLASSES} size-11 ${IDLE_CLASSES}`}
+        className={`${BUTTON_CLASSES} ${ZOOM_CLASSES} ${IDLE_CLASSES}`}
       >
         <Maximize className="size-5" />
       </button>
