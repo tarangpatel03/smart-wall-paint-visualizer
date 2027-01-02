@@ -229,7 +229,7 @@ Pattern types (motif, wallpaper) stay fixed. An option that is still in use cann
 
 | # | Checkpoint | Status |
 |---|------------|--------|
-| 18.1 | 404 page for unknown URLs | pending |
+| 18.1 | 404 page for unknown URLs | done |
 | 18.2 | Paint and Select: compact heading and stepper so the canvas shows without scrolling | pending |
 | 18.3 | Paint: no nested scroll in the side panel, Save and Download always visible | pending |
 | 18.4 | Upload: "Project name" above the Continue button; file types text does not change on load | pending |

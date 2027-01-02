@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from "react-router";
+import { Route, Routes } from "react-router";
 
 import { useAuth } from "@/api";
 import { AdminLayout, Layout, ProtectedRoute } from "@/components/layout";
@@ -15,6 +15,7 @@ import ColourPreview from "@/pages/ColourPreview";
 import Dashboard from "@/pages/Dashboard";
 import HowToUse from "@/pages/HowToUse";
 import Landing from "@/pages/Landing";
+import NotFound from "@/pages/NotFound";
 import Terms from "@/pages/Terms";
 import Upload from "@/pages/Upload";
 import WallSelection from "@/pages/WallSelection";
@@ -31,6 +32,7 @@ const App = () => {
         <Route index element={<Landing />} />
         <Route path={ROUTE_PATHS.howToUse} element={<HowToUse />} />
         <Route path={ROUTE_PATHS.terms} element={<Terms />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout variant="app" />}>
@@ -51,7 +53,6 @@ const App = () => {
           <Route path={ROUTE_PATHS.adminSettings} element={<AdminSettings />} />
         </Route>
       </Route>
-      <Route path="*" element={<Navigate to={ROUTE_PATHS.landing} replace />} />
     </Routes>
   );
 };
