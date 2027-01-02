@@ -52,8 +52,6 @@ The website also has a private area for its administrator, who manages the colou
 - **The preview is a guide, not a promise.** Lighting, your screen and the wall's texture all change how a colour looks. Test a small sample on the wall before painting the whole room.
 - **Your photos:** only upload photos you took or have permission to use. They are stored online with your account's designs.
 - The first time the website looks for walls in a photo, it may take a little longer while it gets ready.
-- There is no "forgot password" option yet, so keep your password safe.
-
 ---
 
 ## For developers

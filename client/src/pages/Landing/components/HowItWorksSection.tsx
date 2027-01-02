@@ -4,7 +4,7 @@ import { StepCard } from "./StepCard";
 
 export const HowItWorksSection = () => (
   <section id="how" className="border-y-[1.5px] border-line bg-surface">
-    <div className="page-container py-16 md:py-20 xl:py-24">
+    <div className="page-container py-10 md:py-14 xl:py-16">
       <SectionHeading
         eyebrow="How it works"
         title={
@@ -14,7 +14,7 @@ export const HowItWorksSection = () => (
         }
         description="No design skills needed. Follow the same three steps you will see in the editor."
       />
-      <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-8 grid gap-4 md:mt-12 md:gap-6md:grid-cols-2 xl:grid-cols-3">
         {HOW_STEPS.map((step) => (
           <StepCard key={step.number} {...step} />
         ))}

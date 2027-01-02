@@ -55,7 +55,7 @@ Access in the tables: **public** needs no cookie, **user** needs a valid cookie,
 | POST   | `/auth/register` | public | `name`, `email`, `password` (8+) | `PublicUser`, 201 |
 | POST   | `/auth/login`    | public | `email`, `password`              | `PublicUser`      |
 | POST   | `/auth/logout`   | public |                                  | `null`            |
-| GET    | `/auth/me`       | user   |                                  | `PublicUser`      |
+| GET    | `/auth/me`       | public |                                  | `PublicUser`, or `null` when signed out |
 
 ## Colours
 

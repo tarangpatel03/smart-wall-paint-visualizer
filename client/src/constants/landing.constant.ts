@@ -25,27 +25,27 @@ export const SAMPLE_COLOURS: ColourSample[] = [
     hex: "#A9C7C0",
     group: "Greens",
   },
-  { id: 1, name: "Dusty Blush", code: "BR 214", hex: "#E3C9BE", group: "Warm" },
+  { id: 1, name: "Dusty Blush", code: "BR 214", hex: "#E3C9BE", group: "Reds" },
   {
     id: 2,
     name: "Soft Butter",
     code: "SW 6385",
     hex: "#E7D7A8",
-    group: "Warm",
+    group: "Yellows",
   },
   {
     id: 3,
     name: "Harbour Fog",
     code: "SW 7057",
     hex: "#C9D5E3",
-    group: "Cool",
+    group: "Blues",
   },
   {
     id: 4,
     name: "Plum Whisper",
     code: "BR 331",
     hex: "#D9CCE3",
-    group: "Cool",
+    group: "Purples",
   },
   {
     id: 5,
@@ -55,14 +55,14 @@ export const SAMPLE_COLOURS: ColourSample[] = [
     group: "Neutrals",
   },
   { id: 6, name: "Fern", code: "SW 6178", hex: "#B9C9A6", group: "Greens" },
-  { id: 7, name: "Apricot", code: "SW 6361", hex: "#E8B7A0", group: "Warm" },
+  { id: 7, name: "Apricot", code: "SW 6361", hex: "#E8B7A0", group: "Oranges" },
   { id: 8, name: "Seaglass", code: "SW 6470", hex: "#B6D3CB", group: "Greens" },
   {
     id: 9,
     name: "Morning Sky",
     code: "SW 6232",
     hex: "#BCD2E3",
-    group: "Cool",
+    group: "Blues",
   },
   {
     id: 10,
@@ -83,9 +83,12 @@ export const SAMPLE_COLOURS: ColourSample[] = [
 export const COLOUR_FILTERS: ColourFilter[] = [
   "All",
   "Greens",
+  "Blues",
   "Neutrals",
-  "Warm",
-  "Cool",
+  "Reds",
+  "Oranges",
+  "Yellows",
+  "Purples",
 ];
 
 export const FINISHES: FinishOption[] = [

@@ -3,7 +3,8 @@ import type { ComponentType } from "react";
 import type { IconProps } from "./icon.type";
 import type { TagFamily } from "./tag.type";
 
-export type ColourGroup = "Greens" | "Neutrals" | "Warm" | "Cool";
+export type ColourGroup =
+  "Greens" | "Blues" | "Neutrals" | "Reds" | "Oranges" | "Yellows" | "Purples";
 
 export type ColourFilter = "All" | ColourGroup;
 

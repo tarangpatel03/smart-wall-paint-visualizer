@@ -1,14 +1,13 @@
 import { HighlightWord, Tag } from "@/components/ui";
-import { BrushIcon } from "@/components/ui/icons";
 import { HERO_BULLETS } from "@/constants";
 import { HeroPreview } from "./HeroPreview";
 import type { HeroPreviewProps } from "./HeroPreview";
 import { getButtonClassName, TAG_FAMILY_CLASSES } from "@/utils";
 
 export const HeroSection = (props: HeroPreviewProps) => (
-  <section className="page-container py-8 md:py-14 xl:py-[72px] xl:pb-24">
-    <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-16">
-      <div className="flex flex-col gap-7">
+  <section className="page-container py-6 md:py-10 xl:py-12 xl:pb-16">
+    <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-y-0 xl:gap-x-16">
+      <div className="flex flex-col gap-7 lg:self-end">
         <Tag family="aqua" className="self-start">
           Wall paint visualizer
         </Tag>
@@ -22,33 +21,28 @@ export const HeroSection = (props: HeroPreviewProps) => (
         </p>
         <div className="flex flex-wrap gap-3">
           <a
-            href="#try"
-            className={`${getButtonClassName("primary", "lg", false)} max-md:flex-1`}
-          >
-            <BrushIcon />
-            Try it
-          </a>
-          <a
             href="#how"
             className={`${getButtonClassName("secondary", "lg", false)} max-md:flex-1`}
           >
             See how it works
           </a>
         </div>
-        <ul className="mt-2 flex flex-col gap-3">
-          {HERO_BULLETS.map(({ text, family, icon: Icon }) => (
-            <li key={text} className="flex items-center gap-3">
-              <span
-                className={`flex size-9 flex-none items-center justify-center rounded-[10px] ${TAG_FAMILY_CLASSES[family].tile} ${TAG_FAMILY_CLASSES[family].edge}`}
-              >
-                <Icon />
-              </span>
-              <span className="text-body-sm text-ink-soft">{text}</span>
-            </li>
-          ))}
-        </ul>
       </div>
-      <HeroPreview {...props} />
+      <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <HeroPreview {...props} />
+      </div>
+      <ul className="flex flex-col gap-3 lg:self-start lg:pt-9">
+        {HERO_BULLETS.map(({ text, family, icon: Icon }) => (
+          <li key={text} className="flex items-center gap-3">
+            <span
+              className={`flex size-9 flex-none items-center justify-center rounded-[10px] ${TAG_FAMILY_CLASSES[family].tile} ${TAG_FAMILY_CLASSES[family].edge}`}
+            >
+              <Icon />
+            </span>
+            <span className="text-body-sm text-ink-soft">{text}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 );

@@ -15,7 +15,7 @@ export const ColourLibrarySection = ({
   const { filter, colours, setFilter } = useColourFilter();
 
   return (
-    <section id="colours" className="page-container py-16 md:py-20 xl:py-24">
+    <section id="colours" className="page-container py-10 md:py-14 xl:py-16">
       <div className="flex flex-col items-start gap-5 md:flex-row md:items-end md:justify-between md:gap-8">
         <SectionHeading
           eyebrow="Colour library"
@@ -34,7 +34,7 @@ export const ColourLibrarySection = ({
               type="button"
               aria-pressed={filter === option}
               onClick={() => setFilter(option)}
-              className={`inline-flex h-9 cursor-pointer items-center overflow-hidden rounded-[10px] pr-4 pl-0 text-body-sm font-semibold before:mr-2 before:w-3 before:self-stretch focus-visible:shadow-ring focus-visible:outline-none ${
+              className={`inline-flex h-11cursor-pointer items-center overflow-hidden rounded-[10px] pr-4 pl-0 text-body-sm font-semibold before:mr-2 before:w-3 before:self-stretch focus-visible:shadow-ring focus-visible:outline-none ${
                 filter === option
                   ? "bg-brand-50 text-brand-800 shadow-[inset_0_0_0_2px_var(--color-brand-600)] before:bg-brand-600"
                   : "bg-surface text-ink-soft shadow-[inset_0_0_0_1.5px_var(--color-line)] before:bg-field hover:bg-linen"
@@ -45,7 +45,7 @@ export const ColourLibrarySection = ({
           ))}
         </div>
       </div>
-      <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6 xl:grid-cols-6">
+      <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6 xl:grid-cols-6 max-md:*:nth-[n+7]:hidden">
         {colours.map((colour) => (
           <ColourCard
             key={colour.id}
@@ -56,7 +56,7 @@ export const ColourLibrarySection = ({
         ))}
       </div>
       <p className="mt-5 text-caption text-ink-muted">
-        Sample colours and codes are shown for illustration.
+        Check the code with your paint shop before you buy.
       </p>
     </section>
   );

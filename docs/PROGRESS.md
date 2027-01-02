@@ -251,11 +251,11 @@ Pattern types (motif, wallpaper) stay fixed. An option that is still in use cann
 
 | # | Checkpoint | Status |
 |---|------------|--------|
-| 20.1 | Landing: demo higher, shorter page, 44px filter chips | pending |
-| 20.2 | Landing: remove "Try it" buttons, real library colours instead of sample ones | pending |
-| 20.3 | Meta description, Open Graph tags, social share image, `robots.txt`, sitemap | pending |
-| 20.4 | Preload the font; no 401 console error for logged-out visitors | pending |
-| 20.5 | Remove the "forgot password" line from `README.md` | pending |
+| 20.1 | Landing: demo higher, shorter page, 44px filter chips | done |
+| 20.2 | Landing: remove "Try it" buttons, real library colours instead of sample ones | done |
+| 20.3 | Meta description, `robots.txt`, sitemap (Open Graph and share image dropped by the owner) | done |
+| 20.4 | Preload the font; no 401 console error for logged-out visitors | done |
+| 20.5 | Remove the "forgot password" line from `README.md` | done |
 
 PLAN.md numbering differs: its Phase 6 (Admin) is Phase 8 here, its Phase 7 (Polish) is Phase 9.
 

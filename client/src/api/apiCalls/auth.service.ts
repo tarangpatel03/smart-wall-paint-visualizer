@@ -11,8 +11,9 @@ interface RegisterBody {
   password: string;
 }
 
-export const getMe = async (): Promise<PublicUser> =>
-  (await api.get<ApiResponse<PublicUser>>(API_ENDPOINTS.auth.me)).data.payload;
+export const getMe = async (): Promise<PublicUser | null> =>
+  (await api.get<ApiResponse<PublicUser | null>>(API_ENDPOINTS.auth.me)).data
+    .payload;
 
 export const login = async (values: LoginValues): Promise<PublicUser> =>
   (await api.post<ApiResponse<PublicUser>>(API_ENDPOINTS.auth.login, values))

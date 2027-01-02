@@ -13,15 +13,15 @@ export const StepCard = ({
 
   return (
     <ChipCard family={family} hole>
-      <div className="flex flex-col gap-3.5 py-7 pr-7 pl-[38px]">
+      <div className="flex flex-col gap-2 py-4 pr-4 pl-7 md:gap-3.5 md:py-7 md:pr-7 md:pl-[38px]">
         <div className="flex items-center gap-3.5">
           <span
-            className={`flex size-[52px] items-center justify-center rounded-2xl ${classes.tile} ${classes.edgeWide}`}
+            className={`flex size-11 items-center justify-center rounded-2xl md:size-[52px] ${classes.tile} ${classes.edgeWide}`}
           >
-            <Icon className="size-[26px]" />
+            <Icon className="size-[22px] md:size-[26px]" />
           </span>
           <span
-            className={`font-display text-[40px] leading-[44px] ${classes.ink}`}
+            className={`font-display text-[30px] leading-9 md:text-[40px] md:leading-[44px] ${classes.ink}`}
           >
             {number}
           </span>
