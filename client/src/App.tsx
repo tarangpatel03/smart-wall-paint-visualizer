@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import { Navigate, Route, Routes } from "react-router";
 
 import { useAuth } from "@/api";
 import { AdminLayout, Layout, ProtectedRoute } from "@/components/layout";
@@ -15,6 +15,7 @@ import ColourPreview from "@/pages/ColourPreview";
 import Dashboard from "@/pages/Dashboard";
 import HowToUse from "@/pages/HowToUse";
 import Landing from "@/pages/Landing";
+import Terms from "@/pages/Terms";
 import Upload from "@/pages/Upload";
 import WallSelection from "@/pages/WallSelection";
 
@@ -22,55 +23,36 @@ const App = () => {
   const { user } = useAuth();
 
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<Layout variant="public" />}>
-          <Route path={ROUTE_PATHS.auth} element={<Auth />} />
+    <Routes>
+      <Route element={<Layout variant="public" />}>
+        <Route path={ROUTE_PATHS.auth} element={<Auth />} />
+      </Route>
+      <Route element={<Layout variant={user ? "app" : "public"} />}>
+        <Route index element={<Landing />} />
+        <Route path={ROUTE_PATHS.howToUse} element={<HowToUse />} />
+        <Route path={ROUTE_PATHS.terms} element={<Terms />} />
+      </Route>
+      <Route element={<ProtectedRoute />}>
+        <Route element={<Layout variant="app" />}>
+          <Route path={ROUTE_PATHS.dashboard} element={<Dashboard />} />
+          <Route path={ROUTE_PATHS.upload} element={<Upload />} />
+          <Route path={ROUTE_PATHS.wallSelection} element={<WallSelection />} />
+          <Route path={ROUTE_PATHS.colourPreview} element={<ColourPreview />} />
+          <Route path={ROUTE_PATHS.colourLibrary} element={<ColourLibrary />} />
         </Route>
-        <Route element={<Layout variant={user ? "app" : "public"} />}>
-          <Route index element={<Landing />} />
-          <Route path={ROUTE_PATHS.howToUse} element={<HowToUse />} />
+      </Route>
+      <Route element={<ProtectedRoute adminOnly />}>
+        <Route element={<AdminLayout />}>
+          <Route path={ROUTE_PATHS.admin} element={<Admin />} />
+          <Route path={ROUTE_PATHS.adminColours} element={<AdminColours />} />
+          <Route path={ROUTE_PATHS.adminPatterns} element={<AdminPatterns />} />
+          <Route path={ROUTE_PATHS.adminUsers} element={<AdminUsers />} />
+          <Route path={ROUTE_PATHS.adminDesigns} element={<AdminDesigns />} />
+          <Route path={ROUTE_PATHS.adminSettings} element={<AdminSettings />} />
         </Route>
-        <Route element={<ProtectedRoute />}>
-          <Route element={<Layout variant="app" />}>
-            <Route path={ROUTE_PATHS.dashboard} element={<Dashboard />} />
-            <Route path={ROUTE_PATHS.upload} element={<Upload />} />
-            <Route
-              path={ROUTE_PATHS.wallSelection}
-              element={<WallSelection />}
-            />
-            <Route
-              path={ROUTE_PATHS.colourPreview}
-              element={<ColourPreview />}
-            />
-            <Route
-              path={ROUTE_PATHS.colourLibrary}
-              element={<ColourLibrary />}
-            />
-          </Route>
-        </Route>
-        <Route element={<ProtectedRoute adminOnly />}>
-          <Route element={<AdminLayout />}>
-            <Route path={ROUTE_PATHS.admin} element={<Admin />} />
-            <Route path={ROUTE_PATHS.adminColours} element={<AdminColours />} />
-            <Route
-              path={ROUTE_PATHS.adminPatterns}
-              element={<AdminPatterns />}
-            />
-            <Route path={ROUTE_PATHS.adminUsers} element={<AdminUsers />} />
-            <Route path={ROUTE_PATHS.adminDesigns} element={<AdminDesigns />} />
-            <Route
-              path={ROUTE_PATHS.adminSettings}
-              element={<AdminSettings />}
-            />
-          </Route>
-        </Route>
-        <Route
-          path="*"
-          element={<Navigate to={ROUTE_PATHS.landing} replace />}
-        />
-      </Routes>
-    </BrowserRouter>
+      </Route>
+      <Route path="*" element={<Navigate to={ROUTE_PATHS.landing} replace />} />
+    </Routes>
   );
 };
 

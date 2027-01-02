@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 import {
   Alert,
   Button,
@@ -7,6 +9,7 @@ import {
   TextField,
 } from "@/components/ui";
 import { SpinnerIcon } from "@/components/ui/icons";
+import { ROUTE_PATHS } from "@/constants";
 import { useRegisterForm } from "@/hooks";
 import { PasswordStrength } from "./PasswordStrength";
 import { RegisterSuccess } from "./RegisterSuccess";
@@ -95,8 +98,14 @@ export const RegisterForm = ({ onSwitchToLogin }: RegisterFormProps) => {
           onChange={handleTermsChange}
           error={errors.acceptedTerms}
         >
-          I agree to the{" "}
-          <b className="font-bold text-ink">Terms and Privacy notice</b>
+          I agree to the {/* A new tab, so the typed form is not lost. */}
+          <Link
+            to={ROUTE_PATHS.terms}
+            target="_blank"
+            className="rounded font-bold text-ink underline focus-visible:shadow-ring focus-visible:outline-none"
+          >
+            Terms and Privacy notice
+          </Link>
         </Checkbox>
         <Button
           type="submit"

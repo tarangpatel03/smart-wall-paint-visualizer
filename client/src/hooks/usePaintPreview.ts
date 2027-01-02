@@ -71,7 +71,6 @@ export const usePaintPreview = (projectId: string) => {
   const [favouriteError, setFavouriteError] = useState<string | null>(null);
   const [status, setStatus] = useState<PaintStatus>("idle");
   const [hasChanges, setHasChanges] = useState(false);
-  const [isLeaveOpen, setIsLeaveOpen] = useState(false);
 
   // "Saving…" stays until the save ends.
   useEffect(() => {
@@ -281,9 +280,10 @@ export const usePaintPreview = (projectId: string) => {
     setList("all");
   };
 
-  const save = async (onDone?: () => void) => {
+  // Tells whether the design was saved.
+  const save = async () => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) return false;
     setStatus("saving");
     const revision = revisionRef.current;
     try {
@@ -295,12 +295,12 @@ export const usePaintPreview = (projectId: string) => {
       });
     } catch {
       setStatus("saveFailed");
-      return;
+      return false;
     }
     const isUpToDate = revision === revisionRef.current;
     setHasChanges(!isUpToDate);
     setStatus(isUpToDate ? "saved" : "idle");
-    onDone?.();
+    return true;
   };
 
   const download = async () => {
@@ -363,13 +363,11 @@ export const usePaintPreview = (projectId: string) => {
     clearPatternFilters,
     status,
     hasChanges,
-    isLeaveOpen,
     setActiveId,
     setCompareMode,
     setSearch,
     setBrand,
     setList,
-    setIsLeaveOpen,
     addTrial,
     chooseColour,
     changeWallSettings,

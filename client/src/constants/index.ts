@@ -10,6 +10,7 @@ export * from "./dashboard.constant";
 export * from "./endpoint.constant";
 export * from "./howToUse.constant";
 export * from "./landing.constant";
+export * from "./legal.constant";
 export * from "./library.constant";
 export * from "./navigation.constant";
 export * from "./option.constant";

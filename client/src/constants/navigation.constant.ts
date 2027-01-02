@@ -10,6 +10,7 @@ export const ROUTE_PATHS = {
   colourPreview: "/colour-preview/:projectId",
   colourLibrary: "/colour-library",
   howToUse: "/how-to-use",
+  terms: "/terms",
   admin: "/admin",
   adminColours: "/admin/colours",
   adminPatterns: "/admin/patterns",
@@ -37,6 +38,10 @@ export const FOOTER_COLUMNS: FooterColumnItem[] = [
       { label: "How to Use", to: ROUTE_PATHS.howToUse },
     ],
   },
+  {
+    title: "Legal",
+    links: [{ label: "Terms and Privacy", to: ROUTE_PATHS.terms }],
+  },
 ];
 
 // Browser tab names. Pages not listed (the landing page) use the app's full name.
@@ -48,6 +53,7 @@ export const PAGE_TITLES: PageTitle[] = [
   { path: ROUTE_PATHS.colourPreview, title: "Paint preview" },
   { path: ROUTE_PATHS.colourLibrary, title: "Colour Library" },
   { path: ROUTE_PATHS.howToUse, title: "How to Use" },
+  { path: ROUTE_PATHS.terms, title: "Terms and Privacy" },
   { path: ROUTE_PATHS.admin, title: "Overview · Admin" },
   { path: ROUTE_PATHS.adminColours, title: "Colours · Admin" },
   { path: ROUTE_PATHS.adminPatterns, title: "Patterns · Admin" },

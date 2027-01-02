@@ -11,7 +11,7 @@ import {
   Toast,
 } from "@/components/ui";
 import { PAINT_TOAST_MESSAGES, PROJECT_STEPS, ROUTE_PATHS } from "@/constants";
-import { usePaintPreview } from "@/hooks";
+import { useLeaveWarning, usePaintPreview } from "@/hooks";
 import {
   CompareToggle,
   LeaveModal,
@@ -30,16 +30,12 @@ const ColourPreview = () => {
   const { walls } = paint;
   const editWallsPath = generatePath(ROUTE_PATHS.wallSelection, { projectId });
 
-  const goBack = () => navigate(editWallsPath);
+  const blocker = useLeaveWarning(paint.hasChanges);
 
-  const handleBack = () => {
-    if (paint.hasChanges) paint.setIsLeaveOpen(true);
-    else goBack();
-  };
-
-  const handleSaveAndLeave = () => {
-    paint.setIsLeaveOpen(false);
-    void paint.save(goBack);
+  // On a failed save the popup closes, so the user sees why they are still here.
+  const handleSaveAndLeave = async () => {
+    if (await paint.save()) blocker.proceed?.();
+    else blocker.reset?.();
   };
 
   // Without a visible wall there is nothing to paint.
@@ -128,7 +124,7 @@ const ColourPreview = () => {
           status={paint.status}
           hasChanges={paint.hasChanges}
           isReady={paint.isReady}
-          onBack={handleBack}
+          onBack={() => navigate(editWallsPath)}
           onDownload={paint.download}
           onSave={() => void paint.save()}
         />
@@ -151,12 +147,12 @@ const ColourPreview = () => {
 
       {renderWorkspace()}
 
-      {paint.isLeaveOpen && (
+      {blocker.state === "blocked" && (
         <LeaveModal
-          isReady={paint.isReady}
-          onLeave={goBack}
-          onKeepEditing={() => paint.setIsLeaveOpen(false)}
-          onSaveAndLeave={handleSaveAndLeave}
+          isReady={paint.isReady && paint.status !== "saving"}
+          onLeave={blocker.proceed}
+          onKeepEditing={blocker.reset}
+          onSaveAndLeave={() => void handleSaveAndLeave()}
         />
       )}
       {paint.favouriteError ? (
