@@ -37,7 +37,12 @@ export const LibraryColourCard = ({
         </span>
         <span className="text-caption text-ink-muted">{colour.brand}</span>
         <span className="mt-1.5 flex flex-wrap gap-1">
-          {colour.finishes.map((finish) => (
+          {[
+            ...colour.finishes.slice(0, 2),
+            ...(colour.finishes.length > 2
+              ? [`+${colour.finishes.length - 2}`]
+              : []),
+          ].map((finish) => (
             <span
               key={finish}
               className="rounded-md bg-linen px-1.5 py-0.5 text-caption font-semibold text-ink-soft"

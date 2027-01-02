@@ -7,6 +7,7 @@ import { useOptionLists } from "@/hooks";
 import type { ColourBrand, ColourCategory, ColourFamily } from "@shared";
 
 import type { FinishName, LibraryFilters } from "@/types";
+import { FilterGroup } from "./FilterGroup";
 
 export interface FilterPanelProps {
   filters: LibraryFilters;
@@ -44,7 +45,7 @@ export const FilterPanel = ({
   const { brands, families, categories } = useOptionLists();
 
   const content = (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-1">
       <div className="flex items-center justify-between">
         <h2 className="flex items-center gap-2 font-display text-h5 font-normal">
           Filters
@@ -77,8 +78,11 @@ export const FilterPanel = ({
         </div>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <span className="text-body-sm font-bold">Brand</span>
+      <FilterGroup
+        title="Brand"
+        activeCount={filters.brand ? 1 : 0}
+        isInitiallyOpen
+      >
         <div className="relative">
           <button
             type="button"
@@ -120,11 +124,10 @@ export const FilterPanel = ({
             </DropdownPanel>
           )}
         </div>
-      </div>
+      </FilterGroup>
 
       {categories.length > 0 && (
-        <div className="flex flex-col gap-2">
-          <span className="text-body-sm font-bold">Category</span>
+        <FilterGroup title="Category" activeCount={filters.categories.length}>
           <div className="flex flex-wrap gap-2">
             {categories.map((category) => (
               <button
@@ -138,11 +141,10 @@ export const FilterPanel = ({
               </button>
             ))}
           </div>
-        </div>
+        </FilterGroup>
       )}
 
-      <div className="flex flex-col gap-2">
-        <span className="text-body-sm font-bold">Finish</span>
+      <FilterGroup title="Finish" activeCount={filters.finishes.length}>
         <div className="flex flex-wrap gap-2">
           {LIBRARY_FINISHES.map((finish) => (
             <button
@@ -156,11 +158,13 @@ export const FilterPanel = ({
             </button>
           ))}
         </div>
-      </div>
+      </FilterGroup>
 
       {families.length > 0 && (
-        <div className="flex flex-col gap-2">
-          <span className="text-body-sm font-bold">Colour family</span>
+        <FilterGroup
+          title="Colour family"
+          activeCount={filters.families.length}
+        >
           <div className="flex flex-wrap gap-2">
             {families.map(({ name: family, dotHex }) => (
               <button
@@ -179,7 +183,7 @@ export const FilterPanel = ({
               </button>
             ))}
           </div>
-        </div>
+        </FilterGroup>
       )}
     </div>
   );

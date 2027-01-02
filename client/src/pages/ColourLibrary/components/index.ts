@@ -1,6 +1,7 @@
 export * from "./ActiveFilters";
 export * from "./ColourDetail";
 export * from "./ColourGrid";
+export * from "./FilterGroup";
 export * from "./FilterPanel";
 export * from "./LibraryColourCard";
 export * from "./LibraryHero";

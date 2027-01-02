@@ -234,8 +234,8 @@ Pattern types (motif, wallpaper) stay fixed. An option that is still in use cann
 | 18.3 | Paint: no nested scroll in the side panel, Save and Download always visible | done |
 | 18.4 | Upload: "Project name" above the Continue button; file types text does not change on load | done |
 | 18.5 | Dashboard: colour dot tooltips, swatches or a button in empty "Favourite colours", one disclaimer only | done |
-| 18.6 | Library: collapsible filter groups, active filter chips with "Clear all", fewer finish tags on cards | pending |
-| 18.7 | Guest header shows "Colour Library" like the footer | pending |
+| 18.6 | Library: collapsible filter groups, active filter chips with "Clear all", fewer finish tags on cards | done |
+| 18.7 | Guest header shows "Colour Library" like the footer | done |
 | 18.8 | Empty name messages: admin "Manage options" Add and Dashboard rename | pending |
 | 18.9 | Admin Settings: "Reset" keeps WebP (defaults include it, or return to saved settings) | pending |
 

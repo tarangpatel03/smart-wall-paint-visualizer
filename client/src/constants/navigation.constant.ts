@@ -21,6 +21,7 @@ export const ROUTE_PATHS = {
 
 export const PUBLIC_NAV_LINKS: NavLinkItem[] = [
   { label: "Home", to: ROUTE_PATHS.landing, end: true },
+  { label: "Colour Library", to: ROUTE_PATHS.colourLibrary },
   { label: "How to Use", to: ROUTE_PATHS.howToUse },
 ];
 
