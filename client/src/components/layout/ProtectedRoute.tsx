@@ -1,7 +1,7 @@
 import { Navigate, Outlet, useLocation } from "react-router";
 
 import { useAuth } from "@/api";
-import { SpinnerIcon } from "@/components/ui/icons";
+import { PaintDropLoader } from "@/components/ui";
 import { ROUTE_PATHS } from "@/constants";
 
 export interface ProtectedRouteProps {
@@ -13,15 +13,7 @@ export const ProtectedRoute = ({ adminOnly }: ProtectedRouteProps) => {
   const location = useLocation();
 
   if (isLoading)
-    return (
-      <div
-        role="status"
-        aria-label="Loading"
-        className="flex min-h-screen items-center justify-center text-brand-700"
-      >
-        <SpinnerIcon className="size-8" />
-      </div>
-    );
+    return <PaintDropLoader label="Loading…" className="min-h-screen" />;
   if (!user)
     return (
       <Navigate

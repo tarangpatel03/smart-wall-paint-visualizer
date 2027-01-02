@@ -47,7 +47,7 @@ export const AdminSelect = <T extends string>({
           <div
             role="listbox"
             aria-label={label}
-            className="absolute top-14 left-0 z-30 flex max-h-80 w-full min-w-[200px] flex-col gap-0.5 overflow-y-auto rounded-2xl bg-surface p-1.5 shadow-md ring-1 ring-line"
+            className="absolute top-14 left-0 z-30 flex max-h-80 w-full min-w-[200px] flex-col gap-0.5 overflow-y-auto rounded-2xl bg-surface p-1.5 shadow-md ring-1 ring-line origin-top enter-pop"
           >
             {options.map((option) => (
               <button

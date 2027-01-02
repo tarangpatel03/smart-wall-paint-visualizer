@@ -37,7 +37,7 @@ export const ConfirmModal = ({
       </Button>
       <Button
         onClick={onConfirm}
-        className="bg-error text-white shadow-none hover:bg-error/90"
+        className="bg-error text-white shadow-none hover:bg-error/90 not-disabled:active:bg-error!"
       >
         {confirmLabel}
       </Button>

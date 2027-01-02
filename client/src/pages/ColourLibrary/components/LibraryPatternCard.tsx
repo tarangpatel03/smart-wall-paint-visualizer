@@ -16,7 +16,7 @@ export const LibraryPatternCard = ({
   isSaving,
   onToggleFavourite,
 }: LibraryPatternCardProps) => (
-  <div className="relative overflow-hidden rounded-2xl bg-surface shadow-sm">
+  <div className="relative overflow-hidden rounded-2xl bg-surface shadow-sm lift">
     <img
       src={pattern.imageUrl}
       alt=""

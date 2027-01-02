@@ -12,9 +12,7 @@ export interface SkeletonProps {
   rounded?: keyof typeof ROUNDED_CLASSES;
 }
 
-// One pulsing placeholder box. Combine several to build any loading layout.
+// One shimmering placeholder box. Combine several to build any loading layout.
 export const Skeleton = ({ className = "", rounded = "sm" }: SkeletonProps) => (
-  <div
-    className={`animate-pulse bg-linen ${ROUNDED_CLASSES[rounded]} ${className}`}
-  />
+  <div className={`shimmer${ROUNDED_CLASSES[rounded]} ${className}`} />
 );

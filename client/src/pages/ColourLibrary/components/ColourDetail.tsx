@@ -45,13 +45,13 @@ export const ColourDetail = ({
         aria-label="Close details"
         tabIndex={-1}
         onClick={onClose}
-        className="absolute inset-0 cursor-default bg-ink/45"
+        className="absolute inset-0 cursor-default bg-ink/45 enter-fade"
       />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="colour-detail-title"
-        className="relative flex max-h-[92vh] w-full flex-col overflow-y-auto rounded-t-3xl bg-surface shadow-lg sm:max-w-[480px] sm:rounded-3xl"
+        className="relative flex max-h-[92vh] w-full flex-col overflow-y-auto rounded-t-3xl bg-surface shadow-lg sm:max-w-[480px] sm:rounded-3xl max-sm:enter-sheet sm:enter-pop"
       >
         <ColourBlock
           hex={colour.hex}

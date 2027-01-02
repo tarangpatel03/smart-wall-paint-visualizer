@@ -17,10 +17,10 @@ export const ColourCard = ({
     href="#try"
     aria-label={`Try ${colour.name} on the wall`}
     onClick={() => onSelect(colour.id)}
-    className={`relative flex flex-col overflow-hidden rounded-2xl bg-surface transition focus-visible:shadow-ring focus-visible:outline-none ${
+    className={`relative flex flex-col overflow-hidden rounded-2xl bg-surface focus-visible:shadow-ring focus-visible:outline-none ${
       isSelected
         ? "shadow-[0_0_0_2px_var(--color-brand-600),var(--shadow-md)]"
-        : "shadow-sm hover:-translate-y-0.5 hover:shadow-md"
+        : "shadow-sm lift"
     }`}
   >
     {isSelected && (

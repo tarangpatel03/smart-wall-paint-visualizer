@@ -36,7 +36,9 @@ export const WallListSheet = ({ wallCount, children }: WallListSheetProps) => {
         </span>
       </button>
       {isOpen && (
-        <div className="max-h-[50vh] overflow-y-auto px-4 pb-4">{children}</div>
+        <div className="max-h-[50vh] overflow-y-auto px-4 pb-4 enter-fade">
+          {children}
+        </div>
       )}
     </div>
   );

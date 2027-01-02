@@ -36,10 +36,10 @@ export const TrialTabs = ({
             role="tab"
             aria-selected={isActive}
             onClick={() => onSelect(trial.id)}
-            className={`flex h-11 flex-none cursor-pointer items-center gap-2 rounded-xl px-4 text-[15px] font-bold focus-visible:shadow-ring focus-visible:outline-none ${
+            className={`flex h-11 flex-none cursor-pointer items-center gap-2 rounded-xl px-4 text-[15px] font-bold press focus-visible:shadow-ring focus-visible:outline-none ${
               isActive
-                ? "bg-brand-600 text-white shadow-[inset_0_-3px_0_var(--color-brand-800)]"
-                : "bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field),inset_0_-3px_0_var(--color-line)] hover:bg-linen"
+                ? "bg-brand-600 text-white shadow-[inset_0_-3px_0_var(--color-brand-800)] not-disabled:active:bg-brand-800 not-disabled:active:shadow-none"
+                : "bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field),inset_0_-3px_0_var(--color-line)] hover:bg-linen not-disabled:active:bg-line not-disabled:active:shadow-[inset_0_0_0_1.5px_var(--color-field)]"
             }`}
           >
             <span className="flex -space-x-1">
@@ -61,7 +61,7 @@ export const TrialTabs = ({
       <button
         type="button"
         onClick={onAdd}
-        className="flex h-11 flex-none cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[15px] font-bold text-brand-700 hover:bg-brand-50 focus-visible:shadow-ring focus-visible:outline-none"
+        className="flex h-11 flex-none cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[15px] font-bold text-brand-700 press hover:bg-brand-50 not-disabled:active:bg-brand-100 focus-visible:shadow-ring focus-visible:outline-none"
       >
         <Plus className="size-5" />
         New trial

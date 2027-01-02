@@ -1,16 +1,17 @@
 import type { ButtonSize, ButtonVariant } from "@/types";
 
 const BASE_CLASSES =
-  "inline-flex flex-none cursor-pointer items-center justify-center gap-2 whitespace-nowrap font-bold transition-colors focus-visible:shadow-ring focus-visible:outline-none";
+  "inline-flex flex-none cursor-pointer items-center justify-center gap-2 whitespace-nowrap font-bold press focus-visible:shadow-ring focus-visible:outline-none";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-600 text-white shadow-[inset_0_-3px_0_var(--color-brand-800)] hover:bg-brand-700",
+    "bg-brand-600 text-white shadow-[inset_0_-3px_0_var(--color-brand-800)] hover:bg-brand-700 not-disabled:active:bg-brand-800 not-disabled:active:shadow-none",
   secondary:
-    "bg-clay-100 text-clay-800 shadow-[inset_0_-3px_0_var(--color-clay-200)] hover:bg-clay-200",
+    "bg-clay-100 text-clay-800 shadow-[inset_0_-3px_0_var(--color-clay-200)] hover:bg-clay-200 not-disabled:active:bg-clay-300 not-disabled:active:shadow-none",
   outline:
-    "bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field),inset_0_-3px_0_var(--color-line)] hover:bg-linen",
-  ghost: "bg-transparent text-brand-700 hover:bg-brand-50",
+    "bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field),inset_0_-3px_0_var(--color-line)] hover:bg-linen not-disabled:active:bg-line not-disabled:active:shadow-[inset_0_0_0_1.5px_var(--color-field)]",
+  ghost:
+    "bg-transparent text-brand-700 hover:bg-brand-50 not-disabled:active:bg-brand-100",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

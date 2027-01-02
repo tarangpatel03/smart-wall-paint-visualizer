@@ -7,6 +7,7 @@ import {
   ConfirmModal,
   EmptyState,
   HighlightWord,
+  PaintDropLoader,
   ProjectHeader,
   Skeleton,
   Toast,
@@ -40,7 +41,15 @@ const WallSelection = () => {
 
   const renderEditor = () => {
     if (selection.isLoading)
-      return <Skeleton className="aspect-[8/5] w-full" rounded="lg" />;
+      return (
+        <div className="relative">
+          <Skeleton className="aspect-[8/5] w-full" rounded="lg" />
+          <PaintDropLoader
+            label="Loading your photo…"
+            className="absolute inset-0"
+          />
+        </div>
+      );
     if (selection.isError || !project)
       return (
         <EmptyState

@@ -257,6 +257,36 @@ Pattern types (motif, wallpaper) stay fixed. An option that is still in use cann
 | 20.4 | Preload the font; no 401 console error for logged-out visitors | done |
 | 20.5 | Remove the "forgot password" line from `README.md` | done |
 
+### Phases 21 to 23: UI animations
+
+### Phase 21: Basics (done)
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 21.1 | Button press | done |
+| 21.2 | Card hover lift and tilt | done |
+| 21.3 | Modal, sheet and dropdown entrance | done |
+| 21.4 | Toast slide-up | done |
+| 21.5 | Skeleton shimmer and paint-drop loader | done |
+
+### Phase 22: Feedback
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 22.1 | Favourite heart pop | |
+| 22.2 | Step bar fill | |
+| 22.3 | Upload drop zone on drag-over | |
+| 22.4 | Field shake on error | |
+| 22.5 | FAQ slide open | |
+
+### Phase 23: Delight
+
+| # | Checkpoint | Status |
+|---|------------|--------|
+| 23.1 | Landing sections fade up on scroll | |
+| 23.2 | Before/After slider sweep on load | |
+| 23.3 | Admin stats count up and charts grow in | |
+
 PLAN.md numbering differs: its Phase 6 (Admin) is Phase 8 here, its Phase 7 (Polish) is Phase 9.
 
 ## Decisions

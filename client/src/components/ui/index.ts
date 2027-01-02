@@ -19,6 +19,7 @@ export * from "./ManageOptionsModal";
 export * from "./MenuLink";
 export * from "./Modal";
 export * from "./OptionRow";
+export * from "./PaintDropLoader";
 export * from "./PasswordField";
 export * from "./PatternStyleSelect";
 export * from "./ProjectHeader";

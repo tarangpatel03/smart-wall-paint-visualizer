@@ -33,10 +33,10 @@ export const AdjustControls = ({
             aria-pressed={finish.name === settings.finish}
             disabled={!isAvailable}
             onClick={() => onChange({ finish: finish.name })}
-            className={`h-11 cursor-pointer rounded-xl text-[15px] font-bold focus-visible:shadow-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${
+            className={`h-11 cursor-pointer rounded-xl text-[15px] font-bold press focus-visible:shadow-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${
               finish.name === settings.finish
-                ? "bg-brand-600 text-white shadow-[inset_0_-3px_0_var(--color-brand-800)]"
-                : "bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field),inset_0_-3px_0_var(--color-line)] hover:bg-linen"
+                ? "bg-brand-600 text-white shadow-[inset_0_-3px_0_var(--color-brand-800)] not-disabled:active:bg-brand-800 not-disabled:active:shadow-none"
+                : "bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field),inset_0_-3px_0_var(--color-line)] hover:bg-linen not-disabled:active:bg-line not-disabled:active:shadow-[inset_0_0_0_1.5px_var(--color-field)]"
             }`}
           >
             {finish.name}

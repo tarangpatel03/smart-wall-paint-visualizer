@@ -20,7 +20,7 @@ export const LibraryColourCard = ({
   onOpen,
   onToggleFavourite,
 }: LibraryColourCardProps) => (
-  <div className="relative overflow-hidden rounded-2xl bg-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+  <div className="relative overflow-hidden rounded-2xl bg-surface shadow-sm lift">
     <button
       type="button"
       aria-label={`${colour.name}, ${colour.code}. Open details`}

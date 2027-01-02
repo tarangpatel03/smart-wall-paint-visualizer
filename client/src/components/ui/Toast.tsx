@@ -18,7 +18,10 @@ export const Toast = ({
     role="status"
     className={`fixed inset-x-4 bottom-6 z-50 flex justify-center ${isRaised ? "max-lg:bottom-24" : ""}`}
   >
-    <div className="flex w-full max-w-[460px] items-center gap-3 rounded-2xl bg-ink px-4 py-3 text-body-sm font-medium text-white shadow-lg">
+    <div
+      key={message}
+      className="flex w-full max-w-[460px] items-center gap-3 rounded-2xl bg-ink px-4 py-3 text-body-sm font-medium text-white shadow-lg enter-toast"
+    >
       <Check className="size-4 flex-none text-butter stroke-3" />
       <span>{message}</span>
       {onUndo && (

@@ -22,7 +22,7 @@ const MODES: { value: CompareMode; label: string }[] = [
 ];
 
 const ICON_BUTTON_CLASSES =
-  "flex size-11 flex-none cursor-pointer items-center justify-center rounded-xl bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field),inset_0_-3px_0_var(--color-line)] hover:bg-linen focus-visible:shadow-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50";
+  "flex size-11 flex-none cursor-pointer items-center justify-center rounded-xl bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field),inset_0_-3px_0_var(--color-line)] press hover:bg-linen not-disabled:active:bg-line not-disabled:active:shadow-[inset_0_0_0_1.5px_var(--color-field)] focus-visible:shadow-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50";
 
 // Before, compare and after switch plus the zoom controls. Above the photo, except on phones,
 // where `contents` lets the parent column place the zoom row below it.

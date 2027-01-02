@@ -43,7 +43,7 @@ export const DesignCard = ({
 
   return (
     <div className="relative">
-      <ChipCard family={getCardTint(design.id)} hole>
+      <ChipCard family={getCardTint(design.id)} hole className="lift">
         <Link
           to={path}
           aria-label={`Open ${design.name}`}

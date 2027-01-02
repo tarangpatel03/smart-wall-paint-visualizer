@@ -6,6 +6,7 @@ import {
   ButtonLink,
   EmptyState,
   HighlightWord,
+  PaintDropLoader,
   ProjectHeader,
   Skeleton,
   Toast,
@@ -47,7 +48,15 @@ const ColourPreview = () => {
 
   const renderWorkspace = () => {
     if (paint.isProjectLoading)
-      return <Skeleton className="aspect-[8/5] w-full" rounded="lg" />;
+      return (
+        <div className="relative">
+          <Skeleton className="aspect-[8/5] w-full" rounded="lg" />
+          <PaintDropLoader
+            label="Mixing your colours…"
+            className="absolute inset-0"
+          />
+        </div>
+      );
     if (paint.isProjectError || !paint.project)
       return (
         <EmptyState

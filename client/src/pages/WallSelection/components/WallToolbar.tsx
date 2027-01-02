@@ -14,7 +14,7 @@ export interface WallToolbarProps {
 }
 
 const BUTTON_CLASSES =
-  "inline-flex cursor-pointer items-center justify-center rounded-xl font-bold focus-visible:shadow-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex cursor-pointer items-center justify-center rounded-xl font-bold press focus-visible:shadow-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50";
 
 // Icon over label on phones, side by side from sm up.
 const TOOL_CLASSES =
@@ -23,10 +23,10 @@ const TOOL_CLASSES =
 const ZOOM_CLASSES = "size-11 flex-none";
 
 const IDLE_CLASSES =
-  "bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field),inset_0_-3px_0_var(--color-line)] hover:bg-linen";
+  "bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-field),inset_0_-3px_0_var(--color-line)] hover:bg-linen not-disabled:active:bg-line not-disabled:active:shadow-[inset_0_0_0_1.5px_var(--color-field)]";
 
 const ACTIVE_CLASSES =
-  "bg-brand-600 text-white shadow-[inset_0_-3px_0_var(--color-brand-800)]";
+  "bg-brand-600 text-white shadow-[inset_0_-3px_0_var(--color-brand-800)] not-disabled:active:bg-brand-800 not-disabled:active:shadow-none";
 
 export const WallToolbar = ({
   tool,

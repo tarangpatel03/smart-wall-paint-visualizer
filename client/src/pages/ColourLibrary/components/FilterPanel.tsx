@@ -203,13 +203,13 @@ export const FilterPanel = ({
         aria-label="Close filters"
         tabIndex={-1}
         onClick={onClose}
-        className="absolute inset-0 cursor-default bg-ink/45"
+        className="absolute inset-0 cursor-default bg-ink/45 enter-fade"
       />
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Filters"
-        className="relative flex max-h-[85vh] w-full flex-col gap-4 overflow-y-auto rounded-t-3xl bg-surface p-5 shadow-sheet"
+        className="relative flex max-h-[85vh] w-full flex-col gap-4 overflow-y-auto rounded-t-3xl bg-surface p-5 shadow-sheet enter-sheet"
       >
         {content}
         <Button size="lg" onClick={onClose}>

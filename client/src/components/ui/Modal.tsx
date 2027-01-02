@@ -31,7 +31,7 @@ export const Modal = ({
     role: isAlert ? "alertdialog" : "dialog",
     "aria-modal": true,
     "aria-labelledby": titleId,
-    className: `relative flex max-h-full w-full flex-col gap-3.5 overflow-y-auto rounded-3xl bg-surface p-6 shadow-lg ${widthClassName}`,
+    className: `relative flex max-h-full w-full flex-col gap-3.5 overflow-y-auto rounded-3xl bg-surface p-6 shadow-lg enter-pop ${widthClassName}`,
     children,
   };
 
@@ -42,7 +42,7 @@ export const Modal = ({
         aria-label="Close dialog"
         tabIndex={-1}
         onClick={onClose}
-        className="absolute inset-0 cursor-default bg-ink/45"
+        className="absolute inset-0 cursor-default bg-ink/45 enter-fade"
       />
       {onSubmit ? (
         <form {...containerProps} onSubmit={onSubmit} />

@@ -51,7 +51,7 @@ export const DesignCardMenu = ({
     />
     <div
       role="menu"
-      className="absolute right-2 bottom-14 z-30 flex w-48 flex-col gap-0.5 rounded-2xl bg-surface p-1.5 shadow-md ring-1 ring-line"
+      className="absolute right-2 bottom-14 z-30 flex w-48 flex-col gap-0.5 rounded-2xl bg-surface p-1.5 shadow-md ring-1 ring-line origin-bottom-right enter-pop"
     >
       <Link
         to={openPath}

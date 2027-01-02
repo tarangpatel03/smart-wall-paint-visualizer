@@ -39,7 +39,7 @@ export const FavouriteColours = ({ colours }: FavouriteColoursProps) => (
             key={colour.id}
             to={ROUTE_PATHS.colourLibrary}
             aria-label={`${colour.name}, ${colour.code}`}
-            className="flex flex-col overflow-hidden rounded-2xl bg-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:shadow-ring focus-visible:outline-none"
+            className="flex flex-col overflow-hidden rounded-2xl bg-surface shadow-sm lift focus-visible:shadow-ring focus-visible:outline-none"
           >
             <ColourBlock
               hex={colour.hex}

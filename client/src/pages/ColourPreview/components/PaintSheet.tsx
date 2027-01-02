@@ -43,7 +43,7 @@ export const PaintSheet = ({
         </span>
       </button>
       {isOpen && (
-        <div className="max-h-[55vh] overflow-y-auto px-4 pb-4">
+        <div className="max-h-[55vh] overflow-y-auto px-4 pb-4 enter-fade">
           <PaintPanel
             walls={walls}
             paint={paint}

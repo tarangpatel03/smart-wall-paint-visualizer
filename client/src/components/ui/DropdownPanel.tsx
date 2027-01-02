@@ -22,7 +22,7 @@ export const DropdownPanel = ({
     />
     <div
       role="menu"
-      className={`absolute top-14 right-0 z-30 flex flex-col gap-0.5 rounded-2xl bg-surface p-1.5 shadow-md ring-1 ring-line ${widthClassName}`}
+      className={`absolute top-14 right-0 z-30 flex flex-col gap-0.5 rounded-2xl bg-surface p-1.5 shadow-md ring-1 ring-line origin-top-right enter-pop ${widthClassName}`}
     >
       {children}
     </div>
