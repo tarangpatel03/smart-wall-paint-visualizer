@@ -3,7 +3,7 @@ import type { AppSettings } from "@shared";
 import type { SaveSettingsDto } from "./dto/index.js";
 import { findSettings, upsertSettings } from "./settings.repository.js";
 
-// Used until an admin saves. The client has the same values for Reset.
+// Used until an admin saves. The client has the same values while it loads.
 const DEFAULT_SETTINGS: AppSettings = {
   appName: "Tonal",
   maxUploadMb: 10,

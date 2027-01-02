@@ -15,6 +15,7 @@ export const useManageOptions = (types: OptionType[]) => {
   const [form, setForm] = useState(EMPTY_FORM);
   const [editId, setEditId] = useState<string | null>(null);
   const [removeId, setRemoveId] = useState<string | null>(null);
+  const [isNameMissing, setIsNameMissing] = useState(false);
 
   const isBusy = saveMutation.isPending || deleteMutation.isPending;
 
@@ -28,13 +29,16 @@ export const useManageOptions = (types: OptionType[]) => {
     setForm(EMPTY_FORM);
     setEditId(null);
     setRemoveId(null);
+    setIsNameMissing(false);
   };
 
   const saveOption = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const name = form.name.trim();
-    if (!name || isBusy) return;
+    if (isBusy) return;
     clearErrors();
+    setIsNameMissing(!name);
+    if (!name) return;
     try {
       await saveMutation.mutateAsync({
         id: editId,
@@ -60,13 +64,16 @@ export const useManageOptions = (types: OptionType[]) => {
     editId,
     removeId,
     isBusy,
+    isNameMissing,
     error: saveMutation.error?.message ?? deleteMutation.error?.message,
     chooseType: (next: OptionType) => {
       setType(next);
       resetForm();
     },
-    updateForm: (changes: Partial<typeof EMPTY_FORM>) =>
-      setForm((current) => ({ ...current, ...changes })),
+    updateForm: (changes: Partial<typeof EMPTY_FORM>) => {
+      if (changes.name !== undefined) setIsNameMissing(false);
+      setForm((current) => ({ ...current, ...changes }));
+    },
     openEdit: (option: ListOption) => {
       resetForm();
       setEditId(option.id);

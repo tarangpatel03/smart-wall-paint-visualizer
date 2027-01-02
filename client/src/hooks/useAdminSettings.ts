@@ -64,7 +64,8 @@ export const useAdminSettings = () => {
     hideToast();
     saveMutation.reset();
     setHasTried(false);
-    setDraft(toSettingsForm(DEFAULT_APP_SETTINGS));
+    // Back to the saved settings.
+    setDraft(null);
   };
 
   return {

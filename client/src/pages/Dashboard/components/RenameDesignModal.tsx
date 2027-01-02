@@ -21,10 +21,12 @@ export const RenameDesignModal = ({
   isSaving,
 }: RenameDesignModalProps) => {
   const [value, setValue] = useState(title);
+  const [isNameMissing, setIsNameMissing] = useState(false);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    onSave(value);
+    if (value.trim()) onSave(value);
+    else setIsNameMissing(true);
   };
 
   return (
@@ -43,16 +45,19 @@ export const RenameDesignModal = ({
         id="design-name"
         label="Design name"
         value={value}
-        error={error}
+        error={isNameMissing ? "Enter a name." : error}
         maxLength={60}
         autoFocus
-        onChange={(event) => setValue(event.target.value)}
+        onChange={(event) => {
+          setValue(event.target.value);
+          setIsNameMissing(false);
+        }}
       />
       <div className="mt-2.5 flex justify-end gap-2.5">
         <Button variant="outline" onClick={onClose}>
           Cancel
         </Button>
-        <Button type="submit" disabled={isSaving || !value.trim()}>
+        <Button type="submit" disabled={isSaving}>
           {isSaving && <SpinnerIcon />}
           Save name
         </Button>

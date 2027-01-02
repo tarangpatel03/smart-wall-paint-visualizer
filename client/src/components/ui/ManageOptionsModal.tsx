@@ -85,6 +85,7 @@ export const ManageOptionsModal = ({
             label={state.editId ? "Rename" : "New name"}
             maxLength={OPTION_NAME_MAX}
             value={state.form.name}
+            error={state.isNameMissing ? "Enter a name." : undefined}
             onChange={(event) => state.updateForm({ name: event.target.value })}
           />
           {state.type === "family" && (
@@ -114,10 +115,7 @@ export const ManageOptionsModal = ({
             Cancel
           </Button>
         )}
-        <Button
-          type="submit"
-          disabled={!state.form.name.trim() || state.isBusy}
-        >
+        <Button type="submit" disabled={state.isBusy}>
           {state.editId ? "Save" : "Add"}
         </Button>
       </div>
