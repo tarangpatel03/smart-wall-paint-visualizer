@@ -6,6 +6,8 @@ export interface StepProgressProps {
   steps: string[];
   // Zero-based index of the current step.
   currentIndex: number;
+  // Smaller steps with short connectors, to sit beside a heading.
+  isCompact?: boolean;
 }
 
 const getConnectorClasses = (index: number, currentIndex: number) => {
@@ -29,17 +31,21 @@ const getNumberClasses = (index: number, currentIndex: number) => {
   return "bg-linen text-ink-soft";
 };
 
-export const StepProgress = ({ steps, currentIndex }: StepProgressProps) => (
+export const StepProgress = ({
+  steps,
+  currentIndex,
+  isCompact = false,
+}: StepProgressProps) => (
   <nav aria-label="Progress">
-    <div className="hidden w-full items-center md:flex">
+    <div className={`hidden items-center md:flex ${isCompact ? "" : "w-full"}`}>
       {steps.map((step, index) => (
         <Fragment key={step}>
           <span
             aria-current={index === currentIndex ? "step" : undefined}
-            className={`inline-flex h-12 flex-none items-center gap-2.5 rounded-[14px] pr-[18px] pl-1.5 text-[15px] leading-5 font-bold ${getStepClasses(index, currentIndex)}`}
+            className={`inline-flex flex-none items-center font-bold ${isCompact ? "h-9 gap-2 rounded-xl pr-3 pl-1 text-body-sm" : "h-12 gap-2.5 rounded-[14px] pr-[18px] pl-1.5 text-[15px] leading-5"} ${getStepClasses(index, currentIndex)}`}
           >
             <span
-              className={`inline-flex size-9 items-center justify-center rounded-[10px] font-display text-lg leading-none font-normal ${getNumberClasses(index, currentIndex)}`}
+              className={`inline-flex items-center justify-center font-display leading-none font-normal ${isCompact ? "size-7 rounded-lg text-body" : "size-9 rounded-[10px] text-lg"} ${getNumberClasses(index, currentIndex)}`}
             >
               {index < currentIndex ? (
                 <Check className="size-4 stroke-3" />
@@ -51,7 +57,7 @@ export const StepProgress = ({ steps, currentIndex }: StepProgressProps) => (
           </span>
           {index < steps.length - 1 && (
             <span
-              className={`mx-[-2px] h-2 min-w-5 flex-1 rounded-full ${getConnectorClasses(index, currentIndex)}`}
+              className={`mx-[-2px] rounded-full ${isCompact ? "h-1.5 w-5" : "h-2 min-w-5 flex-1"} ${getConnectorClasses(index, currentIndex)}`}
             />
           )}
         </Fragment>

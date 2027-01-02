@@ -15,6 +15,8 @@ export interface PaintActionBarProps {
   onBack: () => void;
   onDownload: () => void;
   onSave: () => void;
+  // Footer of the side panel, which has its own "Edit walls" link instead of Back.
+  isPanel?: boolean;
 }
 
 export const PaintActionBar = ({
@@ -25,18 +27,27 @@ export const PaintActionBar = ({
   onBack,
   onDownload,
   onSave,
+  isPanel = false,
 }: PaintActionBarProps) => {
   const isBusy = status === "saving";
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <Button variant="outline" onClick={onBack}>
-        <ArrowLeft className="size-5" />
-        Back
-      </Button>
+    <div
+      className={`flex flex-wrap items-center gap-3 ${
+        isPanel
+          ? "justify-end border-t-[1.5px] border-line px-4 py-3"
+          : "sticky bottom-0 z-20 -mx-5 border-t-[1.5px] border-line bg-canvas px-5 py-3 md:-mx-10 md:px-10 lg:hidden"
+      }`}
+    >
+      {!isPanel && (
+        <Button variant="outline" onClick={onBack}>
+          <ArrowLeft className="size-5" />
+          Back
+        </Button>
+      )}
       <span
         aria-live="polite"
-        className="ml-auto hidden text-body-sm text-ink-soft sm:inline"
+        className={`text-body-sm text-ink-soft ${isPanel ? "w-full" : "ml-auto hidden sm:inline"}`}
       >
         {getPaintStatusText(hasChanges, isSaved, status)}
       </span>

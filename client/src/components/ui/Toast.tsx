@@ -4,12 +4,19 @@ export interface ToastProps {
   message: string;
   onUndo?: () => void;
   onDismiss: () => void;
+  // Below desktop, sit above a bar stuck to the bottom of the screen.
+  isRaised?: boolean;
 }
 
-export const Toast = ({ message, onUndo, onDismiss }: ToastProps) => (
+export const Toast = ({
+  message,
+  onUndo,
+  onDismiss,
+  isRaised = false,
+}: ToastProps) => (
   <div
     role="status"
-    className="fixed inset-x-4 bottom-6 z-50 flex justify-center"
+    className={`fixed inset-x-4 bottom-6 z-50 flex justify-center ${isRaised ? "max-lg:bottom-24" : ""}`}
   >
     <div className="flex w-full max-w-[460px] items-center gap-3 rounded-2xl bg-ink px-4 py-3 text-body-sm font-medium text-white shadow-lg">
       <Check className="size-4 flex-none text-butter stroke-3" />

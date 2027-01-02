@@ -96,7 +96,7 @@ export const PatternPicker = ({ paint }: PatternPickerProps) => {
           </p>
         </div>
       ) : (
-        <div className="grid max-h-[340px] grid-cols-2 gap-3 overflow-y-auto p-0.5">
+        <div className="grid grid-cols-2 gap-3 p-0.5">
           {patterns.map((pattern) => (
             <PatternSwatchCard
               key={pattern.id}

@@ -144,11 +144,11 @@ export const clampZoom = (zoom: number) =>
 export const formatZoom = (zoom: number) => `${Math.round(zoom * 100)}%`;
 
 // Frame with the photo's shape, so points in percent line up on any screen.
-// Tall photos are kept to 70% of the screen height.
+// Tall photos are kept to --photo-max-height, or 70% of the screen height without one.
 export const getPhotoFrameStyle = (
   imageWidth: number,
   imageHeight: number,
 ) => ({
   aspectRatio: `${imageWidth} / ${imageHeight}`,
-  width: `min(100%, ${(70 * imageWidth) / imageHeight}vh)`,
+  width: `min(100%, var(--photo-max-height, 70vh) * ${imageWidth / imageHeight})`,
 });

@@ -6,11 +6,11 @@ import {
   ButtonLink,
   EmptyState,
   HighlightWord,
+  ProjectHeader,
   Skeleton,
-  StepProgress,
   Toast,
 } from "@/components/ui";
-import { PAINT_TOAST_MESSAGES, PROJECT_STEPS, ROUTE_PATHS } from "@/constants";
+import { PAINT_TOAST_MESSAGES, ROUTE_PATHS } from "@/constants";
 import { useLeaveWarning, usePaintPreview } from "@/hooks";
 import {
   CompareToggle,
@@ -65,6 +65,16 @@ const ColourPreview = () => {
         </EmptyState>
       );
 
+    const actionBarProps = {
+      status: paint.status,
+      hasChanges: paint.hasChanges,
+      isSaved: paint.isSaved,
+      isReady: paint.isReady,
+      onBack: () => navigate(editWallsPath),
+      onDownload: paint.download,
+      onSave: () => void paint.save(),
+    };
+
     return (
       <>
         <div className="grid items-start gap-6 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_400px]">
@@ -111,40 +121,34 @@ const ColourPreview = () => {
               />
             </div>
           </div>
-          <aside className="hidden max-h-[calc(100vh-120px)] overflow-y-auto rounded-2xl bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--color-line)] lg:sticky lg:top-24 lg:block">
-            <PaintPanel
-              walls={walls}
-              paint={paint}
-              editWallsPath={editWallsPath}
-            />
+          <aside className="hidden max-h-[calc(100vh-11rem)] flex-col rounded-2xl bg-surface shadow-[inset_0_0_0_1.5px_var(--color-line)] lg:sticky lg:top-4 lg:flex">
+            <div className="min-h-0 overflow-y-auto p-4">
+              <PaintPanel
+                walls={walls}
+                paint={paint}
+                editWallsPath={editWallsPath}
+              />
+            </div>
+            <PaintActionBar {...actionBarProps} isPanel />
           </aside>
         </div>
 
-        <PaintActionBar
-          status={paint.status}
-          hasChanges={paint.hasChanges}
-          isSaved={paint.isSaved}
-          isReady={paint.isReady}
-          onBack={() => navigate(editWallsPath)}
-          onDownload={paint.download}
-          onSave={() => void paint.save()}
-        />
+        <PaintActionBar {...actionBarProps} />
       </>
     );
   };
 
   return (
-    <div className="page-container flex flex-col gap-6 pt-6 pb-16 md:pt-8 md:pb-[72px]">
-      <StepProgress steps={PROJECT_STEPS} currentIndex={2} />
-
-      <section className="flex flex-col gap-2">
-        <h1 className="font-display text-h3 md:text-h2">
-          Try your <HighlightWord tone="butter">colours</HighlightWord>
-        </h1>
-        <p className="max-w-[640px] text-body-lg text-ink-soft">
-          Pick a colour, choose the wall, then compare with your original photo.
-        </p>
-      </section>
+    <div className="page-container flex flex-col gap-6 pt-6 pb-16 md:gap-4 md:pt-5 md:pb-[72px]">
+      <ProjectHeader
+        currentIndex={2}
+        title={
+          <>
+            Try your <HighlightWord tone="butter">colours</HighlightWord>
+          </>
+        }
+        description="Pick a colour, choose the wall, then compare with your original photo."
+      />
 
       {renderWorkspace()}
 
@@ -158,12 +162,17 @@ const ColourPreview = () => {
       )}
       {paint.favouriteError ? (
         <Toast
+          isRaised
           message={paint.favouriteError}
           onDismiss={paint.dismissFavouriteError}
         />
       ) : (
         toastMessage && (
-          <Toast message={toastMessage} onDismiss={paint.dismissStatus} />
+          <Toast
+            isRaised
+            message={toastMessage}
+            onDismiss={paint.dismissStatus}
+          />
         )
       )}
     </div>

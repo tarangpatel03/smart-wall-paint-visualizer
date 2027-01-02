@@ -116,7 +116,7 @@ export const PaintCanvas = ({
       onPointerMove={handlePointerMove}
       onPointerUp={stopPan}
       onPointerCancel={stopPan}
-      className={`group relative isolate mx-auto overflow-hidden rounded-2xl bg-linen select-none ${isPanning ? "cursor-grab touch-none active:cursor-grabbing" : ""}`}
+      className={`group relative isolate mx-auto overflow-hidden rounded-2xl bg-linen select-none md:[--photo-max-height:max(20rem,100vh_-_18.5rem)] ${isPanning ? "cursor-grab touch-none active:cursor-grabbing" : ""}`}
     >
       <div
         style={{

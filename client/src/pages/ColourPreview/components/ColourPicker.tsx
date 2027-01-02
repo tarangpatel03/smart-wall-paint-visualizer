@@ -184,7 +184,7 @@ export const ColourPicker = ({
           </Button>
         </div>
       ) : (
-        <div className="grid max-h-[340px] grid-cols-2 gap-3 overflow-y-auto p-0.5">
+        <div className="grid grid-cols-2 gap-3 p-0.5">
           {colours.map((colour) => (
             <ColourSwatchCard
               key={colour.id}

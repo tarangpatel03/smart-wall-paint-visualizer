@@ -21,6 +21,7 @@ export * from "./Modal";
 export * from "./OptionRow";
 export * from "./PasswordField";
 export * from "./PatternStyleSelect";
+export * from "./ProjectHeader";
 export * from "./SectionHeading";
 export * from "./Skeleton";
 export * from "./SkeletonCard";

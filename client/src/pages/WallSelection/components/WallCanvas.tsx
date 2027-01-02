@@ -197,7 +197,7 @@ export const WallCanvas = ({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
       style={getPhotoFrameStyle(imageWidth, imageHeight)}
-      className={`relative mx-auto touch-none overflow-hidden rounded-2xl bg-linen select-none ${CURSORS[tool]}`}
+      className={`relative mx-auto touch-none overflow-hidden rounded-2xl bg-linen select-none md:[--photo-max-height:max(20rem,100vh_-_18rem)] ${CURSORS[tool]}`}
     >
       <div
         ref={layerRef}

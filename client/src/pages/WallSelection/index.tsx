@@ -7,11 +7,11 @@ import {
   ConfirmModal,
   EmptyState,
   HighlightWord,
+  ProjectHeader,
   Skeleton,
-  StepProgress,
   Toast,
 } from "@/components/ui";
-import { MISSING_PHOTO, PROJECT_STEPS, ROUTE_PATHS } from "@/constants";
+import { MISSING_PHOTO, ROUTE_PATHS } from "@/constants";
 import { useWallSelection } from "@/hooks";
 import {
   AnalysisStatus,
@@ -186,17 +186,16 @@ const WallSelection = () => {
   };
 
   return (
-    <div className="page-container flex flex-col gap-6 pt-6 pb-16 md:pt-8 md:pb-[72px]">
-      <StepProgress steps={PROJECT_STEPS} currentIndex={1} />
-
-      <section className="flex flex-col gap-2">
-        <h1 className="font-display text-h3 md:text-h2">
-          Select your <HighlightWord tone="butter">walls</HighlightWord>
-        </h1>
-        <p className="max-w-[640px] text-body-lg text-ink-soft">
-          Outline each wall you want to paint. You can add more than one.
-        </p>
-      </section>
+    <div className="page-container flex flex-col gap-6 pt-6 pb-16 md:gap-4 md:pt-5 md:pb-[72px]">
+      <ProjectHeader
+        currentIndex={1}
+        title={
+          <>
+            Select your <HighlightWord tone="butter">walls</HighlightWord>
+          </>
+        }
+        description="Outline each wall you want to paint. You can add more than one."
+      />
 
       {renderEditor()}
 
