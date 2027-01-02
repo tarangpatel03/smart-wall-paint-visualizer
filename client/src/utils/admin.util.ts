@@ -41,6 +41,16 @@ export const buildLineChartPaths = (values: number[], max: number) => {
   return { line, area, points, lastPoint: last };
 };
 
+// A stat mid count: every number in the text scaled by `progress` (0 to 1), the rest kept.
+export const getCountUpText = (value: string, progress: number) =>
+  progress >= 1
+    ? value
+    : value.replace(/\d[\d,]*/g, (digits) =>
+        Math.round(
+          Number(digits.replaceAll(",", "")) * progress,
+        ).toLocaleString("en-US"),
+      );
+
 // Bar height as a percentage of the chart height.
 export const getBarHeightPercent = (value: number, max: number) =>
   Math.round((value / max) * 100);

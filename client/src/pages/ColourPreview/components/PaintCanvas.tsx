@@ -7,7 +7,7 @@ import { CompareIcon } from "@/components/ui/icons";
 import { MISSING_PHOTO, ROUTE_PATHS } from "@/constants";
 import { useCompareSlider, usePaintRender } from "@/hooks";
 import type { CompareMode, ViewState } from "@/types";
-import { getPhotoFrameStyle, getWallShapes, pointsToPath } from "@/utils";
+import { getPhotoFrameStyle } from "@/utils";
 import { CornerHandles } from "./CornerHandles";
 
 export interface PaintCanvasProps {
@@ -66,9 +66,6 @@ export const PaintCanvas = ({
   } as CSSProperties;
   const isCompare = compareMode === "compare";
   const selectedWall = walls.find((wall) => wall.id === trial.selectedWallId);
-  const outlines = selectedWall
-    ? getWallShapes(selectedWall).filter((shape) => shape.kind === "polygon")
-    : [];
   // Handles show only on the painted picture, and would get in the way of panning.
   const corners =
     compareMode === "after" && !isPanning && !isLoading && !isError
@@ -130,24 +127,6 @@ export const PaintCanvas = ({
           aria-label="Your room photo with the paint applied"
           className="absolute inset-0 size-full"
         />
-        {outlines.length > 0 && (
-          <svg
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            aria-hidden
-            className="pointer-events-none absolute inset-0 size-full"
-          >
-            {outlines.map((shape, index) => (
-              <path
-                key={index}
-                d={pointsToPath(shape.points, true)}
-                vectorEffect="non-scaling-stroke"
-                strokeWidth={3}
-                className="fill-none stroke-brand-600"
-              />
-            ))}
-          </svg>
-        )}
         {corners && (
           <CornerHandles
             corners={corners}

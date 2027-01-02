@@ -15,7 +15,10 @@ export const ColourLibrarySection = ({
   const { filter, colours, setFilter } = useColourFilter();
 
   return (
-    <section id="colours" className="page-container py-10 md:py-14 xl:py-16">
+    <section
+      id="colours"
+      className="page-container py-10 reveal md:py-14 xl:py-16"
+    >
       <div className="flex flex-col items-start gap-5 md:flex-row md:items-end md:justify-between md:gap-8">
         <SectionHeading
           eyebrow="Colour library"

@@ -20,7 +20,7 @@ export const BarChart = ({ data, label }: AdminChartProps) => (
           {data.labels[index]}: {value}
         </span>
         <span
-          className={`block size-full rounded-t-md ${index === data.values.length - 1 ? "bg-brand-800" : "bg-brand-300 group-hover:bg-brand-500"}`}
+          className={`block size-full origin-bottom rounded-t-md motion-safe:animate-grow${index === data.values.length - 1 ? "bg-brand-800" : "bg-brand-300 group-hover:bg-brand-500"}`}
         />
       </div>
     ))}

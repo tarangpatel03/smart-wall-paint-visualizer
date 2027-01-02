@@ -42,7 +42,9 @@ export const StepProgress = ({
   isCompact = false,
 }: StepProgressProps) => (
   <nav aria-label="Progress">
-    <div className={`hidden items-center md:flex ${isCompact ? "" : "w-full"}`}>
+    <div
+      className={`hidden items-center md:flex ${isCompact ? "lg:w-full" : "w-full"}`}
+    >
       {steps.map((step, index) => (
         <Fragment key={step}>
           <span
@@ -62,7 +64,7 @@ export const StepProgress = ({
           </span>
           {index < steps.length - 1 && (
             <span
-              className={`mx-[-2px] rounded-full bg-line bg-no-repeat ${isCompact ? "h-1.5 w-5" : "h-2 min-w-5 flex-1"} ${getConnectorClasses(index, currentIndex)}`}
+              className={`mx-[-2px] rounded-full bg-line bg-no-repeat ${isCompact ? "h-1.5 w-5 lg:flex-1" : "h-2 min-w-5 flex-1"} ${getConnectorClasses(index, currentIndex)}`}
             />
           )}
         </Fragment>

@@ -25,6 +25,7 @@ export const HeroPreview = ({
       wallColour={colour.hex}
       sheen={finish.sheen}
       className="h-[300px] rounded-organic shadow-md md:h-[420px]"
+      isSweeping
     />
     <div className="flex flex-col gap-4 rounded-3xl bg-surface p-5 shadow-sm">
       <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">

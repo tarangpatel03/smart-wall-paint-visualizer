@@ -32,7 +32,7 @@ export const LineChart = ({ data, label }: AdminChartProps) => {
         aria-label={label}
         viewBox={`0 0 ${CHART_VIEW_SIZE} ${CHART_VIEW_SIZE}`}
         preserveAspectRatio="none"
-        className="absolute inset-0 size-full overflow-visible"
+        className="absolute inset-0 size-full overflow-visible motion-safe:animate-wipe"
       >
         <path d={area} className="fill-brand-100" />
         <path
@@ -46,7 +46,7 @@ export const LineChart = ({ data, label }: AdminChartProps) => {
       <span
         aria-hidden="true"
         style={{ left: `${activePoint.x}%`, top: `${activePoint.y}%` }}
-        className="pointer-events-none absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-600 ring-2 ring-surface"
+        className="pointer-events-none absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-600 ring-2 ring-surface enter-fade [transition-delay:900ms]"
       />
       {hoverIndex !== null && (
         <span

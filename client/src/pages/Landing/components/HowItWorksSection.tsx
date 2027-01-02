@@ -4,7 +4,7 @@ import { StepCard } from "./StepCard";
 
 export const HowItWorksSection = () => (
   <section id="how" className="border-y-[1.5px] border-line bg-surface">
-    <div className="page-container py-10 md:py-14 xl:py-16">
+    <div className="page-container py-10 reveal md:py-14 xl:py-16">
       <SectionHeading
         eyebrow="How it works"
         title={

@@ -6,6 +6,7 @@ import {
   ADMIN_STATS_NO_COMPARISON,
   ADMIN_TREND_FAMILIES,
 } from "@/constants";
+import { useCountUp } from "@/hooks";
 import type { AdminStat } from "@/types";
 import { TAG_FAMILY_CLASSES } from "@/utils";
 
@@ -15,6 +16,7 @@ export interface StatCardProps {
 
 export const StatCard = ({ stat }: StatCardProps) => {
   const classes = TAG_FAMILY_CLASSES[stat.family];
+  const countedValue = useCountUp(stat.value);
 
   return (
     <div
@@ -24,7 +26,10 @@ export const StatCard = ({ stat }: StatCardProps) => {
         <span className="text-body-sm font-semibold">{stat.label}</span>
         <stat.icon className="size-5 flex-none" />
       </div>
-      <span className="font-display text-h2 leading-none">{stat.value}</span>
+      <span className="font-display text-h2 leading-none">
+        <span aria-hidden="true">{countedValue}</span>
+        <span className="sr-only">{stat.value}</span>
+      </span>
       <div className="flex flex-wrap items-center gap-2">
         {stat.trend && (
           <Tag family={ADMIN_TREND_FAMILIES[stat.trend.direction]}>

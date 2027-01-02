@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { CSSProperties } from "react";
 
 import { CompareIcon } from "@/components/ui/icons";
@@ -11,6 +12,8 @@ export interface BeforeAfterSliderProps {
   wallColour: string;
   sheen?: number;
   className?: string;
+  // Sweeps the divider once on load, to show it can be dragged.
+  isSweeping?: boolean;
 }
 
 // The knob stays fully inside the frame. The divider line and the split run edge to edge.
@@ -22,8 +25,12 @@ export const BeforeAfterSlider = ({
   wallColour,
   sheen = 0,
   className = "",
+  isSweeping = false,
 }: BeforeAfterSliderProps) => {
   const { position, handleChange } = useCompareSlider();
+  // The first touch or key stops the sweep for good.
+  const [isTouched, setIsTouched] = useState(false);
+  const stopSweep = () => setIsTouched(true);
   // The one runtime value Tailwind cannot know in advance. Everything else is a class.
   const positionStyle = {
     "--slider-position": position / 100,
@@ -32,7 +39,7 @@ export const BeforeAfterSlider = ({
   return (
     <div
       style={positionStyle}
-      className={`group relative isolate overflow-hidden bg-white ${className}`}
+      className={`group relative isolate overflow-hidden bg-white ${isSweeping && !isTouched ? "motion-safe:animate-sweep" : ""} ${className}`}
     >
       <RoomScene room={room} wallColour={wallColour} sheen={sheen} />
       <div className="absolute inset-0 [clip-path:inset(0_calc(100%_-_100%_*_var(--slider-position))_0_0)]">
@@ -67,6 +74,8 @@ export const BeforeAfterSlider = ({
         step={1}
         value={position}
         onChange={handleChange}
+        onPointerDown={stopSweep}
+        onKeyDown={stopSweep}
         aria-label="Drag to compare before and after"
         className="absolute inset-0 size-full cursor-ew-resize appearance-none bg-transparent opacity-0 [&::-moz-range-thumb]:h-[1200px] [&::-moz-range-thumb]:w-11 [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent [&::-webkit-slider-thumb]:h-[1200px] [&::-webkit-slider-thumb]:w-11 [&::-webkit-slider-thumb]:appearance-none"
       />

@@ -6,7 +6,7 @@ import { ExampleCard } from "./ExampleCard";
 export const ExamplesSection = () => (
   <section
     id="examples"
-    className="page-container pt-10 pb-8 md:pt-14 xl:pt-16 xl:pb-12"
+    className="page-container pt-10 pb-8 reveal md:pt-14 xl:pt-16 xl:pb-12"
   >
     <SectionHeading
       eyebrow="Examples"

@@ -198,6 +198,7 @@ const WallSelection = () => {
     <div className="page-container flex flex-col gap-6 pt-6 pb-16 md:gap-4 md:pt-5 md:pb-[72px]">
       <ProjectHeader
         currentIndex={1}
+        stepperClassName="lg:w-[320px] xl:w-[360px]"
         title={
           <>
             Select your <HighlightWord tone="butter">walls</HighlightWord>

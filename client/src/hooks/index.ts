@@ -12,6 +12,7 @@ export * from "./useCanvasView";
 export * from "./useColourFilter";
 export * from "./useColourLibrary";
 export * from "./useCompareSlider";
+export * from "./useCountUp";
 export * from "./useDashboard";
 export * from "./useDocumentTitle";
 export * from "./useScrollToTop";

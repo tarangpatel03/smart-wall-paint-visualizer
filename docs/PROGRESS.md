@@ -279,13 +279,13 @@ Pattern types (motif, wallpaper) stay fixed. An option that is still in use cann
 | 22.4 | Field shake on error | done |
 | 22.5 | FAQ slide open | done |
 
-### Phase 23: Delight
+### Phase 23: Delight (done)
 
 | # | Checkpoint | Status |
 |---|------------|--------|
-| 23.1 | Landing sections fade up on scroll | |
-| 23.2 | Before/After slider sweep on load | |
-| 23.3 | Admin stats count up and charts grow in | |
+| 23.1 | Landing sections fade up on scroll | done |
+| 23.2 | Before/After slider sweep on load | done |
+| 23.3 | Admin stats count up and charts grow in | done |
 
 PLAN.md numbering differs: its Phase 6 (Admin) is Phase 8 here, its Phase 7 (Polish) is Phase 9.
 

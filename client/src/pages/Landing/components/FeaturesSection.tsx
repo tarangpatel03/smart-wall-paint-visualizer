@@ -4,7 +4,7 @@ import { FeatureCard } from "./FeatureCard";
 
 export const FeaturesSection = () => (
   <section className="bg-oat/55">
-    <div className="page-container py-10 md:py-14 xl:py-16">
+    <div className="page-container py-10 reveal md:py-14 xl:py-16">
       <div className="grid items-start gap-10 xl:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] xl:gap-16">
         <div className="flex flex-col items-start gap-5">
           <SectionHeading

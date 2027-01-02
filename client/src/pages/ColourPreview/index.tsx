@@ -155,6 +155,7 @@ const ColourPreview = () => {
       <ProjectHeader
         isTightOnPhones
         currentIndex={2}
+        stepperClassName="lg:w-[360px] xl:w-[400px]"
         title={
           <>
             Try your <HighlightWord tone="butter">colours</HighlightWord>
