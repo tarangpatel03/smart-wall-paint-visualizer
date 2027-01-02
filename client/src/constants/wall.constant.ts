@@ -29,6 +29,12 @@ export const TOOL_HINTS: Record<WallTool, ToolHint> = {
   },
 };
 
+// Shown for a detected section, which can take in things that are not wall.
+export const DETECTED_HINT: ToolHint = {
+  title: "Detected section",
+  text: "Painted too much, like a wood panel? Pick the Eraser and drag over it.",
+};
+
 export const EMPTY_CANVAS_HINT =
   "Use the polygon or brush tool to outline the wall you want to paint.";
 

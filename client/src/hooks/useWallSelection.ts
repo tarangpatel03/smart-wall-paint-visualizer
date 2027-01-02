@@ -13,7 +13,6 @@ import type { Segment, WallTool } from "@/types";
 import {
   eraseWalls,
   getNextWallNo,
-  getSegmentName,
   getWallShapes,
   isAreaCovered,
   mergeWalls,
@@ -42,7 +41,6 @@ export const useWallSelection = (projectId: string) => {
   const { view, zoomIn, zoomOut, fitView, panBy } = useCanvasView();
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [isClearOpen, setIsClearOpen] = useState(false);
-  const [showWarning, setShowWarning] = useState(false);
   const [undoState, setUndoState] = useState<UndoState | null>(null);
   const segmentation = useSegmentation(project.data?.imageUrl);
   const segments = segmentation.data ?? NO_SEGMENTS;
@@ -76,6 +74,11 @@ export const useWallSelection = (projectId: string) => {
 
   const nextWallNo = getNextWallNo(walls);
   const canContinue = walls.some((wall) => !wall.isHidden);
+  const isDetectedSelected = walls.some(
+    (wall) =>
+      wall.id === selectedId &&
+      getWallShapes(wall).some((shape) => shape.kind === "segment"),
+  );
 
   const updateWall = (id: string, changes: Partial<Wall>) =>
     setWalls((current) =>
@@ -85,14 +88,13 @@ export const useWallSelection = (projectId: string) => {
   const addWall = (
     wall: Omit<Wall, "id" | "no" | "name" | "label" | "isHidden">,
     label: string | null = null,
-    name = `Section ${nextWallNo}`,
   ) => {
     const created: Wall = {
       ...wall,
       label,
       id: `wall-${nextWallNo}-${Date.now()}`,
       no: nextWallNo,
-      name,
+      name: `Section ${nextWallNo}`,
       isHidden: false,
     };
     const aspect = project.data
@@ -107,7 +109,6 @@ export const useWallSelection = (projectId: string) => {
     setMergingId(null);
     setWalls((current) => [...current, created]);
     setSelectedId(created.id);
-    setShowWarning(false);
   };
 
   const rememberForUndo = (message: string) => {
@@ -200,7 +201,12 @@ export const useWallSelection = (projectId: string) => {
       project.data.imageHeight / project.data.imageWidth,
       segments,
     );
-    if (next.every((wall, index) => wall === walls[index])) return;
+    // A shorter list means a wall was erased away.
+    if (
+      next.length === walls.length &&
+      next.every((wall, index) => wall === walls[index])
+    )
+      return;
     rememberForUndo("Area erased");
     setWalls(next);
   };
@@ -259,11 +265,7 @@ export const useWallSelection = (projectId: string) => {
       deleteWall(existing.id);
       return;
     }
-    addWall(
-      { kind: "segment", points: [], strokes: [], brushSize },
-      label,
-      getSegmentName(label),
-    );
+    addWall({ kind: "segment", points: [], strokes: [], brushSize }, label);
   };
 
   const toggleShowAreas = () => setShowAreas((current) => !current);
@@ -289,10 +291,8 @@ export const useWallSelection = (projectId: string) => {
 
   const dismissUndo = () => setUndoState(null);
 
-  // Called by Continue. Shows the warning when no wall is ready, else saves every wall
-  // (hidden ones too) and calls onSaved.
+  // Called by Continue: saves every wall (hidden ones too) and calls onSaved.
   const saveAndContinue = (onSaved: () => void) => {
-    setShowWarning(!canContinue);
     if (!canContinue || saveWalls.isPending) return;
     saveWalls.mutate({ id: projectId, walls }, { onSuccess: onSaved });
   };
@@ -320,13 +320,13 @@ export const useWallSelection = (projectId: string) => {
     dismissNotice: () => setNotice(null),
     walls,
     selectedId,
+    isDetectedSelected,
     tool,
     draft,
     brushSize,
     view,
     renamingId,
     isClearOpen,
-    showWarning,
     undoMessage: undoState?.message ?? null,
     nextWallNo,
     canContinue,

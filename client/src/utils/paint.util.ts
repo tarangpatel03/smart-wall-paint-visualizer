@@ -10,14 +10,20 @@ import type {
 
 import {
   BRAND_ALL,
+  ERASE_TEST_WIDTH,
   FINISHES,
   PAINT_QUICK_COLOURS,
   PATTERN_ROTATION_DEFAULT,
   PATTERN_SIZE_DEFAULT,
   PATTERN_STYLE_ALL,
 } from "@/constants";
-import type { ColourListFilter, FinishName, PaintStatus } from "@/types";
-import { getWallShapes } from "./paintEngine.util";
+import type {
+  ColourListFilter,
+  FinishName,
+  PaintStatus,
+  Segment,
+} from "@/types";
+import { getWallMask, getWallShapes } from "./paintEngine.util";
 
 export interface PatternQuery {
   style: string;
@@ -39,16 +45,19 @@ export interface AppliedColour {
   wallNames: string[];
 }
 
-// Colour on one wall. With dual-tone off every wall shares the trial colour.
-// Undefined while the colours are still loading.
+// With dual-tone off every wall shares the trial colour. "" is an unpainted wall.
+export const getWallColourId = (trial: PaintTrial, wallId: string) =>
+  trial.isDualTone
+    ? (trial.wallColourIds[wallId] ?? trial.colourId)
+    : trial.colourId;
+
+// Colour on one wall. Undefined when unpainted or while the colours are loading.
 export const getWallColour = (
   colours: Colour[],
   trial: PaintTrial,
   wallId: string,
 ) => {
-  const id = trial.isDualTone
-    ? (trial.wallColourIds[wallId] ?? trial.colourId)
-    : trial.colourId;
+  const id = getWallColourId(trial, wallId);
   return colours.find((colour) => colour.id === id);
 };
 
@@ -119,14 +128,8 @@ const getLightness = (hex: string) => {
   );
 };
 
-// The box around a drawn wall. A detected area has no points, so it uses the whole photo.
-export const getDefaultCorners = (wall: Wall): WallPattern["corners"] => {
-  const shapes = getWallShapes(wall);
-  const points = shapes.some((shape) => shape.kind === "segment")
-    ? []
-    : shapes.flatMap((shape) =>
-        shape.kind === "polygon" ? shape.points : shape.strokes.flat(),
-      );
+// The box around the points, or the whole photo.
+const getBox = (points: Point[]): WallPattern["corners"] => {
   const xs = points.map((point) => point.x);
   const ys = points.map((point) => point.y);
   let [left, right] = [Math.min(...xs), Math.max(...xs)];
@@ -142,6 +145,59 @@ export const getDefaultCorners = (wall: Wall): WallPattern["corners"] => {
   ];
 };
 
+// Convex, and in clockwise order: every turn goes the same way.
+const isConvex = (corners: WallPattern["corners"]) =>
+  corners.every((point, i) => {
+    const b = corners[(i + 1) % 4];
+    const c = corners[(i + 2) % 4];
+    return (b.x - point.x) * (c.y - b.y) - (b.y - point.y) * (c.x - b.x) > 0.5;
+  });
+
+// Top left, top right, bottom right, bottom left, as x and y directions.
+const CORNER_DIRECTIONS = [
+  [-1, -1],
+  [1, -1],
+  [1, 1],
+  [-1, 1],
+];
+
+// Where a pattern starts. A drawn wall gets the box around it; a detected area has no
+// points, so the outermost pixels of its mask are used. `aspect` is height / width.
+export const getDefaultCorners = (
+  wall: Wall,
+  segments: Segment[] | undefined,
+  aspect: number,
+): WallPattern["corners"] => {
+  const shapes = getWallShapes(wall);
+  if (!shapes.some((shape) => shape.kind === "segment"))
+    return getBox(
+      shapes.flatMap((shape) =>
+        shape.kind === "polygon" ? shape.points : shape.strokes.flat(),
+      ),
+    );
+  const width = ERASE_TEST_WIDTH;
+  const height = Math.round(width * aspect);
+  const reaches = CORNER_DIRECTIONS.map(() => -Infinity);
+  const found: Point[] = [];
+  getWallMask(wall, width, height, segments).forEach((value, i) => {
+    if (value <= 127) return;
+    const x = i % width;
+    const y = Math.floor(i / width);
+    CORNER_DIRECTIONS.forEach(([dx, dy], corner) => {
+      const reach = dx * x + dy * y;
+      if (reach <= reaches[corner]) return;
+      reaches[corner] = reach;
+      found[corner] = {
+        x: (x / (width - 1)) * 100,
+        y: (y / (height - 1)) * 100,
+      };
+    });
+  });
+  const corners = found as WallPattern["corners"];
+  // Nothing found leaves `found` empty; an odd shape can fold the four points.
+  return found.length === 4 && isConvex(corners) ? corners : getBox(found);
+};
+
 // The corners with one moved inside the photo. A move that would fold the shape is ignored.
 export const moveCorner = (
   corners: WallPattern["corners"],
@@ -151,19 +207,13 @@ export const moveCorner = (
   const clamp = (value: number) => Math.min(100, Math.max(0, value));
   const next: WallPattern["corners"] = [...corners];
   next[index] = { x: clamp(x), y: clamp(y) };
-  // Convex, and still in clockwise order: every turn goes the same way.
-  const isConvex = next.every((point, i) => {
-    const b = next[(i + 1) % 4];
-    const c = next[(i + 2) % 4];
-    return (b.x - point.x) * (c.y - b.y) - (b.y - point.y) * (c.x - b.x) > 0.5;
-  });
-  return isConvex ? next : corners;
+  return isConvex(next) ? next : corners;
 };
 
 // The pattern as it goes on a wall. Changing pattern keeps the wall's placement.
 export const createWallPattern = (
   pattern: Pattern,
-  wall: Wall,
+  defaultCorners: WallPattern["corners"],
   current: WallPattern | undefined,
   colours: Colour[],
   wallHex: string,
@@ -179,7 +229,7 @@ export const createWallPattern = (
     patternId: pattern.id,
     size: current?.size ?? PATTERN_SIZE_DEFAULT,
     rotation: current?.rotation ?? PATTERN_ROTATION_DEFAULT,
-    corners: current?.corners ?? getDefaultCorners(wall),
+    corners: current?.corners ?? defaultCorners,
     // A wallpaper has its own colours, and a leftover one would count as used.
     ...(pattern.kind === "motif" && { colourId }),
   };
@@ -209,11 +259,12 @@ export const getTrialDots = (
 
 export const getPaintStatusText = (
   hasChanges: boolean,
+  isSaved: boolean,
   status: PaintStatus,
 ) => {
   if (status === "saving") return "Saving…";
-  if (status === "saved") return "All changes saved";
-  return hasChanges ? "Unsaved changes" : "No changes yet";
+  if (hasChanges) return "Unsaved changes";
+  return isSaved ? "All changes saved" : "No changes yet";
 };
 
 // Saved trials matched to the walls as they are now, which may have been edited since the save.

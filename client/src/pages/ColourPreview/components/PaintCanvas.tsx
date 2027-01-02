@@ -186,16 +186,19 @@ export const PaintCanvas = ({
           />
         </>
       )}
-      <Tag
-        family={compareMode === "before" ? "sky" : "eucalyptus"}
-        className="pointer-events-none absolute top-3.5 left-3.5 shadow-[0_1px_3px_rgb(0_0_0/0.15)]"
-      >
-        {compareMode === "before"
-          ? "Before"
-          : compareMode === "after"
-            ? "After"
-            : "Before | After"}
-      </Tag>
+      {/* The tag would cover a corner handle. */}
+      {!corners && (
+        <Tag
+          family={compareMode === "before" ? "sky" : "eucalyptus"}
+          className="pointer-events-none absolute top-3.5 left-3.5 shadow-[0_1px_3px_rgb(0_0_0/0.15)]"
+        >
+          {compareMode === "before"
+            ? "Before"
+            : compareMode === "after"
+              ? "After"
+              : "Before | After"}
+        </Tag>
+      )}
       {(isPatternLoading || isPatternError) && (
         <div
           role={isPatternError ? "alert" : "status"}

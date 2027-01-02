@@ -9,8 +9,9 @@ import { SwatchRow } from "./SwatchRow";
 
 export interface SectionCardProps {
   wall: Wall;
-  // Undefined while the colours load.
+  // Undefined when unpainted or while the colours load.
   colour: Colour | undefined;
+  isUnpainted: boolean;
   settings: WallSettings;
   quickColours: Colour[];
   isOpen: boolean;
@@ -33,6 +34,7 @@ export interface SectionCardProps {
 export const SectionCard = ({
   wall,
   colour,
+  isUnpainted,
   settings,
   quickColours,
   isOpen,
@@ -49,11 +51,13 @@ export const SectionCard = ({
   onBrowsePatternColours,
   onResetCorners,
 }: SectionCardProps) => {
-  const subtitle = !colour
-    ? "Loading colour…"
-    : isOpen
-      ? `${colour.name} · ${colour.code}`
-      : `${colour.name} · ${settings.finish} · ${settings.opacity}%`;
+  const subtitle = isUnpainted
+    ? "Not painted"
+    : !colour
+      ? "Loading colour…"
+      : isOpen
+        ? `${colour.name} · ${colour.code}`
+        : `${colour.name} · ${settings.finish} · ${settings.opacity}%`;
   const Chevron = isOpen ? ChevronUp : ChevronDown;
 
   return (
@@ -94,40 +98,48 @@ export const SectionCard = ({
           <Button variant="outline" size="sm" onClick={onBrowse}>
             Browse all colours
           </Button>
-          {!wallPattern ? (
-            <Button variant="outline" size="sm" onClick={onBrowsePatterns}>
-              Add pattern
-            </Button>
-          ) : (
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="min-w-0 flex-1 truncate text-body-sm">
-                Pattern: <b>{pattern?.name ?? "…"}</b>
-              </span>
-              <Button variant="outline" size="sm" onClick={onBrowsePatterns}>
-                Change
-              </Button>
-              <Button variant="ghost" size="sm" onClick={onRemovePattern}>
-                Remove
-              </Button>
-            </div>
+          {!isUnpainted && (
+            <>
+              {!wallPattern ? (
+                <Button variant="outline" size="sm" onClick={onBrowsePatterns}>
+                  Add pattern
+                </Button>
+              ) : (
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="min-w-0 flex-1 truncate text-body-sm">
+                    Pattern: <b>{pattern?.name ?? "…"}</b>
+                  </span>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={onBrowsePatterns}
+                  >
+                    Change
+                  </Button>
+                  <Button variant="ghost" size="sm" onClick={onRemovePattern}>
+                    Remove
+                  </Button>
+                </div>
+              )}
+              {wallPattern && (
+                <PatternControls
+                  wallPattern={wallPattern}
+                  isMotif={pattern?.kind === "motif"}
+                  quickColours={quickPatternColours}
+                  onChange={onChangePattern}
+                  onBrowseColours={onBrowsePatternColours}
+                  onResetCorners={onResetCorners}
+                />
+              )}
+              <AdjustControls
+                settings={settings}
+                availableFinishes={
+                  colour?.finishes ?? FINISHES.map((finish) => finish.name)
+                }
+                onChange={onChange}
+              />
+            </>
           )}
-          {wallPattern && (
-            <PatternControls
-              wallPattern={wallPattern}
-              isMotif={pattern?.kind === "motif"}
-              quickColours={quickPatternColours}
-              onChange={onChangePattern}
-              onBrowseColours={onBrowsePatternColours}
-              onResetCorners={onResetCorners}
-            />
-          )}
-          <AdjustControls
-            settings={settings}
-            availableFinishes={
-              colour?.finishes ?? FINISHES.map((finish) => finish.name)
-            }
-            onChange={onChange}
-          />
         </>
       )}
     </li>

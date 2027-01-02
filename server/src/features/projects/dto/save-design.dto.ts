@@ -6,6 +6,9 @@ import { pointDto } from "./save-walls.dto.js";
 
 const colourIdDto = z.string().refine(isValidObjectId, "Invalid colour id");
 
+// "" is an unpainted wall.
+const paintColourIdDto = colourIdDto.or(z.literal(""));
+
 const wallIdDto = z.string().regex(/^[\w-]{1,64}$/);
 
 const wallSettingsDto = z.object({
@@ -25,9 +28,9 @@ const wallPatternDto = z.object({
 const trialDto = z.object({
   id: z.string().min(1).max(64),
   name: z.string().trim().min(1).max(30),
-  colourId: colourIdDto,
+  colourId: paintColourIdDto,
   // Keys are wall ids.
-  wallColourIds: z.record(wallIdDto, colourIdDto),
+  wallColourIds: z.record(wallIdDto, paintColourIdDto),
   isDualTone: z.boolean(),
   selectedWallId: z.string().max(64),
   ...wallSettingsDto.shape,

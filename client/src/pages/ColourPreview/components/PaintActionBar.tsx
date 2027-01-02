@@ -8,6 +8,8 @@ import { getPaintStatusText } from "@/utils";
 export interface PaintActionBarProps {
   status: PaintStatus;
   hasChanges: boolean;
+  // The design has been saved at least once.
+  isSaved: boolean;
   // The photo is painted, so it can be saved or downloaded.
   isReady: boolean;
   onBack: () => void;
@@ -18,6 +20,7 @@ export interface PaintActionBarProps {
 export const PaintActionBar = ({
   status,
   hasChanges,
+  isSaved,
   isReady,
   onBack,
   onDownload,
@@ -35,7 +38,7 @@ export const PaintActionBar = ({
         aria-live="polite"
         className="ml-auto hidden text-body-sm text-ink-soft sm:inline"
       >
-        {getPaintStatusText(hasChanges, status)}
+        {getPaintStatusText(hasChanges, isSaved, status)}
       </span>
       <Button
         variant="secondary"

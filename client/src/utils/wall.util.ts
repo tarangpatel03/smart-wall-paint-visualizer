@@ -91,6 +91,7 @@ export const isAreaCovered = (
 };
 
 // Adds an eraser drag to every visible wall it touches; the others come back unchanged.
+// A wall with nothing left is dropped.
 // `aspect` is the photo's height divided by its width.
 export const eraseWalls = (
   walls: Wall[],
@@ -123,11 +124,17 @@ export const eraseWalls = (
       { ...stroke, strokeCount: shape.strokes.length },
     ],
   });
-  return walls.map((wall) => {
+  return walls.flatMap((wall) => {
     if (wall.isHidden) return wall;
     const mask = getWallMask(wall, width, height, segments);
     if (!mask.some((value, i) => value > 0 && area[i] > 0)) return wall;
-    return { ...addDrag(wall), parts: wall.parts?.map(addDrag) };
+    const erased = { ...addDrag(wall), parts: wall.parts?.map(addDrag) };
+    // Faint edge pixels do not keep a wall alive.
+    return getWallMask(erased, width, height, segments).some(
+      (value) => value > 127,
+    )
+      ? erased
+      : [];
   });
 };
 

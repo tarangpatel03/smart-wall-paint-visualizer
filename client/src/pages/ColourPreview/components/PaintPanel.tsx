@@ -8,7 +8,12 @@ import type { PaintController } from "@/hooks";
 import { ColourPicker } from "./ColourPicker";
 import { PatternPicker } from "./PatternPicker";
 import { SectionCard } from "./SectionCard";
-import { getQuickColours, getWallColour, getWallSettings } from "@/utils";
+import {
+  getQuickColours,
+  getWallColour,
+  getWallColourId,
+  getWallSettings,
+} from "@/utils";
 
 export interface PaintPanelProps {
   walls: Wall[];
@@ -92,6 +97,7 @@ export const PaintPanel = ({
               key={wall.id}
               wall={wall}
               colour={getWallColour(paint.allColours, trial, wall.id)}
+              isUnpainted={getWallColourId(trial, wall.id) === ""}
               settings={getWallSettings(trial, wall.id)}
               quickColours={quickColours}
               isOpen={wall.id === trial.selectedWallId}

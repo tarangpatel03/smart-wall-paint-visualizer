@@ -219,11 +219,11 @@ Pattern types (motif, wallpaper) stay fixed. An option that is still in use cann
 
 | # | Checkpoint | Status |
 |---|------------|--------|
-| 17.1 | Sections start unpainted, or the first colour is marked as a sample | pending |
-| 17.2 | Select: disable "Continue to painting" with no sections; drop a brush section once fully erased | pending |
-| 17.3 | Select: consistent default section names; make erasing the wood panel tint easy, or mention the eraser | pending |
-| 17.4 | Patterns: corners of a detected area match the wall; no handle hidden under the "After" label | pending |
-| 17.5 | Paint: after saving show "All changes saved" | pending |
+| 17.1 | Sections start unpainted until a colour is picked | done |
+| 17.2 | Select: disable "Continue to painting" with no sections; drop a section once fully erased | done |
+| 17.3 | Select: consistent default section names; mention the eraser for detected areas | done |
+| 17.4 | Patterns: corners of a detected area match the wall; no handle hidden under the "After" label | done |
+| 17.5 | Paint: after saving show "All changes saved" | done |
 
 ### Phase 18: Pages and dashboard UX
 

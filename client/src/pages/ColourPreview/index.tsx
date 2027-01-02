@@ -123,6 +123,7 @@ const ColourPreview = () => {
         <PaintActionBar
           status={paint.status}
           hasChanges={paint.hasChanges}
+          isSaved={paint.isSaved}
           isReady={paint.isReady}
           onBack={() => navigate(editWallsPath)}
           onDownload={paint.download}

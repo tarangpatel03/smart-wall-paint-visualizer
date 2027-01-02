@@ -55,7 +55,9 @@ export const listColours = async (userId: string) => {
       (wall) => wall.colourId ?? [],
     ),
   ]);
-  return (await findActiveColoursOr([...new Set(usedIds)])).map(toColour);
+  // An unpainted wall is "", which MongoDB cannot cast to an id.
+  const ids = [...new Set(usedIds)].filter(Boolean);
+  return (await findActiveColoursOr(ids)).map(toColour);
 };
 
 export const listAllColours = async () =>

@@ -160,6 +160,7 @@ const WallSelection = () => {
               <CanvasHint
                 tool={selection.tool}
                 hasWalls={selection.walls.length > 0}
+                isDetected={selection.isDetectedSelected}
               />
             )}
             <div className="lg:hidden">
@@ -175,7 +176,7 @@ const WallSelection = () => {
 
         <WallActionBar
           wallCount={selection.walls.length}
-          showWarning={selection.showWarning}
+          canContinue={selection.canContinue}
           isSaving={selection.isSaving}
           hasSaveError={selection.hasSaveError}
           onContinue={handleContinue}

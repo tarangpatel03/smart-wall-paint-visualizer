@@ -62,7 +62,8 @@ const toSummary = (
     id: project.id,
     name: project.name,
     previewUrl: project.previewUrl,
-    colourIds: [...new Set(colourIds)],
+    // "" is an unpainted wall.
+    colourIds: [...new Set(colourIds)].filter(Boolean),
     isFavourite: project.isFavourite,
     savedAt: (project.savedAt ?? project.updatedAt).toISOString(),
   };

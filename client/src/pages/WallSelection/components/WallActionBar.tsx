@@ -6,7 +6,8 @@ import { CONTINUE_WARNING, ROUTE_PATHS } from "@/constants";
 
 export interface WallActionBarProps {
   wallCount: number;
-  showWarning: boolean;
+  // False without a visible section.
+  canContinue: boolean;
   isSaving: boolean;
   hasSaveError: boolean;
   onContinue: () => void;
@@ -14,13 +15,12 @@ export interface WallActionBarProps {
 
 export const WallActionBar = ({
   wallCount,
-  showWarning,
+  canContinue,
   isSaving,
   hasSaveError,
   onContinue,
 }: WallActionBarProps) => (
   <div className="flex flex-col gap-3">
-    {showWarning && <Alert variant="error" title={CONTINUE_WARNING} />}
     {hasSaveError && (
       <Alert variant="error" title="We couldn't save your sections">
         Try again.
@@ -31,15 +31,18 @@ export const WallActionBar = ({
         <ArrowLeft className="size-5" />
         Back
       </ButtonLink>
-      <span className="ml-auto hidden text-body-sm text-ink-soft sm:inline">
-        {wallCount === 0
-          ? CONTINUE_WARNING
-          : `${wallCount} ${wallCount === 1 ? "section" : "sections"} selected`}
+      {/* The reason for a disabled button shows on mobile too. */}
+      <span
+        className={`ml-auto text-body-sm text-ink-soft ${canContinue ? "max-sm:hidden" : ""}`}
+      >
+        {canContinue
+          ? `${wallCount} ${wallCount === 1 ? "section" : "sections"} selected`
+          : CONTINUE_WARNING}
       </span>
       <Button
         size="lg"
         onClick={onContinue}
-        disabled={isSaving}
+        disabled={isSaving || !canContinue}
         className="max-sm:ml-auto"
       >
         <span>

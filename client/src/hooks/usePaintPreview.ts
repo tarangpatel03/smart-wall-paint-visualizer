@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { PaintTrial, WallPattern, WallSettings } from "@shared";
+import type { PaintTrial, Wall, WallPattern, WallSettings } from "@shared";
 import {
   useAuth,
   useColours,
   usePatterns,
   useProject,
   useSaveDesign,
+  useSegmentation,
   useSettings,
   useSavingFavouriteIds,
   useSavingFavouritePatternIds,
@@ -30,6 +31,7 @@ import {
   getDefaultCorners,
   getWallColour,
   getWallSettings,
+  getWallShapes,
   restoreTrials,
   toFileName,
 } from "@/utils";
@@ -55,6 +57,13 @@ export const usePaintPreview = (projectId: string) => {
     () => projectWalls?.filter((wall) => !wall.isHidden) ?? [],
     [projectWalls],
   );
+  // The same cached analysis the canvas uses, for placing patterns on detected areas.
+  const needsSegments = walls.some((wall) =>
+    getWallShapes(wall).some((shape) => shape.kind === "segment"),
+  );
+  const segments = useSegmentation(
+    needsSegments ? project.data?.imageUrl : undefined,
+  ).data;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isPainted, setIsPainted] = useState(false);
   const [loadedId, setLoadedId] = useState<string | null>(null);
@@ -112,21 +121,11 @@ export const usePaintPreview = (projectId: string) => {
     );
   }
 
-  // Once the colours arrive, trials that have no colour yet start on the first one.
   // Hidden colours still paint designs that use them, but cannot be picked.
   const allColours = coloursQuery.data ?? [];
   const activeColours = allColours.filter(
     (colour) => colour.status === "Active",
   );
-  if (activeColours.length > 0 && trials.some((item) => item.colourId === "")) {
-    setTrials((current) =>
-      current.map((item) =>
-        item.colourId === ""
-          ? { ...item, colourId: activeColours[0].id }
-          : item,
-      ),
-    );
-  }
 
   const trial = trials.find((item) => item.id === activeId) ?? trials[0];
   const favouriteIds = user?.favouriteColourIds ?? [];
@@ -218,6 +217,13 @@ export const usePaintPreview = (projectId: string) => {
     );
   };
 
+  const getStartCorners = (wall: Wall) =>
+    getDefaultCorners(
+      wall,
+      segments,
+      project.data ? project.data.imageHeight / project.data.imageWidth : 1,
+    );
+
   const choosePattern = (patternId: string) => {
     const pattern = allPatterns.find((item) => item.id === patternId);
     const wall = walls.find((item) => item.id === trial.selectedWallId);
@@ -229,7 +235,7 @@ export const usePaintPreview = (projectId: string) => {
         ...trial.wallPatterns,
         [wall.id]: createWallPattern(
           pattern,
-          wall,
+          getStartCorners(wall),
           trial.wallPatterns?.[wall.id],
           activeColours,
           colour.hex,
@@ -258,7 +264,7 @@ export const usePaintPreview = (projectId: string) => {
 
   const resetCorners = () => {
     const wall = walls.find((item) => item.id === trial.selectedWallId);
-    if (wall) changePattern({ corners: getDefaultCorners(wall) });
+    if (wall) changePattern({ corners: getStartCorners(wall) });
   };
 
   const toggleFavouritePattern = (id: string) => {
@@ -363,6 +369,8 @@ export const usePaintPreview = (projectId: string) => {
     clearPatternFilters,
     status,
     hasChanges,
+    // Only a save stores trials, and it updates the cached project.
+    isSaved: (project.data?.trials.length ?? 0) > 0,
     setActiveId,
     setCompareMode,
     setSearch,

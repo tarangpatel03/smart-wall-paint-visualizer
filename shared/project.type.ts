@@ -67,7 +67,8 @@ export interface WallPattern {
 export interface PaintTrial {
   id: string;
   name: string;
-  // One colour for every wall, used when dual-tone is off.
+  // One colour for every wall, used when dual-tone is off. "" means unpainted,
+  // here and in wallColourIds.
   colourId: string;
   // Colour per wall id, used when dual-tone is on.
   wallColourIds: Record<string, string>;
