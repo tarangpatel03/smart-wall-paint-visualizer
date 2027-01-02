@@ -9,7 +9,6 @@ import {
   SkeletonGroup,
   Toast,
 } from "@/components/ui";
-import { FOOTER_DISCLAIMER } from "@/constants";
 import { useDashboard } from "@/hooks";
 import {
   DashboardEmpty,
@@ -119,8 +118,6 @@ const Dashboard = () => {
         dashboard.favouriteColours && (
           <FavouriteColours colours={dashboard.favouriteColours} />
         )}
-
-      <p className="text-caption text-ink-muted">{FOOTER_DISCLAIMER}</p>
 
       {dashboard.deleteDesign && (
         <ConfirmModal

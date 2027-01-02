@@ -1,5 +1,5 @@
 import { generatePath, Link } from "react-router";
-import type { ProjectSummary } from "@shared";
+import type { Colour, ProjectSummary } from "@shared";
 
 import { Button, ChipCard, ColourBlock, FallbackImage } from "@/components/ui";
 import { SpinnerIcon } from "@/components/ui/icons";
@@ -10,8 +10,8 @@ import { getCardTint, getSavedLabel, getThumbnailUrl } from "@/utils";
 
 export interface DesignCardProps {
   design: ProjectSummary;
-  // Hex of each colour used in the saved trial.
-  hexes: string[];
+  // Colours used in the saved trial.
+  colours: Colour[];
   isMenuOpen: boolean;
   // The favourite change is being saved.
   isSaving: boolean;
@@ -26,7 +26,7 @@ export interface DesignCardProps {
 
 export const DesignCard = ({
   design,
-  hexes,
+  colours,
   isMenuOpen,
   isSaving,
   onToggleFavourite,
@@ -89,10 +89,12 @@ export const DesignCard = ({
           </span>
           <div className="mt-1.5 flex items-center justify-between">
             <div className="flex gap-1.5">
-              {hexes.slice(0, DESIGN_MAX_DOTS).map((hex, index) => (
+              {colours.slice(0, DESIGN_MAX_DOTS).map((colour, index) => (
                 <ColourBlock
-                  key={`${hex}-${index}`}
-                  hex={hex}
+                  key={`${colour.id}-${index}`}
+                  hex={colour.hex}
+                  label={`${colour.name}, ${colour.code}`}
+                  title={`${colour.name}, ${colour.code}`}
                   className="size-[22px] rounded-full"
                 />
               ))}

@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 import type { Colour } from "@shared";
 
-import { ColourBlock } from "@/components/ui";
+import { ButtonLink, ColourBlock } from "@/components/ui";
 import { ArrowRight } from "lucide-react";
 import { ROUTE_PATHS } from "@/constants";
 
@@ -23,10 +23,15 @@ export const FavouriteColours = ({ colours }: FavouriteColoursProps) => (
       </Link>
     </div>
     {colours.length === 0 ? (
-      <p className="text-body-sm text-ink-soft">
-        No favourite colours yet. Tap the heart on a colour in the Colour
-        Library.
-      </p>
+      <div className="flex flex-col items-start gap-3">
+        <p className="text-body-sm text-ink-soft">
+          No favourite colours yet. Tap the heart on a colour in the Colour
+          Library.
+        </p>
+        <ButtonLink to={ROUTE_PATHS.colourLibrary} variant="outline">
+          Browse colours
+        </ButtonLink>
+      </div>
     ) : (
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {colours.map((colour) => (

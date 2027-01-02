@@ -36,8 +36,8 @@ export const DesignGrid = ({
       <DesignCard
         key={design.id}
         design={design}
-        hexes={design.colourIds.flatMap(
-          (id) => colours.find((colour) => colour.id === id)?.hex ?? [],
+        colours={design.colourIds.flatMap(
+          (id) => colours.find((colour) => colour.id === id) ?? [],
         )}
         isMenuOpen={menuDesignId === design.id}
         isSaving={savingFavouriteId === design.id}
