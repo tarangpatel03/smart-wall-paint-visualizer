@@ -1,12 +1,7 @@
 import { HighlightWord, StepProgress } from "@/components/ui";
 import { PROJECT_STEPS } from "@/constants";
 import { useImageUpload } from "@/hooks";
-import {
-  PhotoTips,
-  ProjectNameField,
-  SampleRoomCard,
-  UploadDropZone,
-} from "./components";
+import { PhotoTips, SampleRoomCard, UploadDropZone } from "./components";
 
 const Upload = () => {
   const upload = useImageUpload();
@@ -26,34 +21,34 @@ const Upload = () => {
       </section>
 
       <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr] xl:grid-cols-[7fr_5fr] xl:gap-8">
-        <div className="flex flex-col gap-6">
-          <UploadDropZone
-            settings={upload.settings}
-            phase={upload.phase}
-            progress={upload.progress}
-            file={upload.file}
-            errorKind={upload.errorKind}
-            onSelectFile={upload.selectFile}
-            onDragOver={upload.dragOver}
-            onDragLeave={upload.dragLeave}
-            onDrop={upload.drop}
-            onCancel={upload.cancel}
-            onReset={upload.reset}
-            onRetry={upload.canRetry ? upload.retry : undefined}
-            onContinue={upload.continueToWalls}
-            isContinuing={upload.isContinuing}
-            continueError={upload.continueError}
-          />
-          <ProjectNameField
-            value={upload.projectName}
-            onChange={upload.setProjectName}
-          />
-        </div>
+        <UploadDropZone
+          settings={upload.settings}
+          isSettingsLoading={upload.isSettingsLoading}
+          phase={upload.phase}
+          progress={upload.progress}
+          file={upload.file}
+          errorKind={upload.errorKind}
+          projectName={upload.projectName}
+          onProjectNameChange={upload.setProjectName}
+          onSelectFile={upload.selectFile}
+          onDragOver={upload.dragOver}
+          onDragLeave={upload.dragLeave}
+          onDrop={upload.drop}
+          onCancel={upload.cancel}
+          onReset={upload.reset}
+          onRetry={upload.canRetry ? upload.retry : undefined}
+          onContinue={upload.continueToWalls}
+          isContinuing={upload.isContinuing}
+          continueError={upload.continueError}
+        />
         <aside
           aria-label="Help"
           className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-1"
         >
-          <PhotoTips settings={upload.settings} />
+          <PhotoTips
+            settings={upload.settings}
+            isSettingsLoading={upload.isSettingsLoading}
+          />
           {/* The sample is a JPG. */}
           {upload.settings.allowedTypes.includes("jpg") && (
             <SampleRoomCard onUseSample={upload.loadSampleRoom} />

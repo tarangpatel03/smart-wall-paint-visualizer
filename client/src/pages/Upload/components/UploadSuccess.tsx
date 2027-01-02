@@ -4,9 +4,12 @@ import { Alert, Button, Tag } from "@/components/ui";
 import { SpinnerIcon } from "@/components/ui/icons";
 import type { UploadFile } from "@/types";
 import { formatFileSize } from "@/utils";
+import { ProjectNameField } from "./ProjectNameField";
 
 export interface UploadSuccessProps {
   file: UploadFile;
+  projectName: string;
+  onProjectNameChange: (name: string) => void;
   onReset: () => void;
   onContinue: () => void;
   isContinuing: boolean;
@@ -15,6 +18,8 @@ export interface UploadSuccessProps {
 
 export const UploadSuccess = ({
   file,
+  projectName,
+  onProjectNameChange,
   onReset,
   onContinue,
   isContinuing,
@@ -42,6 +47,7 @@ export const UploadSuccess = ({
         Photo ready
       </Tag>
     </div>
+    <ProjectNameField value={projectName} onChange={onProjectNameChange} />
     <div className="flex flex-col-reverse gap-3 md:flex-row md:items-center md:justify-between">
       <Button variant="outline" onClick={onReset} disabled={isContinuing}>
         Choose a different photo

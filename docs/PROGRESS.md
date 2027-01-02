@@ -232,7 +232,7 @@ Pattern types (motif, wallpaper) stay fixed. An option that is still in use cann
 | 18.1 | 404 page for unknown URLs | done |
 | 18.2 | Paint and Select: compact heading and stepper so the canvas shows without scrolling | done |
 | 18.3 | Paint: no nested scroll in the side panel, Save and Download always visible | done |
-| 18.4 | Upload: "Project name" above the Continue button; file types text does not change on load | pending |
+| 18.4 | Upload: "Project name" above the Continue button; file types text does not change on load | done |
 | 18.5 | Dashboard: colour dot tooltips, swatches or a button in empty "Favourite colours", one disclaimer only | pending |
 | 18.6 | Library: collapsible filter groups, active filter chips with "Clear all", fewer finish tags on cards | pending |
 | 18.7 | Guest header shows "Colour Library" like the footer | pending |

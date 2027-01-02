@@ -5,10 +5,15 @@ import { getButtonClassName, getFileTypesText } from "@/utils";
 
 export interface UploadIdleProps {
   settings: AppSettings;
+  isSettingsLoading: boolean;
   isOver: boolean;
 }
 
-export const UploadIdle = ({ settings, isOver }: UploadIdleProps) => {
+export const UploadIdle = ({
+  settings,
+  isSettingsLoading,
+  isOver,
+}: UploadIdleProps) => {
   if (isOver) {
     return (
       <>
@@ -54,7 +59,9 @@ export const UploadIdle = ({ settings, isOver }: UploadIdleProps) => {
           Take or choose photo
         </label>
       </div>
-      <span className="mt-1.5 text-body-sm text-ink-muted">
+      <span
+        className={`mt-1.5 text-body-sm text-ink-muted ${isSettingsLoading ? "invisible" : ""}`}
+      >
         {getFileTypesText(settings.allowedTypes)} · up to {settings.maxUploadMb}{" "}
         MB
       </span>

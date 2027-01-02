@@ -11,10 +11,13 @@ import { getFileTypesText } from "@/utils";
 
 export interface UploadDropZoneProps {
   settings: AppSettings;
+  isSettingsLoading: boolean;
   phase: UploadPhase;
   progress: number;
   file: UploadFile | null;
   errorKind: UploadErrorKind | null;
+  projectName: string;
+  onProjectNameChange: (name: string) => void;
   onSelectFile: (file: File | undefined) => void;
   onDragOver: () => void;
   onDragLeave: () => void;
@@ -38,10 +41,13 @@ const ZONE_CLASSES: Record<UploadPhase, string> = {
 
 export const UploadDropZone = ({
   settings,
+  isSettingsLoading,
   phase,
   progress,
   file,
   errorKind,
+  projectName,
+  onProjectNameChange,
   onSelectFile,
   onDragOver,
   onDragLeave,
@@ -105,7 +111,11 @@ export const UploadDropZone = ({
         className="sr-only"
       />
       {(phase === "idle" || phase === "over") && (
-        <UploadIdle settings={settings} isOver={phase === "over"} />
+        <UploadIdle
+          settings={settings}
+          isSettingsLoading={isSettingsLoading}
+          isOver={phase === "over"}
+        />
       )}
       {phase === "uploading" && file && (
         <UploadProgress file={file} progress={progress} onCancel={onCancel} />
@@ -113,6 +123,8 @@ export const UploadDropZone = ({
       {phase === "success" && file && (
         <UploadSuccess
           file={file}
+          projectName={projectName}
+          onProjectNameChange={onProjectNameChange}
           onReset={onReset}
           onContinue={onContinue}
           isContinuing={isContinuing}

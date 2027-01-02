@@ -20,7 +20,8 @@ import { validateImageFile } from "@/utils";
 export const useImageUpload = () => {
   const navigate = useNavigate();
   const createProject = useCreateProject();
-  const settings = useSettings().data ?? DEFAULT_APP_SETTINGS;
+  const settingsQuery = useSettings();
+  const settings = settingsQuery.data ?? DEFAULT_APP_SETTINGS;
   const [phase, setPhase] = useState<UploadPhase>("idle");
   const [progress, setProgress] = useState(0);
   const [file, setFile] = useState<UploadFile | null>(null);
@@ -177,6 +178,7 @@ export const useImageUpload = () => {
 
   return {
     settings,
+    isSettingsLoading: settingsQuery.isPending,
     phase,
     progress,
     file,

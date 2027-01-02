@@ -7,12 +7,13 @@ import { getFileTypesText, TAG_FAMILY_CLASSES } from "@/utils";
 
 export interface PhotoTipsProps {
   settings: AppSettings;
+  isSettingsLoading: boolean;
 }
 
 const CARD_CLASSES =
   "flex flex-col gap-4 rounded-[20px] bg-surface p-6 shadow-sm";
 
-export const PhotoTips = ({ settings }: PhotoTipsProps) => (
+export const PhotoTips = ({ settings, isSettingsLoading }: PhotoTipsProps) => (
   <>
     <section className={CARD_CLASSES}>
       <h2 className="text-h5">Photo tips</h2>
@@ -37,8 +38,13 @@ export const PhotoTips = ({ settings }: PhotoTipsProps) => (
           getFileTypesText(settings.allowedTypes),
           `Up to ${settings.maxUploadMb} MB`,
           "One photo per project",
-        ].map((rule) => (
-          <Tag key={rule} family="oat" className="h-8">
+        ].map((rule, index) => (
+          // The first two rules come from the settings.
+          <Tag
+            key={rule}
+            family="oat"
+            className={`h-8 ${isSettingsLoading && index < 2 ? "invisible" : ""}`}
+          >
             {rule}
           </Tag>
         ))}
